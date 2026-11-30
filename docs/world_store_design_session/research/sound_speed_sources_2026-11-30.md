@@ -293,3 +293,18 @@ Common to all of them [R]:
    data; none was found.
 8. A recommended sound-speed equation and salinity handling for small lakes from a
    hydrographic authority; none was found.
+
+## Added after Roland read the summary (2026-11-30)
+
+The 2019 Gulf of Maine test is in-house: Masetti, Smith and Mayer of CCOM / the Joint
+Hydrographic Center, with Kelley of NOAA (Frontiers in Marine Science, 14 January 2020;
+casts from the UNH Hydrographic Field Course, June 2019, on the R/V Gulf Surveyor). The page
+gives 329 casts in total while the three subsets as fetched sum to 291; not resolved.
+
+Roland: "Others have done more work since then. A student in the ASV lab wrote a master's
+thesis related to this. One aspect I'm interested in is also using MBES data which John
+Houghs Clark has done."
+
+So this report is behind on two counts, both to be followed up: work since 2020, including
+that thesis; and John Hughes Clarke's work on using multibeam data, of which the report only
+names one 2003 paper as cited by others and unread.
