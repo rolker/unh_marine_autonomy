@@ -262,4 +262,5 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
   level" was replaced after Roland's chart-scale case. NEXT: piece 3 (σ fold rule), now tied to planning from coarse levels.
 - Piece 3 (σ fold rule) DONE and written 2026-11-30: stays open, with Roland's criterion; research on common practice queued.
   NEXT: piece 4 (record and views, levels), then 5 (water/).
+- Piece 4 (record and views, levels) DONE and written 2026-11-30. NEXT: piece 5 (water/), then blocks 11 to 15.
 

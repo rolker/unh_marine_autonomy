@@ -373,3 +373,20 @@ listed in the design document's open questions. Notes from 2026-11-30:
   `sigma_fold: undecided`, and the decision is a new fingerprint, never a migration. The run
   blended Massabesic and Shoals tiles — a deliberately mixed population, and one reason these
   numbers describe the candidates rather than settle between them.
+
+## Moved from the design document (rev 3 section 7, "Field quantity stores", record and views, levels)
+
+Moved unedited on 2026-11-30. STAC as the format of a tile's record **waits, not dropped**: it
+is the candidate, and "the form of a tile's record" is an open question in the design. The
+rule that a derived index is regenerated and never synced is now a current statement ("An
+index is derived, never the authority"). This answers the October audit's question whether
+the GDAL tile index was dropped or waiting: waiting, with the record's format. The line on
+levels is replaced in the design by "Resolution follows the data"; the depth formula
+(register R13, uma#386) belongs to the depth type's own design.
+
+- **Record and views**: STAC Items + Collection are the record (coverage manifest and
+  fingerprint container included); a GTI index is *derived* from them for readers (GDAL ≥ 3.9,
+  the 26.04 / lyrical platform); never sync a derived GTI, regenerate it. STACTA/STACIT were
+  dropped (polar and sparse-coverage failures).
+- **Levels**: depth-adaptive native levels stay under a dedicated look (R13, uma#395); the
+  level thread is one general strategy plus per-quantity consideration.

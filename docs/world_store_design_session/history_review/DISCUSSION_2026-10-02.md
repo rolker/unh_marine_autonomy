@@ -477,4 +477,10 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   gridded type has", "A band with no agreed rule is left empty and says so". A research pass on common practice is queued
   as a prerequisite (the agent has not checked what the practice is). uma#397 OPEN, parked.
   NEXT: piece 4 (record and views: STAC Items, the derived GTI index; and the line on levels).
+- Block 10 piece 4 (record and views; the line on levels) DONE 2026-11-30, Roland "yes" to five verdicts: STAC as the
+  record's format waits (moved to world_store_roadmap_notes.md as the candidate, with the GTI index and the dropped
+  STACTA/STACIT); new entry "An index is derived, never the authority" in "How tools read the store"; new open question
+  "The form of a tile's record"; the line on levels dropped as replaced by "Resolution follows the data". uma#395, uma#386,
+  uma#369 OPEN on 2026-11-30 (uma#369 possibly stale since cube#143 closed; not checked).
+  NEXT: piece 5 (water/: sound-speed profiles, surface sound speed, water level), the last of block 10.
 

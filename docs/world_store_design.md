@@ -265,6 +265,9 @@ pipeline.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
   for, never by the size of the store. It reports progress, can be cancelled, can run off
   the display thread, and gives usable partial results.
+- **An index is derived, never the authority.** The tiles and their records are the store.
+  Anything built from them to make lookups fast, such as a list of what covers a place, can
+  be thrown away and built again. It is rebuilt on each machine, not copied between them.
 - **Format version.** A store declares its format version, starting with the baseline ready
   for the next field season; nothing before that baseline is supported. The reader checks
   the version and refuses loudly what it cannot read. "Cannot read" is always kept apart
@@ -394,6 +397,8 @@ technology will change.
   recordings directly; to revisit if rebuilds prove too slow.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
+- **The form of a tile's record.** Whether it lives in the tile file, beside it or in a
+  catalog, and in which format. STAC is the candidate from rev 3; see the roadmap notes.
 - **Source tracking.** Whether a build first checks that its source recordings are present,
   and how a host knows where they are.
 - **Tiles of the same recording built on different hosts.** Proposed: their accumulations
@@ -451,14 +456,11 @@ entry (the grid, the file format and the filled-in mark are now in "What every g
 has" above) and the overview bands (the decision stands as depth's own rule; what crosses
 types is in "What every gridded type has" and "How tools read the store"). The rest of both
 is in the roadmap notes, as is the σ fold rule, which stays open (see the open questions).
-Not yet checked: record and views, levels, and `water/`.*
+Record and views were checked the same day: the record's format waits, with STAC as the
+candidate in the roadmap notes, and "an index is derived, never the authority" is in "How
+tools read the store". The line on levels is replaced by "Resolution follows the data".
+Not yet checked: `water/`.*
 
-- **Record and views**: STAC Items + Collection are the record (coverage manifest and
-  fingerprint container included); a GTI index is *derived* from them for readers (GDAL ≥ 3.9,
-  the 26.04 / lyrical platform); never sync a derived GTI, regenerate it. STACTA/STACIT were
-  dropped (polar and sparse-coverage failures).
-- **Levels**: depth-adaptive native levels stay under a dedicated look (R13, uma#395); the
-  level thread is one general strategy plus per-quantity consideration.
 - **`water/`**: sound-speed profiles from casts (single-file sources; QC flags *measured /
   suspect / padded* — the AML/Kongsberg `.asvp` export pads every cast to 12 km and writes
   its first padding value at the cast's bottom depth; padding is never ray-traced; an explicit
@@ -632,6 +634,14 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 7, record and views and the line on levels, checked**
+  (Roland), block 10 of the check, piece 4 of 5. STAC as the format of a tile's record
+  waits: it moved to `world_store_roadmap_notes.md` as the candidate, with the GDAL tile
+  index and the two dropped tiling extensions, and "the form of a tile's record" is a new
+  open question. New in "How tools read the store": an index is derived, never the
+  authority. The line on levels is dropped; "Resolution follows the data" replaced it on
+  2026-11-24.
 
 - 2026-11-30 — **rev 3 section 7, the σ fold rule, checked** (Roland), block 10 of the
   check, piece 3 of 5. The rule stays open and is now listed under the open questions with
