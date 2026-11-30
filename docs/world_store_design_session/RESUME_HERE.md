@@ -304,4 +304,8 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   data) and a clarification: per-deployment layers are for the operator in the field; at the office, layers of all the
   data are what is generally needed, with per-deployment or per-project layers ad hoc. Verbatim, with the agent's reading
   (not yet confirmed by him), in PICTURE_AND_STORIES_2026-11-30.md.
+- Picture question 1 RESULT 2026-11-30 (Roland: "yes, that's the right reading"): field = live sessions then a layer per
+  deployment; office = all-data layers, with per-deployment or per-project layers ad hoc; a project is a selection, not a
+  standing layer; ad-hoc layers and lab trial layers are one mechanism. NOT in the design document yet. Open: how the
+  all-data layer takes in a new deployment. NEXT: question 3 (recipes stored), then 2 (labels), then write the picture in.
 

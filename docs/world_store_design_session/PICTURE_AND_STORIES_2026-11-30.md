@@ -184,3 +184,18 @@ Agent's reading, shown to him, not yet confirmed:
 - Still to settle: how the all-data layer takes in a new deployment (add to its tiles, or
   rebuild the tiles that deployment touches from all their recordings).
 
+### Question 1 RESULT (Roland, 2026-11-30: "yes, that's the right reading")
+
+- In the field the standing layers are the live sessions and then a layer per deployment.
+- At the office the standing layers hold all the data, one per type. A layer for one
+  deployment or for one project's selection is made when needed.
+- A per-deployment layer can be dropped once its data is in the all-data layer; it can be
+  rebuilt.
+- A project is not its own standing layer. It is a selection by tag, used to make an ad-hoc
+  layer when someone works on that project's data.
+- Ad-hoc project layers and the lab's trial layers are one mechanism: a selection of
+  recordings plus a rule.
+
+Not written into the design document. Still to settle: how the all-data layer takes in a new
+deployment. Questions 2 (where labels live) and 3 (recipes stored in the store) are next.
+
