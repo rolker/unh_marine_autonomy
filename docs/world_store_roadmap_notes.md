@@ -253,3 +253,39 @@ a test for any catalog technology.
   any manifest technology), as **COG**; the native level holds per-cell value and σ. Per-cell
   **contributor + RAT** (BlueTopo's pattern, NBS's granularity) and a measured-vs-interpolated
   flag are adopted; per-cell source and time stay out (R8).
+
+## Moved from the design document (rev 3 section 7, "Field quantity stores", the overview bands)
+
+Moved unedited on 2026-11-30. **The decision stands** (spine decision 2, 2026-09-21): it is the
+depth type's rule for coarser levels, and this is input for the depth type's own design. The
+σ fold rule that followed this text is still in the design document, not yet checked. Notes
+from 2026-11-30:
+
+- The sentence "Safety never decides from a folded level ... decisions resolve at native
+  level (R19)" below is **replaced** in the design by "a safety decision never reads a value
+  that can hide a shoal": a planner may work at a coarse level from the shoalest value and
+  the coverage.
+- That makes the count (how much of a coarse cell has data) and the uncertainty of a coarse
+  shoalest value inputs to safety. Roland's "the uncertainty band may stay empty in the
+  first pyramids" (2026-10-02) holds for display; planning from coarse levels needs the σ
+  rule settled.
+- With "bands describe themselves" agreed, the band is better named for what it holds
+  (shoalest) than MIN, which stores the largest number.
+- To ask in depth's design: whether the finest level carries the same four bands as the
+  coarse ones, so a pyramid has one band layout.
+- The remark on NBS's rule against averaging was dropped from the design.
+
+- **Overview levels — *decided* (spine 2, 2026-09-21)**: a folded level stores **MIN, MEAN,
+  COUNT and σ** per parent cell — BAG VR's `RESAMPLED_GRID`
+  precedent — never one folded value. Views choose the band: the navigation-surface view
+  reads MIN, others read MEAN, COUNT is the parent's lineage. **MIN and MEAN are in the
+  DEPTH sense**: the tiles hold ellipsoidal height (positive up), so the MIN band stores
+  the *maximum* number — the shoalest cell (uma#397 Group B). The four bands are a
+  **folded** level's schema; the native level stays the 2-band `{value, σ}` pair above,
+  so a pyramid is heterogeneous by design and a native cell is promoted to
+  `{depth, depth, 1, σ}` when it is folded. Measured on Massabesic: a mean
+  fold hides the shoalest depth by more than its own σ in 56 % of 7.2 m cells (three fold
+  steps), so this is evidence, not principle. Safety never *decides* from a folded level; a
+  folded MIN may serve as a conservative screen; decisions resolve at native level (R19).
+  NBS's rule against averaging applies to the *compile* — our native level — not to derived
+  summaries whose lineage is COUNT.

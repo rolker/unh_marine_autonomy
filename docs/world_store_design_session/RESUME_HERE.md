@@ -258,3 +258,6 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
 - Block 10 is taken in five pieces (list in history_review/DISCUSSION_2026-10-02.md). Piece 1 (tiles) DONE and written.
   NEXT: piece 2 (overview bands MIN, MEAN, COUNT, σ and the safety rule on coarse levels), then 3 (σ fold rule), 4 (record
   and views, levels), 5 (water/). Then blocks 11 to 15.
+- Piece 2 (overview bands, safety on coarse levels) DONE and written 2026-11-30; rev 3's "safety never decides from a folded
+  level" was replaced after Roland's chart-scale case. NEXT: piece 3 (σ fold rule), now tied to planning from coarse levels.
+

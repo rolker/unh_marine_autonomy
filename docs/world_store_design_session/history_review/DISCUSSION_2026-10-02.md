@@ -456,3 +456,18 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   was filled in says so); value and σ at the finest level dropped as covered; the per-cell contributor id with its lookup
   table moved to world_store_roadmap_notes.md as UNDECIDED, with "per-cell source and time stay out" and the polar test for
   catalog technology. Not checked by the agent: whether any writer fills cells in today. NEXT: piece 2 (overview bands).
+- Block 10 piece 2 (overview bands and the safety rule on coarse levels) DONE 2026-11-30. The agent proposed keeping rev 3's
+  rule as "Safety is decided at the finest level". Roland: "How do those decision affect the use of ENCs with different
+  scales for planning purposes? For example, use an appropriate scale lower resoltion chart for a long transit and only use
+  the higer resolution charts at the ends of the transit? This assumes S57 data imported into the stores for this." Agent:
+  the draft was too strict and stated the direction wrong; a chart's scale is not a pyramid level (a small-scale chart is
+  its own source); the unsafe number is the mean, and a fully covered coarse cell whose shoalest value is deep enough is
+  safe. Roland on the agent's "two-level reader": "there could be multiple scales of charts between the lowest scale used
+  for transit and the highest scale harbor chart." Agent: the two levels were kinds of access, not chart scales; ENCs have
+  six usage bands; the entry is renamed.
+  RESULT (Roland "yes"): the four bands stand as depth's own rule, text moved to world_store_roadmap_notes.md; one sentence
+  added to "Coarser levels"; new entries "A safety decision never reads a value that can hide a shoal" and "A place can be
+  covered by several charts at different scales"; "Two levels" renamed "Store access and domain access"; the NBS remark
+  dropped. Queued, not ruled (SIDE_THOUGHTS_QUEUE.md): the chart importer's clipping, chart depths stored as a midpoint,
+  coverage and uncertainty as safety inputs. NEXT: piece 3 (the σ fold rule and its measurements).
+

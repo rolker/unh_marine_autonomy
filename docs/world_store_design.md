@@ -239,19 +239,27 @@ pipeline.
 
 - **One shared reader.** Every tool reads the store through the same reader, so that each
   tool does not chase its own version of the same bugs.
-- **Two levels.** The store level gives access to the individual layers, in no order. A
-  domain level, used when a tool chooses to, combines layers for a purpose, such as the
-  navigation surface. A domain level is one common library, so every tool that uses it
+- **Store access and domain access.** Store access gives the individual layers, in no
+  order. Domain access, used when a tool chooses to, combines layers for a purpose, such as
+  the navigation surface. Domain access is one common library, so every tool that uses it
   shares one understanding of it. A tool can show both: the layers, and the combined
   surface.
 - **The consumer owns the order.** The store does not rank its layers; a tool, or the domain
   library it uses, decides which layer wins.
+- **A place can be covered by several charts at different scales.** Each is kept whole, at
+  the resolution its scale supports, and says what scale it was compiled at. The reader can
+  list what covers a place. Which chart a plan uses, and when it steps to a finer one, is
+  the planner's choice.
 - **Mixed levels.** Tiles are at the resolution their data supports, so the reader handles
   tiles at different levels side by side, for every gridded type.
 - **Coarse cells.** A cell at a coarse level stands for one pixel of a view at that scale.
   When only a coarse tile is loaded, a tool shows its value and its coverage until finer
   data loads: children that have data take the parent's value, and children without stay
   empty.
+- **A safety decision never reads a value that can hide a shoal.** A planner may work at a
+  coarse level, as a long transit needs, when it reads the shoalest value and knows how much
+  of the cell has data. A mean never clears water. Where a coarse cell does not clear, the
+  planner looks finer or stays out.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
@@ -329,7 +337,9 @@ own design.
 - **A build combines only what has been made comparable.** For backscatter, that means the
   angular response is removed first.
 - **Coarser levels are built by a rule that belongs to the type.** The same rule also says
-  how passes combine, so one description of a type covers both.
+  how passes combine, so one description of a type covers both. A coarse cell keeps more
+  than one number where a single one would hide what a decision needs: for depth, the
+  shoalest value as well as the mean.
 
 **Left to each type's own design:** the formula that picks a tile's resolution; which bands
 the type has and how each is computed; whether a tile keeps one best sample or several
@@ -418,7 +428,7 @@ what waits and what is on hold is in
 **What stays.** The six spine decisions: source identity (§3, checked 2026-11-24 and now
 "Identifying recordings and other sources" above), the reference frame (§4, checked 2026-11-24 and now "The store's frame" above),
 the state and origin axes (§5, checked 2026-11-24 and now "Labels every product carries" above), what an observation may bake (§6, checked 2026-11-24: set aside with stored observations, its content
-carried to the pipeline section through the roadmap notes), the overview bands (§7)
+carried to the pipeline section through the roadmap notes), the overview bands (§7, checked 2026-11-30: the decision stands as the depth type's own rule, its text in the roadmap notes)
 and features (§8).
 Each of the six is checked against the goals in turn; until then it stands as written
 below.
@@ -429,25 +439,14 @@ below.
 
 ## 7. Field quantity stores: tiles, levels, contents
 
-*Being checked against the goals piece by piece (block 10). The tiles entry was checked on
-2026-11-30: the grid, the file format and the filled-in mark are now in "What every gridded
-type has" above; the rest of it is in the roadmap notes.*
+*Being checked against the goals piece by piece (block 10). Checked on 2026-11-30: the tiles
+entry (the grid, the file format and the filled-in mark are now in "What every gridded type
+has" above) and the overview bands (the decision stands as depth's own rule; what crosses
+types is in "What every gridded type has" and "How tools read the store"). The rest of both
+is in the roadmap notes. Not yet checked: the σ fold rule, record and views, levels, and
+`water/`.*
 
-- **Overview levels — *decided* (spine 2, 2026-09-21)**: a folded level stores **MIN, MEAN,
-  COUNT and σ** per parent cell — BAG VR's `RESAMPLED_GRID`
-  precedent — never one folded value. Views choose the band: the navigation-surface view
-  reads MIN, others read MEAN, COUNT is the parent's lineage. **MIN and MEAN are in the
-  DEPTH sense**: the tiles hold ellipsoidal height (positive up), so the MIN band stores
-  the *maximum* number — the shoalest cell (uma#397 Group B). The four bands are a
-  **folded** level's schema; the native level stays the 2-band `{value, σ}` pair above,
-  so a pyramid is heterogeneous by design and a native cell is promoted to
-  `{depth, depth, 1, σ}` when it is folded. Measured on Massabesic: a mean
-  fold hides the shoalest depth by more than its own σ in 56 % of 7.2 m cells (three fold
-  steps), so this is evidence, not principle. Safety never *decides* from a folded level; a
-  folded MIN may serve as a conservative screen; decisions resolve at native level (R19).
-  NBS's rule against averaging applies to the *compile* — our native level — not to derived
-  summaries whose lineage is COUNT.
-  **The σ band's fold rule is OPEN** (Roland, 2026-09-22: "this seems like something that
+- **The σ band's fold rule is OPEN** (Roland, 2026-09-22: "this seems like something that
   should be thought about much more"). Rev 2's "mean and max of the children" named two
   numbers without saying how they combine into one stored value, so it was never a decision.
   Candidates: pooled variance (within-child σ² plus the spread of the child means,
@@ -688,6 +687,20 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 7, the overview bands, checked** (Roland), block 10 of the
+  check, piece 2 of 5, and the fifth structural decision. The four bands (shoalest, mean,
+  count, σ) stand as the depth type's own rule; their text moved to
+  `world_store_roadmap_notes.md` as input for depth's design. Rev 3's "safety never decides
+  from a folded level" is **replaced**: Roland's case of planning a long transit on a
+  small-scale chart and using larger-scale charts only at the ends showed it was too strict.
+  New in "How tools read the store": a safety decision never reads a value that can hide a
+  shoal, so a planner may work at a coarse level from the shoalest value and the coverage;
+  and a place can be covered by several charts at different scales, each kept whole with its
+  scale declared, the choice being the planner's. "Two levels" renamed "Store access and
+  domain access", since "level" means a grid level everywhere else. One sentence added to
+  "Coarser levels" in "What every gridded type has". The remark on NBS's rule against
+  averaging is dropped.
 
 - 2026-11-30 — **rev 3 section 7, the tiles entry, checked** (Roland), block 10 of the
   check, piece 1 of 5. Three entries added to "What every gridded type has": one tile grid
