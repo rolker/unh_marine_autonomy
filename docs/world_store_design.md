@@ -354,6 +354,19 @@ own design.
 the type has and how each is computed; whether a tile keeps one best sample or several
 passes side by side; and what a coarse sidescan tile shows.
 
+## Features
+
+*Serves goals 1 and 3.*
+
+- **Features are stored as vector data**: contacts, shorelines, boundaries and the objects
+  of a chart. They carry the same labels and the same kind of record as the gridded types.
+- **The vector is the record.** A raster made from features is a product made from them,
+  with a record of which features and which rule. It can be stored, and it can be built
+  again.
+- **A chart is imported as its features**, with their attributes: a depth area keeps both
+  its limits, a sounding its value, and the chart its compilation scale. What a planner
+  reads from them, such as the shoal limit, is the planner's choice.
+
 ## Moving data between machines
 
 *Serves goals 1 and 2.*
@@ -455,9 +468,10 @@ below.
 
 ## 8. Features and the shoreline — *decided* (spine 5, 2026-09-21)
 
-- **Category**: features are a quantity store with a **vector container**, the same axes and
-  catalog as the fields. **Rasterisation is on demand only** — the vector is the record
-  (reverses ADR-0010 D2's rasterised chart layer as record).
+*Being checked against the goals piece by piece (block 11). Checked on 2026-11-30: the
+category entry, now the current section "Features" above. Not yet checked: contacts and the
+shoreline.*
+
 - **Contacts**: the record is our own `marine_interfaces/Contact` (ADR-0004), mapped 1:1 —
   the store's state derives from `origin_kind`/`status` (human or confirmed → reviewed,
   auto+proposed → draft, rejected kept). Records are **append-only CDR `ContactArray` files**
@@ -616,6 +630,14 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 8, the category entry, replaced by "Features"** (Roland),
+  block 11 of the check, piece 1 of 3, and the sixth structural decision. Kept: features are
+  vector data with the same labels and records as the gridded types, and the vector is the
+  record. Softened: rev 3's "rasterisation is on demand only" becomes "a raster made from
+  features is a product made from them", which can be stored. Added: a chart is imported as
+  its features, with attributes and compilation scale, which is what the chart-scale case of
+  the same day needs. Rev 3's entry is in `world_store_roadmap_notes.md`.
 
 - 2026-11-30 — **rev 3 section 7, `water/`, checked; section 7 removed** (Roland), block 10
   of the check, piece 5 of 5. "What the store holds" now says "water measurements and

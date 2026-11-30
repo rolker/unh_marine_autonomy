@@ -424,3 +424,20 @@ pipeline section. Notes from 2026-11-30:
   Which cast applies to which ping is a processing rule, not store design. Say *sound speed*,
   never *sound velocity*; the ray-tracing step is the sound-speed correction. HydrOffice
   Sound Speed Manager is to be studied before cast-file details are settled.
+
+## Moved from the design document (rev 3 section 8, "Features and the shoreline", the category entry)
+
+Moved unedited on 2026-11-30; replaced in the design by the section "Features". Notes from
+2026-11-30:
+
+- "On demand only" is softened: a raster made from features may be stored, as a product made
+  from other products with a record of which features and which rule.
+- Roadmap work that follows: `s57_to_geotiff` rasterises a chart into a depth raster that is
+  imported as the chart layer, so today the raster is the record. Under "a chart is imported
+  as its features" it becomes the builder of one raster product. Its "largest scale governs"
+  clipping and its midpoint depths then are choices of that product, not of the store.
+  Whether a chart layer is one chart or one usage band is still open.
+
+- **Category**: features are a quantity store with a **vector container**, the same axes and
+  catalog as the fields. **Rasterisation is on demand only** — the vector is the record
+  (reverses ADR-0010 D2's rasterised chart layer as record).

@@ -491,4 +491,11 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   as one source among others, the Sound Speed Manager study owed). The vocabulary rule dropped from the design.
 - BLOCK 10 DONE 2026-11-30 (all five pieces). Section 7's heading removed from the design document. NEXT: block 11
   (rev 3 section 8, features and the shoreline).
+- Block 11 (rev 3 section 8, features and the shoreline) is taken in three pieces: (1) the feature store and rasterisation;
+  (2) contacts; (3) the shoreline's three records. Cited: uma#167 OPEN, uma#296 OPEN (2026-11-30).
+- Block 11 piece 1 DONE 2026-11-30, Roland "yes" to four verdicts: new current section "Features" (vector data with the same
+  labels and records; the vector is the record; a chart is imported as its features with attributes and compilation
+  scale); "on demand only" softened to "a raster made from features is a product made from them" and may be stored; rev 3's
+  entry moved to world_store_roadmap_notes.md. Consequence noted for the roadmap: s57_to_geotiff becomes the builder of one
+  raster product; its clipping and midpoint depths are that product's choices. NEXT: piece 2 (contacts).
 

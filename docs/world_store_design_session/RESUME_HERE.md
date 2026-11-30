@@ -266,4 +266,6 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
 - Piece 5 (water/) DONE and written 2026-11-30. BLOCK 10 DONE; section 7 removed from the design document.
   NEXT: block 11 (rev 3 section 8, features and the shoreline), then 12 (section 9), 13 (Part 2), 14 (Part 3), 15 (Part 4).
   Still provisional: block 8's labels.
+- Block 11 in three pieces; piece 1 (feature store, rasterisation) DONE and written 2026-11-30 as the section "Features".
+  NEXT: piece 2 (contacts), then 3 (shoreline).
 
