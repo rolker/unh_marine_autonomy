@@ -70,3 +70,48 @@ Asked: "Accept the review and go on to the plan, and how should the plan treat F
 **Plan**: `.agent/work-plans/issue-439/plan.md` at `f94b20da`
 
 Merge field commit 8c7d5f38 by hash to jazzy (one pull request, `Part of #439`), then one follow-up commit: a real-node `joy_to_helm` test (configure and activate with real declared parameters, defaults equal applied equal the old fixed values, fixture-scoped domain 102 with discovery off). The configure-after-cleanup defect is drafted as a follow-up issue for owner approval, not fixed; the `rolling` port is a later step with its own checkpoint. The plan also records the vessel-command-path review points, what the project's launch and parameter files set (none sets a new parameter), and what CI runs for a pull request to jazzy.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-11-30 15:58 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: ready
+
+**Issue**: #439 — Field import: unh_marine_autonomy (2026-10-21), joy_to_helm axes, slow mode and button parameters
+**Plan**: `.agent/work-plans/issue-439/plan.md` at `f94b20da`
+**Branch**: `feature/issue-439`
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | One merge of `8c7d5f38` (3 files, one package) plus one new test file; the `rolling` port is a named later pull request. |
+| Issue alignment | Good | Every Issue Review action is addressed: merge not cherry-pick, keep `ddf33cd9`, the real-node test (F2), the cleanup defect drafted as a follow-up issue (F3), the vessel-command-path review points carried into step 2. Serves: "None written down for this project (the Issue Review found no goals or design document); operationally, keeping the operator's pad bridge on the vessel command path usable and its field changes reviewed and on GitHub." Checked: no goals or design document for this project; no stated rule broken. |
+| File targeting | Good | Field files arrive unedited; one new test file. No other consumer reads these parameters (spot-checked, below). |
+| Consequences | Good | README arrives with the commit; `demo_params.yaml` needs no change; `rolling` is step 6. Finding 3 on the scope of the "no file sets them" search. |
+| Principle alignment | Good | The test closes the Issue Review's gap and has a revert check; no edits to field code; design picture unchanged and said so; prior art named with what was taken and rejected. |
+| ADR compliance | Good | ADR-0013 only; records ride in the pull request. |
+| ROS conventions | Good | Lifecycle node driven by `trigger_configure`/`trigger_activate`; domain and discovery isolation by fixture. Findings 1 and 2 are review-checklist points on parameter handling in the field code. |
+
+Checks run for this review (Rolling, field file in a scratch dir, removed afterwards):
+- A real `JoyToHelm` with `ROS_DOMAIN_ID` set in `os.environ` after `import rclpy` and before `rclpy.init()` (shell had `ROS_DOMAIN_ID=0`): the context reports domain 102, so the plan's `monkeypatch.setenv` before `rclpy.init()` takes effect. `trigger_configure()`/`trigger_activate()` both SUCCESS; `throttle_axes` declares as an empty byte array, value `[]`. `trigger_configure`/`trigger_activate` exist in `rclpy.lifecycle` since Humble and `ROS_AUTOMATIC_DISCOVERY_RANGE` since Iron, so both are on Jazzy.
+- Import resolution: after `env.sh`, `joy_to_helm` resolves to `~/project11/rolling/core/build/joy_to_helm/...` (a develop install whose build dir is on `PYTHONPATH`); with the worktree's `joy_to_helm/` prepended after sourcing, it resolves to the worktree's file. The plan's step 4 tests the worktree's code, provided the prepend happens after `env.sh`.
+- Spot-check of the parameter-file claim: no file under `~/project11/rolling/*/src` outside `joy_to_helm` names any new parameter; `unh_marine_simulation/marine_simulation/config/demo_params.yaml` pins `throttle_axis 1`, `slow_mode_axis 2`, `rudder_axis 3`, buttons 0/1/2: equal to the defaults, as the plan says.
+- Default-path reading: with default parameters the new `helmFromAxes` reproduces the old code (single index lists, missing axis drops the message as the old `IndexError` did, 0.35/1.0, rudder negated; buttons 9/10 still read, so a pad with fewer than 11 buttons is still ignored whole). The one behaviour change reachable without setting a new parameter is that a `ros2 param set` of an old parameter (e.g. `throttle_axis`) now applies at once instead of at the next activate. The 38 original tests plus the planned real-node test cover the default path; the non-default paths are in step 2's checklist.
+
+### Findings
+
+1. **[ROS conventions] (minor, review checklist)** — The factor parameters are declared as doubles with fixed type, so an integer value never reaches `validateParameter`'s integer branch (dead code): `ros2 param set /joy_to_helm slow_mode_factor 1` is rejected by rclpy ("Wrong parameter type, expected '3' got '2'"), and a parameter file or `-p full_mode_factor:=1` makes `on_configure` fail (verified on Rolling: `trigger_configure()` returns ERROR with an integer override). The README's examples use `0.6` and so work, but an operator writing `1` gets a node that will not configure. Add to step 2's checklist; no change to the field code here (owner's scope), but note it for the review-code entry or the follow-up issue.
+2. **[ROS conventions] (minor, review checklist)** — Values from a parameter file or `-p` are applied in `on_activate` by `applyParameters` without `validateParameter` (the callback exists only for later sets), so `slow_mode_factor: 2.0` or `throttle_axis: -3` at start-up are applied unchecked. A `throttle_axis` below -1 makes `pick_axis` skip it, so every helm message is silently dropped (the old code read Python's negative index instead). Add to step 2's checklist alongside finding 1.
+3. **[Consequences] (minor)** — The "no launch or parameter file sets any new parameter" search covered this repository and `~/project11/rolling/*/src` only. The field commit was written for a field demo (Ocean Discovery Day); a field parameter or launch file on the field server's `jazzy` branches of other repositories could set these parameters (or the demo config with all mode buttons -1). Either check the field server's other repositories or state the search's scope in the pull request body.
+4. **[Principle alignment] (nit)** — Step 4: record the imported module's path in the verification (e.g. `python3 -c "import joy_to_helm.joy_to_helm as m; print(m.__file__)"` with the same `PYTHONPATH`), since the installed copy is a develop install whose build dir is also on `PYTHONPATH`; the prepend must come after `source env.sh`.
+
+### Summary
+
+The plan is ready. The real-node test closes the gap the Issue Review named (real declaration, real `on_activate`, declared = applied = old literal values, plus default behaviour on the publisher), and its isolation and Jazzy compatibility hold up. The findings add checklist points for the whole-diff review and a scope note; none blocks implementation.
+
+### Recommended Actions
+
+- [ ] Add findings 1 and 2 (integer factor rejected / configure fails; start-up values not validated) to the step 2 review checklist, and carry them to the follow-up issue or the review-code entry.
+- [ ] Check the field server's other repositories for files setting the new parameters, or state the search's scope in the pull request body.
+- [ ] In step 4, print the imported module's path to show the worktree's code is under test.
