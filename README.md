@@ -37,6 +37,13 @@ provides layered workspace management, CI tooling, and AI-agent support. The
 dependencies across six layers (underlay, core, platforms, sensors, simulation, ui).
 See the workspace repo for setup instructions.
 
+`project11.manifest.yaml` (branch `rolling`) is the source of pins for setting up a
+system: `repos-manifest init <url> --manifest-ref rolling --manifest-path
+project11.manifest.yaml --role <role> --distro <distro>`. CI (`ros-base-docker.yml`) and
+the bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace
+adapter) still read the `config/repos/*.repos` files; they are not kept in step with the
+manifest.
+
 ### Community & Contributing
 Contributions from the marine robotics community are welcome.
 - **Issues**: Please use GitHub Issues for bug reports and feature requests.

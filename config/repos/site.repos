@@ -1,3 +1,8 @@
+# `project11.manifest.yaml` (branch `rolling`) is the source of pins for setting up a
+# system: `repos-manifest init <url> --manifest-ref rolling --manifest-path
+# project11.manifest.yaml --role <role> --distro <distro>`.
+# The bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace
+# adapter) still read this file; it is not kept in step with the manifest.
 repositories:
   ccomjhc_project11:
     type: git

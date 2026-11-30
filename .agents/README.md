@@ -30,7 +30,7 @@ unh_marine_autonomy/
 ├── config/
 │   ├── bootstrap.yaml          # Workspace bootstrap config
 │   ├── layers.txt              # Layer order (underlay → core → ... → ui)
-│   └── repos/                  # .repos files for all 6 workspace layers
+│   └── repos/                  # .repos files for all 6 workspace layers (superseded for pins, still read)
 ├── docs/
 │   ├── autonomy_modes.md       # Piloting mode state machine
 │   ├── data_flows.md           # System data flow diagrams
@@ -159,7 +159,8 @@ at `f70b81a` or later) built from source:
 `geodesy` (used by `marine_sidescan_mosaic` and `marine_survey_index`) has no
 installable Rolling apt package, so the Rolling job builds it from a
 `geographic_info` clone pinned at `f70b81a` (1.0.7 plus the `<iomanip>` fix);
-the Jazzy job gets it from `config/repos/underlay.repos`.
+the Jazzy job gets it from `config/repos/underlay.repos` (still read by CI, though
+`project11.manifest.yaml` is the source of pins; see Manifest Repo Role).
 
 On Rolling, `ament_cppcheck` skips every file (its own "cppcheck 2.19.0
 performance issues" skip), so the cppcheck results there are skips, not passes.
@@ -189,6 +190,14 @@ defines the `.repos` files that pull in all project repos across 6 layers:
 | simulation | `config/repos/simulation.repos` | unh_marine_simulation |
 | ui | `config/repos/ui.repos` | camp, rqt_marine_radar, + 2 more |
 
+`project11.manifest.yaml` (branch `rolling`, #436) is the source of pins for setting up a
+system: `repos-manifest init <url> --manifest-ref rolling --manifest-path
+project11.manifest.yaml --role <role> --distro <distro>`. It covers jazzy, lyrical and
+rolling in one file (lyrical untested). CI (`ros-base-docker.yml`, which imports
+`underlay.repos` and `core.repos`) and the bootstrap consumers (`setup_layers.sh`,
+`manifest_fallback.sh`, the agent_workspace adapter) still read the `config/repos/*.repos`
+files above; they are not kept in step with the manifest.
+
 **Manifest branches (rolling-primary model, #384).** The manifest is versioned per ROS 2
 distro by branch of this repo, and each branch's `config/repos/core.repos` pins this repo
 itself at the same branch so the manifest and the core-layer source agree (the manifest
@@ -197,7 +206,7 @@ lives inside the core-layer checkout):
 | Branch | Role | `config/bootstrap.yaml` |
 |--------|------|-------------------------|
 | `rolling` | Development trunk (ROS 2 Rolling) | `branch: rolling`, `distro: rolling` |
-| `jazzy` | Deployed variant; receives ported code. Deployed machines pin it via `configs/project_bootstrap.url` and never read other branches | `branch: jazzy`, no `distro:` (the consumer supplies the distro) |
+| `jazzy` | Deployed variant; receives ported code. Deployed machines set up from the bootstrap pin it via `configs/project_bootstrap.url` and never read other branches; a Jazzy machine set up with `repos-manifest init ... --manifest-ref rolling` reads `project11.manifest.yaml` from `rolling` at every sync | `branch: jazzy`, no `distro:` (the consumer supplies the distro) |
 
 `bootstrap.yaml` is a **flat** `key: value` file, read by `grep '^key:'` in every consumer
 (`ros2_agent_workspace`'s `setup_layers.sh` and `manifest_fallback.sh`, and the distro-aware
@@ -205,9 +214,13 @@ lives inside the core-layer checkout):
 never nest them under a mapping; consumers ignore keys they do not know, which is how
 `distro:` can exist on `rolling` without touching the jazzy consumers. On `rolling`, every
 `.repos` entry other than this repo keeps the same `version:` as on `jazzy` until a real
-Rolling port of that repo lands; a port is its own issue in that repo, followed by a
-`.repos` pin change here. Once a repository's port has landed, `rolling` pins it at its
-`rolling` branch (and `jazzy` keeps pinning it at `jazzy`).
+Rolling port of that repo lands; a port is its own issue in that repo. Once it has landed,
+the port is recorded in `project11.manifest.yaml` by adding `rolling:` and `lyrical:`
+entries under that repository's `distros:`, never by changing its default `version:` (the
+Jazzy pin, which Jazzy systems read from `rolling`); the `.repos` pin on `rolling` is not
+changed for this. Keep `rolling`'s headers (the manifest's and the `.repos` notes) when
+merging `jazzy` into `rolling`, and never copy `project11.manifest.yaml` (or `rolling`'s
+`.repos` headers) to `jazzy`.
 
 ## Common Pitfalls
 
