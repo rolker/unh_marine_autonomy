@@ -1,4 +1,7 @@
-# Project11 manifest, read by repos-manifest (format: ~/agent_workspace/tools/repos-manifest/docs/spec.md).
+# Project11 manifest, read by repos-manifest (format:
+# https://github.com/rolker/agent_workspace/blob/main/tools/repos-manifest/docs/spec.md).
+#
+# This file lives on branch `rolling` only and is never copied to `jazzy`.
 #
 # Editing rule: the default `version:` of each repository is its Jazzy pin, and Jazzy
 # systems read this file from `rolling` at every sync. A Rolling or Lyrical change goes
@@ -6,8 +9,8 @@
 # adding or removing a repository, changes every distro and is reviewed as a Jazzy change.
 # A newly ported repository gets `rolling:` and `lyrical:` entries.
 #
-# lyrical is untested: no Lyrical build has been done; entries are the rolling ones until
-# one is.
+# lyrical is untested: no Lyrical build has been done; entries are the rolling ones, except
+# grid_map (branch `lyrical`) and navigation2 (released for lyrical, not built).
 
 format: 1
 
