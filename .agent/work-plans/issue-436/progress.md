@@ -68,3 +68,11 @@ Checked against the tool (code and docs):
 **Decision**: proceed
 
 Asked: "Accept the issue review and go on to the plan, with F1 to F5 as the plan's steps?" (the review's five actions: add lyrical; copy the manifest to the repository root on rolling; validate and resolve for every distro and role; check the git reading path in a scratch directory; add the deprecation note to the READMEs and the .repos files). Owner's answer: "Proceed (Recommended)".
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-11-30 12:50 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-436/plan.md` at `bc4e4bdd`
+
+Copy the manifest in use to the root, add lyrical (12 ported repos at rolling, grid_map at its upstream lyrical branch, navigation2 without an entry), validate and resolve every distro and role, check the git reading path with a `file://` bare clone answering no at `init`'s prompt, then two commits: manifest and deprecation notes.
