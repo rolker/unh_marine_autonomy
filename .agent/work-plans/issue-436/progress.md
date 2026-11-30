@@ -238,5 +238,31 @@ Verified: `diff` against /home/roland/project11/project11.manifest.yaml shows on
 - [x] (suggestion) None of the notes says where `repos-manifest` comes from, and the `.repos` headers, `README.md` and `.agents/README.md` leave `<url>` as a placeholder; name the repo URL (https://github.com/rolker/unh_marine_autonomy.git) and that the tool is in rolker/agent_workspace (`tools/repos-manifest`), so someone on a new Jazzy machine can run the command as written (once merged to `rolling`) — `config/repos/*.repos:1-3`, `README.md:40-42`, `.agents/README.md:193-195`; in `marine_autonomy/README.md:61` the URL is given and then `<url>` is used anyway
 - [x] (suggestion) `README.md` and `marine_autonomy/README.md` say CI (`ros-base-docker.yml`) reads "the `config/repos/*.repos` files"; it imports only `underlay.repos` and `core.repos` (`.agents/README.md` says so correctly) — `README.md:42`, `marine_autonomy/README.md:61`
 - [x] (suggestion) The edited tree line still says "all 6 workspace layers"; there are 7 (`site` included, as in `config/layers.txt` and the manifest), and `project11.manifest.yaml` is missing from that tree — `.agents/README.md:33`
-- [ ] (suggestion) Pre-existing in the copied manifest (not introduced here, so a follow-up rather than a change to this PR): the `simulator` role resolves without `ben_gazebo` (group `gazebo` only) although `marine_simulation/package.xml` has `<exec_depend>ben_gazebo</exec_depend>`, and without `udp_bridge` (groups `[field, ui]`), which `simulator_launch.py` includes when `enable_bridge` is set; gemini also notes `drix_gazebo` without `drix_description` under `--with gazebo` — `project11.manifest.yaml:298`, `project11.manifest.yaml:141` (codex, gemini)
+- [x] (suggestion) Pre-existing in the copied manifest (not introduced here, so a follow-up rather than a change to this PR): the `simulator` role resolves without `ben_gazebo` (group `gazebo` only) although `marine_simulation/package.xml` has `<exec_depend>ben_gazebo</exec_depend>`, and without `udp_bridge` (groups `[field, ui]`), which `simulator_launch.py` includes when `enable_bridge` is set; gemini also notes `drix_gazebo` without `drix_description` under `--with gazebo` — `project11.manifest.yaml:298`, `project11.manifest.yaml:141` (codex, gemini) (deferred: pre-existing role/group content; this PR delivers the manifest as in use by Jazzy systems; follow-up issue proposed for owner approval)
 - [x] (suggestion) The manifest header gives the editing rule but not the `.agents/README.md` rule that the file lives on `rolling` only and is never copied to `jazzy`; one line in the header would keep the guard with the file people edit — `project11.manifest.yaml:3-7` (gemini)
+
+## Implementation
+**Status**: complete
+**When**: 2026-11-30 13:34 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**Branch**: feature/issue-436 at `680eed43`
+**Addressed**: Local Review (Pre-Push) at `c653ce15` (2026-11-30 13:31 -05:00)
+**Commits**: d76c0f79, 680eed43
+
+### Actions
+- [x] (must-fix) `.agents/README.md` contradictions: "versioned per ROS 2 distro by branch" now scoped to the bootstrap `config/` files (manifest is one file on `rolling`); the "same `version:` as on `jazzy`" sentence replaced by "`.repos` pins on `rolling` are frozen as they are; ports recorded only in the manifest"; redundant "`.repos` pin is not changed" clause dropped; layer table made 7 layers with a `site` row — `.agents/README.md` (680eed43)
+- [x] (must-fix) Spec link is the public GitHub URL — `project11.manifest.yaml:1-2` (d76c0f79)
+- [x] (suggestion) Lyrical line names the grid_map and navigation2 exceptions — `project11.manifest.yaml:12-13` (d76c0f79)
+- [x] (suggestion) `<url>` replaced by https://github.com/rolker/unh_marine_autonomy.git, tool source named (rolker/agent_workspace `tools/repos-manifest`), example `--role developer --distro jazzy`; `.repos` headers cut to four lines — `config/repos/*.repos:1-4`, `README.md`, `.agents/README.md`, `marine_autonomy/README.md` (680eed43)
+- [x] (suggestion) CI reads only `underlay.repos` and `core.repos` — `README.md`, `marine_autonomy/README.md` (680eed43)
+- [x] (suggestion) Tree line says 7 layers and lists `project11.manifest.yaml`; `README.md` "six layers" also made seven with `site` — `.agents/README.md:33,64` (680eed43)
+- [x] (suggestion) simulator role missing ben_gazebo/udp_bridge, drix_gazebo without drix_description — `project11.manifest.yaml` (deferred: pre-existing role/group content; this PR delivers the manifest as in use by Jazzy systems; follow-up issue text proposed to the owner, not opened)
+- [x] (suggestion) Header line: file lives on `rolling` only, never copied to `jazzy` — `project11.manifest.yaml:4` (d76c0f79)
+
+### Checks
+- `repos-manifest validate --manifest project11.manifest.yaml`: valid; developer resolves to 44/45/46 repos on jazzy/lyrical/rolling (unchanged)
+- `git diff` of the manifest this round: comment lines only
+- All seven `config/repos/*.repos` load as YAML; `dependencies.repos`, `upstream.repos` untouched
+- Pre-commit hooks ran on every commit (no script suites apply: no scripts changed)
+- Noted, not changed: the `.agents/README.md` layer table's per-layer counts are pre-existing and stale (core.repos has 7 entries, simulation.repos 3)
