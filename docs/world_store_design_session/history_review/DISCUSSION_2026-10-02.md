@@ -520,4 +520,8 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   every product says when its data was observed, and one that cannot be dated is not written); Part 2 removed and moved
   unedited to world_store_roadmap_notes.md. Undecided there: the licence field. Input for the shared-library discussion:
   per-tile geometric error. uma#397, uma#395, uma#296 OPEN. NEXT: block 14 (Part 3, processes).
+- Block 14 (Part 3, processes) DONE 2026-11-30, Roland "yes" to four verdicts: one entry added under "Building from
+  recordings" (one general build configured per platform; roles, never hosts); the eight-process table moved unedited to
+  world_store_roadmap_notes.md as input for the pipeline section. echoboats#490 and #491 OPEN, on hold.
+  NEXT: block 15 (Part 4, what is provisional and what is owed), the last.
 

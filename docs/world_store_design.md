@@ -326,6 +326,10 @@ pipeline.
 - **Whether a tile is up to date is decided from its record**, never from a file's date.
 - **A build can be stopped and resumed.** It skips a tile whose record already matches what
   the build would use.
+- **The build is one general process, configured per platform.** No platform keeps its own
+  build script. The design names roles, such as the machine that builds live and the one
+  that holds the archive. Which machine plays which role is written in the platform's own
+  deployment document.
 
 ## What every gridded type has
 
@@ -480,29 +484,6 @@ log; rev 3's own text for each is in the roadmap notes.
 
 ---
 
-# Part 3 — Processes
-
-General processes of the store repo, configured per platform, never platform scripts
-(echoboats#490 reframed). Each exists as a prototype script (Appendix B) and becomes a
-Snakemake rule.
-
-| Process | Reads | Writes | Prototype |
-|---|---|---|---|
-| **import** a source | a file or bag as received | `sources/` Item with content id (annexed) | 13 (casts), 17/18 (contacts), 19/20 (coastlines) |
-| **build trajectory** | a bag's nav topics + geometry revision + datum record | `trajectories/` | 9 |
-| **build observations** | a bag + decode revisions | `observations/` | 8 (MBES), 15 (sidescan) |
-| **link** | observations + trajectory + revisions + `water/` | native tiles with provenance; caches | 10, 14 (sound-speed correction), 16 (sidescan) |
-| **regenerate** | fingerprints | overviews (MIN/MEAN/COUNT/σ), STAC, GTI, derived indexes | 5 |
-| **review** | a person or a gate | `revisions/` Items; feature record versions | 6, 7 |
-| **replicate** | two store roots | bytes; a comparator verdict | 11 |
-| **publish** (interoperability) | a reviewed product | BAG per HSSD 6.1/6.3 (VDatum to chart datum, contributing-point count, a tracking list *derived* from sounding-level marks), S-102 | not built |
-
-Roles, never hosts: live producer (a boat builds `draft` overnight so the next outing starts
-with fresh coverage), archive, review, replica. Deployment specifics live in the platform
-repo (echoboats#491).
-
----
-
 # Part 4 — What is provisional, and what is owed
 
 **Provisional (process-derived)**: every reader and schema in Appendix B (cast `.asvp`
@@ -522,6 +503,13 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **Part 3, "Processes", checked and removed** (Roland), block 14 of the
+  check. One entry added under "Building from recordings": the build is one general
+  process, configured per platform, and the design names roles, never hosts. Rev 3's table
+  of eight processes moved to `world_store_roadmap_notes.md` as input for the pipeline
+  section; three of its rows rest on stored trajectories, stored observations and Snakemake,
+  which are set aside or waiting, and "publish" is now a non-goal.
 
 - 2026-11-30 — **Part 2, "The consumer contract", checked and removed** (Roland), block 13
   of the check. "How tools read the store" is its replacement. Three promises were not yet

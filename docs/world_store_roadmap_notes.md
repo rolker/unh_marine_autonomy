@@ -622,3 +622,36 @@ consumer's.
 
 *Open in the contract*: withdrawal of a source from an issued product; what a consumer may
 assume about a `draft` product's age on a boat; the costmap's combination rule (uma#296).
+
+## Moved from the design document (rev 3 Part 3, "Processes")
+
+Moved unedited on 2026-11-30. **Input for the pipeline section**, with the observations block
+above. Notes from 2026-11-30:
+
+- "Build trajectory" and "build observations" rest on stored intermediates, which are set
+  aside; "regenerate" rests on Snakemake, STAC and GTI, which wait. "Publish" to BAG and
+  S-102 is a non-goal now (interoperability, not a requirement).
+- The prototype script numbers refer to `docs/world_store_prototype_scripts/`.
+- Current in the design: one general build configured per platform, and roles, never hosts.
+  rolker/unh_echoboats_project11#490 (retire the platform rebuild script) and #491 (the
+  deployment document) are OPEN and on hold since 2026-10-01.
+- "Draft" below is a rev 3 state; the design now says "built from the live stream".
+
+General processes of the store repo, configured per platform, never platform scripts
+(echoboats#490 reframed). Each exists as a prototype script (Appendix B) and becomes a
+Snakemake rule.
+
+| Process | Reads | Writes | Prototype |
+|---|---|---|---|
+| **import** a source | a file or bag as received | `sources/` Item with content id (annexed) | 13 (casts), 17/18 (contacts), 19/20 (coastlines) |
+| **build trajectory** | a bag's nav topics + geometry revision + datum record | `trajectories/` | 9 |
+| **build observations** | a bag + decode revisions | `observations/` | 8 (MBES), 15 (sidescan) |
+| **link** | observations + trajectory + revisions + `water/` | native tiles with provenance; caches | 10, 14 (sound-speed correction), 16 (sidescan) |
+| **regenerate** | fingerprints | overviews (MIN/MEAN/COUNT/σ), STAC, GTI, derived indexes | 5 |
+| **review** | a person or a gate | `revisions/` Items; feature record versions | 6, 7 |
+| **replicate** | two store roots | bytes; a comparator verdict | 11 |
+| **publish** (interoperability) | a reviewed product | BAG per HSSD 6.1/6.3 (VDatum to chart datum, contributing-point count, a tracking list *derived* from sounding-level marks), S-102 | not built |
+
+Roles, never hosts: live producer (a boat builds `draft` overnight so the next outing starts
+with fresh coverage), archive, review, replica. Deployment specifics live in the platform
+repo (echoboats#491).
