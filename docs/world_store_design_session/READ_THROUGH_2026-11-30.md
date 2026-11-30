@@ -1,0 +1,98 @@
+# Read-through of the design document (2026-11-30)
+
+The design document was edited block by block on 2026-11-24 and 2026-11-30 and had not been
+read end to end since. This is an agent's read of the current sections (goals to open
+questions), looking for statements that disagree, terms used without a definition, and things
+a statement depends on that nothing provides. **Findings only; no edit was made.** Roland has
+not seen or ruled on any of them. Line numbers are of the document at commit f07bc4dd.
+
+## Statements that disagree
+
+1. **Charts: "resolution" against "features".** "A place can be covered by several charts at
+   different scales" says each chart is kept "at the resolution its scale supports" (line
+   257). It was written an hour before "A chart is imported as its features" (line 380). A
+   chart kept as features has a compilation scale, not a resolution; the resolution belongs
+   to a raster made from it.
+2. **Chart depths and the store's frame.** "Conversion happens on the way in" (line 161) and
+   heights are ellipsoidal, but "a depth area keeps both its limits, a sounding its value"
+   (line 380) reads as the charted values, which are relative to chart datum. Nothing says
+   whether a feature's depth attributes are stored as received, converted, or both.
+3. **"Being gathered now" is defined two ways.** The labels section says it "is built from
+   the live stream" (line 179). The live-session entry says an earlier deployment's
+   unprocessed live tiles are also built from the live stream and are told apart by session
+   (line 209). By the labels alone they would count as "now".
+4. **The build record's unit: open question against a settled entry.** "How big a unit a
+   build record covers" is open (line 420), while "each tile's record says what it was built
+   from" (line 319) and "a build reports an outcome for every recording" (line 321) already
+   give two units: the tile, and the build. The open question may be answered, or needs
+   rewording to what is still open.
+5. **Exported products and the frame.** Goal 4 says an exported product is "a copy of what
+   the store holds, with its frame" (line 46). "One frame" says conversion to chart datum
+   happens "where a person reads a value" (line 98). A GeoTIFF handed to someone for
+   traditional software is a person reading values. Roland's second story (2026-11-30)
+   meets this.
+6. **"Deployment" now has three meanings.** Roland's deployment (one boat, launch to
+   recovery; line 211 and goal 2); "where a surface is built is a deployment choice" (line
+   223, meaning how the system is set up); and "the platform's own deployment document"
+   (line 331). The second and third should be worded differently.
+
+## Things a statement depends on that nothing provides
+
+7. **Coverage of a coarse cell.** "Coarse cells" needs to know which children have data (line
+   263), and the safety entry needs "how much of the cell has data" (line 267). "What every
+   gridded type has" does not require a coarse cell to carry that; the count is only in
+   depth's own rule, in the roadmap notes.
+8. **"Searched, nothing found" for features.** "Kinds of no value" (line 104) includes
+   "surveyed with nothing found". For contacts that needs a record of where someone looked.
+   The Features section has none, so "no contacts here" and "nobody looked here" read the
+   same.
+9. **"Stale".** A kind of "no value" (line 104) with no statement of what makes data stale
+   or who decides. "Every product says when its data was observed" supplies the date; the
+   rest is presumably the consumer's, and that is not said.
+10. **How records about sources move.** "Moving data between machines" covers tiles and
+    recordings. Corrections, exclusions and tags also have to reach every machine that
+    builds ("the boat and the operator station each build from the recording they hold"),
+    and two machines can edit them independently. Nothing says how they move or what happens
+    when they differ.
+11. **Features in sync.** Store sync is described for tiles only (line 402).
+12. **Sounding identity.** A person's cleaning mark "can be recorded" (non-goals), which
+    needs a sounding to have an identity. That identity (source, raw receive time, beam) is
+    in the roadmap notes, not in the design.
+13. **The survey index.** The existing index from a place to the recordings that cover it
+    (`marine_survey_index`) is not mentioned in the design. "A tool reads ... the recordings
+    only for what it does not, such as the individual pings" (line 248) depends on it. It
+    keys bags by path, size and modification time, against "a source is identified by its
+    content" (noted in the roadmap notes as work to do).
+
+## Terms used without a definition
+
+14. **Layer** (lines 250 to 256), **product** (lines 137, 246, 306), **type**, **a tile's
+    record** against **the build record** (lines 183, 215, 319), **support item** (line
+    320), **the pipeline** (lines 135, 241), **domain library**, **navigation surface**,
+    **live session**, **level**, **GGGS** (line 343, not expanded and not linked). The
+    picture drafted on 2026-11-30 defines the first four; it is not in the document.
+15. **"The pipeline section"** is promised twice (line 241 and "About this document"). On
+    2026-11-30 Roland questioned whether it can be written while parts are research.
+
+## Smaller things
+
+16. "What the store holds" lists features as "contacts, shorelines and boundaries" (line 136);
+    the Features section adds "the objects of a chart". Its first line lists casts but not
+    forecasts or other people's surveys, which the water entry two lines below relies on.
+17. The labels section's "built from: the live stream, or the recordings" (line 173) has no
+    value for a received product, a product made from other products, or a modelled one.
+    The section is provisional.
+18. The governing principle lists "the labels" among structural decisions while the labels
+    are provisional.
+19. "Every product says when its data was observed" sits under "Writing tiles" with a blank
+    line before it (line 306); it applies to every product.
+20. "Named uses" does not include the two uses from Roland's stories of 2026-11-30: a
+    product for someone not versed in ROS, and the lab for bringing research into the
+    pipelines.
+21. "The baseline ready for the next field season" (line 280) will age; a year would not.
+
+## Not found
+
+No statement was found that contradicts a goal. Nothing in the current sections still uses
+rev 3's states, section numbers, STAC or fingerprints, apart from the open questions that
+name them as candidates and the direction note's stub.

@@ -312,3 +312,7 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   wants to think. Drafts in PICTURE_AND_STORIES_2026-11-30.md. Not blocked by it: question 2 (where the labels live),
   walking the user stories (target-search review first), how the all-data layer takes in a new deployment.
 
+- Unattended work 2026-11-30 (Roland asked what could be done without his attention): READ_THROUGH_2026-11-30.md (21 findings
+  from an end-to-end read of the design document, no edits) and STORY_WALK_target_search_DRAFT.md (the target-search story
+  walked step by step, four questions for him). Neither discussed with him. Two research passes were started the same day
+  (coarse-cell uncertainty practice; Sound Speed Manager and modelled sound speed); see research/ once written.
