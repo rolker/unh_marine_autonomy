@@ -655,3 +655,35 @@ Snakemake rule.
 Roles, never hosts: live producer (a boat builds `draft` overnight so the next outing starts
 with fresh coverage), archive, review, replica. Deployment specifics live in the platform
 repo (echoboats#491).
+
+## Moved from the design document (rev 3 Part 4, "What is provisional, and what is owed")
+
+Moved unedited on 2026-11-30. **The owed list is a work list for the roadmap discussion.** Notes
+from 2026-11-30:
+
+- The provisional list names prototype pieces; that such choices are provisional is the
+  design's governing principle.
+- Owed items that now have a current statement behind them in the design: the store
+  location as a setting ("What the store holds"); software versions in recordings
+  ("Identifying recordings and other sources"); the multi-band overview writer (the four
+  bands stand as depth's own rule; the writer is on the parked branch, uma#397 OPEN).
+- Owed items noted elsewhere in this file as still owed: the Sound Speed Manager study, the
+  contacts redesign, the camera-derived shoreline, the Shoals water-level series.
+- ADR cuts: undecided (open question in the design).
+- rolker/unh_marine_autonomy#389 and #395 are OPEN.
+
+**Provisional (process-derived)**: every reader and schema in Appendix B (cast `.asvp`
+adapter, profile Item, sidescan observation variables, contact GeoJSON/GeoPackage forms);
+the QC thresholds (gate v1, cast spike rule); the stand-in gridders and folds; cache methods;
+the GeoPackage-vs-GeoParquet choice (GeoParquet when Ubuntu's GDAL gains the Arrow driver).
+
+**Owed**: the multi-band overview writer and a pyramid rebuild (inform uma#389, uma#395);
+`build_depth_overviews` per-parent mode; the store root parameter in every tool; geometry
+revisions for the sidescan mount and the transducer draft (neither is in a bag); recording
+producer versions in bags; the Sound Speed Manager study, then cast-file decisions; the
+Shoals tidal water-level series and navigable boundary; the segmentation-derived shore;
+the Wyllie 2017 quality-score paper; the contacts redesign issue; a decision on annexing
+salmon's logs in place; the reference-frame EPSG codes verified in PROJ before they are
+written (the **store frame's** code is now verified — EPSG:9989, §4, 2026-09-22; the
+product and source frames a given import declares are still verified case by case); ADR cuts for the decided sections, and the amendments to ADR-0002, -0004, -0006,
+-0010, -0013 they imply (Appendix A lists the register rows).

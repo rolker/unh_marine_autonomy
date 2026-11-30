@@ -276,4 +276,8 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
   the parts split, the shared-library discussion, the roadmap, rev 4 and PR 399.
 - BLOCK 13 DONE 2026-11-30; Part 2 is gone from the design document. NEXT: block 14 (Part 3, processes), then 15 (Part 4).
 - BLOCK 14 DONE 2026-11-30; Part 3 is gone from the design document. NEXT: block 15 (Part 4), the last of the check.
+- BLOCK 15 DONE 2026-11-30. THE CHECK OF THE OLDER TEXT IS COMPLETE. The design document is current from top to bottom
+  (goals to open questions, then "About this document", the direction note's stub and the change log).
+  NEXT, not yet chosen by Roland: the labels (provisional); the pipeline section; the parts split; the shared-library
+  discussion; the roadmap; rev 4 and PR 399. Research queued in SIDE_THOUGHTS_QUEUE.md.
 

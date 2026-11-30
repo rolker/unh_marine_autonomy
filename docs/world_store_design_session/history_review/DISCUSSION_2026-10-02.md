@@ -524,4 +524,13 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   recordings" (one general build configured per platform; roles, never hosts); the eight-process table moved unedited to
   world_store_roadmap_notes.md as input for the pipeline section. echoboats#490 and #491 OPEN, on hold.
   NEXT: block 15 (Part 4, what is provisional and what is owed), the last.
+- Block 15 (Part 4, provisional and owed) DONE 2026-11-30, Roland "yes" to three verdicts and the closing edit: both lists
+  moved unedited to world_store_roadmap_notes.md; the governing principle's two sentences after his quote reworded (they
+  named rev 3 things that are gone); "About this document" now says the whole document is current. uma#389, uma#395 OPEN.
+- THE CHECK OF THE OLDER TEXT IS COMPLETE (15 of 15 blocks, 2026-11-24 and 2026-11-30). Left in place: the direction note's
+  stub and the change log. What remains of the design work: block 8's labels (provisional, Roland wants to think more);
+  the pipeline section (inputs gathered in world_store_roadmap_notes.md: observations, processes, reading recordings,
+  the sound-speed loop); whether to split per-type detail into parts (depth, backscatter, sidescan, charts, contacts,
+  water measurements, the navigation library all have input waiting); the shared-library discussion; the roadmap; rev 4
+  and closing PR 399. Research queued: common practice for the uncertainty of a resampled cell; Sound Speed Manager; Zenoh.
 

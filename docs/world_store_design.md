@@ -62,11 +62,11 @@ focus is marine robots; that does not mean it cannot be used in other domains.
 be processed are still to be determined as we experiment; decisions that result from
 processes that might change are revisable, and the stores must balance being usable with
 being flexible enough to support research.* Every decision here is therefore one of two
-kinds. **Structural** decisions — identity, the frame, the axes, the categories, views,
-revisions-as-records, the consumer contract — change rarely and by a new spine decision.
-**Process-derived** decisions — readers, schemas, QC rules, statistics, cache methods,
-container formats — are provisional by default; the store stays usable through their change
-because a changed process is a new fingerprint, never a migration.
+kinds. **Structural** decisions change rarely and deliberately: how sources are identified,
+the frame, the labels, what the store holds, corrections as records, and what a tool can
+rely on when it reads. **Process-derived** decisions are provisional by default: readers,
+file formats, quality rules, statistics and how coarse levels are computed. The store stays
+usable through their change, because a changed process means a rebuild, never a migration.
 
 **The invariant.** Every product in the store can be built again from the recordings and
 the records kept with them.
@@ -452,11 +452,12 @@ currently understood, and it is the document agents read *first* on anything wor
 Tracked by
 [rolker/unh_marine_autonomy#391](https://github.com/rolker/unh_marine_autonomy/issues/391).
 
-**What is current.** The sections above this one, from the goals to the open questions, are
-current as of 2026-11-24. **Everything below this section is older**: the direction note of
-2026-10-01 and rev 3 of 2026-09-21, the earlier model. It is being checked against the
-goals block by block; until a block is checked, the sections above apply where it disagrees
-with them.
+**What is current.** The whole document. The older text, the direction note of 2026-10-01
+and rev 3 of 2026-09-21, was checked against the goals block by block and the check
+finished on 2026-11-30. What was kept is in the sections above; the rest is in
+[`world_store_roadmap_notes.md`](world_store_roadmap_notes.md), unedited, as input for the
+roadmap and for each data type's own design. The labels a product carries are provisional,
+and the pipeline section is not written yet.
 
 **The record.** Changes are recorded in the change log at the end, and the discussion
 behind them in [`world_store_design_session/`](world_store_design_session/). The existing
@@ -482,27 +483,17 @@ and origin axes, what an observation may bake, the overview bands, features) wer
 checked against the goals on 2026-11-24 and 2026-11-30. What each became is in the change
 log; rev 3's own text for each is in the roadmap notes.
 
----
-
-# Part 4 — What is provisional, and what is owed
-
-**Provisional (process-derived)**: every reader and schema in Appendix B (cast `.asvp`
-adapter, profile Item, sidescan observation variables, contact GeoJSON/GeoPackage forms);
-the QC thresholds (gate v1, cast spike rule); the stand-in gridders and folds; cache methods;
-the GeoPackage-vs-GeoParquet choice (GeoParquet when Ubuntu's GDAL gains the Arrow driver).
-
-**Owed**: the multi-band overview writer and a pyramid rebuild (inform uma#389, uma#395);
-`build_depth_overviews` per-parent mode; the store root parameter in every tool; geometry
-revisions for the sidescan mount and the transducer draft (neither is in a bag); recording
-producer versions in bags; the Sound Speed Manager study, then cast-file decisions; the
-Shoals tidal water-level series and navigable boundary; the segmentation-derived shore;
-the Wyllie 2017 quality-score paper; the contacts redesign issue; a decision on annexing
-salmon's logs in place; the reference-frame EPSG codes verified in PROJ before they are
-written (the **store frame's** code is now verified — EPSG:9989, §4, 2026-09-22; the
-product and source frames a given import declares are still verified case by case); ADR cuts for the decided sections, and the amendments to ADR-0002, -0004, -0006,
--0010, -0013 they imply (Appendix A lists the register rows).
-
 ## Change log
+
+- 2026-11-30 — **Part 4, "What is provisional, and what is owed", checked and removed; the
+  check of the older text is finished** (Roland), block 15 of 15. Both lists moved to
+  `world_store_roadmap_notes.md`: the owed list is a work list for the roadmap discussion.
+  The governing principle's two sentences after Roland's quote are reworded, since they
+  named rev 3 things that are gone (axes, categories, views, the consumer contract, spine
+  decisions, fingerprints). "About this document" now says the whole document is current.
+  Left in place: the direction note's stub, which seven on-hold issue comments point at, and
+  this change log. Not done yet: the labels (provisional), the pipeline section, the split
+  into parts, the shared-library discussion, the roadmap.
 
 - 2026-11-30 — **Part 3, "Processes", checked and removed** (Roland), block 14 of the
   check. One entry added under "Building from recordings": the build is one general
