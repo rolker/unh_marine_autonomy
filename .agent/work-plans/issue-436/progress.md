@@ -285,3 +285,13 @@ Verified: `git diff f91555b1 HEAD -- project11.manifest.yaml` changes comment li
 - [ ] (suggestion) The notes say CI "imports `underlay.repos` and `core.repos`"; only CI's Jazzy job does (the Rolling job reads no `.repos` file, `ros-base-docker.yml:14`); say "CI's Jazzy job" — `README.md:45`, `.agents/README.md:201`, `marine_autonomy/README.md:61` (Claude adversarial)
 - [ ] (suggestion) `README.md` still ends the paragraph before the new one with "See the workspace repo for setup instructions" (ros2_agent_workspace), then the new paragraph gives `repos-manifest init` as the setup path; one clause saying which a new machine should use would remove the ambiguity — `README.md:38-40` (Claude adversarial)
 - [ ] (suggestion) The merge rule says to keep `rolling`'s headers when merging `jazzy` into `rolling`, but the same section says `rolling`'s `.repos` pins are frozen (some differ from `jazzy`'s, e.g. `core.repos` pins this repo at `rolling`); say to keep `rolling`'s `.repos` pins too — `.agents/README.md:227-228` (gemini, lead)
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 14:07 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: publish
+**Decision**: publish
+
+Asked: "Publish now (push and open the pull request to `rolling`), leaving F1 to F3 for the next edit of these notes?" Owner's answer: "Publish (Recommended)". Earlier the same day he said of this work: "the manifest can, and will evolve as we keep working on switching to rolling and lyrical, so no need to spend too much time on making it pwerfect". Round 2's three wording suggestions are deferred to the follow-up issue, which he approved ("Open it (Recommended)") and which is opened as 437: it also holds moving CI and bootstrap to the manifest, the simulator role gaps, a CI validation job and the `local_manifest` check.
