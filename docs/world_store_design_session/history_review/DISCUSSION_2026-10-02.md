@@ -448,3 +448,11 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   world_store_roadmap_notes.md, marked as the main input for the pipeline section, with three facts called out (a
   sounding's identity; sound speed from water measurements, never the driver's value; the prototype's verification).
   Nothing from it written into the current sections.
+- 2026-11-30: resumed (session on pickerel). Block 10 (rev 3 section 7, field quantity stores) is taken in five pieces:
+  (1) tiles; (2) overview bands and the safety rule on coarse levels; (3) the σ fold rule and its measurements; (4) record
+  and views, and the line on levels; (5) water/. Issues cited by the block, all OPEN on 2026-11-30: uma#397, PR 399, uma#395.
+- Block 10 piece 1 (tiles) DONE 2026-11-30, Roland "yes" to six verdicts and the wording: three entries added to "What every
+  gridded type has" (one tile grid for every type, poles included; a tile is one file, COG as a working choice; a cell that
+  was filled in says so); value and σ at the finest level dropped as covered; the per-cell contributor id with its lookup
+  table moved to world_store_roadmap_notes.md as UNDECIDED, with "per-cell source and time stay out" and the polar test for
+  catalog technology. Not checked by the agent: whether any writer fills cells in today. NEXT: piece 2 (overview bands).

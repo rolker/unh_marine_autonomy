@@ -310,6 +310,12 @@ Depths, backscatter and sidescan are different data, but they are stored the sam
 follows holds for every gridded type; what is specific to one type belongs in that type's
 own design.
 
+- **One tile grid for every type, covering the whole globe.** All gridded types use the same
+  grid (GGGS), poles included, so a place has the same tile address in every type.
+- **A tile is one file. Working choice: Cloud Optimized GeoTIFF.** It can change; a change is
+  a rebuild, not a migration.
+- **A cell that was filled in says so.** A value that was interpolated rather than measured
+  is marked, and never passes as surveyed.
 - **Resolution follows the data.** A tile is written at the resolution its data supports, so
   a store holds tiles at mixed levels. Each tile states the resolution it was built at and
   why it could not be finer.
@@ -423,11 +429,10 @@ below.
 
 ## 7. Field quantity stores: tiles, levels, contents
 
-- **Tiles** are GGGS (the full OGC TileMatrixSet 2.0 document, polar variable widths
-  included — polar deployments are first-class and polar placement is a pass/fail test for
-  any manifest technology), as **COG**; the native level holds per-cell value and σ. Per-cell
-  **contributor + RAT** (BlueTopo's pattern, NBS's granularity) and a measured-vs-interpolated
-  flag are adopted; per-cell source and time stay out (R8).
+*Being checked against the goals piece by piece (block 10). The tiles entry was checked on
+2026-11-30: the grid, the file format and the filled-in mark are now in "What every gridded
+type has" above; the rest of it is in the roadmap notes.*
+
 - **Overview levels — *decided* (spine 2, 2026-09-21)**: a folded level stores **MIN, MEAN,
   COUNT and σ** per parent cell — BAG VR's `RESAMPLED_GRID`
   precedent — never one folded value. Views choose the band: the navigation-surface view
@@ -683,6 +688,14 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 7, the tiles entry, checked** (Roland), block 10 of the
+  check, piece 1 of 5. Three entries added to "What every gridded type has": one tile grid
+  for every type with poles included; a tile is one file, Cloud Optimized GeoTIFF as a
+  working choice; a cell that was filled in says so. Value and σ at the finest level are
+  covered by "Uncertainty" and "Bands describe themselves". The per-cell contributor id with
+  its lookup table is undecided and, with the rest of the entry, is in
+  `world_store_roadmap_notes.md`.
 
 - 2026-11-24 — **rev 3 section 6, "Observations and what they may bake", moved out**
   (Roland), block 9 of the check and the fourth structural decision. Stored observations

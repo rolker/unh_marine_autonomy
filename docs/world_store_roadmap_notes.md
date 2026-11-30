@@ -238,3 +238,18 @@ layering, `_*_complete` state attributes renamed to our stages — so a Kluster-
 hydrographer reads our observations without a glossary. Kluster itself is in maintenance
 mode (M3 support requested, never built), so the builder is ours; an mcap reader and a
 revisions concept are the later upstream contribution.
+
+## Moved from the design document (rev 3 section 7, "Field quantity stores", the tiles entry)
+
+Moved unedited on 2026-11-30. The grid, the file format and the measured-or-interpolated flag
+are now current statements in the design ("What every gridded type has"). Still here and
+**undecided**: the per-cell contributor id with its lookup table (BlueTopo's pattern). It
+costs a band on every tile, the per-tile record already says what a tile was built from, and
+no goal needs it yet. Also here: "per-cell source and time stay out", and polar placement as
+a test for any catalog technology.
+
+- **Tiles** are GGGS (the full OGC TileMatrixSet 2.0 document, polar variable widths
+  included — polar deployments are first-class and polar placement is a pass/fail test for
+  any manifest technology), as **COG**; the native level holds per-cell value and σ. Per-cell
+  **contributor + RAT** (BlueTopo's pattern, NBS's granularity) and a measured-vs-interpolated
+  flag are adopted; per-cell source and time stay out (R8).

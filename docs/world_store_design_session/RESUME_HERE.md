@@ -253,3 +253,8 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
   to split per-type detail into parts; rev 4; closing the parked implementation PR 399.
 - Tooling: workspace issue rolker/agent_workspace#596 (design-discussion stops for a multi-repository project) and a comment on
   rolker/agent_workspace#370 (keep design progress in tracked files, not on GitHub).
+
+## Update 2026-11-30 (session on pickerel)
+- Block 10 is taken in five pieces (list in history_review/DISCUSSION_2026-10-02.md). Piece 1 (tiles) DONE and written.
+  NEXT: piece 2 (overview bands MIN, MEAN, COUNT, σ and the safety rule on coarse levels), then 3 (σ fold rule), 4 (record
+  and views, levels), 5 (water/). Then blocks 11 to 15.
