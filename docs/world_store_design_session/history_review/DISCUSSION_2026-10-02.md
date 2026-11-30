@@ -483,4 +483,12 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   "The form of a tile's record"; the line on levels dropped as replaced by "Resolution follows the data". uma#395, uma#386,
   uma#369 OPEN on 2026-11-30 (uma#369 possibly stale since cube#143 closed; not checked).
   NEXT: piece 5 (water/: sound-speed profiles, surface sound speed, water level), the last of block 10.
+- Block 10 piece 5 (water/) DONE 2026-11-30. On the proposed sentence (padded or filled values are marked), Roland: "Does
+  this also support modeling sound speed from either analysing the mbes data we collect, or use forecast models, etc?"
+  Agent: not as drafted; a modelled value is neither measured nor filled in. RESULT (Roland "yes"): "What the store holds"
+  now reads "Water measurements and estimates" (how obtained; uncertainty; marked fills; the pipeline chooses, the tile's
+  record names it). Rev 3's text moved unedited to world_store_roadmap_notes.md with notes (the loop, water level from RTK
+  as one source among others, the Sound Speed Manager study owed). The vocabulary rule dropped from the design.
+- BLOCK 10 DONE 2026-11-30 (all five pieces). Section 7's heading removed from the design document. NEXT: block 11
+  (rev 3 section 8, features and the shoreline).
 

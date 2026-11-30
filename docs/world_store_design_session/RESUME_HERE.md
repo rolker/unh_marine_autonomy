@@ -263,4 +263,7 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
 - Piece 3 (σ fold rule) DONE and written 2026-11-30: stays open, with Roland's criterion; research on common practice queued.
   NEXT: piece 4 (record and views, levels), then 5 (water/).
 - Piece 4 (record and views, levels) DONE and written 2026-11-30. NEXT: piece 5 (water/), then blocks 11 to 15.
+- Piece 5 (water/) DONE and written 2026-11-30. BLOCK 10 DONE; section 7 removed from the design document.
+  NEXT: block 11 (rev 3 section 8, features and the shoreline), then 12 (section 9), 13 (Part 2), 14 (Part 3), 15 (Part 4).
+  Still provisional: block 8's labels.
 

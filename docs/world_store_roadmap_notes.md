@@ -390,3 +390,37 @@ levels is replaced in the design by "Resolution follows the data"; the depth for
   dropped (polar and sparse-coverage failures).
 - **Levels**: depth-adaptive native levels stay under a dedicated look (R13, uma#395); the
   level thread is one general strategy plus per-quantity consideration.
+
+## Moved from the design document (rev 3 section 7, "Field quantity stores", `water/`)
+
+Moved unedited on 2026-11-30. Input for the water-measurements type's own design and for the
+pipeline section. Notes from 2026-11-30:
+
+- Roland: "Does this also support modeling sound speed from either analysing the mbes data
+  we collect, or use forecast models, etc?" The design now says each profile and each water
+  level says how it was obtained (measured, estimated from our own data, taken from a model
+  or forecast) and carries its uncertainty; the store does not rank them.
+- "Which cast applies to which ping" below becomes which sound speed, from which kind of
+  source, applies to which ping. It stays the pipeline's choice, named in the tile's record.
+- A profile is not assumed to be a point cast: a forecast is a field over an area and a time
+  span.
+- A loop to design for in the pipeline section: sound speed estimated from the depths, then
+  depths rebuilt with it. The build records have to show it, so a depth tile never counts as
+  evidence for the sound speed that produced it.
+- Water level from RTK height is one way to get it, not an assumption of the store (the
+  design's opening: nothing should assume navigation comes from RTK). A gauge record or a
+  tide prediction are other sources.
+- The Sound Speed Manager study is still owed. From the agent's memory, not checked: it can
+  extend casts from an ocean atlas and a forecast model, which would be the established
+  practice to follow.
+- Wording rule kept here: say sound speed, never sound velocity.
+
+- **`water/`**: sound-speed profiles from casts (single-file sources; QC flags *measured /
+  suspect / padded* — the AML/Kongsberg `.asvp` export pads every cast to 12 km and writes
+  its first padding value at the cast's bottom depth; padding is never ray-traced; an explicit
+  flagged extrapolation with growing uncertainty replaces it), the surface sound-speed series
+  per platform-day with gap fill, and **water level** derived from trajectories (RTK height at
+  `base_link` less its height above the waterline; lake level at Massabesic, tide at Shoals).
+  Which cast applies to which ping is a processing rule, not store design. Say *sound speed*,
+  never *sound velocity*; the ray-tracing step is the sound-speed correction. HydrOffice
+  Sound Speed Manager is to be studied before cast-file details are settled.

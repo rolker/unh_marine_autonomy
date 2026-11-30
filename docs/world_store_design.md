@@ -128,7 +128,11 @@ related sensors.
   casts. Never changed.
 - **Records that change how that material is read**: corrections, exclusions and tags.
 - **Gridded types**: depths, backscatter and sidescan.
-- **Water measurements**: sound-speed profiles and water level.
+- **Water measurements and estimates**: sound-speed profiles and water level. Each says how
+  it was obtained: measured, estimated from our own data, or taken from a model or forecast.
+  Each carries its uncertainty. A value that was padded, extrapolated or filled across a gap
+  is marked. Nothing that was not measured passes as measured. Which one a build uses is the
+  pipeline's choice, and the tile's record names it.
 - **Features**: contacts, shorelines and boundaries, as vector data.
 - **Products made from other products**, such as a seafloor classification.
 
@@ -440,7 +444,7 @@ what waits and what is on hold is in
 **What stays.** The six spine decisions: source identity (§3, checked 2026-11-24 and now
 "Identifying recordings and other sources" above), the reference frame (§4, checked 2026-11-24 and now "The store's frame" above),
 the state and origin axes (§5, checked 2026-11-24 and now "Labels every product carries" above), what an observation may bake (§6, checked 2026-11-24: set aside with stored observations, its content
-carried to the pipeline section through the roadmap notes), the overview bands (§7, checked 2026-11-30: the decision stands as the depth type's own rule, its text in the roadmap notes)
+carried to the pipeline section through the roadmap notes), the overview bands (§7, checked 2026-11-30 with the rest of that section, which is now in the sections above and the roadmap notes; the four bands stand as the depth type's own rule)
 and features (§8).
 Each of the six is checked against the goals in turn; until then it stands as written
 below.
@@ -448,28 +452,6 @@ below.
 ---
 
 # Part 1 — The store model
-
-## 7. Field quantity stores: tiles, levels, contents
-
-*Being checked against the goals piece by piece (block 10). Checked on 2026-11-30: the tiles
-entry (the grid, the file format and the filled-in mark are now in "What every gridded type
-has" above) and the overview bands (the decision stands as depth's own rule; what crosses
-types is in "What every gridded type has" and "How tools read the store"). The rest of both
-is in the roadmap notes, as is the σ fold rule, which stays open (see the open questions).
-Record and views were checked the same day: the record's format waits, with STAC as the
-candidate in the roadmap notes, and "an index is derived, never the authority" is in "How
-tools read the store". The line on levels is replaced by "Resolution follows the data".
-Not yet checked: `water/`.*
-
-- **`water/`**: sound-speed profiles from casts (single-file sources; QC flags *measured /
-  suspect / padded* — the AML/Kongsberg `.asvp` export pads every cast to 12 km and writes
-  its first padding value at the cast's bottom depth; padding is never ray-traced; an explicit
-  flagged extrapolation with growing uncertainty replaces it), the surface sound-speed series
-  per platform-day with gap fill, and **water level** derived from trajectories (RTK height at
-  `base_link` less its height above the waterline; lake level at Massabesic, tide at Shoals).
-  Which cast applies to which ping is a processing rule, not store design. Say *sound speed*,
-  never *sound velocity*; the ray-tracing step is the sound-speed correction. HydrOffice
-  Sound Speed Manager is to be studied before cast-file details are settled.
 
 ## 8. Features and the shoreline — *decided* (spine 5, 2026-09-21)
 
@@ -634,6 +616,15 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 7, `water/`, checked; section 7 removed** (Roland), block 10
+  of the check, piece 5 of 5. "What the store holds" now says "water measurements and
+  estimates": each says how it was obtained (measured, estimated from our own data, or taken
+  from a model or forecast) and carries its uncertainty, after Roland asked whether sound
+  speed modelled from the multibeam data or taken from forecast models was supported.
+  Rev 3's text (cast flags, the `.asvp` padding, water level from RTK height, the Sound
+  Speed Manager study) moved to `world_store_roadmap_notes.md`. Section 7 is now empty and
+  its heading is removed; sections 8 and 9 keep their numbers.
 
 - 2026-11-30 — **rev 3 section 7, record and views and the line on levels, checked**
   (Roland), block 10 of the check, piece 4 of 5. STAC as the format of a tile's record
