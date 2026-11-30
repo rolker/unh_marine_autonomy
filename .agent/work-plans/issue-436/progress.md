@@ -310,3 +310,22 @@ Codex read the title, URL and diff only. Codex rated two findings must-fix. The 
 
 ### Findings
 - [ ] (suggestion) A fresh Rolling (and likely Lyrical) underlay from the manifest's `grid_map` pin builds `grid_map_demos` and the `grid_map` metapackage. The existing rolling checkout skips both with untracked `COLCON_IGNORE` files (confirmed in `~/project11/rolling/underlay/src/grid_map`), and `repos-manifest build` cannot skip packages on a first build. Note the first-build exclusion next to the pin, or pin a ref that carries it. — `project11.manifest.yaml:48`
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-11-30 14:12 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #438 at `6222477`
+**Sources**: 2 (Local Review @ `6222477` (cold read, cross-model: codex), CI rollup). No hosted review and no conversation comment on the pull request. Outside reviewer: Copilot was not requested; it answered today on another of the owner's pull requests that it could not review ("insufficient remaining quota").
+**Cross-source confirmations**: 0
+**CI**: pending
+
+### Findings
+- [x] (suggestion, Local Review @ `6222477`) A fresh Rolling (and likely Lyrical) underlay from the manifest's `grid_map` pin builds `grid_map_demos` and the `grid_map` metapackage. The existing rolling checkout skips both with untracked `COLCON_IGNORE` files (confirmed in `~/project11/rolling/underlay/src/grid_map`), and `repos-manifest build` cannot skip packages on a first build. Note the first-build exclusion next to the pin, or pin a ref that carries it. — `project11.manifest.yaml:48` — Valid; deferred to #437 on the owner's decision (2026-11-30: "yes, merge as is and add it to 437"), recorded at https://github.com/rolker/unh_marine_autonomy/issues/437#issuecomment-7289012601.
+
+### False positives
+None.
+
+CI: `build-and-test (jazzy)` and `build-and-test (rolling)` both pending in run 46491720065 at triage time; this pull request changes no code and CI does not read the manifest. The second pre-push round's three wording suggestions were already deferred to #437 and are not re-listed.
