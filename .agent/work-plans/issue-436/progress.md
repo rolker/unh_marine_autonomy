@@ -145,3 +145,52 @@ The plan review's verdict was needs-work (2 high, 3 medium, 3 low). The owner fi
 **Plan**: `.agent/work-plans/issue-436/plan.md` at `7696f4c7`
 
 Revised plan answering the eight plan-review findings and the owner's decision: no `local_manifest` reliance (every system reads the recorded URL and ref at each sync), `--role` in every command, editing-rule header in the manifest and a rewritten port rule in `.agents/README.md`, the 8 expected rolling differences, a note on the seven `config/repos` files only, honest limits of the `file://` check plus the host's post-push https check, and a drafted follow-up issue (not opened).
+
+## Plan Review
+**Status**: complete
+**When**: 2026-11-30 13:08 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: ready
+
+**Issue**: #436 — Add the project manifest (project11.manifest.yaml) on rolling, covering jazzy, lyrical and rolling
+**Plan**: `.agent/work-plans/issue-436/plan.md` at `7696f4c7`
+**Branch**: `feature/issue-436`
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | One new file, a header note in seven `config/repos/*.repos` files, three READMEs; two commits. Matches the owner's "not here" list. |
+| Issue alignment | Good | All eight first-review findings answered, checked against the source (below). Owner's decision followed: note on the seven `config/repos` files only, `dependencies.repos`/`upstream.repos` untouched, follow-up issue drafted, not opened. Serves: "Project goals: none stated (no goals document consulted); design: none. Follows the tool's `tools/repos-manifest/docs/design.md#where-the-manifest-comes-from`". |
+| File targeting | Good | Line references checked: `.agents/README.md` 33, 162, 178, 185-190, 192-210; `README.md` 36; `marine_autonomy/README.md` 38. One wording point (F1). |
+| Consequences | Good | Jazzy exposure, port rule, merge/backport line and follow-ups present. One table row left unqualified (F2). |
+| Principle alignment | Good | Checks are real (validate/resolve/show per distro and role, `init` "n" check under a pty) and their limits are stated. |
+| ADR compliance | Good | ADR-0013: Plan Authored entry present. No other ADR triggered. |
+| ROS conventions | N/A | No ROS code, topics or parameters change. |
+
+### First-review findings, checked against the source
+
+- F1 (`local_manifest`): `grep -rn local_manifest ~/agent_workspace/tools/repos-manifest/src` finds nothing; the plan now says every system reads the URL and ref recorded at `init` and relies on nothing else. The future hazard is recorded and carried into the follow-up draft. Answered.
+- F2 (`--role`): `repos-manifest show project11.manifest.yaml --distro jazzy` still errors "has roles; give one of [...]"; with `--role developer` it works. `--role <role>` is in the note's command, in step 4's checks, and in the PR note to the owner. Answered.
+- F3 (Jazzy exposure): the header text is right against spec.md "Versions and distros" (a per-distro entry holds only `version` or `absent`, so every other field is shared). The "Manifest branches" port rule is rewritten, not only marked superseded. Answered.
+- F4: the 8 expected rolling differences are listed. `validate` gives developer/jazzy 44 repos, developer/rolling 46, consistent with step 3. Answered.
+- F5: decided in the plan, per the owner's decision. Answered, with the wording point in F1 below.
+- F6: merge/backport line is in step 5. Answered.
+- F7: limits listed; the https check is assigned to the host after push. `init.py` refuses a non-terminal stdin without `--yes` before printing the summary, so the `script -qec` pty is needed and correct. Answered.
+- F8: `show` takes the manifest as a positional argument (`cli.py`). Answered.
+
+### Findings
+
+1. **[File targeting] Low** — The note text, as written for all seven files, says "CI (`ros-base-docker.yml`) and the bootstrap consumers ... still read this file". CI imports only `config/repos/underlay.repos` and `core.repos` (`ros-base-docker.yml` lines 60-61); the bootstrap consumers read all seven (every layer in `config/layers.txt`, `site` included). In `platforms`, `sensors`, `simulation`, `site` and `ui` the CI clause is false. Resolution: in those five, name only the bootstrap consumers (or say "CI reads `underlay.repos` and `core.repos`").
+2. **[Consequences] Low** — The jazzy row of the "Manifest branches" table in `.agents/README.md` (line 200) says "Deployed machines pin it via `configs/project_bootstrap.url` and never read other branches". After this change, a Jazzy machine set up with `repos-manifest init ... --manifest-ref rolling` reads `rolling` at every sync. The plan rewrites the paragraph after the table but leaves this row. Resolution: qualify it as "machines set up from the bootstrap".
+3. **[File targeting] Low** — Step 1 says the editing-rule header extends "the existing 2026-11-18 one". That comment is not a header: it is at lines 23-25 of the manifest, inside `repositories:` above navigation2/grid_map. Resolution: put the editing rule and the "lyrical is untested" line at the top of the file. Leave the 2026-11-18 comment where it is; it already names lyrical correctly.
+
+### Summary
+
+The revision answers all eight findings correctly and follows the owner's decision. The three remaining points are wording and placement, to fix during implementation; none blocks it. Ready for implementation.
+
+### Recommended Actions
+
+- [ ] Drop or narrow the CI clause in the note on the five `.repos` files CI does not read (F1).
+- [ ] Qualify the jazzy row of the "Manifest branches" table (F2).
+- [ ] Put the editing-rule header at the top of `project11.manifest.yaml`, not in the navigation2/grid_map comment (F3).
