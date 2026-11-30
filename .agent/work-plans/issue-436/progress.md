@@ -127,3 +127,13 @@ The Lyrical entries are right as planned. The plan needs revision before impleme
 - [ ] Decide the wording for `dependencies.repos`/`upstream.repos` (not deprecated, or CI-input note), and say in `underlay.repos`/`core.repos` that the jazzy CI job and bootstrap consumers still read them; say whether the `.repos` files stay in step meanwhile (F5).
 - [ ] One line on merges and backports: keep rolling's headers, and never copy the manifest to `jazzy` (F6).
 - [ ] State the reading-path check's limits in the PR (F7); fix the `show` invocation (F8).
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 13:05 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: plan
+**Decision**: revise
+
+The plan review's verdict was needs-work (2 high, 3 medium, 3 low). The owner first asked for more context; after the findings were explained in plain terms he answered: "rewrite the plan and review it once more". On the finding about the deprecation wording he chose "Note on config/repos only (Recommended)": the seven `config/repos/*.repos` files get a header saying the manifest is the source of pins for setting up a system, that CI and the bootstrap scripts still read them, and that they are not kept in step; `dependencies.repos` and `upstream.repos` are left alone as CI inputs; moving CI and bootstrap to the manifest is a follow-up issue.
