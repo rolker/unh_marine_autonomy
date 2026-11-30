@@ -316,3 +316,9 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   from an end-to-end read of the design document, no edits) and STORY_WALK_target_search_DRAFT.md (the target-search story
   walked step by step, four questions for him). Neither discussed with him. Two research passes were started the same day
   (coarse-cell uncertainty practice; Sound Speed Manager and modelled sound speed); see research/ once written.
+- Research reports written 2026-11-30, neither read by Roland: research/coarse_cell_uncertainty_2026-11-30.md (no standard
+  rule exists for a coarser level's uncertainty; GDAL's documented rules; a recommendation for the mean and for the
+  shoalest value) and research/sound_speed_sources_2026-11-30.md (Sound Speed Manager, model accuracy, estimates from
+  multibeam data). The second suggests revisiting two phrases written the same day in "What the store holds": "each
+  carries its uncertainty", and sound-speed "profiles ... estimated from our own data" (such an estimate is a speed
+  against time for a line, not a profile). Zenoh research is still queued and was not started.
