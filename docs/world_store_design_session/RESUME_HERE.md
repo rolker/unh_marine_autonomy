@@ -296,3 +296,8 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - Roland is thinking about his own user stories.
 - When next editing the design document: "an earlier outing's data" becomes "an earlier deployment's data" (not yet done;
   needs his yes with the rest).
+- Later 2026-11-30: "outing" to "deployment" edit DONE in the design document (Roland "yes"). Roland gave two user stories
+  of his own (verbatim in PICTURE_AND_STORIES_2026-11-30.md): reviewing a target search in 3D shortly after a deployment,
+  and a product for someone not versed in ROS. Neither is walked through yet; the agent's first reading of what each
+  tests is beside them. Recommended first walk-through: the target-search review.
+

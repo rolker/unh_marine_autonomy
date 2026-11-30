@@ -127,3 +127,32 @@ now." Questions 2 and 3 not started.
 
 The agent's caution: these are drawn from what is already in the document, so stories from
 Roland will test the design better.
+
+### Roland's own stories (2026-11-30, verbatim)
+
+"One user story is what drove a lot of this from this past season. We were out mapping using
+ss and mbes to try to find a sunken object. I wanted to be able to shortly after a deployment
+is to review the data in a 3D interface where corrected products such as sidescan and
+backscatter could be viewed in context with the soundings as either pointclouds or surfaces.
+That is where the pyramids and indexing comes from, to be able to efficiently explore the
+data. Another user story is someone who is not versed in ROS who wants a product from the
+data. That could be surfaces that are processed, so geotiffs that can easily be used in
+traditional software for example, or exports of the raw data into formats commonly used for
+that data product."
+
+What each will test first, by the agent, not discussed with him:
+
+- Target-search review. (a) Soundings as point clouds: the store holds no soundings; stored
+  observations were set aside on 2026-10-01 and pings are read from the recordings, where a
+  box load took 13 to 15 s, over 90 % of it opening bags (RESUME_HERE.md section 4). This
+  story is the one that most needs what was set aside. (b) "Shortly after a deployment" fits
+  a layer per deployment. (c) Sidescan passes over a target from different directions: kept
+  side by side or one best sample is still open (register Q14). (d) Sidescan and backscatter
+  shown on the depth surface relies on one tile grid for every type.
+- A product for someone not versed in ROS. (a) A GeoTIFF for traditional software: the design
+  says an exported product is "a copy of what the store holds, with its frame", which is
+  ITRF2020 with ellipsoidal heights; this person will expect a projected grid and a chart or
+  land datum. (b) A surface over several deployments needs the combining the layer question
+  is about. (c) Raw export to GSF or XTF is goal 4; which of the three forms they get by
+  default is not said.
+

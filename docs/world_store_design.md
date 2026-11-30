@@ -208,7 +208,7 @@ live data.
   after a restart. The store can replace or remove them once rebuilt tiles exist.
 - **A new live session is a normal operation, not a delete.** Live tiles from different
   sessions can be told apart, on disk and in the display, which is what separates what is
-  being gathered now from an earlier outing's data that has not been processed yet. Earlier
+  being gathered now from an earlier deployment's data that has not been processed yet. Earlier
   sessions' live tiles stay readable, by the costmap among others, until rebuilt tiles
   replace them.
 - **A rebuild is as complete as the recording allows.** A ping with no usable position is
@@ -484,6 +484,9 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-11-30 — **wording**: "an earlier outing's data" becomes "an earlier deployment's
+  data" in "Live tiles and rebuilt tiles" (Roland: "I've been calling outings deployments").
 
 - 2026-11-30 — **Part 4, "What is provisional, and what is owed", checked and removed; the
   check of the older text is finished** (Roland), block 15 of 15. Both lists moved to
