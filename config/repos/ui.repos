@@ -1,3 +1,7 @@
+# Setup pins come from `project11.manifest.yaml` on `rolling`, via `repos-manifest`
+# (rolker/agent_workspace, `tools/repos-manifest`): `repos-manifest init https://github.com/rolker/unh_marine_autonomy.git --manifest-ref rolling --manifest-path project11.manifest.yaml --role <role> --distro <distro>` (e.g. `--role developer --distro jazzy`).
+# The bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the
+# agent_workspace adapter) still read this file; it is not kept in step with the manifest.
 repositories:
   camp:
     type: git
