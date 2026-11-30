@@ -498,4 +498,10 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   scale); "on demand only" softened to "a raster made from features is a product made from them" and may be stored; rev 3's
   entry moved to world_store_roadmap_notes.md. Consequence noted for the roadmap: s57_to_geotiff becomes the builder of one
   raster product; its clipping and midpoint depths are that product's choices. NEXT: piece 2 (contacts).
+- Block 11 piece 2 (contacts) DONE 2026-11-30, Roland "yes" to six verdicts: three entries added to "Features" for every
+  feature (an identity that does not change, naming the data it was found in; a change is a new version, rejections kept;
+  position uncertainty, unknown never zero); the contact message, file format, GeoPackage, state mapping and the 86-contact
+  finding moved to world_store_roadmap_notes.md for the contacts type's own design. uma#157 OPEN, uma#167 OPEN, plan PR 169
+  OPEN; marine_contacts has an in-memory ContactStore, no manager node found. To reconcile later: #167's standalone store.
+  NEXT: piece 3 (the shoreline's three records: coastline, navigable-water boundary, water level).
 

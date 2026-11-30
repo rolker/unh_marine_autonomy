@@ -268,4 +268,5 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
   Still provisional: block 8's labels.
 - Block 11 in three pieces; piece 1 (feature store, rasterisation) DONE and written 2026-11-30 as the section "Features".
   NEXT: piece 2 (contacts), then 3 (shoreline).
+- Block 11 piece 2 (contacts) DONE and written 2026-11-30. NEXT: piece 3 (shoreline), then blocks 12 to 15.
 

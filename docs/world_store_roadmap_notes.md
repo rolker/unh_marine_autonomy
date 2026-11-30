@@ -441,3 +441,33 @@ Moved unedited on 2026-11-30; replaced in the design by the section "Features". 
 - **Category**: features are a quantity store with a **vector container**, the same axes and
   catalog as the fields. **Rasterisation is on demand only** — the vector is the record
   (reverses ADR-0010 D2's rasterised chart layer as record).
+
+## Moved from the design document (rev 3 section 8, "Features and the shoreline", contacts)
+
+Moved unedited on 2026-11-30. Input for the contacts type's own design; the contacts redesign
+is still a separate later issue. Notes from 2026-11-30:
+
+- The mapping to states below uses rev 3's draft, reviewed and published, which "Labels every
+  product carries" replaced (provisionally). It has to be redone against the labels.
+- The derived GeoPackage is an instance of "an index is derived, never the authority".
+- To reconcile: rolker/unh_marine_autonomy#157 and #167 (both OPEN, plan PR 169 OPEN) plan a
+  contact manager with a standalone store, outside the world store. `marine_contacts` holds
+  an in-memory `ContactStore` that saves and loads `ContactArray` files; the manager node
+  was not found in the repository on 2026-11-30.
+- The three gaps the 86 contacts showed (no reference to the data a contact was found in, a
+  covariance of 0, no stable id) are now requirements on every feature in the design.
+
+- **Contacts**: the record is our own `marine_interfaces/Contact` (ADR-0004), mapped 1:1 —
+  the store's state derives from `origin_kind`/`status` (human or confirmed → reviewed,
+  auto+proposed → draft, rejected kept). Records are **append-only CDR `ContactArray` files**
+  (the contact-manager's format, uma#167) with Items; each status change is a new
+  fingerprinted version referencing the previous, which reconciles ADR-0004 D5's curation-
+  in-the-record with never rewriting. The **queryable database** is a **derived GeoPackage**
+  (SQLite with an R-tree and attribute columns: id, version, time, source, origin, status,
+  confidence, class, shape, intersecting tile ids, source bag, observation ids), regenerated
+  from the records; tile ids are a column for joins and per-tile replica sync, not the storage
+  structure — a pyramid folds fields, and objects only need display-time generalisation.
+  Sources (operator bags) are read-only. The 86 operator-marked sidescan contacts of
+  2026-06-29 showed what the plugin does not yet publish: `observation_ids` (so a contact
+  cannot be relinked), a real covariance (`0` rather than `-1`), a stable id. A **contacts
+  redesign is a separate later issue**, once the stores support where it is expected to land.

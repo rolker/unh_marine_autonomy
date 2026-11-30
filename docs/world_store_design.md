@@ -366,6 +366,12 @@ passes side by side; and what a coarse sidescan tile shows.
 - **A chart is imported as its features**, with their attributes: a depth area keeps both
   its limits, a sounding its value, and the chart its compilation scale. What a planner
   reads from them, such as the shoal limit, is the planner's choice.
+- **A feature has an identity that does not change**, and names the data it was found in.
+  When that data is corrected, the feature moves with it.
+- **A change to a feature is a new version.** Earlier versions are kept, and so is a
+  rejection: a feature a person rejected stays on record as rejected.
+- **A feature's position carries its uncertainty.** Unknown is stated as unknown, never as
+  zero.
 
 ## Moving data between machines
 
@@ -469,23 +475,9 @@ below.
 ## 8. Features and the shoreline — *decided* (spine 5, 2026-09-21)
 
 *Being checked against the goals piece by piece (block 11). Checked on 2026-11-30: the
-category entry, now the current section "Features" above. Not yet checked: contacts and the
-shoreline.*
+category entry and contacts, now in the current section "Features" above, with the contacts
+detail in the roadmap notes. Not yet checked: the shoreline.*
 
-- **Contacts**: the record is our own `marine_interfaces/Contact` (ADR-0004), mapped 1:1 —
-  the store's state derives from `origin_kind`/`status` (human or confirmed → reviewed,
-  auto+proposed → draft, rejected kept). Records are **append-only CDR `ContactArray` files**
-  (the contact-manager's format, uma#167) with Items; each status change is a new
-  fingerprinted version referencing the previous, which reconciles ADR-0004 D5's curation-
-  in-the-record with never rewriting. The **queryable database** is a **derived GeoPackage**
-  (SQLite with an R-tree and attribute columns: id, version, time, source, origin, status,
-  confidence, class, shape, intersecting tile ids, source bag, observation ids), regenerated
-  from the records; tile ids are a column for joins and per-tile replica sync, not the storage
-  structure — a pyramid folds fields, and objects only need display-time generalisation.
-  Sources (operator bags) are read-only. The 86 operator-marked sidescan contacts of
-  2026-06-29 showed what the plugin does not yet publish: `observation_ids` (so a contact
-  cannot be relinked), a real covariance (`0` rather than `-1`), a stable id. A **contacts
-  redesign is a separate later issue**, once the stores support where it is expected to land.
 - **Shoreline — three distinct records, never fused by the store:**
   1. **Coastline** — imported, published: ENC `COALNE`/`LNDARE` at Shoals (from the 1:80k
      cell; the 1:20k cell stops south of Appledore), the USGS NHD polygon at Massabesic (no
@@ -630,6 +622,13 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 8, contacts, checked** (Roland), block 11 of the check,
+  piece 2 of 3. Three entries added to "Features", for every feature and not only contacts:
+  an identity that does not change, with the data it was found in named; a change is a new
+  version, rejections kept; position uncertainty, with unknown never written as zero. The
+  contact message, the file format, the GeoPackage and the mapping to rev 3's states moved
+  to `world_store_roadmap_notes.md` as input for the contacts type's own design.
 
 - 2026-11-30 — **rev 3 section 8, the category entry, replaced by "Features"** (Roland),
   block 11 of the check, piece 1 of 3, and the sixth structural decision. Kept: features are
