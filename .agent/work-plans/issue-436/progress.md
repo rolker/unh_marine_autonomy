@@ -295,3 +295,18 @@ Verified: `git diff f91555b1 HEAD -- project11.manifest.yaml` changes comment li
 **Decision**: publish
 
 Asked: "Publish now (push and open the pull request to `rolling`), leaving F1 to F3 for the next edit of these notes?" Owner's answer: "Publish (Recommended)". Earlier the same day he said of this work: "the manifest can, and will evolve as we keep working on switching to rolling and lyrical, so no need to spend too much time on making it pwerfect". Round 2's three wording suggestions are deferred to the follow-up issue, which he approved ("Open it (Recommended)") and which is opened as 437: it also holds moving CI and bootstrap to the manifest, the simulator role gaps, a CI validation job and the `local_manifest` check.
+
+## Local Review
+**Status**: complete
+**When**: 2026-11-30 14:09 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #438 at `6222477`
+**Depth**: Deep (reason: cold read, cross-model only: codex, per handoff)
+**Must-fix**: 0 | **Suggestions**: 1
+
+Codex read the title, URL and diff only. Codex rated two findings must-fix. The lead recorded one as a suggestion (finding 1 below). The other restates the known `simulator` role gap: the role lacks `ben_gazebo`, which is tracked in #437, so it is not recorded as new. Codex's third point was that the `<role>`/`<distro>` placeholders in the shown command are not runnable as typed. It was dropped because the text gives a full example next to them.
+
+### Findings
+- [ ] (suggestion) A fresh Rolling (and likely Lyrical) underlay from the manifest's `grid_map` pin builds `grid_map_demos` and the `grid_map` metapackage. The existing rolling checkout skips both with untracked `COLCON_IGNORE` files (confirmed in `~/project11/rolling/underlay/src/grid_map`), and `repos-manifest build` cannot skip packages on a first build. Note the first-build exclusion next to the pin, or pin a ref that carries it. — `project11.manifest.yaml:48`
