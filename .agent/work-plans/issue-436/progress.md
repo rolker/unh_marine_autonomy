@@ -137,3 +137,11 @@ The Lyrical entries are right as planned. The plan needs revision before impleme
 **Decision**: revise
 
 The plan review's verdict was needs-work (2 high, 3 medium, 3 low). The owner first asked for more context; after the findings were explained in plain terms he answered: "rewrite the plan and review it once more". On the finding about the deprecation wording he chose "Note on config/repos only (Recommended)": the seven `config/repos/*.repos` files get a header saying the manifest is the source of pins for setting up a system, that CI and the bootstrap scripts still read them, and that they are not kept in step; `dependencies.repos` and `upstream.repos` are left alone as CI inputs; moving CI and bootstrap to the manifest is a follow-up issue.
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-11-30 13:20 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-436/plan.md` at `7696f4c7`
+
+Revised plan answering the eight plan-review findings and the owner's decision: no `local_manifest` reliance (every system reads the recorded URL and ref at each sync), `--role` in every command, editing-rule header in the manifest and a rewritten port rule in `.agents/README.md`, the 8 expected rolling differences, a note on the seven `config/repos` files only, honest limits of the `file://` check plus the host's post-push https check, and a drafted follow-up issue (not opened).
