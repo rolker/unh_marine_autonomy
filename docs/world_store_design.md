@@ -372,6 +372,8 @@ passes side by side; and what a coarse sidescan tile shows.
   rejection: a feature a person rejected stays on record as rejected.
 - **A feature's position carries its uncertainty.** Unknown is stated as unknown, never as
   zero.
+- **A boundary says what lies beyond it**: shallower water, land, or the end of the data.
+  "The survey stopped here" never reads as "it is shallow here", and never as open water.
 
 ## Moving data between machines
 
@@ -464,39 +466,13 @@ what waits and what is on hold is in
 "Identifying recordings and other sources" above), the reference frame (§4, checked 2026-11-24 and now "The store's frame" above),
 the state and origin axes (§5, checked 2026-11-24 and now "Labels every product carries" above), what an observation may bake (§6, checked 2026-11-24: set aside with stored observations, its content
 carried to the pipeline section through the roadmap notes), the overview bands (§7, checked 2026-11-30 with the rest of that section, which is now in the sections above and the roadmap notes; the four bands stand as the depth type's own rule)
-and features (§8).
+and features (§8, checked 2026-11-30 and now "Features" above).
 Each of the six is checked against the goals in turn; until then it stands as written
 below.
 
 ---
 
 # Part 1 — The store model
-
-## 8. Features and the shoreline — *decided* (spine 5, 2026-09-21)
-
-*Being checked against the goals piece by piece (block 11). Checked on 2026-11-30: the
-category entry and contacts, now in the current section "Features" above, with the contacts
-detail in the roadmap notes. Not yet checked: the shoreline.*
-
-- **Shoreline — three distinct records, never fused by the store:**
-  1. **Coastline** — imported, published: ENC `COALNE`/`LNDARE` at Shoals (from the 1:80k
-     cell; the 1:20k cell stops south of Appledore), the USGS NHD polygon at Massabesic (no
-     chart exists). A mapped snapshot at a nominal level with its own datum and uncertainty;
-     the consumer's **fallback**; meaning *land beyond here*.
-  2. **Navigable-water boundary** — derived, draft or reviewed, surveyed: the depth surface at
-     the *current* water level crossing a consumer-relevant depth, fingerprinted over tiles
-     and level, with a **kind per segment**: *bathymetric contour* (shallower than *d*
-     beyond), *coverage limit* (unknown beyond), *coastline* (land beyond). The Massabesic
-     2.5 m contour came out as 2,373 fragments tracing the survey's line ends, not an isobath
-     — a costmap must not read "the survey stopped here" as "it is shallow here".
-  3. **Water level** — a `water/` series from trajectories, an input to (2); at Shoals a time
-     series, so the boundary is a function of *when*.
-  How a consumer combines them is its rule (navigation-surface view; uma#296). Measured:
-  Massabesic's near-shore band is 98.6 % unsurveyed within 20 m of shore — a survey choice,
-  the target was presumed offshore — while 27 % of the Shoals coastline samples have
-  soundings within 20 m (Appledore's shallow work). A segmentation-derived shore from the
-  collision-avoidance cameras (recorded on twelve days) is a fourth record of the coastline
-  kind, `ORIGIN_AUTO`, and the next slice.
 
 ## 9. Fingerprints, regenerate, replicas
 
@@ -622,6 +598,14 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 8, the shoreline, checked; section 8 removed** (Roland),
+  block 11 of the check, piece 3 of 3. One entry added to "Features": a boundary says what
+  lies beyond it (shallower water, land, or the end of the data). The three shoreline
+  records moved to `world_store_roadmap_notes.md`: the coastline is covered by "a chart is
+  imported as its features", water level by "water measurements and estimates", and the
+  navigable-water boundary is input for the navigation library's design. Sections 7 and 8
+  are gone; section 9 keeps its number.
 
 - 2026-11-30 — **rev 3 section 8, contacts, checked** (Roland), block 11 of the check,
   piece 2 of 3. Three entries added to "Features", for every feature and not only contacts:

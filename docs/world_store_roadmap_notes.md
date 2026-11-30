@@ -471,3 +471,40 @@ is still a separate later issue. Notes from 2026-11-30:
   2026-06-29 showed what the plugin does not yet publish: `observation_ids` (so a contact
   cannot be relinked), a real covariance (`0` rather than `-1`), a stable id. A **contacts
   redesign is a separate later issue**, once the stores support where it is expected to land.
+
+## Moved from the design document (rev 3 section 8, "Features and the shoreline", the shoreline)
+
+Moved unedited on 2026-11-30. Notes from 2026-11-30:
+
+- "Never fused by the store" is covered in the design by "the consumer owns the order".
+- The kind per segment is now a rule for every boundary in the design ("a boundary says what
+  lies beyond it").
+- The navigable-water boundary depends on the consumer's depth and on the time, so it is a
+  product of domain access. It is input for the navigation library's design, as is
+  rolker/unh_marine_autonomy#296 (OPEN): surveyed-clear data cannot lower a charted-caution
+  cell in the costmap.
+- The coastline at Shoals coming from the 1:80,000 chart because the 1:20,000 one stops short
+  is a case of "a place can be covered by several charts at different scales".
+- The camera-derived shoreline is a feature estimated from our own data; "the next slice" was
+  rev 3's order of work and is roadmap input, not a plan.
+- "Published" below is a rev 3 state that no longer exists.
+
+- **Shoreline — three distinct records, never fused by the store:**
+  1. **Coastline** — imported, published: ENC `COALNE`/`LNDARE` at Shoals (from the 1:80k
+     cell; the 1:20k cell stops south of Appledore), the USGS NHD polygon at Massabesic (no
+     chart exists). A mapped snapshot at a nominal level with its own datum and uncertainty;
+     the consumer's **fallback**; meaning *land beyond here*.
+  2. **Navigable-water boundary** — derived, draft or reviewed, surveyed: the depth surface at
+     the *current* water level crossing a consumer-relevant depth, fingerprinted over tiles
+     and level, with a **kind per segment**: *bathymetric contour* (shallower than *d*
+     beyond), *coverage limit* (unknown beyond), *coastline* (land beyond). The Massabesic
+     2.5 m contour came out as 2,373 fragments tracing the survey's line ends, not an isobath
+     — a costmap must not read "the survey stopped here" as "it is shallow here".
+  3. **Water level** — a `water/` series from trajectories, an input to (2); at Shoals a time
+     series, so the boundary is a function of *when*.
+  How a consumer combines them is its rule (navigation-surface view; uma#296). Measured:
+  Massabesic's near-shore band is 98.6 % unsurveyed within 20 m of shore — a survey choice,
+  the target was presumed offshore — while 27 % of the Shoals coastline samples have
+  soundings within 20 m (Appledore's shallow work). A segmentation-derived shore from the
+  collision-avoidance cameras (recorded on twelve days) is a fourth record of the coastline
+  kind, `ORIGIN_AUTO`, and the next slice.

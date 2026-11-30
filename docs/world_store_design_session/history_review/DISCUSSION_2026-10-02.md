@@ -504,4 +504,8 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   finding moved to world_store_roadmap_notes.md for the contacts type's own design. uma#157 OPEN, uma#167 OPEN, plan PR 169
   OPEN; marine_contacts has an in-memory ContactStore, no manager node found. To reconcile later: #167's standalone store.
   NEXT: piece 3 (the shoreline's three records: coastline, navigable-water boundary, water level).
+- Block 11 piece 3 (the shoreline) DONE 2026-11-30, Roland "yes" to six verdicts: one entry added to "Features" ("A boundary
+  says what lies beyond it"); the three shoreline records, the measurements and the camera shoreline moved to
+  world_store_roadmap_notes.md; the navigable-water boundary and uma#296 (OPEN) are input for the navigation library's
+  design. BLOCK 11 DONE; section 8's heading removed. NEXT: block 12 (rev 3 section 9, fingerprints, regenerate, replicas).
 
