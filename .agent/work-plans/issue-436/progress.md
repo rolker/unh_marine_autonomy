@@ -329,3 +329,13 @@ Codex read the title, URL and diff only. Codex rated two findings must-fix. The 
 None.
 
 CI: `build-and-test (jazzy)` and `build-and-test (rolling)` both pending in run 46491720065 at triage time; this pull request changes no code and CI does not read the manifest. The second pre-push round's three wording suggestions were already deferred to #437 and are not re-listed.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 14:13 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: merge
+**Decision**: merge
+
+The owner answered before this checkpoint was raised. Told that the Codex cold read approved the pull request and found one new point (a fresh Rolling underlay fails on grid_map without two hand-made `COLCON_IGNORE` files), with the suggestion to merge as is and add it to the follow-up issue, he said: "yes, merge as is and add it to 437". Added to #437 as a comment. Outside reviewers: Copilot not requested (it answered "insufficient remaining quota" on another pull request the same day); Codex cold read ran and approved. CI was still running when this was recorded; `merge_pr.sh` waits for it and does not merge on a failure.
