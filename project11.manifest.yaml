@@ -1,0 +1,368 @@
+# Project11 manifest, read by repos-manifest (format: ~/agent_workspace/tools/repos-manifest/docs/spec.md).
+#
+# Editing rule: the default `version:` of each repository is its Jazzy pin, and Jazzy
+# systems read this file from `rolling` at every sync. A Rolling or Lyrical change goes
+# under that repository's `distros:` and never changes the default. Any other field, and
+# adding or removing a repository, changes every distro and is reviewed as a Jazzy change.
+# A newly ported repository gets `rolling:` and `lyrical:` entries.
+#
+# lyrical is untested: no Lyrical build has been done; entries are the rolling ones until
+# one is.
+
+format: 1
+
+distros: [jazzy, lyrical, rolling]
+
+layers:
+  - underlay
+  - core
+  - platforms
+  - site
+  - sensors
+  - simulation
+  - ui
+
+groups: [simulation, gazebo, ui, sonar-drivers, ben-hardware, drix-hardware, lr30-hardware, echoboat-hardware, unh-echoboat-hardware, mobile-lab, field, ccom]
+
+roles:
+  robot: [field]
+  operator: [ui]
+  developer: [simulation, gazebo, ui, sonar-drivers, ben-hardware, drix-hardware, lr30-hardware, echoboat-hardware, unh-echoboat-hardware, mobile-lab, field, ccom]
+  simulator: [simulation]
+
+repositories:
+  # Built from source only where the distro has no released package (checked against the
+  # ROS index on 2026-11-18: navigation2 is released for jazzy and lyrical, not rolling;
+  # grid_map is released for jazzy only).
+  navigation2:
+    type: git
+    url: https://github.com/ros-navigation/navigation2.git
+    layer: underlay
+    absent: true
+    distros:
+      rolling:
+        version: main
+  grid_map:
+    type: git
+    url: https://github.com/ANYbotics/grid_map.git
+    layer: underlay
+    absent: true
+    distros:
+      lyrical:
+        version: lyrical
+      rolling:
+        version: rolling
+  ros2launch_gui:
+    type: git
+    url: https://github.com/rolker/ros2launch_gui.git
+    version: jazzy
+    layer: underlay
+  ros2launch_session:
+    type: git
+    url: https://github.com/rolker/ros2launch_session.git
+    version: jazzy
+    layer: underlay
+  geographic_info:
+    type: git
+    url: https://github.com/ros-geographic-info/geographic_info.git
+    version: ros2
+    layer: underlay
+  audio_common:
+    type: git
+    url: https://github.com/rolker/audio_common.git
+    version: port_sound_play_h_to_ros2
+    layer: underlay
+    groups: [ui]
+  detection_visualizer:
+    type: git
+    url: https://github.com/rolker/detection_visualizer.git
+    version: support_rotation
+    layer: underlay
+    groups: [ui]
+  nmea_navsat_driver:
+    type: git
+    url: https://github.com/rolker/nmea_navsat_driver.git
+    version: add_pashr
+    layer: underlay
+    groups: [field]
+  norbit:
+    type: git
+    url: https://github.com/rolker/norbit.git
+    version: jazzy
+    layer: underlay
+    groups: [sonar-drivers]
+  ros2sonic:
+    type: git
+    url: https://github.com/rolker/ros2sonic.git
+    version: jazzy
+    layer: underlay
+    groups: [sonar-drivers]
+  vrx:
+    type: git
+    url: https://github.com/rolker/vrx.git
+    version: add-santorini-seafloor
+    layer: underlay
+    groups: [gazebo]
+  manda_coverage:
+    type: git
+    url: https://github.com/rolker/manda_coverage.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  marine_ais:
+    type: git
+    url: https://github.com/rolker/marine_ais.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  marine_control:
+    type: git
+    url: https://github.com/rolker/marine_control.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  udp_bridge:
+    type: git
+    url: https://github.com/rolker/udp_bridge.git
+    version: jazzy
+    layer: core
+    groups: [field, ui]
+  unh_marine_navigation:
+    type: git
+    url: https://github.com/rolker/unh_marine_navigation.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  s57_tools:
+    type: git
+    url: https://github.com/rolker/s57_tools.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  unh_marine_autonomy:
+    type: git
+    url: https://github.com/rolker/unh_marine_autonomy.git
+    version: jazzy
+    layer: core
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  ben_project11:
+    type: git
+    url: https://github.com/rolker/ben_project11.git
+    version: jazzy
+    layer: platforms
+    groups: [ben-hardware, simulation]
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  ben_description:
+    type: git
+    url: https://github.com/rolker/ben_description.git
+    version: jazzy
+    layer: platforms
+    groups: [ben-hardware, simulation]
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  mru_transform:
+    type: git
+    url: https://github.com/rolker/mru_transform.git
+    version: jazzy
+    layer: platforms
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  seafloor_echoboat_project11:
+    type: git
+    url: https://github.com/rolker/seafloor_echoboat_project11.git
+    version: jazzy
+    layer: platforms
+    groups: [echoboat-hardware]
+  unh_echoboats_project11:
+    type: git
+    url: https://github.com/rolker/unh_echoboats_project11.git
+    version: jazzy
+    layer: platforms
+    groups: [unh-echoboat-hardware]
+  lr30_project11:
+    type: git
+    url: https://github.com/rolker/lr30_project11.git
+    version: jazzy
+    layer: platforms
+    groups: [lr30-hardware]
+  drix_description:
+    type: git
+    url: https://github.com/rolker/drix_description.git
+    version: jazzy
+    layer: platforms
+    groups: [drix-hardware]
+  mobile_lab:
+    type: git
+    url: https://github.com/rolker/mobile_lab.git
+    version: jazzy
+    layer: platforms
+    groups: [mobile-lab]
+  ccomjhc_project11:
+    type: git
+    url: git@github.com:CCOMJHC/ccomjhc_project11.git
+    version: jazzy
+    layer: site
+    optional: true
+    groups: [ccom]
+  unh_marine_radar:
+    type: git
+    url: https://github.com/rolker/unh_marine_radar.git
+    version: jazzy
+    layer: sensors
+    groups: [field, ui]
+  cube_bathymetry:
+    type: git
+    url: https://github.com/rolker/cube_bathymetry.git
+    version: jazzy
+    layer: sensors
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  unh_marine_perception:
+    type: git
+    url: https://github.com/rolker/unh_marine_perception.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
+  marine_tools:
+    type: git
+    url: https://github.com/rolker/marine_tools.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
+  imagenex_deltat:
+    type: git
+    url: https://github.com/rolker/imagenex_deltat.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
+  edgetech_sonar:
+    type: git
+    url: https://github.com/rolker/edgetech_sonar.git
+    version: jazzy
+    layer: sensors
+    groups: [sonar-drivers]
+  starlink_stats_ros:
+    type: git
+    url: https://github.com/rolker/starlink_stats_ros.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
+  ros2_network_monitor:
+    type: git
+    url: https://github.com/rolker/ros2_network_monitor.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
+  ben_gazebo:
+    type: git
+    url: https://github.com/rolker/ben_gazebo.git
+    version: jazzy
+    layer: simulation
+    groups: [gazebo]
+  drix_gazebo:
+    type: git
+    url: https://github.com/rolker/drix_gazebo.git
+    version: jazzy
+    layer: simulation
+    groups: [gazebo]
+  unh_marine_simulation:
+    type: git
+    url: https://github.com/rolker/unh_marine_simulation.git
+    version: jazzy
+    layer: simulation
+    groups: [simulation]
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  camp:
+    type: git
+    url: https://github.com/rolker/camp.git
+    version: jazzy
+    layer: ui
+    groups: [ui, simulation]
+  rqt_operator_tools:
+    type: git
+    url: https://github.com/rolker/rqt_operator_tools.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
+  rqt_marine_radar:
+    type: git
+    url: https://github.com/rolker/rqt_marine_radar.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
+  rqt_udp_bridge:
+    type: git
+    url: https://github.com/rolker/rqt_udp_bridge.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
+  rviz_sonar_image:
+    type: git
+    url: https://github.com/rolker/rviz_sonar_image.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
+  marine_perception_tools:
+    type: git
+    url: https://github.com/rolker/marine_perception_tools.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
+  marine_colormap:
+    type: git
+    url: https://github.com/rolker/marine_colormap.git
+    version: jazzy
+    layer: ui
+    groups: [ui, simulation]
+    distros:
+      lyrical:
+        version: rolling
+      rolling:
+        version: rolling
+  marine_sonar_widgets:
+    type: git
+    url: https://github.com/rolker/marine_sonar_widgets.git
+    version: jazzy
+    layer: ui
+    groups: [ui]
