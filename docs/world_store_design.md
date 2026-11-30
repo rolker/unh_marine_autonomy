@@ -331,6 +331,8 @@ own design.
   holds, its units and its no-data value.
 - **An uncertainty band says what it means**: the uncertainty of which quantity, and at what
   confidence. One standard deviation and 95% are never left to be guessed.
+- **A band with no agreed rule is left empty and says so.** A tile never carries a guessed
+  value. When the rule is decided, the tiles are rebuilt.
 - **How passes combine is stated per type.** Depth combines passes statistically.
   Backscatter and sidescan are not averaged across passes by default, because averaging
   removes the contacts and shadows that detection needs.
@@ -378,6 +380,11 @@ technology will change.
   can be replaced.
 - **Whether live data survives in a rebuilt tile's holes**, or the rebuild replaces the live
   tile outright.
+- **The uncertainty of a coarse cell.** How it is computed is not decided. Whatever is
+  decided has to be statistically sound, and has to agree with common practice where that is
+  practical and the practice is correct. Display can do without it; planning from coarse
+  levels needs the uncertainty of the shoalest value. Candidates and measurements are in the
+  roadmap notes.
 - **Whether decision records (ADRs) are cut from this document**, or the document and its
   change log are the record.
 - **The labels a product carries.** "Built from", an optional "reviewed" and "origin" replace
@@ -443,71 +450,9 @@ below.
 entry (the grid, the file format and the filled-in mark are now in "What every gridded type
 has" above) and the overview bands (the decision stands as depth's own rule; what crosses
 types is in "What every gridded type has" and "How tools read the store"). The rest of both
-is in the roadmap notes. Not yet checked: the σ fold rule, record and views, levels, and
-`water/`.*
+is in the roadmap notes, as is the σ fold rule, which stays open (see the open questions).
+Not yet checked: record and views, levels, and `water/`.*
 
-- **The σ band's fold rule is OPEN** (Roland, 2026-09-22: "this seems like something that
-  should be thought about much more"). Rev 2's "mean and max of the children" named two
-  numbers without saying how they combine into one stored value, so it was never a decision.
-  Candidates: pooled variance (within-child σ² plus the spread of the child means,
-  count-weighted, over the children that carry a σ — σ² = Σ_S n_i (σ_i² + (μ_i − μ_S)²) /
-  Σ_S n_i with μ_S the count-weighted mean of those children; a child with no σ is left out
-  of the σ fold, and a parent with none is nodata — Roland, 2026-09-25); max child σ; mean
-  child σ; and the literal "mean and max" as two bands.
-  **Pooled is exact at the first fold only, in the writer** (placeholder; Roland,
-  2026-09-25: "I want to think more deeply about uncertainty at some point, so do what's a
-  good placeholder until that happens"). Excluding σ-less data at every level needs each
-  tile to carry its σ-carrying natives' own count and mean; the 4-band tile carries only
-  COUNT and MEAN over *all* its natives, so one level up the writer's `kPooled` weights by
-  those and re-admits the σ-less data the first fold left out (children (1, 0 m, σ 1 m),
-  (1000, 0 m, no σ), (1, 5 m, σ 0.1 m) pool to 2.60 m in one fold and 1.01 m through two).
-  Carrying that state is a schema change (new bands) and is deferred to this open σ-rule
-  decision; a test pins the current two-level behaviour. The measurement's `pooled` carries
-  the σ-carrier count and mean forward and is exact at every step, so the evidence below is
-  not affected by the writer's limit. Writers emit σ as nodata regardless.
-  The rule is decided from a measurement over the store's native depth tiles — how often each
-  candidate's σ covers the true spread of the native cells under the parent — in the style of
-  spine decision 2's own `fold_measure` evidence. Until then the 4-band schema is reserved and
-  **no σ band is written**: the band is nodata and the tile and Item record
-  `sigma_fold: undecided`, so the later decision is a new fingerprint, never a migration.
-  (uma#397 Group B.)
-
-  **Evidence** (`mws_measure_sigma_fold`, 2026-09-22, 140 processed tiles — Massabesic and
-  Shoals **blended**, 3 fold steps). *Measured before the 2026-09-25 pooled refinement*: the
-  `pooled` columns counted a σ-less child as zero within-variance while adding its count. The
-  two definitions differ only in parent cells where some children carry a σ and others do
-  not; a re-run over the same tiles is owed before the numbers are read as final. *Truth* is the population standard deviation of the
-  native depth cells under a parent cell; a rule *covers* a cell when its σ is at least that
-  spread. Rev 2's literal "mean and max of the children" is the `mean_child` and `max_child`
-  columns read together — two numbers, which is exactly why it was never a decision.
-
-  | step | level | parent cells | with a spread | mean true spread (m) | mean σ pooled (m) | mean σ max_child (m) | mean σ mean_child (m) | covers pooled | covers max_child | covers mean_child | σ/spread pooled | σ/spread max_child | σ/spread mean_child |
-  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-  | 1 | 9 | 3459403 | 3426861 | 0.08042 | 0.4655 | 0.5435 | 0.4274 | 0.9999 | 0.9977 | 0.996 | 13.59 | 15.54 | 13.24 |
-  | 2 | 8 | 886810 | 880768 | 0.1702 | 0.5543 | 0.7837 | 0.4542 | 0.9998 | 0.9961 | 0.985 | 5.933 | 8.115 | 5.481 |
-  | 3 | 7 | 230283 | 229195 | 0.3089 | 0.696 | 1.176 | 0.4961 | 0.9998 | 0.9815 | 0.8466 | 3.447 | 5.754 | 2.908 |
-
-  Reading, one line per candidate:
-  - **pooled** — covers essentially every parent at every step (99.98 %+), at 3.4–13.6× the
-    true spread: it never under-claims, and it over-claims least of the three by the third
-    step.
-  - **max_child** — also covers almost everywhere (98.2 % by step 3) but is the loosest
-    number at every step (5.8–15.5×): it inflates fastest as the fold climbs.
-  - **mean_child** — the only candidate whose coverage *degrades* with depth of fold
-    (99.6 % → 84.7 %): by three steps it under-claims the spread in one parent cell in six,
-    which is the failure mode that matters for a σ a consumer trusts.
-
-  All three ratios are far above 1 at step 1 because the per-cell σ the native tiles carry
-  (the ingest's own uncertainty — median 0.15 m on the Massabesic tiles measured for spine
-  decision 2, Appendix B) is much larger than the *spread between*
-  neighbouring cells on a smooth lake bed — so the σ of a folded cell is dominated by its
-  children's uncertainty, not by their disagreement. That is a property of the data, not of
-  any rule, and it is one of the things the decision has to weigh.
-
-  **The rule is OPEN** (Roland, 2026-09-22); writers emit σ as nodata with
-  `sigma_fold: undecided`, and the decision is a new fingerprint, never a migration. The run
-  blended Massabesic and Shoals tiles — a deliberately mixed population, and one reason these
-  numbers describe the candidates rather than settle between them.
 - **Record and views**: STAC Items + Collection are the record (coverage manifest and
   fingerprint container included); a GTI index is *derived* from them for readers (GDAL ≥ 3.9,
   the 26.04 / lyrical platform); never sync a derived GTI, regenerate it. STACTA/STACIT were
@@ -687,6 +632,13 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 7, the σ fold rule, checked** (Roland), block 10 of the
+  check, piece 3 of 5. The rule stays open and is now listed under the open questions with
+  Roland's criterion: statistically sound, and in agreement with common practice where that
+  is practical and the practice is correct. The candidates, the placeholder and the
+  measurement table moved to `world_store_roadmap_notes.md`. New in "What every gridded type
+  has": a band with no agreed rule is left empty and says so.
 
 - 2026-11-30 — **rev 3 section 7, the overview bands, checked** (Roland), block 10 of the
   check, piece 2 of 5, and the fifth structural decision. The four bands (shoalest, mean,

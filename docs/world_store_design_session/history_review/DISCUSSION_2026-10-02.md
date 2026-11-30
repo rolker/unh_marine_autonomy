@@ -470,4 +470,11 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   covered by several charts at different scales"; "Two levels" renamed "Store access and domain access"; the NBS remark
   dropped. Queued, not ruled (SIDE_THOUGHTS_QUEUE.md): the chart importer's clipping, chart depths stored as a midpoint,
   coverage and uncertainty as safety inputs. NEXT: piece 3 (the σ fold rule and its measurements).
+- Block 10 piece 3 (the σ fold rule and its measurements) DONE 2026-11-30. Roland on the proposed open question: "Whatever
+  we decide, it should be statistically robust and agree with common practice if practical and common practice is
+  correct." RESULT (Roland "yes"): the criterion is written into a new open question, "The uncertainty of a coarse cell";
+  candidates, placeholder and table moved unedited to world_store_roadmap_notes.md with notes; new entry in "What every
+  gridded type has", "A band with no agreed rule is left empty and says so". A research pass on common practice is queued
+  as a prerequisite (the agent has not checked what the practice is). uma#397 OPEN, parked.
+  NEXT: piece 4 (record and views: STAC Items, the derived GTI index; and the line on levels).
 
