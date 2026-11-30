@@ -300,4 +300,8 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   of his own (verbatim in PICTURE_AND_STORIES_2026-11-30.md): reviewing a target search in 3D shortly after a deployment,
   and a product for someone not versed in ROS. Neither is walked through yet; the agent's first reading of what each
   tests is beside them. Recommended first walk-through: the target-search review.
+- Later 2026-11-30: third story from Roland (a lab for moving CCOM research into production pipelines, tested on existing
+  data) and a clarification: per-deployment layers are for the operator in the field; at the office, layers of all the
+  data are what is generally needed, with per-deployment or per-project layers ad hoc. Verbatim, with the agent's reading
+  (not yet confirmed by him), in PICTURE_AND_STORIES_2026-11-30.md.
 

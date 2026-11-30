@@ -156,3 +156,31 @@ What each will test first, by the agent, not discussed with him:
   is about. (c) Raw export to GSF or XTF is goal 4; which of the three forms they get by
   default is not said.
 
+### A third story and a clarification on layers (Roland, 2026-11-30, verbatim)
+
+"Another use is a lab where we can explore how to take other's research done here at CCOM and
+put it into a more "production" environemnt in our pipelines. That means our pipelines can
+evolve and that we can use the existing data to test some of those capabilites before
+implementing them. One clarification on the layers for deployments is that that is useful for
+the operator in the field, but once back at the office, such layers may still be needed on an
+ad-hoc basis while working on a specific project's data, but in general, leyers that represent
+all the data is all that is required I think."
+
+Agent's reading, shown to him, not yet confirmed:
+
+- Layers are not one fixed scheme. In the field, a layer per deployment (and the live
+  sessions before it). At the office, the standing layers hold all the data, one per type. A
+  layer for one deployment or one project's selection is made when someone needs it and can
+  be dropped afterwards, since it can be rebuilt.
+- This answers most of the question left open earlier: the all-passes estimate is the normal
+  office product, and one deployment at a time is the field product.
+- An ad-hoc layer is a selection of recordings plus a rule. The lab story uses the same
+  thing with a different rule: a new technique is a new recipe run over existing data,
+  giving a layer beside the production one to compare with. So ad-hoc project layers and the
+  lab are one mechanism.
+- What the lab story will test: recipes stored and versioned; a layer saying which recipe
+  made it and whether that recipe is in production or on trial (bears on the labels); where
+  research code plugs into a build, and what stays fixed around it.
+- Still to settle: how the all-data layer takes in a new deployment (add to its tiles, or
+  rebuild the tiles that deployment touches from all their recordings).
+
