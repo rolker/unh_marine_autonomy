@@ -271,4 +271,7 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
 - Block 11 piece 2 (contacts) DONE and written 2026-11-30. NEXT: piece 3 (shoreline), then blocks 12 to 15.
 - BLOCK 11 DONE 2026-11-30 (three pieces); section 8 removed from the design document, "Features" is the current section.
   NEXT: block 12 (rev 3 section 9, fingerprints, regenerate, replicas), then 13 (Part 2), 14 (Part 3), 15 (Part 4).
+- BLOCK 12 DONE 2026-11-30; Part 1 is gone from the design document. NEXT: block 13 (Part 2, the consumer contract), then
+  14 (Part 3, processes), 15 (Part 4, provisional and owed). Then: block 8's labels (provisional), the pipeline section,
+  the parts split, the shared-library discussion, the roadmap, rev 4 and PR 399.
 

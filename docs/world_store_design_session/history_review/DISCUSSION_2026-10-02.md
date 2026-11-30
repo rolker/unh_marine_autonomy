@@ -508,4 +508,11 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   says what lies beyond it"); the three shoreline records, the measurements and the camera shoreline moved to
   world_store_roadmap_notes.md; the navigable-water boundary and uma#296 (OPEN) are input for the navigation library's
   design. BLOCK 11 DONE; section 8's heading removed. NEXT: block 12 (rev 3 section 9, fingerprints, regenerate, replicas).
+- Block 12 (rev 3 section 9, fingerprints, regenerate, replicas) DONE 2026-11-30, Roland "yes, with the resume entry in" to
+  nine verdicts: two entries added under "Building from recordings" (up to date is decided from the record, never a file's
+  date; a build can be stopped and resumed and skips a tile whose record matches); the open question on same-recording
+  tiles extended to copies where neither was built from more; the hash, Snakemake, rclone bisync, git-annex and the salmon
+  check moved to world_store_roadmap_notes.md; "possible and provable", "more complete inputs win" and withdrawal dropped
+  as covered. The Part 1 heading is removed and the direction note's "what stays" paragraph shortened (all six spine
+  decisions checked). NEXT: block 13 (Part 2, the consumer contract).
 

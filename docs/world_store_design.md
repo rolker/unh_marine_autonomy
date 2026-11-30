@@ -316,6 +316,9 @@ pipeline.
   with it.
 - **A build checks what it can.** It compares sensor clocks against each other and flags a
   recording whose offset is outside a threshold.
+- **Whether a tile is up to date is decided from its record**, never from a file's date.
+- **A build can be stopped and resumed.** It skips a tile whose record already matches what
+  the build would use.
 
 ## What every gridded type has
 
@@ -427,7 +430,8 @@ technology will change.
 - **Source tracking.** Whether a build first checks that its source recordings are present,
   and how a host knows where they are.
 - **Tiles of the same recording built on different hosts.** Proposed: their accumulations
-  are never added together, and the answer is a rebuild. Not decided.
+  are never added together, and the answer is a rebuild. The same goes for two copies of a
+  tile where neither was built from everything the other was. Not decided.
 
 ## About this document
 
@@ -462,35 +466,10 @@ day and the sections above replace most of that note. What it said about the ord
 what waits and what is on hold is in
 [`world_store_roadmap_notes.md`](world_store_roadmap_notes.md), as input for the roadmap.
 
-**What stays.** The six spine decisions: source identity (§3, checked 2026-11-24 and now
-"Identifying recordings and other sources" above), the reference frame (§4, checked 2026-11-24 and now "The store's frame" above),
-the state and origin axes (§5, checked 2026-11-24 and now "Labels every product carries" above), what an observation may bake (§6, checked 2026-11-24: set aside with stored observations, its content
-carried to the pipeline section through the roadmap notes), the overview bands (§7, checked 2026-11-30 with the rest of that section, which is now in the sections above and the roadmap notes; the four bands stand as the depth type's own rule)
-and features (§8, checked 2026-11-30 and now "Features" above).
-Each of the six is checked against the goals in turn; until then it stands as written
-below.
-
----
-
-# Part 1 — The store model
-
-## 9. Fingerprints, regenerate, replicas
-
-- A **fingerprint** is the hash of a product's inputs: source ids, revision Items, trajectory
-  and geometry revision, the consumer's ordering where one applies, decoder and builder
-  versions, and for a cache its method. It is written into each COG's GDAL metadata and into
-  the Item. Content, never mtime.
-- **Regenerate** is Snakemake over the store with the fingerprint as trigger (a pre-step
-  resets unchanged tiles' mtimes); full regeneration from all bags plus `revisions/` must be
-  possible and provable (R7 — and HSSD §6.2's own lineage rule, which asks that finalized
-  grids be re-computable from the point cloud).
-- **Replicas** sync by `rclone bisync` that moves bytes and resolves nothing; a comparator
-  decides by **input-set superset** — more complete inputs win, incomparable builds are both
-  kept with a designated default. Rules: write only changed Items; never sync derived views;
-  never rename a store directory. Sources are annexed (git-annex; salmon is the verified
-  second copy — 3,374 of 3,374 files byte-identical with the NAS on 2026-09-21 — the NAS is
-  not trusted). **Withdrawal** of a source from an issued product is undescribed here as in
-  NBS; it belongs in the consumer contract's open list.
+**What stays.** The six spine decisions (source identity, the reference frame, the state
+and origin axes, what an observation may bake, the overview bands, features) were each
+checked against the goals on 2026-11-24 and 2026-11-30. What each became is in the change
+log; rev 3's own text for each is in the roadmap notes.
 
 ---
 
@@ -598,6 +577,18 @@ product and source frames a given import declares are still verified case by cas
 -0010, -0013 they imply (Appendix A lists the register rows).
 
 ## Change log
+
+- 2026-11-30 — **rev 3 section 9, "Fingerprints, regenerate, replicas", checked; Part 1
+  removed** (Roland), block 12 of the check. Two entries added under "Building from
+  recordings": whether a tile is up to date is decided from its record, never from a file's
+  date; and a build can be stopped and resumed, skipping a tile whose record already
+  matches (Roland: "with the resume entry in"). The open question on tiles of the same
+  recording built on different hosts now also covers two copies where neither was built from
+  more. The fingerprint as a hash, Snakemake, `rclone bisync` and its rules, git-annex and
+  the salmon check moved to `world_store_roadmap_notes.md`. "Possible and provable", "more
+  complete inputs win" and withdrawal of a source are dropped as covered. With sections 7,
+  8 and 9 gone, the Part 1 heading is removed, and the direction note's "what stays"
+  paragraph is shortened, all six spine decisions having been checked.
 
 - 2026-11-30 — **rev 3 section 8, the shoreline, checked; section 8 removed** (Roland),
   block 11 of the check, piece 3 of 3. One entry added to "Features": a boundary says what

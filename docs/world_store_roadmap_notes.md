@@ -508,3 +508,40 @@ Moved unedited on 2026-11-30. Notes from 2026-11-30:
   soundings within 20 m (Appledore's shallow work). A segmentation-derived shore from the
   collision-avoidance cameras (recorded on twelve days) is a fourth record of the coastline
   kind, `ORIGIN_AUTO`, and the next slice.
+
+## Moved from the design document (rev 3 section 9, "Fingerprints, regenerate, replicas")
+
+Moved unedited on 2026-11-30. Notes from 2026-11-30:
+
+- The record's content is current in the design ("each tile's record says what it was built
+  from"). A hash of it is one way to compare two records quickly; whether to store one is an
+  implementation choice.
+- Snakemake still waits (2026-10-01). The design now says a build can be stopped and resumed
+  and skips a tile whose record already matches; which tool does that is not chosen. Roland,
+  2026-10-02: rsync and make as resumable tools to borrow ideas from.
+- Whether skipping is relied on depends on rebuild speed, still unmeasured on the boat and
+  the operator machine (Roland, 2026-10-01: "I don't think fingerprints would matter if full
+  rebuilds were quick").
+- "Incomparable builds are both kept" is not carried over: the open question in the design
+  proposes a rebuild instead. Not decided.
+- The transport tool is not chosen in the design ("an existing tool, such as rsync or
+  rclone"). git-annex is a "maybe" (Roland, 2026-10-05) under the open question on source
+  tracking.
+- Withdrawal of a source: inside the store it is an exclusion record and a rebuild. A copy
+  handed out by export carries its build record; the store does not track who received it.
+
+- A **fingerprint** is the hash of a product's inputs: source ids, revision Items, trajectory
+  and geometry revision, the consumer's ordering where one applies, decoder and builder
+  versions, and for a cache its method. It is written into each COG's GDAL metadata and into
+  the Item. Content, never mtime.
+- **Regenerate** is Snakemake over the store with the fingerprint as trigger (a pre-step
+  resets unchanged tiles' mtimes); full regeneration from all bags plus `revisions/` must be
+  possible and provable (R7 — and HSSD §6.2's own lineage rule, which asks that finalized
+  grids be re-computable from the point cloud).
+- **Replicas** sync by `rclone bisync` that moves bytes and resolves nothing; a comparator
+  decides by **input-set superset** — more complete inputs win, incomparable builds are both
+  kept with a designated default. Rules: write only changed Items; never sync derived views;
+  never rename a store directory. Sources are annexed (git-annex; salmon is the verified
+  second copy — 3,374 of 3,374 files byte-identical with the NAS on 2026-09-21 — the NAS is
+  not trusted). **Withdrawal** of a source from an issued product is undescribed here as in
+  NBS; it belongs in the consumer contract's open list.

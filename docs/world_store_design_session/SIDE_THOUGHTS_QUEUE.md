@@ -5,7 +5,7 @@ where it belongs, and its state. Moved into the design document only with Roland
 
 | Thought | Belongs in | State |
 |---|---|---|
-| rsync and make as resumable tools to borrow ideas from (write beside then rename; resume; skip finished targets) — Roland 10-02 | writer / pipeline section | queued |
+| rsync and make as resumable tools to borrow ideas from (write beside then rename; resume; skip finished targets) — Roland 10-02 | writer / pipeline section | written into the design document 2026-11-30 (a build can be stopped and resumed); the tool is not chosen |
 | A correction of the "recorder defect" kind covers recordings up to the fix, nothing after — Roland 10-02 | corrections / pipeline section | in agreed list |
 | Coarse sidescan tiles: default image zoom-out as placeholder, test alternatives at implementation — Roland 10-05 | pyramids section | queued |
 | Coverage of children kept a few levels down in a cell's metadata, for faster exploring (16x16 mask = 4 levels, 32 bytes) — Roland 10-05 | LOD display, future focused session | queued |
