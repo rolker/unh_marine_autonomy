@@ -322,3 +322,9 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   multibeam data). The second suggests revisiting two phrases written the same day in "What the store holds": "each
   carries its uncertainty", and sound-speed "profiles ... estimated from our own data" (such an estimate is a speed
   against time for a line, not a profile). Zenoh research is still queued and was not started.
+- Third research report 2026-11-30, not read by Roland: research/sound_speed_from_sonar_and_models_2026-11-30.md (work since
+  2020; a candidate for the ASV-lab thesis he mentioned, Natalie Cook's 2026 defense, TO BE CONFIRMED BY HIM; John Hughes
+  Clarke's and students' work on using sonar data; what must be recorded today for each method to be applied later).
+  Design consequences listed at its end, none ruled: check the 2026 recordings against the list of what re-ray-tracing
+  needs; whether water-column data is recorded is a decision that cannot be made after the fact; forecast fields have to
+  be fetched and kept at the time.
