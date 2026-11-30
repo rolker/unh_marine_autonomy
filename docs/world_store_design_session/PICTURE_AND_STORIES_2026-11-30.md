@@ -199,3 +199,18 @@ Agent's reading, shown to him, not yet confirmed:
 Not written into the design document. Still to settle: how the all-data layer takes in a new
 deployment. Questions 2 (where labels live) and 3 (recipes stored in the store) are next.
 
+### Question 3 DEFERRED (Roland, 2026-11-30: "I'd have to think about this, can we defer for now?")
+
+Put to him: are recipes stored in the store. The agent recommended yes (the lab story, the
+invariant and comparing layers between machines all need it) and drafted two statements:
+
+- A layer is defined by its recipe: its type, which recordings it takes, and the rule and
+  settings that build it. The store keeps the recipe with the layer.
+- A change to a recipe makes a new layer, never a silent change to an existing one. The old
+  layer stays until someone drops it.
+
+The choice he wants to think about: whether a changed recipe is always a new layer (right
+for the lab, possibly heavy for routine work such as changing a filter threshold), or a
+recipe can be revised in place with the tiles rebuilt and each tile's record showing which
+revision built it. Nothing written into the design document.
+

@@ -308,4 +308,7 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   deployment; office = all-data layers, with per-deployment or per-project layers ad hoc; a project is a selection, not a
   standing layer; ad-hoc layers and lab trial layers are one mechanism. NOT in the design document yet. Open: how the
   all-data layer takes in a new deployment. NEXT: question 3 (recipes stored), then 2 (labels), then write the picture in.
+- Picture question 3 (recipes stored; a changed recipe a new layer or revised in place) DEFERRED by Roland 2026-11-30, he
+  wants to think. Drafts in PICTURE_AND_STORIES_2026-11-30.md. Not blocked by it: question 2 (where the labels live),
+  walking the user stories (target-search review first), how the all-data layer takes in a new deployment.
 
