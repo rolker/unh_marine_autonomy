@@ -274,4 +274,5 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
 - BLOCK 12 DONE 2026-11-30; Part 1 is gone from the design document. NEXT: block 13 (Part 2, the consumer contract), then
   14 (Part 3, processes), 15 (Part 4, provisional and owed). Then: block 8's labels (provisional), the pipeline section,
   the parts split, the shared-library discussion, the roadmap, rev 4 and PR 399.
+- BLOCK 13 DONE 2026-11-30; Part 2 is gone from the design document. NEXT: block 14 (Part 3, processes), then 15 (Part 4).
 

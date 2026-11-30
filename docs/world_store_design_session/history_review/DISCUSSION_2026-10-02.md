@@ -515,4 +515,9 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   check moved to world_store_roadmap_notes.md; "possible and provable", "more complete inputs win" and withdrawal dropped
   as covered. The Part 1 heading is removed and the direction note's "what stays" paragraph shortened (all six spine
   decisions checked). NEXT: block 13 (Part 2, the consumer contract).
+- Block 13 (Part 2, the consumer contract) DONE 2026-11-30, Roland "yes" to the line-by-line verdicts: three entries added
+  (products are found by asking the reader; a tool reads the store for what the store holds, the recordings for the rest;
+  every product says when its data was observed, and one that cannot be dated is not written); Part 2 removed and moved
+  unedited to world_store_roadmap_notes.md. Undecided there: the licence field. Input for the shared-library discussion:
+  per-tile geometric error. uma#397, uma#395, uma#296 OPEN. NEXT: block 14 (Part 3, processes).
 

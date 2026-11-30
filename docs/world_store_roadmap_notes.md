@@ -545,3 +545,80 @@ Moved unedited on 2026-11-30. Notes from 2026-11-30:
   second copy — 3,374 of 3,374 files byte-identical with the NAS on 2026-09-21 — the NAS is
   not trusted). **Withdrawal** of a source from an issued product is undescribed here as in
   NBS; it belongs in the consumer contract's open list.
+
+## Moved from the design document (rev 3 Part 2, "The consumer contract")
+
+Moved unedited on 2026-11-30; "How tools read the store" replaces it in the design. Notes from
+2026-11-30, by line:
+
+- Line 1: the promise is current ("products are found by asking the reader"); STAC waits
+  with the record's format.
+- Line 2: labels, frame, inputs and resolution are current. The time range is current ("every
+  product says when its data was observed"). **Undecided**: the licence field; it matters
+  when sharing products built from received data. The rule for a product not yet converted
+  to the store frame was a transition rule for the parked implementation (uma#397, OPEN).
+- Line 3: per-cell fields are current. The per-tile geometric error is input for the
+  shared-library discussion (uma#395, OPEN); uma ADR-0013 stays its record.
+- Lines 4 to 7 are covered by current statements (kinds, the consumer owns the order, an
+  index is derived, format version). The navigation default (NBS's hierarchy) and
+  rolker/unh_marine_autonomy#296 (OPEN) are input for the navigation library's design.
+- Line 8 is current ("a tool reads the store for what the store holds").
+- "State" and "draft" below are rev 3 terms that "Labels every product carries" replaced.
+
+What a consumer (CAMP, the survey explorer, GeoZui4D, the costmap builder, a Snakemake
+rule, another store) may rely on. Each line is a promise of the store; the rest is the
+consumer's.
+
+1. **Enumeration.** Every product is a STAC Item in a Collection, searchable by quantity,
+   `state`, `origin`, time, extent, level, inputs and fingerprint. Nothing is found by
+   globbing a directory.
+2. **Per-Item fields.** `state`, `origin`, the store frame (specific EPSG + epoch), inputs
+   with their ids, fingerprint, uncertainty basis, time range, resolution and levels, a
+   licence (machine-readable; CC0 where public), and for features the record version chain.
+   They are written with an `mws:` prefix (`mws:state`, `mws:origin`, …) because STAC
+   requires fields outside common metadata to be namespaced; the prefix is a spelling, not a
+   second vocabulary. Every *built* product is in the store frame (§4) — but a product that
+   is a byte-identical re-expression of an existing tile has not been transformed, so its
+   Item declares the georeferencing it actually carries plus the owed transformation. An
+   Item naming the store frame over unreframed pixels would be a false claim in the record,
+   which is worse than an honest gap.
+   *Time range*: every Item carries the **observation interval of the material it is made
+   of**, and that interval is **derived from the sources** — a bag's `metadata.yaml` records
+   the recording's start and duration; a product takes the **union** of its sources'
+   intervals (a tile built from three bags was observed over all three). STAC gives an Item
+   two legal shapes, a single `datetime` or a null one with both ends of a range, and none
+   for "unknown", so an Item with no derivable interval is a **provenance defect**, not a
+   thin record: it could not be found by the time search line 1 promises. The writer raises
+   a named error and **writes nothing** — a producer that cannot date a product does not
+   publish it. `metadata.yaml` is outside the source id (§3) precisely so it can be read
+   for this: the identity is the sensor data, the time is lookup metadata about it. An
+   interval stated by an operator is allowed for material that has one but does not record
+   it (a cast file, a prior grid); a file's modification time is never used, because when a
+   file was copied is not when its data was observed. (uma#397.)
+3. **Per-cell fields** in a field store: value, σ, contributor (RAT), measured-vs-
+   interpolated. Overview levels carry MIN, MEAN, COUNT and σ. An Item lists only the
+   per-cell fields its container actually holds — a field named but absent is a promise the
+   store cannot keep.
+   *Per-tile geometric error*: every tile Item, native or folded, also carries
+   `geometric_error_m` — the error introduced if the tile is rendered and its children are
+   not — and a parent's is never smaller than its children's. This is a **producer**
+   obligation (uma-ADR-0013 D1/D2), recorded in the `marine_tiled_raster_store` coverage
+   manifest the writers already keep (D3) and copied into the Item; one selection core
+   (D7, uma#395) can then select a rev-3 overview tile with no special case. Absent means
+   *absent*, never zero: a consumer falls back to level-as-resolution, and zero would claim
+   a perfect tile.
+4. **Kinds** on a navigable boundary's segments; `origin_kind`/`status` on a contact; QC
+   flags on a sound-speed sample.
+5. **No ordering.** The store never says which of two products to prefer. A documented
+   default exists per view (the navigation-surface view's is NBS's hierarchy); the
+   consumer's choice is recorded in what it builds.
+6. **Caches** are labelled as such and keyed by their inputs' fingerprint; a consumer may
+   ignore a cache whose key it cannot reproduce.
+7. **Stability.** Directory layout and Item schema change only by a spine decision;
+   containers may change by regenerate (a process-derived decision) and the Item says which
+   container a product is in.
+8. **Sources are never read for a product a store provides**, but may be read for what no
+   store provides (a bag's point cloud in the explorer).
+
+*Open in the contract*: withdrawal of a source from an issued product; what a consumer may
+assume about a `draft` product's age on a boat; the costmap's combination rule (uma#296).
