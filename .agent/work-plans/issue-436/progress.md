@@ -58,3 +58,13 @@ Checked against the tool (code and docs):
 - [ ] Verify with `repos-manifest validate --manifest project11.manifest.yaml` and resolve for each distro (jazzy, lyrical, rolling) and each role (robot, operator, developer, simulator), comparing repository sets with the `.repos` files (for jazzy) and expected absent/present underlay repos.
 - [ ] Check the reading path in a scratch directory: `repos-manifest init <url> --manifest-ref rolling --manifest-path project11.manifest.yaml --distro jazzy` after the branch is pushed (or against the local repo path/URL before), so the second-machine setup is known to work; record the result in the PR.
 - [ ] Add the deprecation note (pointing to `project11.manifest.yaml` and the `repos-manifest init` command) to `.agents/README.md`, `README.md`, `marine_autonomy/README.md` and as a header comment in `config/repos/*.repos`, `dependencies.repos` and `upstream.repos`; say they are removed later, not here.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 12:34 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: issue-actions
+**Decision**: proceed
+
+Asked: "Accept the issue review and go on to the plan, with F1 to F5 as the plan's steps?" (the review's five actions: add lyrical; copy the manifest to the repository root on rolling; validate and resolve for every distro and role; check the git reading path in a scratch directory; add the deprecation note to the READMEs and the .repos files). Owner's answer: "Proceed (Recommended)".
