@@ -281,3 +281,18 @@ posted design-session trial notes on agent_workspace#370 (follow-up on how it wo
   NEXT, not yet chosen by Roland: the labels (provisional); the pipeline section; the parts split; the shared-library
   discussion; the roadmap; rev 4 and PR 399. Research queued in SIDE_THOUGHTS_QUEUE.md.
 
+
+## STOP POINT 2026-11-30 (Roland out of time)
+OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; give the four goals in short first.
+- The check of the older text is COMPLETE (15 of 15). The design document is current top to bottom (head of that work:
+  0b42d15f).
+- The pipeline section is NOT next. Roland fears it cannot be defined while parts are research. Agreed instead: (1) a
+  picture of how the parts fit; (2) user stories, each walked through the design. Both drafts and the discussion so far
+  are in PICTURE_AND_STORIES_2026-11-30.md. Nothing from them is in the design document.
+- The picture's question 1 (is a project its own layer) is IN PROGRESS: the agent proposed a layer per DEPLOYMENT (Roland's
+  word; not "outing") with a project as a selection of deployments. Not ruled. Open with him: is depth estimated one
+  deployment at a time acceptable for live and next-day use, with an all-passes estimate as a separate layer. He needs
+  time to dig in. Questions 2 (where labels live) and 3 (recipes stored in the store) not started.
+- Roland is thinking about his own user stories.
+- When next editing the design document: "an earlier outing's data" becomes "an earlier deployment's data" (not yet done;
+  needs his yes with the rest).

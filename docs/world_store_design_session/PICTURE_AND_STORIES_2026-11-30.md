@@ -1,0 +1,129 @@
+# The picture and the user stories (drafts, 2026-11-30)
+
+Drafts shown to Roland in the session of 2026-11-30, after the check of the older text
+finished. **Nothing here is in the design document.** Written by an agent; Roland's words are
+quoted.
+
+## Why
+
+Roland, asked whether to start the pipeline section: "I fear the pipeline might be hard to
+define if we don't yet know what all the parts of if will be since some of this is still
+research. Before we move to lower level stuff, how solid is our higher level goals and design
+so far?"
+
+The agent's assessment: the goals are solid; the rules that came from field failures are
+solid; much of what was written on 2026-11-30 has never met a hard case; goal 1 (the robot's
+live decisions) is the primary goal and the least exercised; turn-around time is unmeasured;
+and the document is a list of rules with no picture of how the parts fit ("layer", "product",
+"a tile's record" are used and not defined). Proposed: (1) write the picture; (2) agree user
+stories and walk each through the design. Roland: "I think you a write that we need 1 and 2.
+Is two what some might call user stories in some business environemnt? I was thinking that's
+what we need as well." Then: "Start with 1 while I think about the stories."
+
+On the pipeline, the agent's position: most of what crosses data types is already under
+"Building from recordings"; the rest is per sensor and per type, which is the research. Write
+only what stays fixed when a research part changes. Not ruled.
+
+## 1. The picture (draft; "layer" and "recipe" are the agent's proposal)
+
+```
+ SOURCES                        RECORDS ABOUT SOURCES
+ as received, never changed     kept apart, can be edited
+ recordings (bags)              corrections
+ charts, datum grids            exclusions
+ casts, forecasts               tags (a project is a
+ other people's surveys           selection by tag)
+            \                      /
+             v                    v
+        BUILD, following a layer's RECIPE:
+          type, which sources, which rule and settings
+                      |
+                      v
+        LAYER: everything one recipe made
+          tiles, features or profiles,
+          each with its own RECORD
+              |             ^
+              |             | a layer can be a source
+              v             | for another layer's build
+        READER
+          store access: one layer
+          domain access: a library combines layers
+                      |
+                      v
+ TOOLS: costmap, coverage planner, CAMP, explorer, web view, export
+```
+
+| Term | Meaning |
+|---|---|
+| Source | Anything as received: a recording, a chart, a datum grid, a cast, a forecast. Identified by its content. Never changed. |
+| Record about a source | A correction, an exclusion or a tag. It changes how a source is read or selected, without touching it. |
+| Type | The kind of data: depth, backscatter, sidescan; contacts, chart objects, boundaries; sound-speed profiles, water level. |
+| Recipe | What defines a layer: its type, which sources it takes, and the rule and settings that turn them into data. |
+| Layer | Everything one recipe produced. Within a layer there is at most one tile per place and level. |
+| Tile, feature, profile | The pieces a layer is made of. |
+| A piece's record | What each piece says about itself: which sources, corrections and code built it, its frame, when its data was observed. |
+| Build | One run of a recipe. It reports an outcome for every recording it looked at. |
+| Store | One machine's copy: some sources, the records, some layers. |
+
+How things already in the design fit: a live session is a layer; each chart is a layer (which
+would answer "one chart or one usage band"); the navigation surface is a layer built from
+other layers, when stored; a new processing technique is a new recipe, so a new layer beside
+the old one.
+
+Three things the picture forces, put to Roland; he chose to start with the first:
+
+1. Is a project its own layer?
+2. Where the labels live (the recipe and so the whole layer, or single pieces).
+3. Whether recipes are stored in the store (the agent thinks they must be).
+
+### Question 1, as far as it got
+
+Roland: "a new survey of an area might use existing data for planning but expect new full
+coverage but sometimes we may need to just extend a previous project's covereage. What can
+support that? I think in either case, distinguishing from the previous day's new data from
+older existing data is part of what we want to be able to do." Later: "I meant previous
+deployment, as you point out a deployment can span days."
+
+Agent's reading: what counts as covered is a choice made per project, not a property of the
+data, so a layer per project is the wrong unit.
+
+Agent's proposal, **not ruled**:
+
+- A layer per deployment, built from that deployment's recordings only. Roland's word is
+  **deployment** ("I've been calling outings deployments"); the agent had assumed one boat
+  from launch to recovery, and a deployment can span days.
+- A project is a selection of deployments by tag, chosen when reading. A new survey selects
+  only its own deployments, and older ones are reference. Extending an earlier project means
+  tagging its deployments into the new one. The previous deployment is always its own layer.
+- A rebuilt deployment layer replaces that deployment's live sessions one for one (a restart
+  mid-deployment makes sessions of the same deployment).
+- Costs: many layers, combined by the shared reader; no combining across deployments inside
+  a tile, so a technique that needs every pass together (CUBE over all the data) is a second
+  recipe, a combined layer built from a selection of deployments; a deployment needs a
+  definition as a record.
+- Two additions, unchecked: if a depth tile carries count, mean, spread and shoalest value,
+  deployments can be combined exactly for those numbers at read time (whether that holds for
+  what CUBE produces is not checked); a per-cell "last observed" time in a combined layer
+  (rev 3 ruled per-cell time out).
+
+**Open with Roland**: whether estimating depth one deployment at a time is acceptable for the
+live and next-day uses, with an all-passes estimate as a separate, slower layer. Roland: "I'm
+not sure how to answer the question from before without digging in more than I have time for
+now." Questions 2 and 3 not started.
+
+## 2. User stories (candidates by the agent; Roland is thinking about his own)
+
+| Who | Wants | So that |
+|---|---|---|
+| The boat's coverage planner | to know what is covered and how well, from live tiles and reference data | it can plan the next lines without an operator |
+| The boat's navigation | a safe surface for a long transit and for close work | it can plan at the right scale for each |
+| The operator, during a survey | to see the current deployment's coverage apart from earlier data | gaps are caught while the boat is still out |
+| The operator, between deployments | the last deployment's data combined and explorable within hours | the next deployment is planned from it |
+| A person processing data | to apply a clock offset found a week later | the products are corrected without touching the bags |
+| A person searching for a target | to follow a contact across sidescan, depth and backscatter | it can be confirmed or rejected |
+| A researcher | to add a new processing technique | it is tried on real data without redesigning the store |
+| A second boat | to add its data to the same store | both boats' data is explored together |
+| A hydrographer | the recordings exported to GSF or XTF | traditional processing stays possible |
+
+The agent's caution: these are drawn from what is already in the document, so stories from
+Roland will test the design better.

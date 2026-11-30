@@ -534,3 +534,6 @@ the direction note in RESUME_HERE.md section 2 (2026-10-01).
   water measurements, the navigation library all have input waiting); the shared-library discussion; the roadmap; rev 4
   and closing PR 399. Research queued: common practice for the uncertainty of a resampled cell; Sound Speed Manager; Zenoh.
 
+- 2026-11-30, after the check: Roland did not want the pipeline section next ("some of this is still research") and asked
+  how solid the high-level design is. Agreed: a picture of how the parts fit, and user stories walked through the design.
+  Drafts, his words and the open question on a layer per deployment are in ../PICTURE_AND_STORIES_2026-11-30.md.
