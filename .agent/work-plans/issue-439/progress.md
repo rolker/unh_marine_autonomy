@@ -62,3 +62,11 @@ issue: 439
 **Decision**: proceed
 
 Asked: "Accept the review and go on to the plan, and how should the plan treat F2 and F3?" (F2: nothing runs the real `on_activate` with real declared parameters; F3: the set-parameters callback is not removed in `on_cleanup`, and `on_configure` re-declares parameters `on_cleanup` never undeclares, so a configure after cleanup fails as it did before the commit). Owner's answer: "Proceed; add the real-node test, defer cleanup (Recommended)". So the plan adds one test that runs a real node through activation, and the configure-after-cleanup defect goes to a follow-up issue whose text is shown to him; it is not fixed here.
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-11-30 15:54 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-439/plan.md` at `f94b20da`
+
+Merge field commit 8c7d5f38 by hash to jazzy (one pull request, `Part of #439`), then one follow-up commit: a real-node `joy_to_helm` test (configure and activate with real declared parameters, defaults equal applied equal the old fixed values, fixture-scoped domain 102 with discovery off). The configure-after-cleanup defect is drafted as a follow-up issue for owner approval, not fixed; the `rolling` port is a later step with its own checkpoint. The plan also records the vessel-command-path review points, what the project's launch and parameter files set (none sets a new parameter), and what CI runs for a pull request to jazzy.
