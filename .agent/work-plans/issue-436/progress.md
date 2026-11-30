@@ -194,3 +194,13 @@ The revision answers all eight findings correctly and follows the owner's decisi
 - [ ] Drop or narrow the CI clause in the note on the five `.repos` files CI does not read (F1).
 - [ ] Qualify the jazzy row of the "Manifest branches" table (F2).
 - [ ] Put the editing-rule header at the top of `project11.manifest.yaml`, not in the navigation2/grid_map comment (F3).
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 13:22 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: plan
+**Decision**: proceed
+
+Asked: "Proceed to implementation with F1 to F3 given to the implementer as corrections?" Owner's answer: "Proceed (Recommended)". The corrections, quoted in the implement handoff: in the notes on `platforms`, `sensors`, `simulation`, `site` and `ui` name only the bootstrap consumers (CI reads only `underlay.repos` and `core.repos`); qualify the jazzy row of the "Manifest branches" table in `.agents/README.md` as "machines set up from the bootstrap"; put the editing rule and the "lyrical is untested" line at the top of the manifest and leave the 2026-11-18 comment where it is.
