@@ -34,13 +34,17 @@ also be used with the
 [ros2_agent_workspace](https://github.com/rolker/ros2_agent_workspace), which
 provides layered workspace management, CI tooling, and AI-agent support. The
 `config/` directory contains `.repos` files that the workspace uses to pull in
-dependencies across six layers (underlay, core, platforms, sensors, simulation, ui).
+dependencies across seven layers (underlay, core, platforms, site, sensors, simulation, ui).
 See the workspace repo for setup instructions.
 
 `project11.manifest.yaml` (branch `rolling`) is the source of pins for setting up a
-system: `repos-manifest init <url> --manifest-ref rolling --manifest-path
-project11.manifest.yaml --role <role> --distro <distro>`. CI (`ros-base-docker.yml`) and
-the bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace
+system:
+`repos-manifest init https://github.com/rolker/unh_marine_autonomy.git --manifest-ref rolling
+--manifest-path project11.manifest.yaml --role <role> --distro <distro>` (for example
+`--role developer --distro jazzy`). `repos-manifest` is in
+[rolker/agent_workspace](https://github.com/rolker/agent_workspace) (`tools/repos-manifest`).
+CI (`ros-base-docker.yml`, which imports `underlay.repos` and `core.repos`) and the
+bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace
 adapter) still read the `config/repos/*.repos` files; they are not kept in step with the
 manifest.
 

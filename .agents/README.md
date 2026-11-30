@@ -30,7 +30,7 @@ unh_marine_autonomy/
 ├── config/
 │   ├── bootstrap.yaml          # Workspace bootstrap config
 │   ├── layers.txt              # Layer order (underlay → core → ... → ui)
-│   └── repos/                  # .repos files for all 6 workspace layers (superseded for pins, still read)
+│   └── repos/                  # .repos files for all 7 workspace layers (superseded for pins, still read)
 ├── docs/
 │   ├── autonomy_modes.md       # Piloting mode state machine
 │   ├── data_flows.md           # System data flow diagrams
@@ -61,6 +61,7 @@ unh_marine_autonomy/
 │   └── mission_manager_interfaces/
 │       └── srv/                # 3 service definitions
 ├── PRINCIPLES.md               # Project principles
+├── project11.manifest.yaml     # Source of pins for system setup (branch rolling only, #436)
 ├── VISION.md                   # Strategic vision and objectives
 └── README.md
 ```
@@ -179,29 +180,35 @@ performance issues" skip), so the cppcheck results there are skips, not passes.
 ### Manifest Repo Role
 
 This repository also serves as the workspace **manifest repo** — the `config/` directory
-defines the `.repos` files that pull in all project repos across 6 layers:
+defines the `.repos` files that pull in all project repos across 7 layers:
 
 | Layer | Config File | Repos |
 |-------|-------------|-------|
 | underlay | `config/repos/underlay.repos` | geographic_info, vrx, norbit, ros2sonic, + 5 more |
 | core | `config/repos/core.repos` | unh_marine_navigation, udp_bridge, marine_ais, + 3 more |
 | platforms | `config/repos/platforms.repos` | mru_transform, ben_project11, + 5 more |
+| site | `config/repos/site.repos` | ccomjhc_project11 |
 | sensors | `config/repos/sensors.repos` | unh_marine_radar, cube_bathymetry, + 4 more |
 | simulation | `config/repos/simulation.repos` | unh_marine_simulation |
 | ui | `config/repos/ui.repos` | camp, rqt_marine_radar, + 2 more |
 
 `project11.manifest.yaml` (branch `rolling`, #436) is the source of pins for setting up a
-system: `repos-manifest init <url> --manifest-ref rolling --manifest-path
-project11.manifest.yaml --role <role> --distro <distro>`. It covers jazzy, lyrical and
-rolling in one file (lyrical untested). CI (`ros-base-docker.yml`, which imports
-`underlay.repos` and `core.repos`) and the bootstrap consumers (`setup_layers.sh`,
-`manifest_fallback.sh`, the agent_workspace adapter) still read the `config/repos/*.repos`
-files above; they are not kept in step with the manifest.
+system:
+`repos-manifest init https://github.com/rolker/unh_marine_autonomy.git --manifest-ref rolling
+--manifest-path project11.manifest.yaml --role <role> --distro <distro>` (for example
+`--role developer --distro jazzy`). `repos-manifest` is in
+[rolker/agent_workspace](https://github.com/rolker/agent_workspace) (`tools/repos-manifest`).
+It covers jazzy, lyrical and rolling in one file (lyrical untested). CI
+(`ros-base-docker.yml`, which imports `underlay.repos` and `core.repos`) and the bootstrap
+consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace adapter) still
+read the `config/repos/*.repos` files above; they are not kept in step with the manifest.
 
-**Manifest branches (rolling-primary model, #384).** The manifest is versioned per ROS 2
-distro by branch of this repo, and each branch's `config/repos/core.repos` pins this repo
-itself at the same branch so the manifest and the core-layer source agree (the manifest
-lives inside the core-layer checkout):
+**Manifest branches (rolling-primary model, #384).** The bootstrap files in `config/`
+(`bootstrap.yaml` and `config/repos/*.repos`) are versioned per ROS 2 distro by branch of
+this repo, and each branch's `config/repos/core.repos` pins this repo itself at the same
+branch so those files and the core-layer source agree (they live inside the core-layer
+checkout). `project11.manifest.yaml` is not versioned this way: it is one file on
+`rolling` covering every distro:
 
 | Branch | Role | `config/bootstrap.yaml` |
 |--------|------|-------------------------|
@@ -212,15 +219,14 @@ lives inside the core-layer checkout):
 (`ros2_agent_workspace`'s `setup_layers.sh` and `manifest_fallback.sh`, and the distro-aware
 `rolker/agent_workspace` adapter). Keep keys at column 0, one unquoted token per value, and
 never nest them under a mapping; consumers ignore keys they do not know, which is how
-`distro:` can exist on `rolling` without touching the jazzy consumers. On `rolling`, every
-`.repos` entry other than this repo keeps the same `version:` as on `jazzy` until a real
-Rolling port of that repo lands; a port is its own issue in that repo. Once it has landed,
-the port is recorded in `project11.manifest.yaml` by adding `rolling:` and `lyrical:`
+`distro:` can exist on `rolling` without touching the jazzy consumers. The `.repos`
+pins on `rolling` are frozen as they are (some already differ from `jazzy`'s) and are not
+updated for ports. A port is its own issue in that repo; once it has landed, the port is
+recorded only in `project11.manifest.yaml` by adding `rolling:` and `lyrical:`
 entries under that repository's `distros:`, never by changing its default `version:` (the
-Jazzy pin, which Jazzy systems read from `rolling`); the `.repos` pin on `rolling` is not
-changed for this. Keep `rolling`'s headers (the manifest's and the `.repos` notes) when
-merging `jazzy` into `rolling`, and never copy `project11.manifest.yaml` (or `rolling`'s
-`.repos` headers) to `jazzy`.
+Jazzy pin, which Jazzy systems read from `rolling`). Keep `rolling`'s headers (the
+manifest's and the `.repos` notes) when merging `jazzy` into `rolling`, and never copy
+`project11.manifest.yaml` (or `rolling`'s `.repos` headers) to `jazzy`.
 
 ## Common Pitfalls
 

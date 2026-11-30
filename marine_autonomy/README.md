@@ -58,7 +58,7 @@ Two windows should appear, CAMP and RViz. RViz can seem to freeze when loading t
 
 In the CAMP window, zoom out with the mouse wheel to find the boat. Right click on a target area and select "Hover here" to have the boat go into autonomous mode, transit to the location, and hover in place once it gets there.
 
-The `vcs import` step above reads `config/repos/simulation.repos`. `project11.manifest.yaml` (branch `rolling` of https://github.com/rolker/unh_marine_autonomy) is the source of pins for setting up a system: `repos-manifest init <url> --manifest-ref rolling --manifest-path project11.manifest.yaml --role <role> --distro <distro>`. CI (`ros-base-docker.yml`) and the bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace adapter) still read the `config/repos/*.repos` files; they are not kept in step with the manifest.
+The `vcs import` step above reads `config/repos/simulation.repos`. `project11.manifest.yaml` (branch `rolling`) is the source of pins for setting up a system: `repos-manifest init https://github.com/rolker/unh_marine_autonomy.git --manifest-ref rolling --manifest-path project11.manifest.yaml --role <role> --distro <distro>` (for example `--role developer --distro jazzy`); `repos-manifest` is in [rolker/agent_workspace](https://github.com/rolker/agent_workspace) (`tools/repos-manifest`). CI (`ros-base-docker.yml`, which imports `underlay.repos` and `core.repos`) and the bootstrap consumers (`setup_layers.sh`, `manifest_fallback.sh`, the agent_workspace adapter) still read the `config/repos/*.repos` files; they are not kept in step with the manifest.
     
 ## Major Components & Concepts
 
