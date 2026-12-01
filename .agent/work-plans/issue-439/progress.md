@@ -253,3 +253,27 @@ No hosted review and no conversation comment on the pull request (no Copilot rev
 **Decision**: address
 
 Not asked again: the owner answered this at the publish checkpoint, before the pull request existed. Asked then: "Publish now (push and open the pull request to `jazzy`), with the mode-button design as it is and F1 to F6 fixed in one round after CI?" His answer: "Publish; F1 to F6 after CI (Recommended)". CI has since passed on `7c879b2` (joy_to_helm: 97 passed on Jazzy; 2207 tests, 0 failures). The six open boxes of the Integrated Review are those six.
+
+## Implementation
+**Status**: complete
+**When**: 2026-11-30 20:08 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**PR**: #441 at `404b22a`
+**Addressed**: Integrated Review at `7c879b2` (2026-11-30 20:05 -05:00)
+**Commits**: 452d616, 3cc3fdc, b2cf796, ab4b601, 6b547d5, 404b22a
+
+### Actions
+- [x] README: an inactive node selects differential once `allow_differential_drive` is set live — `joy_to_helm/README.md` (452d616)
+- [x] README: multi-name `ros2 param set` named only for newer distributions; `ros2 param load` for Jazzy — `joy_to_helm/README.md` (3cc3fdc)
+- [x] README: a wrongly typed start-up value of a statically typed parameter fails configure (no joy subscription, no standby); the validation paragraphs now say they cover values of the right type; factor note says "on Jazzy and Rolling" (checked rclpy `jazzy` branch: `declare_parameters` raises `InvalidParameterTypeException` on a wrongly typed override of a static parameter) — `joy_to_helm/README.md` (b2cf796)
+- [x] `any_axis_negative` skips non-finite values (`math.isfinite(v) and v < 0`), so a `-inf` slow-mode sample keeps slow mode; two unit tests — `joy_to_helm/joy_to_helm/joy_to_helm.py:141` (ab4b601)
+- [x] `on_activate` logs every invalid start-up value, then fails once; real-node test with two bad values names both (the existing one-bad-value test still sees exactly one ERROR line) — `joy_to_helm/joy_to_helm/joy_to_helm.py:242` (6b547d5)
+- [x] plan.md Approach (new step 3a) and Files to Change brought up to date with the review-driven edits — `.agent/work-plans/issue-439/plan.md` (404b22a)
+
+### Verification (Rolling, this machine)
+- Module imported from the worktree (`.../joy_to_helm/joy_to_helm/joy_to_helm.py`).
+- `python3 -m pytest -p no:cacheprovider test`: 100 passed in 0.86s (97 before + 3 new).
+- Real-node default test re-run: `test_defaults_declared_applied_and_old_behaviour` 1 passed.
+- `ament_flake8`: 10 files checked, No problems found. `ament_pep257 . test --add-ignore D213`: rc 0.
+- Jazzy is checked by CI after the host's push.
