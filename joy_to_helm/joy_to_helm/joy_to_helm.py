@@ -241,14 +241,19 @@ class JoyToHelm(Node):
         # same rules here. A bad one fails the transition: the node stays
         # inactive (no helm or differential_drive; the buttons applied at
         # configure still send piloting_mode) until the value is corrected
-        # with `ros2 param set` and the node is activated again.
+        # with `ros2 param set` and the node is activated again. Every bad
+        # value is logged before failing, so a file with several is fixed in
+        # one round rather than one activate at a time.
+        invalid = False
         for param in params:
             reason = self.validateParameter(param)
             if reason is not None:
+                invalid = True
                 self.get_logger().error(
                     'start-up parameter %s = %r rejected: %s; not activating'
                     % (param.name, param.value, reason))
-                return TransitionCallbackReturn.FAILURE
+        if invalid:
+            return TransitionCallbackReturn.FAILURE
         self.applyParameters(params)
 
         for name in (_BOOL_PARAMS + _INT_PARAMS + _INT_LIST_PARAMS

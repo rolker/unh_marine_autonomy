@@ -257,6 +257,25 @@ def test_bad_startup_value_fails_activate(
     assert [topic for topic, _ in sent] == ['/helm']
 
 
+def test_every_bad_startup_value_is_named(ros, sent, tmp_path, monkeypatch):
+    """Two bad start-up values: both are logged, and activate fails once."""
+    node = ros(_params_file(tmp_path, [
+        'throttle_axis: -3',
+        'full_mode_factor: 1.5',
+    ]))
+    errors = _record_errors(node, monkeypatch)
+
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
+
+    assert len(errors) == 2
+    assert any('throttle_axis' in e and '-3' in e for e in errors)
+    assert any('full_mode_factor' in e and '1.5' in e for e in errors)
+    node.state = 'manual'
+    node.joystickCallback(_joy([0.0, 0.8, -1.0, 0.5, 0.0]))
+    assert sent == []
+
+
 def test_default_standby_button_works_before_activate(ros, sent):
     """With defaults, the pad's standby button works on an inactive node."""
     node = ros()
