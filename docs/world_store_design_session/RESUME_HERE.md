@@ -346,3 +346,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   the read-through. Next: walk the target-search story with him (STORY_WALK_target_search_DRAFT.md, four questions).
 - 2026-12-01: story walk question 1 DECIDED by Roland: (b), the build writes corrected, positioned soundings as a
   product ("let's go with b"). Wording for the design document proposed, waiting for his yes. Walk questions 2 to 4 open.
+- 2026-12-01: soundings as a product is IN the design document. Next in the story walk: question 2 (how short is
+  "shortly after a deployment"), then 3 (one pass at a time) and 4 (recording where was searched and nothing found).

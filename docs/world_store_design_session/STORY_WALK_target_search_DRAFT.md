@@ -142,3 +142,9 @@ Question 1 put to him with a table of (a) against (b) and the agent's recommenda
 two more reasons for it, and that disk and build time are not measured. Roland: "let's go
 with b". So the build writes corrected, positioned soundings as a product. Wording for the
 design document proposed to him next; questions 2 to 4 still open.
+
+Written into the design document on his yes the same day (see its change log, 2026-12-01).
+Left out and not ruled: the file format, whether a sounding carries its backscatter value,
+whether rejected soundings are kept with a mark. The index from a place to recordings (step
+9's first missing piece) is no longer needed for the point cloud; whether it is needed for
+anything else is not examined.

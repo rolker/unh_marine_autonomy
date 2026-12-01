@@ -129,6 +129,8 @@ related sensors.
   casts. Never changed.
 - **Records that change how that material is read**: corrections, exclusions and tags.
 - **Gridded types**: depths, backscatter and sidescan.
+- **Soundings**: the corrected, positioned depth points that the depth surfaces are built
+  from.
 - **Water measurements and estimates**: sound-speed profiles and water level. Each says how
   it was obtained: measured, estimated from our own data, or taken from a model or forecast.
   Each carries its uncertainty. A value that was padded, extrapolated or filled across a gap
@@ -275,7 +277,7 @@ pipeline.
   so far in the project is rebuilt, ours and within the project's recordings; reference is
   everything else.
 - **A tool reads the store for what the store holds**, and the recordings only for what it
-  does not, such as the individual pings.
+  does not, such as raw sensor samples.
 - **Store access and domain access.** Store access gives the individual layers, in no
   order. Domain access, used when a tool chooses to, combines layers for a purpose, such as
   the navigation surface. Domain access is one common library, so every tool that uses it
@@ -352,6 +354,16 @@ pipeline.
   with it.
 - **A build checks what it can.** It compares sensor clocks against each other and flags a
   recording whose offset is outside a threshold.
+- **The build writes its corrected, positioned soundings as a product**, in tiles on the
+  same grid as everything else. Depth surfaces are built from these soundings, and a tool
+  shows them as a point cloud, so the points and the surface agree by construction.
+- **A sounding names the recording and the ping it came from, and carries its uncertainty.**
+  A mark made by a person refers to it by that name.
+- **The recordings stay the authority.** The soundings can always be rebuilt from them. When
+  a correction changes, the soundings of the affected recordings are rewritten, and then the
+  surfaces built from them.
+- **A sounding's record says which corrections, position and sound speed it was made with**,
+  the same as a tile's.
 - **Whether a tile is up to date is decided from its record**, never from a file's date.
 - **A build can be stopped and resumed.** It skips a tile whose record already matches what
   the build would use.
@@ -459,8 +471,9 @@ technology will change.
 - **Whether decision records (ADRs) are cut from this document**, or the document and its
   change log are the record.
 - **Whether intermediate results are stored**: the boat's position against time, and sensor
-  samples before a position is applied. Set aside on 2026-10-01 in favour of reading the
-  recordings directly; to revisit if rebuilds prove too slow.
+  samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
+  stored (2026-12-01); these earlier stages are not.
+- **What stored soundings cost** in disk and build time. Not measured.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
 - **The form of a tile's record.** Whether it lives in the tile file, beside it or in a
@@ -511,6 +524,18 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **the build writes corrected, positioned soundings as a product** (Roland:
+  "let's go with b"), from walking his target-search story: the store held no soundings, so
+  a point cloud meant re-reading recordings with no guarantee the points matched the
+  surfaces. One line added to "What the store holds" and four entries to "Writing tiles and
+  building from recordings": the product and what is built from it; a sounding names its
+  recording and ping and carries its uncertainty; the recordings stay the authority; a
+  sounding's record. "A tool reads the store for what the store holds" now gives raw sensor
+  samples as its example. The open question on intermediate results is narrowed to the
+  stages before a finished sounding, and the cost of stored soundings is a new open
+  question. Not decided: the file format, whether a sounding carries its backscatter value,
+  and whether rejected soundings are kept with a mark.
 
 - 2026-12-01 — **new section "How the parts fit"** (Roland), after "What the store holds":
   a picture of sources, records about sources, the build, layers, the reader and tools, and
