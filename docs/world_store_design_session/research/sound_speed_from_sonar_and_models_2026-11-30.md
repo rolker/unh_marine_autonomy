@@ -281,3 +281,8 @@ raw bathymetry, provided the lines overlap.
    rates.
 4. Very shallow water, under about 30 m.
 5. Whether follow-ups after 2018 exist on acoustic thermocline tracking.
+
+## Note, 2026-12-01
+
+Roland confirmed that the Natalie Cook thesis is the one he meant. Still not obtained: the
+document itself, its advisor and its results.

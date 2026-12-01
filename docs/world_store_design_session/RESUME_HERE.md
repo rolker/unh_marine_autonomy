@@ -328,3 +328,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   Design consequences listed at its end, none ruled: check the 2026 recordings against the list of what re-ray-tracing
   needs; whether water-column data is recorded is a decision that cannot be made after the fact; forecast fields have to
   be fetched and kept at the time.
+- 2026-12-01, Roland's answers: the thesis is confirmed ("2 yes": Natalie Cook's is the one he meant). On picture
+  question 3 (a changed recipe is always a new layer, or can be revised in place): "I don't know, we need to discuss the
+  pros/cons". The agent laid out the two options and a middle one in the conversation; no ruling yet.
