@@ -108,3 +108,7 @@ needed, and question 2 (a trial writing files of its own beside the store) does 
 What remains of step 4 is that our own builders share one reader and one way of writing a
 tile's record, which the design already asks for. Step 5 (a trial built from code that is
 not a released version) remains and was put to him next.
+
+Step 5 written into the design document on his yes: "Yes, and don't restrict what the boat
+can use in the field". The agent then noticed that the morning's entry "A layer the robot
+decides from is not revised during a deployment" is such a restriction, and put that to him.

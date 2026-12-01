@@ -374,3 +374,7 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: third story (the lab) walked by the agent, draft in STORY_WALK_lab_DRAFT.md (10 steps, 4 questions, and one
   finding seen on the way: "Adding to a tile without all its earlier inputs" in "Writing tiles" against today's
   "continued only with the whole working state saved"). Question 1 put to Roland.
+- 2026-12-01: exact commit and uncommitted changes in a tile's record are IN the design document, with Roland's
+  instruction that the store does not restrict what the boat can use in the field. Put to him next: whether the
+  morning's "not revised during a deployment" entry conflicts with that instruction. After that: the "Adding to a tile
+  without all its earlier inputs" finding, and the lab walk's small gaps (removing a layer; trial layers and sync).

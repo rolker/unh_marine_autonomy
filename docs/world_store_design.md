@@ -372,7 +372,10 @@ pipeline.
 - **Each tile's record says what it was built from**: which recordings, which corrections
   and exclusions, which edition of each support item, which version of the code, and which
   other layers at which revision. A tile built with the help of another layer is out of
-  date when that layer's tiles for the same place have been rebuilt.
+  date when that layer's tiles for the same place have been rebuilt. The code is named by
+  its exact commit, and the record says so if it was built with changes that were not
+  committed. That informs and never blocks: the store does not restrict what the boat can
+  use in the field.
 - **A build reports an outcome for every recording it looked at**, per data type: used,
   excluded, nothing to process, or incomplete. Counts of pings used and dropped, and why, go
   with it.
@@ -553,6 +556,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **a tile's record names the exact commit, and says if the code had
+  uncommitted changes** (Roland: "Yes, and don't restrict what the boat can use in the
+  field"), added to "Each tile's record says what it was built from", from walking his lab
+  story: trial builds are run from code still being written. The sentence that the store
+  does not restrict what the boat can use in the field is his instruction. The rest of the
+  lab story needed nothing new: research reaches him as papers and code to read, and is
+  reimplemented in our own build.
 
 - 2026-12-01 — **export covers every kind of product** (Roland), one sentence added to
   "Export of a product converts to what the person asks for": surfaces as rasters,
