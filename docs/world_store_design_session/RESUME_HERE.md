@@ -335,3 +335,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   recipes revised in place with numbered revisions named in each tile's record; a new layer is a deliberate copy; no
   revisions during a deployment for layers the robot decides from. Not in the design document. Next put to him: how an
   all-data layer takes in a new deployment, then question 2 (where the labels live).
+- 2026-12-01: "how an all-data layer takes in a new deployment" SETTLED in the session record (same file): rebuild from
+  the recordings is the default; continuing a tile only with the builder's whole working state saved (CUBE context); the
+  way a layer takes in new data is part of its recipe. Next: picture question 2 (where the labels live).

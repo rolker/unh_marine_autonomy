@@ -249,3 +249,21 @@ always valid; continuing a tile is allowed only where the builder saves its whol
 state with the tile (for CUBE, the depth hypotheses at each node); how a layer takes in new
 data is part of its recipe, so it can differ by type. C is withdrawn as the general answer:
 it only works for rules that combine exactly, which CUBE's does not.
+
+RESULT (Roland, 2026-12-01: "yes, that matches what I meant"). Agreed wording, not yet in
+the design document:
+
+- Rebuilding a tile from the recordings is always valid, and is the default.
+- A tile may be continued with new data only if the builder saved its whole working state
+  with the tile. The tile's record says it was continued, and from what.
+- How a layer takes in new data is part of its recipe, so it can differ by type.
+- A rebuild is always allowed to replace a continued tile.
+
+Noted by the agent, not ruled: for CUBE the working state is every hypothesis at each node
+(estimate, variance, count), the outlier filter's queue, the list of recordings already in,
+and the recipe revision (from memory of Calder and Mayer, not checked). Limits of
+continuing: nothing can be taken out, order may matter (to be measured), soundings near a
+tile edge affect the neighbouring tile. The live builder on the boat is already a continued
+tile. A rebuild-by-default makes the cost of reading and correcting recordings matter,
+which is a second reason to keep corrected positioned soundings as a product (story walk,
+step 9, still open).
