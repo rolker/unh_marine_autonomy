@@ -125,3 +125,17 @@ The plan is ready. The real-node test closes the gap the Issue Review named (rea
 **Decision**: proceed
 
 Asked: "Proceed to implementation, and should F1 and F2 be fixed in this pull request?" (F1: an integer value for a factor parameter makes `on_configure` fail; F2: values from a parameter file or `-p` are applied in `on_activate` without `validateParameter`, so a bad start-up value is applied unchecked, and a `throttle_axis` below -1 silently drops every helm message). Owner's answer: "Proceed; fix F2, document F1 (Recommended)". So start-up values go through the same validation as later sets and a bad one makes the node refuse to activate with a clear error, with a test; F1 gets a README line; the pull request states the scope of the parameter-file search (this repository and `~/project11/rolling/*/src`, not the field server's other repositories); the verification prints the imported module's path.
+
+## Implementation
+**Status**: complete
+**When**: 2026-11-30 19:15 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-439 at `a45467a1`
+
+- `2c30e92b`: merge of field commit `8c7d5f38` by hash (`--no-ff`, conflict-free; temporary ref deleted, no remote added).
+- `0ec87c7c`: `joy_to_helm/test/test_joy_to_helm_real_node.py`, a real `JoyToHelm` through `trigger_configure()`/`trigger_activate()`: declared = applied = a literal table of the old fixed behaviour; default helm output (0.35 slow, full with trigger pulled, rudder negated) seen on the real publisher. Per-test `rclpy.init`/`shutdown`, `ROS_DOMAIN_ID=102` and discovery OFF via `monkeypatch.setenv`. Revert check: a changed default fails it.
+- `f1350d41` (owner's F2 decision): `on_activate` validates every start-up value with `validateParameter` before applying any; on a bad one it logs an ERROR (parameter, value, allowed range) and returns FAILURE, so the node stays inactive and publishes no helm/differential_drive until corrected with `ros2 param set` and re-activated. In `on_activate` because that is where the values are read and applied, and a failed activate is recoverable while a failed configure is not (deferred re-declare defect). Real-node tests: a good parameter file applies and drives; `throttle_axis=-3` (`-p`), `slow_mode_factor: 2.0`, `full_mode_factor: -0.5`, `rudder_axes: [3, -2]` (file) fail activate, publish nothing, then activate once corrected. These fail on the field code. README updated.
+- `c079e9ea` (F1, docs only): README line to write factors as `1.0`; verified on Rolling (`-p` and file with `1` make configure return ERROR; a set to `1` is rejected).
+- `f1cc6ee8` (review finding): `left_thrust_axis`/`right_thrust_axis` of -1 passed validation but read the pad's last axis; now 0.0 thrust on that side, mocked test, README rows.
+- `a45467a1` (review finding): README notes the demo configuration leaves no standby button on the pad.
+- Verified on Rolling: 88 passed (worktree module imported), `ament_flake8` and `ament_pep257` clean. Jazzy is left to CI.
