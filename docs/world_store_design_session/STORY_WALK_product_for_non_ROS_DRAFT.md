@@ -77,3 +77,9 @@ data into formats commonly used for that data product."
    themselves with a tool that needs no ROS?
 3. Should soundings and features be exportable in common formats, the same as surfaces?
 4. Should the store keep a record of each export made?
+
+## Discussed with Roland, 2026-12-01
+
+Question 1: the agent recommended that export converts and that the file names the
+transformation and datum model used. Roland: "yes, export should convert". Wording for the
+design document proposed, waiting for his yes.
