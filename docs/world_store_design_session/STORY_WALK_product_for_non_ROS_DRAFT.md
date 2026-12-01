@@ -92,3 +92,9 @@ grids, fallback polygons. Two things seen there, not raised with Roland yet: its
 states heights "relative to the WGS84 ellipsoid", which is the ambiguous label the design's
 frame section rules out; and it says conversion happens at import time only, while the
 design now also converts at export.
+
+Question 2 (2026-12-01): the agent set out "someone exports for them" against "they export
+it themselves" and recommended a middle position: the reader and the export do not depend
+on ROS, so self-service stays possible, without promising a self-service tool. Roland: "the
+middle position works, they'd mostly ask for a file for now". Wording proposed, waiting for
+his yes.
