@@ -36,11 +36,17 @@ Tests cover joystick-to-helm conversion including:
 - IndexError handling for short joystick arrays
 - Heartbeat callback for external state updates
 - Lifecycle on_configure, on_cleanup, and on_shutdown
+- Magnitude-wins merging of several axes per function (throttle_axes, ...)
+- Slow-mode factors and a disabled slow-mode axis
+- Disabled (NONE) mode and drive buttons, and short button arrays with them
+- The set-parameters callback: validation and immediate application
 """
 
 from unittest.mock import MagicMock, patch
 
+from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.lifecycle import TransitionCallbackReturn
+from rclpy.parameter import Parameter
 
 
 # ---------------------------------------------------------------------------
@@ -67,6 +73,8 @@ def _make_node():
         node.create_subscription = MagicMock()
         node.declare_parameter = MagicMock()
         node.get_parameter = MagicMock()
+        node.get_parameters = MagicMock(return_value=[])
+        node.add_on_set_parameters_callback = MagicMock()
         node.get_logger = MagicMock()
         node.get_clock = MagicMock()
         node.destroy_publisher = MagicMock()
@@ -111,6 +119,43 @@ def _activate_node(node, allow_dd=False):
     node.manual_button = 0
     node.autonomous_button = 2
     node.standby_button = 1
+    node.helm_drive_button = 9
+    node.differential_drive_button = 10
+    node.throttle_axes = []
+    node.slow_mode_axes = []
+    node.rudder_axes = []
+    node.slow_mode_factor = 0.35
+    node.full_mode_factor = 1.0
+
+
+def _manual_helm_node():
+    """Return (node, helm_pub) configured, activated and in manual helm mode."""
+    node = _make_node()
+    helm_pub, _, _ = _configure_node(node)
+    _activate_node(node)
+    node.state = 'manual'
+    node.get_clock.return_value.now.return_value.to_msg.return_value = (
+        MagicMock())
+    return node, helm_pub
+
+
+def _drive(node, axes, buttons=None):
+    """Send one Joy message in helm mode and return the Helm built (or None)."""
+    joy = _make_joy_msg(
+        axes=axes, buttons=buttons if buttons is not None else [0] * 11)
+    with patch('joy_to_helm.joy_to_helm.Helm') as MockHelm, \
+            patch('joy_to_helm.joy_to_helm.String'):
+        mock_helm = MagicMock()
+        MockHelm.return_value = mock_helm
+        node.joystickCallback(joy)
+        return mock_helm if MockHelm.called else None
+
+
+def _param(name, value, kind=None):
+    """Build an rclpy Parameter, guessing the type unless ``kind`` is given."""
+    if kind is None:
+        kind = Parameter.Type.from_parameter_value(value)
+    return Parameter(name, kind, value)
 
 
 def _make_joy_msg(axes=None, buttons=None):
@@ -899,3 +944,489 @@ class TestLifecycleCleanupShutdown:
         node.on_shutdown(state_mock)
 
         assert node.destroy_subscription.call_count == 2
+
+
+# ---------------------------------------------------------------------------
+# Tests: parameter declaration and the set-parameters callback
+# ---------------------------------------------------------------------------
+
+class TestParameterDeclaration:
+    """Tests that on_configure declares every parameter and registers the callback."""
+
+    def test_all_parameters_declared_with_defaults(self):
+        """Every parameter is declared, and the defaults are today's behaviour."""
+        node = _make_node()
+        _configure_node(node)
+
+        declared = {c.args[0]: c.args[1]
+                    for c in node.declare_parameter.call_args_list}
+        assert declared == {
+            'allow_differential_drive': False,
+            'throttle_axis': 1, 'slow_mode_axis': 2, 'rudder_axis': 3,
+            'left_thrust_axis': 1, 'right_thrust_axis': 4,
+            'manual_button': 0, 'autonomous_button': 2, 'standby_button': 1,
+            'helm_drive_button': 9, 'differential_drive_button': 10,
+            'throttle_axes': [], 'slow_mode_axes': [], 'rudder_axes': [],
+            'slow_mode_factor': 0.35, 'full_mode_factor': 1.0,
+        }
+
+    def test_axis_lists_are_dynamically_typed(self):
+        """The *_axes lists are declared without a fixed type (empty list)."""
+        node = _make_node()
+        _configure_node(node)
+
+        for c in node.declare_parameter.call_args_list:
+            name = c.args[0]
+            if name.endswith('_axes'):
+                assert len(c.args) == 3, name
+                assert isinstance(c.args[2], ParameterDescriptor)
+                assert c.args[2].dynamic_typing is True
+            else:
+                assert len(c.args) == 2, name
+
+    def test_callback_registered(self):
+        """on_configure registers parametersCallback for live changes."""
+        node = _make_node()
+        _configure_node(node)
+
+        node.add_on_set_parameters_callback.assert_called_once_with(
+            node.parametersCallback)
+
+    def test_on_activate_reads_every_parameter(self):
+        """on_activate applies the values given at start (file / -p)."""
+        node = _make_node()
+        _configure_node(node)
+        node.get_parameters.return_value = [
+            _param('throttle_axes', [1, 4]),
+            _param('slow_mode_axis', -1),
+            _param('full_mode_factor', 0.6),
+            _param('manual_button', -1),
+        ]
+        with patch('rclpy.lifecycle.node.LifecycleNode.on_activate',
+                   return_value=TransitionCallbackReturn.SUCCESS):
+            result = node.on_activate(MagicMock())
+
+        assert result == TransitionCallbackReturn.SUCCESS
+        assert node.throttle_axes == [1, 4]
+        assert node.slow_mode_axis == -1
+        assert node.full_mode_factor == 0.6
+        assert node.manual_button == -1
+        requested = node.get_parameters.call_args.args[0]
+        assert set(requested) >= {
+            'allow_differential_drive', 'throttle_axis', 'throttle_axes',
+            'rudder_axes', 'slow_mode_axes', 'slow_mode_factor',
+            'full_mode_factor', 'helm_drive_button',
+            'differential_drive_button'}
+
+
+class TestParametersCallback:
+    """Tests for validation and immediate application of parameter changes."""
+
+    def test_accepts_axis_list_and_applies_it(self):
+        """A valid integer list is accepted and takes effect at once."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([_param('throttle_axes', [1, 4])])
+
+        assert result.successful is True
+        assert node.throttle_axes == [1, 4]
+
+    def test_accepts_empty_list_in_any_array_type(self):
+        """An empty list from ros2 param set arrives as a bool array: accepted."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+        node.rudder_axes = [3, 0]
+
+        result = node.parametersCallback(
+            [_param('rudder_axes', [], Parameter.Type.BOOL_ARRAY)])
+
+        assert result.successful is True
+        assert node.rudder_axes == []
+
+    def test_accepts_not_set_as_empty_list(self):
+        """A `[]` in a parameter file loads as NOT_SET: an empty list."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+        node.throttle_axes = [1, 4]
+
+        result = node.parametersCallback(
+            [_param('throttle_axes', None, Parameter.Type.NOT_SET)])
+
+        assert result.successful is True
+        assert node.throttle_axes == []
+
+    def test_rejects_non_integer_list(self):
+        """A list of the wrong element type is rejected with a reason."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([_param('throttle_axes', [1.5])])
+
+        assert result.successful is False
+        assert 'throttle_axes' in result.reason
+        assert node.throttle_axes == []
+
+    def test_rejects_negative_index_in_list(self):
+        """A list may not hold a negative axis index."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([_param('rudder_axes', [3, -1])])
+
+        assert result.successful is False
+        assert node.rudder_axes == []
+
+    def test_scalar_axis_accepts_none_and_rejects_below(self):
+        """A scalar index may be -1 (disabled) but nothing lower."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        assert node.parametersCallback(
+            [_param('slow_mode_axis', -1)]).successful is True
+        assert node.slow_mode_axis == -1
+        result = node.parametersCallback([_param('slow_mode_axis', -2)])
+        assert result.successful is False
+        assert node.slow_mode_axis == -1
+
+    def test_scalar_axis_rejects_wrong_type(self):
+        """A scalar index must be an integer."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([_param('throttle_axis', 1.0)])
+
+        assert result.successful is False
+        assert node.throttle_axis == 1
+
+    def test_factor_range(self):
+        """Factors are accepted in [0, 1] (int or float) and rejected outside."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        assert node.parametersCallback(
+            [_param('slow_mode_factor', 0.6)]).successful is True
+        assert node.slow_mode_factor == 0.6
+        assert node.parametersCallback(
+            [_param('full_mode_factor', 1)]).successful is True
+        assert node.full_mode_factor == 1.0
+        assert node.parametersCallback(
+            [_param('slow_mode_factor', 1.5)]).successful is False
+        assert node.slow_mode_factor == 0.6
+        assert node.parametersCallback(
+            [_param('full_mode_factor', -0.1)]).successful is False
+        assert node.full_mode_factor == 1.0
+
+    def test_button_none_and_below(self):
+        """A button may be -1 (disabled); -2 is rejected."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        assert node.parametersCallback(
+            [_param('manual_button', -1)]).successful is True
+        assert node.manual_button == -1
+        assert node.parametersCallback(
+            [_param('manual_button', -2)]).successful is False
+
+    def test_rejected_batch_applies_nothing(self):
+        """One bad value in a request leaves every value of it unapplied."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([
+            _param('throttle_axes', [1, 4]),
+            _param('slow_mode_factor', 2.0),
+        ])
+
+        assert result.successful is False
+        assert node.throttle_axes == []
+        assert node.slow_mode_factor == 0.35
+
+    def test_unknown_parameter_passes_through(self):
+        """A parameter this node does not own (use_sim_time) is not rejected."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        result = node.parametersCallback([_param('use_sim_time', True)])
+
+        assert result.successful is True
+
+    def test_bool_parameter(self):
+        """allow_differential_drive takes a bool and rejects anything else."""
+        node = _make_node()
+        _configure_node(node)
+        _activate_node(node)
+
+        assert node.parametersCallback(
+            [_param('allow_differential_drive', True)]).successful is True
+        assert node.allow_differential_drive is True
+        assert node.parametersCallback(
+            [_param('allow_differential_drive', 1)]).successful is False
+
+
+# ---------------------------------------------------------------------------
+# Tests: magnitude-wins axis lists
+# ---------------------------------------------------------------------------
+
+class TestAxisLists:
+    """Tests for throttle_axes / rudder_axes / slow_mode_axes merging."""
+
+    def test_pick_axis_largest_magnitude(self):
+        """The listed axis with the largest |value| wins, whatever its sign."""
+        from joy_to_helm.joy_to_helm import pick_axis
+        assert pick_axis([0.2, -0.9, 0.5], [0, 1, 2]) == -0.9
+        assert pick_axis([0.2, 0.3, 0.5], [0, 1, 2]) == 0.5
+
+    def test_pick_axis_tie_first_listed_wins(self):
+        """Equal and opposite deflections resolve to the first listed axis."""
+        from joy_to_helm.joy_to_helm import pick_axis
+        assert pick_axis([0.0, 0.7, 0.0, 0.0, -0.7], [1, 4]) == 0.7
+        assert pick_axis([0.0, 0.7, 0.0, 0.0, -0.7], [4, 1]) == -0.7
+
+    def test_pick_axis_skips_missing_and_none(self):
+        """An index past the end, or -1, is skipped; nothing present gives None."""
+        from joy_to_helm.joy_to_helm import pick_axis
+        assert pick_axis([0.0, 0.4], [7, 1]) == 0.4
+        assert pick_axis([0.0, 0.4], [-1, 1]) == 0.4
+        assert pick_axis([0.0, 0.4], [7, 9]) is None
+        assert pick_axis([0.0, 0.4], []) is None
+
+    def test_throttle_from_either_stick(self):
+        """throttle_axes [1, 4]: the stick pushed further sets the throttle."""
+        node, helm_pub = _manual_helm_node()
+        node.throttle_axes = [1, 4]
+        node.slow_mode_axis = -1
+
+        helm = _drive(node, [0.0, 0.3, 0.0, 0.0, 0.8])
+        assert helm.throttle == 0.8
+        helm = _drive(node, [0.0, 0.9, 0.0, 0.0, 0.8])
+        assert helm.throttle == 0.9
+        assert helm_pub.publish.call_count == 2
+
+    def test_opposing_sticks_harder_push_wins(self):
+        """Opposite throttle on the two sticks: the larger magnitude wins."""
+        node, _ = _manual_helm_node()
+        node.throttle_axes = [1, 4]
+        node.slow_mode_axis = -1
+
+        helm = _drive(node, [0.0, 0.5, 0.0, 0.0, -0.8])
+        assert helm.throttle == -0.8
+
+    def test_rudder_from_either_stick_negated(self):
+        """rudder_axes [3, 0]: the winning stick's X is negated like before."""
+        node, _ = _manual_helm_node()
+        node.rudder_axes = [3, 0]
+
+        helm = _drive(node, [0.6, 0.0, 1.0, 0.2])
+        assert helm.rudder == -0.6
+        helm = _drive(node, [-0.1, 0.0, 1.0, 0.7])
+        assert helm.rudder == -0.7
+
+    def test_list_overrides_scalar(self):
+        """A non-empty list is used instead of the scalar axis."""
+        node, _ = _manual_helm_node()
+        node.throttle_axis = 1
+        node.throttle_axes = [4]
+
+        helm = _drive(node, [0.0, 0.9, -1.0, 0.0, 0.2])
+        assert helm.throttle == 0.2
+
+    def test_empty_list_falls_back_to_scalar(self):
+        """An empty list means the scalar axis, exactly as before."""
+        node, _ = _manual_helm_node()
+        node.throttle_axes = []
+        node.rudder_axes = []
+        node.slow_mode_axes = []
+
+        helm = _drive(node, [0.0, 0.8, 1.0, 0.5])
+        assert helm.throttle == 0.8 * 0.35
+        assert helm.rudder == -0.5
+
+    def test_slow_mode_from_either_trigger(self):
+        """slow_mode_axes [2, 5]: either trigger pulled gives full speed.
+
+        A released trigger reports +1.0, so this is not magnitude-wins (the
+        released one would tie and win): any listed axis below zero lifts
+        the limit.
+        """
+        node, _ = _manual_helm_node()
+        node.slow_mode_axes = [2, 5]
+
+        helm = _drive(node, [0.0, 0.8, 1.0, 0.0, 0.0, -1.0])
+        assert helm.throttle == 0.8
+        helm = _drive(node, [0.0, 0.8, -0.2, 0.0, 0.0, 1.0])
+        assert helm.throttle == 0.8
+        helm = _drive(node, [0.0, 0.8, 1.0, 0.0, 0.0, 1.0])
+        assert helm.throttle == 0.8 * 0.35
+
+    def test_slow_mode_list_partly_present(self):
+        """A slow-mode list with one present axis uses that axis."""
+        node, _ = _manual_helm_node()
+        node.slow_mode_axes = [5, 2]
+
+        assert _drive(node, [0.0, 0.8, -1.0, 0.0]).throttle == 0.8
+        assert _drive(node, [0.0, 0.8, 1.0, 0.0]).throttle == 0.8 * 0.35
+
+    def test_any_axis_negative(self):
+        """any_axis_negative: True on any negative, False if none, None if absent."""
+        from joy_to_helm.joy_to_helm import any_axis_negative
+        assert any_axis_negative([1.0, -0.1], [0, 1]) is True
+        assert any_axis_negative([1.0, 0.0], [0, 1]) is False
+        assert any_axis_negative([1.0, 0.0], [5, -1]) is None
+        assert any_axis_negative([1.0, 0.0], []) is None
+
+    def test_all_listed_axes_missing_ignores_message(self):
+        """A list with no present axis makes the message unusable: no helm."""
+        node, helm_pub = _manual_helm_node()
+        node.throttle_axes = [6, 7]
+
+        assert _drive(node, [0.0, 0.8, 1.0, 0.5]) is None
+        helm_pub.publish.assert_not_called()
+
+    def test_disabled_throttle_axis_gives_zero(self):
+        """throttle_axis -1 with no list: throttle 0.0, rudder still works."""
+        node, _ = _manual_helm_node()
+        node.throttle_axis = -1
+
+        helm = _drive(node, [0.0, 0.8, 1.0, 0.5])
+        assert helm.throttle == 0.0
+        assert helm.rudder == -0.5
+
+
+# ---------------------------------------------------------------------------
+# Tests: slow-mode factors
+# ---------------------------------------------------------------------------
+
+class TestSlowModeFactors:
+    """Tests for slow_mode_factor / full_mode_factor and a disabled slow axis."""
+
+    def test_custom_factors(self):
+        """The two factors are read from the parameters, not hard-coded."""
+        node, _ = _manual_helm_node()
+        node.slow_mode_factor = 0.5
+        node.full_mode_factor = 0.8
+
+        assert _drive(node, [0.0, 1.0, 1.0, 0.0]).throttle == 0.5
+        assert _drive(node, [0.0, 1.0, -1.0, 0.0]).throttle == 0.8
+
+    def test_slow_axis_disabled_always_full_factor(self):
+        """slow_mode_axis -1 and an empty list: full_mode_factor, no trigger."""
+        node, _ = _manual_helm_node()
+        node.slow_mode_axis = -1
+        node.full_mode_factor = 1.0
+
+        # Axis 2 at +1 (trigger released) no longer limits the throttle.
+        assert _drive(node, [0.0, 1.0, 1.0, 0.0]).throttle == 1.0
+        # The slow-mode axis need not even be present (rudder moved to 0).
+        node.rudder_axis = 0
+        assert _drive(node, [0.0, 0.6]).throttle == 0.6
+
+    def test_slow_axis_disabled_in_between_factor(self):
+        """Always-on 0.6 (no trigger) is one parameter: full_mode_factor."""
+        node, _ = _manual_helm_node()
+        node.slow_mode_axis = -1
+        node.full_mode_factor = 0.6
+
+        assert _drive(node, [0.0, 1.0, 1.0, 0.0]).throttle == 0.6
+
+    def test_slow_axis_missing_ignores_message(self):
+        """An enabled slow-mode axis the pad lacks: no helm, as before."""
+        node, helm_pub = _manual_helm_node()
+        node.slow_mode_axis = 2
+
+        assert _drive(node, [0.0, 0.6]) is None
+        helm_pub.publish.assert_not_called()
+
+    def test_zero_factor_allowed(self):
+        """A factor of 0 is valid and parks the boat in that mode."""
+        node, _ = _manual_helm_node()
+        node.slow_mode_factor = 0.0
+
+        assert _drive(node, [0.0, 1.0, 1.0, 0.0]).throttle == 0.0
+
+
+# ---------------------------------------------------------------------------
+# Tests: disabled buttons
+# ---------------------------------------------------------------------------
+
+class TestDisabledButtons:
+    """Tests for NONE (-1) mode and drive buttons."""
+
+    def test_disabled_mode_buttons_never_change_state(self):
+        """With every mode button -1, pressing everything sends no command."""
+        node, helm_pub = _manual_helm_node()
+        _, _, pm_pub = node.create_lifecycle_publisher, None, (
+            node.create_publisher.return_value)
+        node.manual_button = -1
+        node.autonomous_button = -1
+        node.standby_button = -1
+
+        helm = _drive(node, [0.0, 0.5, 1.0, 0.0], buttons=[1] * 11)
+
+        pm_pub.publish.assert_not_called()
+        assert node.state == 'manual'
+        assert helm is not None
+        helm_pub.publish.assert_called_once()
+
+    def test_disabled_drive_buttons_keep_helm_mode(self):
+        """With both drive buttons -1, buttons 9/10 do nothing."""
+        node, helm_pub = _manual_helm_node()
+        node.allow_differential_drive = True
+        node.helm_drive_button = -1
+        node.differential_drive_button = -1
+
+        _drive(node, [0.0, 0.5, 1.0, 0.0, 0.0],
+               buttons=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1])
+
+        assert node.drive_mode == 'helm'
+        helm_pub.publish.assert_called_once()
+
+    def test_drive_buttons_are_parameters(self):
+        """The drive buttons are no longer fixed at 9 and 10."""
+        node, _ = _manual_helm_node()
+        node.allow_differential_drive = True
+        node.helm_drive_button = 4
+        node.differential_drive_button = 5
+
+        _drive(node, [0.0, 0.5, 1.0, 0.0, 0.0],
+               buttons=[0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0])
+        assert node.drive_mode == 'differential'
+        _drive(node, [0.0, 0.5, 1.0, 0.0, 0.0],
+               buttons=[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0])
+        assert node.drive_mode == 'helm'
+
+    def test_short_button_array_drives_when_buttons_disabled(self):
+        """A pad reporting no buttons still drives once no button is enabled."""
+        node, helm_pub = _manual_helm_node()
+        for name in ('manual_button', 'autonomous_button', 'standby_button',
+                     'helm_drive_button', 'differential_drive_button'):
+            setattr(node, name, -1)
+
+        helm = _drive(node, [0.0, 0.5, 1.0, 0.2], buttons=[])
+
+        assert helm.throttle == 0.5 * 0.35
+        assert helm.rudder == -0.2
+        helm_pub.publish.assert_called_once()
+
+    def test_short_button_array_still_ignored_when_a_button_is_enabled(self):
+        """An enabled button the pad lacks still ignores the message."""
+        node, helm_pub = _manual_helm_node()
+        node.manual_button = -1
+        node.autonomous_button = -1
+        node.standby_button = -1
+        node.helm_drive_button = 9
+        node.differential_drive_button = -1
+
+        assert _drive(node, [0.0, 0.5, 1.0, 0.2], buttons=[0] * 9) is None
+        helm_pub.publish.assert_not_called()

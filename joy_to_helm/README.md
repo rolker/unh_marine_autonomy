@@ -6,21 +6,46 @@ A ROS 2 lifecycle node that converts joystick input to marine helm or differenti
 
 `joy_to_helm` translates `sensor_msgs/Joy` messages into `marine_interfaces/Helm` or `marine_interfaces/DifferentialDrive` commands for marine vessel control. It supports two drive modes (helm and differential), three piloting modes (manual, autonomous, standby), and a slow-mode throttle limiter.
 
-The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_configure` and read in `on_activate`. Lifecycle publishers for `helm` and `differential_drive` only publish when the node is active. The `marine/send_command` publisher is a regular publisher that works in all states.
+The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_configure` and read in `on_activate`, and every parameter can also be changed while the node runs (see Live parameter changes). Lifecycle publishers for `helm` and `differential_drive` only publish when the node is active. The `marine/send_command` publisher is a regular publisher that works in all states.
 
 ## Parameters
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `throttle_axis` | int | 1 | Joystick axis index for throttle (helm mode) |
-| `rudder_axis` | int | 3 | Joystick axis index for rudder (helm mode) |
-| `slow_mode_axis` | int | 2 | Joystick axis index for slow mode toggle |
+| `throttle_axis` | int | 1 | Joystick axis index for throttle (helm mode); -1 disables (throttle 0). Used only while `throttle_axes` is empty |
+| `rudder_axis` | int | 3 | Joystick axis index for rudder (helm mode); -1 disables (rudder 0). Used only while `rudder_axes` is empty |
+| `slow_mode_axis` | int | 2 | Joystick axis index for the slow-mode toggle; -1 disables (always `full_mode_factor`). Used only while `slow_mode_axes` is empty |
+| `throttle_axes` | int[] | [] | Axes merged for throttle: the one with the largest magnitude wins (ties: first listed). Non-empty replaces `throttle_axis` |
+| `rudder_axes` | int[] | [] | Axes merged for rudder, largest magnitude wins. Non-empty replaces `rudder_axis` |
+| `slow_mode_axes` | int[] | [] | Slow-mode axes: any one below zero gives full speed. Non-empty replaces `slow_mode_axis` |
+| `slow_mode_factor` | float | 0.35 | Throttle factor while no slow-mode axis is pulled below zero; in [0, 1] |
+| `full_mode_factor` | float | 1.0 | Throttle factor while a slow-mode axis is below zero, or when there is no slow-mode axis; in [0, 1] |
 | `left_thrust_axis` | int | 1 | Joystick axis index for left thrust (differential mode) |
 | `right_thrust_axis` | int | 4 | Joystick axis index for right thrust (differential mode) |
-| `manual_button` | int | 0 | Joystick button index to request manual mode |
-| `autonomous_button` | int | 2 | Joystick button index to request autonomous mode |
-| `standby_button` | int | 1 | Joystick button index to request standby mode |
+| `manual_button` | int | 0 | Joystick button index to request manual mode; -1 disables |
+| `autonomous_button` | int | 2 | Joystick button index to request autonomous mode; -1 disables |
+| `standby_button` | int | 1 | Joystick button index to request standby mode; -1 disables |
+| `helm_drive_button` | int | 9 | Joystick button index that selects helm drive mode; -1 disables |
+| `differential_drive_button` | int | 10 | Joystick button index that selects differential drive mode (needs `allow_differential_drive`); -1 disables |
 | `allow_differential_drive` | bool | false | Enable switching to differential drive mode |
+
+The defaults reproduce the node's original fixed behaviour: one axis per function, the left trigger as slow-mode toggle, buttons 0/1/2 for the piloting modes and 9/10 for the drive modes.
+
+An index that the pad does not report is handled as it always was: a `Joy` message whose `axes` or `buttons` array is too short for an **enabled** index is ignored as a whole (no helm, no mode change). A disabled index (-1) is never read, so a pad reporting fewer buttons still drives once every button is disabled. For an axis list, only the listed axes that are present count; a list with none present ignores the message.
+
+### Live parameter changes
+
+Every parameter above is validated and applied by a set-parameters callback, so a change takes effect on the next `Joy` message without a lifecycle transition:
+
+```bash
+ros2 param set /joy_to_helm throttle_axes "[1, 4]"     # either stick's Y
+ros2 param set /joy_to_helm rudder_axes "[3, 0]"       # either stick's X
+ros2 param set /joy_to_helm slow_mode_axis -1          # no trigger needed
+ros2 param set /joy_to_helm full_mode_factor 0.6       # 60 % always (with the line above)
+ros2 param set /joy_to_helm throttle_axes "[]"         # back to throttle_axis
+```
+
+Rejected with a reason (the value stays as it was): a scalar index below -1, a list holding a negative index or a non-integer, a factor outside [0, 1], a value of the wrong type. One rejected value rejects the whole request. The `*_axes` lists are declared without a fixed type so that `"[]"` (which `ros2 param set` types as an empty bool array) is accepted.
 
 ## Subscribed Topics
 
@@ -41,19 +66,23 @@ The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_config
 
 The node supports two drive modes, selectable via joystick buttons:
 
-- **Helm** (default): Publishes `Helm` messages with throttle and rudder. Button 9 switches to helm mode.
-- **Differential**: Publishes `DifferentialDrive` messages with independent left/right thrust. Button 10 switches to differential mode, but only when `allow_differential_drive` is `true`.
+- **Helm** (default): Publishes `Helm` messages with throttle and rudder. `helm_drive_button` (default 9) switches to helm mode.
+- **Differential**: Publishes `DifferentialDrive` messages with independent left/right thrust. `differential_drive_button` (default 10) switches to differential mode, but only when `allow_differential_drive` is `true`.
 
 Commands are only published when the piloting mode is `manual`.
 
 ## Slow Mode
 
-In helm mode, throttle is scaled by a limit factor based on the value of the configured slow-mode axis:
+In helm mode, throttle is scaled by a limit factor set by the slow-mode axis (or axes):
 
-- **Slow mode** (default): Throttle is multiplied by **0.35** when the slow-mode axis value is >= 0.
-- **Full mode**: Throttle is unscaled (factor **1.0**) when the slow-mode axis value is < 0.
+- **Slow mode** (default): Throttle is multiplied by `slow_mode_factor` (default **0.35**) while no slow-mode axis is below zero (trigger released).
+- **Full mode**: Throttle is multiplied by `full_mode_factor` (default **1.0**) while any slow-mode axis is below zero (trigger pulled), or always when there is no slow-mode axis (`slow_mode_axis: -1` and `slow_mode_axes: []`).
 
-Rudder is always passed through at full scale (negated from the joystick axis).
+Rudder is always passed through at full scale, negated from the joystick axis. Every stick's X axis on an Xbox-layout pad reports left as positive, so the same negation applies whichever listed axis wins.
+
+## Several axes per function
+
+`throttle_axes` and `rudder_axes` let more than one axis drive a function, for a pad where either stick should steer the boat. On each message the listed axis with the largest magnitude is used (on a tie, the first listed one), so two sticks pushed in opposite directions resolve to the harder push rather than cancelling. The slow-mode list is different: a released trigger reports +1, so there any listed axis below zero lifts the limit.
 
 ## Usage
 
@@ -68,4 +97,14 @@ ros2 run joy_to_helm joy_to_helm --ros-args \
   -p throttle_axis:=3 \
   -p rudder_axis:=0 \
   -p allow_differential_drive:=true
+```
+
+**Either stick drives, full speed, no mode buttons** (the demo configuration):
+```bash
+ros2 run joy_to_helm joy_to_helm --ros-args \
+  -p "throttle_axes:=[1, 4]" \
+  -p "rudder_axes:=[3, 0]" \
+  -p slow_mode_axis:=-1 \
+  -p manual_button:=-1 -p standby_button:=-1 -p autonomous_button:=-1 \
+  -p helm_drive_button:=-1 -p differential_drive_button:=-1
 ```
