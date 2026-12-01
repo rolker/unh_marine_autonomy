@@ -353,3 +353,7 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: "sidescan is kept pass by pass" is IN the design document, with selection by time window. Next in the
   story walk: question 4 (recording where was searched and nothing was found); then the walk's smaller gaps (open-ended
   corrections, step 2; the sidescan layer naming the depth layer it used, step 4).
+- 2026-12-01: story walk question 4 (recording where was searched) PARKED on Roland's word, row added to the side-thoughts
+  queue. The four questions of the target-search walk are done. Left from that walk: two small gaps (a correction whose
+  window is open-ended, step 2; the sidescan layer naming the depth layer it used, step 4), then his other two stories
+  (a product for someone not versed in ROS; the lab).

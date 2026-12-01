@@ -165,3 +165,13 @@ wording proposed, waiting for his yes.
 
 Question 3 written into the design document on his yes (see its change log). The agent's
 disk estimate, two to three times the mosaic for a search pattern, is not measured.
+
+Question 4 (2026-12-01): PARKED, door left open. The agent proposed a reviewed area as a
+feature (outline, who, when, which layers, result; a second review is a new version) and
+asked whether last season needed it. Roland: "We didn't do a lot of post-review. We did
+mark aome targets as they were surveyed. TO be honest, we didn't have all the pieces in
+place to do a good target search during or post deplyment so I'm not sure what we will need
+if we do this again, so maybe not close the door on this, but not worry too much about it
+now." Nothing written into the design document. Nothing in the design prevents it: a
+reviewed area would be one more kind of feature. Noted from his answer: targets were marked
+during the survey, so marking a contact from live data is a real use.
