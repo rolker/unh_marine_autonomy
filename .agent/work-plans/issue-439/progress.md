@@ -188,3 +188,25 @@ Ran on Rolling: 88 passed (worktree module imported); ament_flake8 clean. Real-n
 - `python3 -m pytest -p no:cacheprovider test`: `97 passed`; real-node file `13 passed`, including `test_defaults_declared_applied_and_old_behaviour PASSED` (defaults unchanged).
 - `ament_flake8`: `10 files checked`, `No problems found`; `ament_pep257 . test --add-ignore D213`: `No problems found`.
 - Jazzy left to CI; only rclpy APIs already used on Jazzy (`get_parameters`, `set_parameters`, `Parameter.Type.NOT_SET`, `has_parameter`).
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-11-30 19:35 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-439 at `28a07b9f`
+**Base**: origin/jazzy
+**Depth**: Deep (reason: ~1650 lines on the vessel command path (joystick to helm and piloting_mode); lifecycle failure path; whole-diff classification, fix round not lowered)
+**Must-fix**: 0 | **Suggestions**: 6
+**Round**: 2 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Ran on Rolling: `97 passed in 0.87s` (worktree module imported); `ament_flake8`: `No problems found`. Real-node probes: a live `standby_button` set to 7 while inactive works at once (button 1 no longer sends), and so does a live set to 3 while active; deactivate then activate keeps the live values, nothing is published on `helm` while inactive; a file with `autonomous_button: -4` + `standby_button: 5` gives -1/5 at configure, activate FAILURE, then after the fix the activate succeeds with 6/5 and button 6 sends `piloting_mode autonomous`; a file with `allow_differential_drive: true` + bad factor gives no differential after the failed activate (helm stays). Must-fix of round 1 confirmed fixed by the existing real-node tests (three mode buttons -1, remapped standby, invalid button). Defaults compared with `origin/jazzy`: identical commands for every finite input (factors 0.35/1.0, rudder negation, buttons 0/1/2/9/10, dropped messages on short arrays; an 8-button pad on defaults sends no standby, as before); only NaN/inf throttle or rudder now gives 0. Jazzy rclpy `_set_parameters_atomically_common` read (`jazzy` branch): on-set callbacks run before a NOT_SET undeclare, as on Rolling, so the delete-refusal test holds there. Cross-model: gemini and codex complete; their differential-NaN and cleanup/re-configure findings are known or deferred, their on-set/post-set finding is the known limitation.
+
+### Findings
+- [ ] (suggestion) README says an inactive node cannot select differential before a successful activate, but `allow_differential_drive` set live on an inactive node is applied at once and button 10 then selects differential (probe: drive_mode `differential` while inactive, `differential_drive` published right after activate). Harmless (lifecycle publisher drops while inactive, the operator set it); reword as "not unless `allow_differential_drive` is set live" — `joy_to_helm/README.md:64`
+- [ ] (suggestion) "`ros2 param set` with several names" does not exist on Jazzy, the target branch: ros2cli `jazzy` `ros2param/verb/set.py` takes one `parameter_name` and `value`. Say "`ros2 param load` (and, on newer distributions, `ros2 param set` with several names)" or drop it — `joy_to_helm/README.md:57`
+- [ ] (suggestion) A wrongly typed start-up value of any statically typed parameter (`manual_button: true`, `manual_button:=1.0`, `allow_differential_drive:=1`) makes configure return ERROR before the joy subscription exists, so the pad has no standby at all; the "checked by the same rules" / "invalid one is disabled" paragraphs cover only values of the right type, and the factor note's "on Rolling" undersells it (static typing rejects on Jazzy too). Same as the old code, so documentation only — `joy_to_helm/README.md:32,59,61`
+- [ ] (suggestion) `any_axis_negative` lets a `-inf` slow-mode sample lift the limit to `full_mode_factor` (gemini, codex), unlike `pick_axis`'s non-finite skip; the old code did the same and a joy driver reports [-1, 1], so not a regression; consider `math.isfinite(v) and v < 0` with a unit test — `joy_to_helm/joy_to_helm/joy_to_helm.py:151`
+- [ ] (suggestion) `on_activate` returns on the first invalid start-up value, so an operator with several bad entries finds them one activate at a time; log every invalid value, then fail (gemini) — `joy_to_helm/joy_to_helm/joy_to_helm.py:242-248`
+- [ ] (suggestion) plan.md still says the node, README and unit tests arrive by the merge unedited and lists one real-node test; the review-driven edits (validation at activate, buttons at configure, thrust -1, delete refusal, NaN skip) are on the timeline only. Update Files to Change/Approach so the plan matches (repo AGENTS.md) — `.agent/work-plans/issue-439/plan.md:28-33`
