@@ -336,3 +336,24 @@ Verified: 108 passed (Rolling, real node); ament_flake8 clean; xmllint clean; di
 - [ ] (suggestion) A pad short of helm_drive_button can now switch to manual while every helm is dropped with nothing logged; a throttled warning naming the missing index would tell the operator — `joy_to_helm/joy_to_helm/joy_to_helm.py:464`
 - [ ] (suggestion) std_msgs is imported (String) but not declared in package.xml, the same gap c3a7a365 closed for rcl_interfaces (pre-existing) — `joy_to_helm/package.xml:13`
 - [ ] (suggestion) slow_mode_factor and full_mode_factor are validated independently, so slow above full is accepted and releasing the trigger then raises throttle (codex); an operator configuration, not ordinary input — `joy_to_helm/joy_to_helm/joy_to_helm.py:337`
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-11-30 20:32 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #441 at `f56806a9`
+**Sources**: 2 (Local Review @ `f56806a` (covers d78dce1 via bookkeeping), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: all-pass
+
+Second triage. No hosted review and no conversation comment on the pull request. Copilot was not requested: it answered today on another of the owner's pull requests that it could not review ("insufficient remaining quota"). CI at `f56806a9`: `build-and-test (jazzy)` passed in 7m25s (2218 tests, 0 errors, 0 failures, 180 skipped); `build-and-test (rolling)` skipped by design on a pull request to `jazzy`. The first triage's six findings were fixed, and the cold read's must-fix and two suggestions answered (`ea8a593a`, `c3a7a365`, `39549d2f`); the PR-mode Local Review at `f56806a9` approved with four suggestions, each re-checked against the code below and still applying. All four are valid; the owner decides at the next checkpoint whether each is fixed here or carried to #440 (which holds the lifecycle and wrong-type start-up items).
+
+### Findings
+- [ ] (suggestion, Local Review @ f56806a) A manual or autonomous button index the pad does not report still ends the message before standby is read (pre-existing order, documented): `buttonPressed` raises IndexError on the manual/autonomous read and `joystickCallback` swallows it before the standby read; reading each mode button tolerantly, or standby first, would keep standby on a short or mis-indexed pad — `joy_to_helm/joy_to_helm/joy_to_helm.py:420`
+- [ ] (suggestion, Local Review @ f56806a) A pad short of `helm_drive_button` can switch to manual (the mode request now goes out first) while every helm is then dropped by the swallowed IndexError with nothing logged; a throttled warning naming the missing index would tell the operator — `joy_to_helm/joy_to_helm/joy_to_helm.py:464`
+- [ ] (suggestion, Local Review @ f56806a) `std_msgs` is imported (`String`, line 49) but not declared in package.xml, the same gap `c3a7a365` closed for `rcl_interfaces` (pre-existing); add `<depend>std_msgs</depend>` — `joy_to_helm/package.xml:13`
+- [ ] (suggestion, Local Review @ f56806a) `slow_mode_factor` and `full_mode_factor` are validated independently (each in [0, 1]), so slow above full is accepted and releasing the slow-mode trigger then raises throttle; an operator configuration, not ordinary input, but nothing prevents it in the field; reject or warn when slow > full — `joy_to_helm/joy_to_helm/joy_to_helm.py:337`
+
+### False positives
