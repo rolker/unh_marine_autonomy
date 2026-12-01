@@ -357,3 +357,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   queue. The four questions of the target-search walk are done. Left from that walk: two small gaps (a correction whose
   window is open-ended, step 2; the sidescan layer naming the depth layer it used, step 4), then his other two stories
   (a product for someone not versed in ROS; the lab).
+- 2026-12-01: open-ended correction windows are IN the design document. Next: step 4's gap (the sidescan layer names the
+  depth layer it used), then his other two stories.

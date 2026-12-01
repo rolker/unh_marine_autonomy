@@ -347,7 +347,9 @@ pipeline.
 **Building from recordings**
 
 - **Corrections are records, applied at build.** A recording is never rewritten. A
-  correction names what it corrects, over which recordings or time window, and why.
+  correction names what it corrects, over which recordings or time window, and why. A
+  window can be left open at its end, so the correction applies to recordings made later,
+  until a record of the fix closes it.
   Examples: a sensor's clock offset over a stated window; the frame a position source was
   really in; a value the recorder did not capture.
 - **Excluding a recording is also a record**: the recording, the reason, and who decided. It
@@ -536,6 +538,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **a correction's window can be left open at its end** (Roland), one sentence
+  added to "Corrections are records, applied at build", from step 2 of the target-search
+  walk: a known defect is corrected for each new deployment without anyone extending the
+  correction by hand.
 
 - 2026-12-01 — **sidescan is kept pass by pass** (Roland: "We did have to look at
   individual passes"), from walking his target-search story. One entry under "What every
