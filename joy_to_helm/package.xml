@@ -10,6 +10,7 @@
 
   <depend>rclpy</depend>
   <depend>marine_interfaces</depend>
+  <depend>rcl_interfaces</depend>
   <depend>sensor_msgs</depend>
   <exec_depend>joy</exec_depend>
 
