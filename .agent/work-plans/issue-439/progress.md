@@ -357,3 +357,13 @@ Second triage. No hosted review and no conversation comment on the pull request.
 - [ ] (suggestion, Local Review @ f56806a) `slow_mode_factor` and `full_mode_factor` are validated independently (each in [0, 1]), so slow above full is accepted and releasing the slow-mode trigger then raises throttle; an operator configuration, not ordinary input, but nothing prevents it in the field; reject or warn when slow > full — `joy_to_helm/joy_to_helm/joy_to_helm.py:337`
 
 ### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 20:41 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: findings
+**Decision**: merge
+
+Asked: "Merge pull request 441 into `jazzy` with a merge commit, with F1 to F4 added to follow-up issue 440 as a comment?" (F1: a manual or autonomous button index the pad lacks ends the message before standby is read; F2: a pad short of `helm_drive_button` drops every helm with nothing logged; F3: `std_msgs` not declared in package.xml; F4: slow factor above full factor is accepted), with CI passing on `f56806a9`, Copilot not requested (out of quota that day), and the Codex cold read done, its must-fix fixed and re-reviewed. Owner's answer: "Merge; carry F1 to F4 to issue 440 (Recommended)". Posted on issue 440 as a comment. Issue 439 stays open for the `rolling` pull request.
