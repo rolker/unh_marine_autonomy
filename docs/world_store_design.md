@@ -251,6 +251,11 @@ live data.
   expensive, the boat and the operator station each build from the recording they hold.
   When it is not, one machine builds and the others copy the result. The same build runs in
   either place.
+- **A deployment's data is ready for review between an hour after it ends and the same
+  evening.** That means the soundings and all three gridded types, rebuilt from the
+  recordings. An unattended build that starts when the deployment ends meets this; building
+  on the boat during the deployment is not required. A first look from live tiles is
+  possible sooner. Whether today's build meets it has not been measured.
 - **A build records what went into it**: which recordings, which corrections, which version
   of the code. That is what lets a copy stand in for a rebuild, and lets two machines tell
   whether they hold the same surface or which one is more complete.
@@ -524,6 +529,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **a time target for review after a deployment** (Roland: "between an hour
+  and same evening"), one entry under "Live tiles and rebuilt tiles", from walking his
+  target-search story. It is the design's first stated time target; the measurement against
+  it is owed.
 
 - 2026-12-01 — **the build writes corrected, positioned soundings as a product** (Roland:
   "let's go with b"), from walking his target-search story: the store held no soundings, so

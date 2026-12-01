@@ -348,3 +348,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   product ("let's go with b"). Wording for the design document proposed, waiting for his yes. Walk questions 2 to 4 open.
 - 2026-12-01: soundings as a product is IN the design document. Next in the story walk: question 2 (how short is
   "shortly after a deployment"), then 3 (one pass at a time) and 4 (recording where was searched and nothing found).
+- 2026-12-01: review turn-around ("between an hour and same evening") is IN the design document; measuring today's build
+  against it is owed once builds are allowed. Next in the story walk: question 3 (one pass at a time), then 4.
