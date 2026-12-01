@@ -163,3 +163,28 @@ Ran on Rolling: 88 passed (worktree module imported); ament_flake8 clean. Real-n
 - [x] (suggestion) README "ignored as a whole (no helm, no mode change)" is not what the code does: a piloting_mode command is published before the axes are read, and `helm_drive_button` changes drive mode before a missing differential button raises (old behaviour, now documented wrongly) — `joy_to_helm/README.md:36`, `joy_to_helm/joy_to_helm/joy_to_helm.py:341-362`
 - [x] (suggestion) `pick_axis` lets a NaN first axis win over a healthy second stick (comparisons with NaN are false); skip non-finite values — `joy_to_helm/joy_to_helm/joy_to_helm.py:110-117`
 - [x] (suggestion) The INTEGER branch for factors in `validateParameter` cannot be reached on a real node (declared static double) and its unit test asserts an unreachable path; drop it or note it. Applying values inside the on-set callback (not a post-set callback) would desync if another on-set callback were added later — `joy_to_helm/joy_to_helm/joy_to_helm.py:273-278,307`
+
+## Implementation
+**Status**: complete
+**When**: 2026-11-30 19:27 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**Branch**: feature/issue-439 at `ed1a11aa`
+**Addressed**: Local Review (Pre-Push) at `4c7f5a5f` (2026-11-30 19:21 -05:00)
+**Commits**: `7f2fdfad`, `a03a7ba6`, `82a52d53`, `3b928a26`, `7df77e89`, `6c524667`, `b4db8523`, `ed1a11aa`
+
+### Actions
+- [x] (must-fix) Inactive node sent piloting_mode from default buttons 0/1/2 — `7f2fdfad`, `joy_to_helm/joy_to_helm/joy_to_helm.py` (`applyStartupButtons`). **Host's design choice, for the owner to confirm at the publish checkpoint**: the five button parameters (`manual_button`, `autonomous_button`, `standby_button`, `helm_drive_button`, `differential_drive_button`) are applied at the end of `on_configure`, validated by `validateParameter`; an invalid one is DISABLED (-1) with an ERROR naming it. Configure still returns SUCCESS; `on_activate` still validates everything and fails on any bad value. The alternative (gate all mode commands until a successful activate) was not taken: it would take the pad's standby button away from an inactive node, a safety function that works by design. What else `joystickCallback` does while inactive: the drive-mode buttons latch `drive_mode` (now the configured buttons; differential cannot be selected before a successful activate because `allow_differential_drive` is applied only at activate), and applying the drive buttons at configure also stops a default 9/10 on a short pad from raising IndexError before a mode request is sent; helm/differential_drive are built but the lifecycle publishers drop them. Real-node tests: three mode buttons -1 + `slow_mode_factor: 1.5` -> configure SUCCESS, activate FAILURE, buttons 0/1/2 publish nothing; `standby_button: 5` + `full_mode_factor: -0.5` -> after the failed activate button 5 sends `piloting_mode standby`, button 1 nothing; `autonomous_button: -4` -> disabled, one ERROR, activate still fails; defaults: standby button 1 works before activate. The three new failure tests fail on the previous code. README corrected ("publishes nothing" -> what an inactive node does).
+- [x] (suggestion) `ros2 param delete` of a list undeclared it — `a03a7ba6`: callback refuses NOT_SET for the node's own parameters; `validateParameter` still accepts NOT_SET (start-up `[]`); empty bool-array set still accepted. Real-node test (fails on previous code), unit test updated, README.
+- [x] (suggestion) Disallowing differential kept differential_drive — `82a52d53`: applying `allow_differential_drive` false returns `drive_mode` to helm (logged). Real-node test with `helm_drive_button: -1` (fails on previous code), README.
+- [x] (suggestion) README live-change order — `3b928a26`: factor first, note that each change acts on the next Joy message under manual control.
+- [x] (suggestion) README atomic-request wording — `7df77e89`.
+- [x] (suggestion) README "ignored as a whole" — `6c524667`: describes the read order and what stays done; `buttonPressed` docstring corrected. Behaviour unchanged.
+- [x] (suggestion) `pick_axis` NaN — `b4db8523`: non-finite values skipped; all present non-finite gives 0.0 like a disabled axis (also for a single scalar axis); unit tests; README rows and section. `any_axis_negative` treats NaN as not pulled (slow mode), unchanged; the differential axes are not filtered (out of scope).
+- [x] (suggestion) INTEGER factor branch — `ed1a11aa`: one-line comment (unreachable on a real node; owner chose not to accept integers), unit-test docstring note, code kept. On-set versus post-set callback: known limitation, no change (values are applied inside the on-set callback, which would desync if another on-set callback were added later and rejected).
+
+### Verification (Rolling, this machine)
+- Module imported: `.../worktrees/issue-project11-rolker-unh_marine_autonomy-439/core_ws/src/unh_marine_autonomy/joy_to_helm/joy_to_helm/joy_to_helm.py`
+- `python3 -m pytest -p no:cacheprovider test`: `97 passed`; real-node file `13 passed`, including `test_defaults_declared_applied_and_old_behaviour PASSED` (defaults unchanged).
+- `ament_flake8`: `10 files checked`, `No problems found`; `ament_pep257 . test --add-ignore D213`: `No problems found`.
+- Jazzy left to CI; only rclpy APIs already used on Jazzy (`get_parameters`, `set_parameters`, `Parameter.Type.NOT_SET`, `has_parameter`).
