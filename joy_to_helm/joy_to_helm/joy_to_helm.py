@@ -75,6 +75,9 @@ _BUTTON_PARAMS = (
     'helm_drive_button', 'differential_drive_button',
 )
 
+_OWN_PARAMS = (_BOOL_PARAMS + _INT_PARAMS + _INT_LIST_PARAMS
+               + _FACTOR_PARAMS)
+
 # Array parameter types an *_axes value may arrive as: the integer array itself,
 # or an EMPTY array that `ros2 param set node throttle_axes "[]"` types as a bool
 # array (every element of an empty list is a bool) and that rclpy declares as a
@@ -335,7 +338,17 @@ class JoyToHelm(Node):
     def parametersCallback(self, params) -> SetParametersResult:
         """Validate a set-parameters request and apply it immediately."""
         for param in params:
-            reason = self.validateParameter(param)
+            # `ros2 param delete` arrives here as NOT_SET, and rclpy would
+            # undeclare the parameter, so the next activate's get_parameters
+            # would raise. A start-up `[]` in a file (also NOT_SET) does not
+            # pass through here, and an empty list set or reloaded later
+            # arrives as an empty array, so only a delete is refused.
+            if (param.name in _OWN_PARAMS
+                    and param.type_ == Parameter.Type.NOT_SET):
+                reason = ('%s cannot be deleted; set it to [] (a list) or '
+                          '%d (an index) instead' % (param.name, NONE))
+            else:
+                reason = self.validateParameter(param)
             if reason is not None:
                 self.get_logger().warning('rejected parameter: %s' % reason)
                 return SetParametersResult(successful=False, reason=reason)

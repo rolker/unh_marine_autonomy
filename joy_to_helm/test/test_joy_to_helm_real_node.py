@@ -323,3 +323,24 @@ def test_invalid_startup_button_is_disabled_and_logged(
     assert len(errors) == 2
     node.joystickCallback(_press(2))
     assert sent == []
+
+
+@pytest.mark.parametrize('name', ['throttle_axes', 'slow_mode_axes'])
+def test_axis_list_cannot_be_deleted(ros, sent, name):
+    """A delete is refused; the list stays declared and activate works."""
+    node = ros()
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.set_parameters(
+        [Parameter(name, Parameter.Type.INTEGER_ARRAY, [1, 4])])[0].successful
+
+    result = node.set_parameters(
+        [Parameter(name, Parameter.Type.NOT_SET, None)])[0]
+    assert not result.successful
+    assert node.has_parameter(name)
+    assert _applied(node, name) == [1, 4]
+
+    # An empty list set later (typed as an empty bool array) is accepted.
+    assert node.set_parameters(
+        [Parameter(name, Parameter.Type.BOOL_ARRAY, [])])[0].successful
+    assert _applied(node, name) == []
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
