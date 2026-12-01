@@ -139,3 +139,27 @@ Asked: "Proceed to implementation, and should F1 and F2 be fixed in this pull re
 - `f1cc6ee8` (review finding): `left_thrust_axis`/`right_thrust_axis` of -1 passed validation but read the pad's last axis; now 0.0 thrust on that side, mocked test, README rows.
 - `a45467a1` (review finding): README notes the demo configuration leaves no standby button on the pad.
 - Verified on Rolling: 88 passed (worktree module imported), `ament_flake8` and `ament_pep257` clean. Jazzy is left to CI.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-11-30 19:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-439 at `4c7f5a5f`
+**Base**: origin/jazzy
+**Depth**: Deep (reason: ~1360 lines on the vessel command path (joystick to helm and piloting_mode); lifecycle failure path added)
+**Must-fix**: 1 | **Suggestions**: 7
+**Round**: 1 | **Ship**: continue — round 1: 1 must-fix; first round always re-reviews after fixes
+
+Ran on Rolling: 88 passed (worktree module imported); ament_flake8 clean. Real-node probes: defaults give the old helm output; a file with the three mode buttons at -1 plus `slow_mode_factor: 1.5` gives configure SUCCESS, activate FAILURE (one ERROR line), then button 2 publishes `piloting_mode autonomous`. Jazzy rclpy read (`jazzy` branch): `LifecyclePublisher.publish` calls `Publisher.publish(self, msg)` through the class, `Publisher.topic_name` exists, `trigger_activate` returns the callback code, so the test's send hook patches `Publisher.publish` and records real sends on Jazzy as on Rolling. No defaults-only behaviour change found (throttle, rudder, slow mode, mode buttons, differential, short arrays). Bring-up with a bad value: the launch's one-shot configure/activate leaves the node inactive with one ERROR, no retry and no loop (respawn needs a process exit); no helm from the pad until `ros2 param set` and a manual activate. Running on defaults instead would drive with settings the operator did not choose; that choice is the owner's. Cross-model: gemini and codex complete.
+
+### Findings
+- [ ] (must-fix) After a failed start-up activate (and before any activate), the joy subscription and the plain `marine/send_command` publisher are live with the `on_configure` default buttons 0/1/2, so a pad whose file disables or remaps the mode buttons sends `piloting_mode manual/standby/autonomous` from buttons 0/1/2 (probe: button 2 sent `piloting_mode autonomous`); the README and test claim "publishes nothing" but the test presses no button. Gate mode commands until a successful activate, or apply the valid start-up values at configure; add a real-node test pressing a mode button after the failed activate — `joy_to_helm/joy_to_helm/joy_to_helm.py:207-231,338-362`, `joy_to_helm/test/test_joy_to_helm_real_node.py:229-231`, `joy_to_helm/README.md:52`
+- [ ] (suggestion) `ros2 param delete` of a `*_axes` list is accepted as `[]` (NOT_SET) and rclpy undeclares the parameter; the next activate raises on `get_parameters`. Reject NOT_SET in `parametersCallback` (start-up `[]` does not pass through it; a file reloaded with `ros2 param load` sends a bool array, checked) — `joy_to_helm/joy_to_helm/joy_to_helm.py:89-92,300-306`
+- [ ] (suggestion) Setting `allow_differential_drive` false live while in differential mode keeps publishing `differential_drive` (and `helm_drive_button: -1` leaves no way back); reset `drive_mode` to helm when differential is disallowed, with a test — `joy_to_helm/joy_to_helm/joy_to_helm.py:288-289,351-380`
+- [ ] (suggestion) README live-change example sets `slow_mode_axis -1` before `full_mode_factor 0.6`: in between, throttle under manual control jumps from 0.35x to 1.0x (probe: 0.28 -> 0.8 -> 0.48). Put the factor first and note that live changes act on the next Joy message under manual control — `joy_to_helm/README.md:43-47`
+- [ ] (suggestion) README "one rejected value rejects the whole request" holds only for atomic sets; `ros2 param set` with several names / `ros2 param load` apply the good ones and reject the bad (callback called per parameter) — `joy_to_helm/README.md:50`
+- [ ] (suggestion) README "ignored as a whole (no helm, no mode change)" is not what the code does: a piloting_mode command is published before the axes are read, and `helm_drive_button` changes drive mode before a missing differential button raises (old behaviour, now documented wrongly) — `joy_to_helm/README.md:36`, `joy_to_helm/joy_to_helm/joy_to_helm.py:341-362`
+- [ ] (suggestion) `pick_axis` lets a NaN first axis win over a healthy second stick (comparisons with NaN are false); skip non-finite values — `joy_to_helm/joy_to_helm/joy_to_helm.py:110-117`
+- [ ] (suggestion) The INTEGER branch for factors in `validateParameter` cannot be reached on a real node (declared static double) and its unit test asserts an unreachable path; drop it or note it. Applying values inside the on-set callback (not a post-set callback) would desync if another on-set callback were added later — `joy_to_helm/joy_to_helm/joy_to_helm.py:273-278,307`
