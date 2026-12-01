@@ -236,3 +236,16 @@ Agreed, in the agent's wording (not yet in the design document):
 - Taking in a new deployment is not a recipe change: an all-data recipe is the same recipe
   with more recordings.
 
+### Question: how an all-data layer takes in a new deployment (2026-12-01, open)
+
+The agent set out three ways: (A) rebuild the touched tiles from all recordings, (B) fold
+the new data into the existing tiles, (C) keep per-deployment pieces and combine them; it
+recommended C. Roland: "I think rebuild from all data is the robust option, unless we keep
+all the necessary metadata to continue building a tile. THis is in the context of cube.
+Maybe different data can have different rules."
+
+The agent's reading, put back to him: rebuilding from the recordings is the default and is
+always valid; continuing a tile is allowed only where the builder saves its whole working
+state with the tile (for CUBE, the depth hypotheses at each node); how a layer takes in new
+data is part of its recipe, so it can differ by type. C is withdrawn as the general answer:
+it only works for rules that combine exactly, which CUBE's does not.
