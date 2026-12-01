@@ -167,6 +167,8 @@ own.
 - **Which layers exist depends on where the store is used.** In the field: the live
   sessions, then a layer for the deployment. At the office: a layer of all the data for each
   type. A layer for one project or one deployment is made when someone needs it.
+- **A layer's definition can take part of a recording**, by time window, and not only whole
+  recordings.
 - **A project is a selection of recordings by tag**, not a standing layer.
 - **A trial of a new method is a new definition**, so a new layer beside the existing one.
   That is the same mechanism as a layer made for one project.
@@ -403,6 +405,10 @@ own design.
 - **How passes combine is stated per type.** Depth combines passes statistically.
   Backscatter and sidescan are not averaged across passes by default, because averaging
   removes the contacts and shadows that detection needs.
+- **Sidescan is kept pass by pass.** Each pass over a place is its own layer, and the mosaic
+  is a layer built from the passes. A tool can show any one pass without reading the
+  recordings, and the way the mosaic is put together can change without reading them
+  either.
 - **A build combines only what has been made comparable.** For backscatter, that means the
   angular response is removed first.
 - **Coarser levels are built by a rule that belongs to the type.** The same rule also says
@@ -411,8 +417,8 @@ own design.
   shoalest value as well as the mean.
 
 **Left to each type's own design:** the formula that picks a tile's resolution; which bands
-the type has and how each is computed; whether a tile keeps one best sample or several
-passes side by side; and what a coarse sidescan tile shows.
+the type has and how each is computed; for backscatter, whether a tile keeps one best sample
+or passes are kept apart as they are for sidescan; and what a coarse sidescan tile shows.
 
 ## Features
 
@@ -479,6 +485,7 @@ technology will change.
   samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
   stored (2026-12-01); these earlier stages are not.
 - **What stored soundings cost** in disk and build time. Not measured.
+- **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
 - **The form of a tile's record.** Whether it lives in the tile file, beside it or in a
@@ -529,6 +536,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **sidescan is kept pass by pass** (Roland: "We did have to look at
+  individual passes"), from walking his target-search story. One entry under "What every
+  gridded type has": each pass is its own layer and the mosaic is built from the passes.
+  One entry under "How the parts fit": a layer's definition can take part of a recording,
+  by time window. "Left to each type's own design" now leaves that choice open for
+  backscatter only. New open question: what counts as a pass. Not decided: the same for
+  multibeam backscatter, and whether old passes are ever dropped.
 
 - 2026-12-01 — **a time target for review after a deployment** (Roland: "between an hour
   and same evening"), one entry under "Live tiles and rebuilt tiles", from walking his

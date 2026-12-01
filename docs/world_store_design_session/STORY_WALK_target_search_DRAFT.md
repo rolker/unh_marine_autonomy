@@ -162,3 +162,6 @@ always. The agent recommended the middle row. Roland: "We did have to look at in
 passes." The agent then changed its recommendation to keeping sidescan pass by pass always,
 because a pass built on request would have to be read from the recordings while he waits;
 wording proposed, waiting for his yes.
+
+Question 3 written into the design document on his yes (see its change log). The agent's
+disk estimate, two to three times the mosaic for a search pattern, is not measured.

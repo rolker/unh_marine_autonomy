@@ -350,3 +350,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   "shortly after a deployment"), then 3 (one pass at a time) and 4 (recording where was searched and nothing found).
 - 2026-12-01: review turn-around ("between an hour and same evening") is IN the design document; measuring today's build
   against it is owed once builds are allowed. Next in the story walk: question 3 (one pass at a time), then 4.
+- 2026-12-01: "sidescan is kept pass by pass" is IN the design document, with selection by time window. Next in the
+  story walk: question 4 (recording where was searched and nothing was found); then the walk's smaller gaps (open-ended
+  corrections, step 2; the sidescan layer naming the depth layer it used, step 4).
