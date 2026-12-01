@@ -294,5 +294,5 @@ Codex ran (title, URL and diff only). Its findings 1 (wrong-typed start-up facto
 
 ### Findings
 - [x] (must-fix) A drive-mode button index the pad does not report (e.g. differential_drive_button beyond msg.buttons, read even while differential drive is disallowed) raises IndexError before the piloting_mode publish, so a standby/manual/autonomous press in the same message is dropped; publish the state request before reading the drive-mode buttons (or guard them), and add a test — `joy_to_helm/joy_to_helm/joy_to_helm.py:426`
-- [ ] (suggestion) The node now imports rcl_interfaces (ParameterDescriptor, ParameterType, SetParametersResult) but package.xml has no `<depend>rcl_interfaces</depend>` — `joy_to_helm/package.xml:12`
+- [x] (suggestion) The node now imports rcl_interfaces (ParameterDescriptor, ParameterType, SetParametersResult) but package.xml has no `<depend>rcl_interfaces</depend>` — `joy_to_helm/package.xml:12`
 - [ ] (suggestion) README says any slow-mode axis below zero gives full speed; the code needs a finite negative value (-inf keeps slow mode); say so in the table and the Slow Mode section — `joy_to_helm/README.md:20`
