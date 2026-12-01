@@ -29,6 +29,8 @@ The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_config
 | `differential_drive_button` | int | 10 | Joystick button index that selects differential drive mode (needs `allow_differential_drive`); -1 disables |
 | `allow_differential_drive` | bool | false | Enable switching to differential drive mode |
 
+Write the two factors with a decimal point (`1.0`, not `1`): they are declared as doubles, so on Rolling an integer in a parameter file or `-p` stops the node from configuring, and `ros2 param set` rejects one.
+
 The defaults reproduce the node's original fixed behaviour: one axis per function, the left trigger as slow-mode toggle, buttons 0/1/2 for the piloting modes and 9/10 for the drive modes.
 
 An index that the pad does not report is handled as it always was: a `Joy` message whose `axes` or `buttons` array is too short for an **enabled** index is ignored as a whole (no helm, no mode change). A disabled index (-1) is never read, so a pad reporting fewer buttons still drives once every button is disabled. For an axis list, only the listed axes that are present count; a list with none present ignores the message.
