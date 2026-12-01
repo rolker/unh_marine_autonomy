@@ -33,10 +33,13 @@ Write the two factors with a decimal point (`1.0`, not `1`): they are declared a
 
 The defaults reproduce the node's original fixed behaviour: one axis per function, the left trigger as slow-mode toggle, buttons 0/1/2 for the piloting modes and 9/10 for the drive modes.
 
-An index that the pad does not report is handled as it always was, which is not all-or-nothing. Each `Joy` message is read in this order: the manual, autonomous and standby buttons, the helm-drive button, the differential-drive button, then (in manual mode) the axes. Reading stops at the first **enabled** index the `buttons` or `axes` array is too short for, and what was done before it stays done:
+An index that the pad does not report is not all-or-nothing. Each `Joy` message is read in this order: the manual, autonomous and standby buttons; then the `piloting_mode` command a pressed mode button requested is sent; then the helm-drive button, the differential-drive button (read only while `allow_differential_drive` is true), and (in manual mode) the axes. Reading stops at the first **enabled** index the `buttons` or `axes` array is too short for, and what was done before it stays done:
 
-- a missing mode or drive button: no `piloting_mode` command is sent for that message, but a pressed `helm_drive_button`, read before a missing `differential_drive_button`, has already selected helm mode;
-- a missing axis: the `piloting_mode` command a pressed mode button requested has already been sent (and a drive mode selected); only the `helm` or `differential_drive` message is dropped.
+- a missing mode button: no `piloting_mode` command is sent for that message;
+- a missing drive button: the `piloting_mode` command a pressed mode button requested has already been sent, so a pad without the drive buttons still has its standby, manual and autonomous buttons; a pressed `helm_drive_button`, read before a missing `differential_drive_button`, has also already selected helm mode; only that message's `helm` or `differential_drive` is dropped;
+- a missing axis: the `piloting_mode` command has already been sent (and a drive mode selected); only the `helm` or `differential_drive` message is dropped.
+
+Before this order, a drive button the pad did not report (including button 10 on a pad with ten buttons, which was read even while differential drive was disallowed) also dropped that message's mode request, standby included.
 
 A disabled index (-1) is never read, so a pad reporting fewer buttons still drives once every button is disabled. For an axis list, only the listed axes that are present count; a list with none present drops that message's `helm`, as a missing axis does.
 

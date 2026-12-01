@@ -384,3 +384,68 @@ def test_disallowing_differential_returns_to_helm(ros, sent, tmp_path):
     assert node.drive_mode == 'helm'
     node.joystickCallback(_joy([0.0, 0.8, 1.0, 0.5, 0.0]))
     assert [topic for topic, _ in sent] == ['/differential_drive', '/helm']
+
+
+def _short_pad_press(button, count=9):
+    """Return a Joy from a pad reporting ``count`` buttons, ``button`` held."""
+    msg = _joy([0.0, 0.0, 1.0, 0.0, 0.0])
+    msg.buttons = [0] * count
+    msg.buttons[button] = 1
+    return msg
+
+
+@pytest.mark.parametrize('allow_differential', [False, True])
+@pytest.mark.parametrize('button, start, mode', [
+    (1, 'manual', 'standby'),
+    (0, 'standby', 'manual'),
+    (2, 'manual', 'autonomous'),
+])
+def test_mode_press_sent_on_pad_without_drive_buttons(
+        ros, sent, tmp_path, allow_differential, button, start, mode):
+    """A pad lacking buttons 9 and 10 still sends the mode it requests."""
+    node = ros(_params_file(tmp_path, [
+        'allow_differential_drive: %s' % str(allow_differential).lower(),
+    ]))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+    node.state = start
+    node.joystickCallback(_short_pad_press(button))
+    assert _commands(sent) == ['piloting_mode ' + mode]
+    assert node.state == mode
+    # The missing helm-drive button still ends the message: no helm sent.
+    assert [topic for topic, _ in sent] == ['/marine/send_command']
+
+
+def test_disallowed_differential_button_is_not_read(ros, sent):
+    """A pad with button 9 but not 10 drives helm while 10 is disallowed."""
+    node = ros()
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+    node.state = 'standby'
+    msg = _short_pad_press(0, count=10)
+    msg.axes = [0.0, 0.8, 1.0, 0.5, 0.0]
+    node.joystickCallback(msg)
+    assert [topic for topic, _ in sent] == ['/marine/send_command', '/helm']
+    assert _commands(sent) == ['piloting_mode manual']
+    assert sent[1][1].throttle == pytest.approx(0.8 * 0.35)
+
+
+def test_full_pad_mode_and_drive_buttons_unchanged(ros, sent, tmp_path):
+    """A pad reporting every default button behaves as before."""
+    node = ros(_params_file(tmp_path, ['allow_differential_drive: true']))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+    node.state = 'standby'
+    msg = _press(0)
+    msg.buttons[10] = 1
+    node.joystickCallback(msg)
+    assert node.drive_mode == 'differential'
+    assert [topic for topic, _ in sent] == [
+        '/marine/send_command', '/differential_drive']
+    node.joystickCallback(_press(9))
+    assert node.drive_mode == 'helm'
+    node.joystickCallback(_press(1))
+    assert _commands(sent) == ['piloting_mode manual', 'piloting_mode standby']
+    assert [topic for topic, _ in sent] == [
+        '/marine/send_command', '/differential_drive', '/helm',
+        '/marine/send_command']
