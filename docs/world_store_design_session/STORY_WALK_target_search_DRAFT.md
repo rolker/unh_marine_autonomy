@@ -153,3 +153,12 @@ Question 2 (2026-12-01). Put to him as three rows: within minutes of docking (bu
 boat during the deployment), about an hour (a fast build once the recordings arrive), the
 same evening or next morning (an unattended build). Roland: "between an hour and same
 evening". A line for the design document proposed, waiting for his yes.
+
+Question 2 written into the design document on his yes (time target entry).
+
+Question 3 (2026-12-01). Put to him as three rows: one best image per place; passes on
+request (a layer per pass built when asked, needing selection by time window); passes
+always. The agent recommended the middle row. Roland: "We did have to look at individual
+passes." The agent then changed its recommendation to keeping sidescan pass by pass always,
+because a pass built on request would have to be read from the recordings while he waits;
+wording proposed, waiting for his yes.
