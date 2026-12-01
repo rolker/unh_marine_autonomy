@@ -112,3 +112,5 @@ ros2 run joy_to_helm joy_to_helm --ros-args \
   -p manual_button:=-1 -p standby_button:=-1 -p autonomous_button:=-1 \
   -p helm_drive_button:=-1 -p differential_drive_button:=-1
 ```
+
+With every mode button disabled the pad cannot request manual or standby: the node publishes helm only while the piloting mode, which it follows from `marine/heartbeat`, is `manual`, so the mode must be set, and standby reached, from another operator station.
