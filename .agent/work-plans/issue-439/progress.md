@@ -318,3 +318,21 @@ The old `joystickCallback` read `msg.buttons[manual]`, `[autonomous]`, `[standby
 - `source .../issue-project11-rolker-unh_marine_autonomy-439/env.sh`; `export PYTHONPATH=$PWD/joy_to_helm:$PYTHONPATH`; module path: `.../core_ws/src/unh_marine_autonomy/joy_to_helm/joy_to_helm/joy_to_helm.py`
 - `cd joy_to_helm && python3 -m pytest -p no:cacheprovider test`: `108 passed` (100 before, 8 new); real-node default test `test_defaults_declared_applied_and_old_behaviour`: `1 passed`
 - `ament_flake8`: `10 files checked / No problems found`; `ament_pep257 . test --add-ignore D213`: `No problems found`
+
+## Local Review
+**Status**: complete
+**When**: 2026-11-30 20:30 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #441 at `f56806a9`
+**Depth**: Deep (reason: whole-diff classification, ~1900 lines on the vessel command path; fix round ea8a593a, c3a7a365, 39549d2f reviewed in depth, cross-model gemini+codex over the whole PR)
+**Must-fix**: 0 | **Suggestions**: 4
+
+Verified: 108 passed (Rolling, real node); ament_flake8 clean; xmllint clean; differential probe old (596bb94a) vs new callback on 160 random 200-message sequences (11/12-button pads, differential allowed/disallowed, held buttons): published topics, content, order, state and drive_mode identical; CI build-and-test (jazzy) pass at f56806a9 (2218 tests, 0 failures; rolling job skipped). Cross-model: codex and gemini complete; their differential-NaN, cleanup/re-configure, on-set-callback, inactive mode-button and integer-factor items are settled; gemini's "[] in ros2 param load arrives NOT_SET" is false (rclpy parameter_dict_from_yaml_file types [] as a bool array).
+
+### Findings
+- [ ] (suggestion) A manual or autonomous button index the pad does not report still ends the message before standby is read (pre-existing order, documented); reading each mode button tolerantly, or standby first, would keep standby on a short or mis-indexed pad, the reasoning ea8a593a applied to the drive buttons (codex and gemini both raised it) — `joy_to_helm/joy_to_helm/joy_to_helm.py:420`
+- [ ] (suggestion) A pad short of helm_drive_button can now switch to manual while every helm is dropped with nothing logged; a throttled warning naming the missing index would tell the operator — `joy_to_helm/joy_to_helm/joy_to_helm.py:464`
+- [ ] (suggestion) std_msgs is imported (String) but not declared in package.xml, the same gap c3a7a365 closed for rcl_interfaces (pre-existing) — `joy_to_helm/package.xml:13`
+- [ ] (suggestion) slow_mode_factor and full_mode_factor are validated independently, so slow above full is accepted and releasing the trigger then raises throttle (codex); an operator configuration, not ordinary input — `joy_to_helm/joy_to_helm/joy_to_helm.py:337`
