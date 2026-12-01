@@ -362,3 +362,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: "a tile's record names the other layers it was built with" is IN the design document. The target-search
   walk is finished (its step 13, the identity of a sounding for a mark, was covered by the soundings entries). Next: walk
   his second story (a product for someone not versed in ROS), then the lab story.
+- 2026-12-01: second story walked by the agent, draft in STORY_WALK_product_for_non_ROS_DRAFT.md (9 steps, 4 questions);
+  question 1 (does an export convert to the frame and vertical reference the person asks for) put to Roland.
