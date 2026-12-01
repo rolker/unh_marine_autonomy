@@ -61,7 +61,7 @@ Values given at start-up (a parameter file or `-p`) are checked by the same rule
 The buttons act while the node is inactive (before any activate, or after a failed one): `marine/send_command` is a regular publisher, so the pad's standby button works without an activated node. Their start-up values (`manual_button`, `standby_button`, `autonomous_button`, `helm_drive_button`, `differential_drive_button`) are therefore applied at configure, checked by the same rules; an invalid one is logged as an error and **disabled** (-1), never left on its default, and activate still fails on it. So an inactive node:
 
 - sends `piloting_mode manual/standby/autonomous` from the configured mode buttons only (a button the file disabled sends nothing, a remapped one works from its new index, the default index no longer does);
-- lets the configured drive-mode buttons select helm, but not differential before a successful activate (`allow_differential_drive` is applied at activate);
+- lets the configured drive-mode buttons select helm, but not differential unless `allow_differential_drive` is set live (its start-up value is applied only at a successful activate; a live `ros2 param set` applies at once, also on an inactive node);
 - publishes no `helm` or `differential_drive`; every other start-up value waits for a successful activate.
 
 ## Subscribed Topics
