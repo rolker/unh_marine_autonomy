@@ -98,3 +98,13 @@ differently. To be put to Roland as its own finding.
 3. Is a tile built by unreleased code allowed in a store, if its record says so?
 4. Which kind of trial do you expect first: a new way to grid or mosaic (starts from stored
    products), or a new way to make soundings (inside the build from recordings)?
+
+## Discussed with Roland, 2026-12-01
+
+Question 1. Roland: "Most of the time, papers and code to look at, but reimplemented to fit
+my needs." The agent's reading: a method enters the store as our own code, rewritten inside
+our build, so step 4's gap largely goes away. No contract for foreign research code is
+needed, and question 2 (a trial writing files of its own beside the store) does not arise.
+What remains of step 4 is that our own builders share one reader and one way of writing a
+tile's record, which the design already asks for. Step 5 (a trial built from code that is
+not a released version) remains and was put to him next.
