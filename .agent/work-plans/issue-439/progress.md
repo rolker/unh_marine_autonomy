@@ -296,3 +296,25 @@ Codex ran (title, URL and diff only). Its findings 1 (wrong-typed start-up facto
 - [x] (must-fix) A drive-mode button index the pad does not report (e.g. differential_drive_button beyond msg.buttons, read even while differential drive is disallowed) raises IndexError before the piloting_mode publish, so a standby/manual/autonomous press in the same message is dropped; publish the state request before reading the drive-mode buttons (or guard them), and add a test — `joy_to_helm/joy_to_helm/joy_to_helm.py:426`
 - [x] (suggestion) The node now imports rcl_interfaces (ParameterDescriptor, ParameterType, SetParametersResult) but package.xml has no `<depend>rcl_interfaces</depend>` — `joy_to_helm/package.xml:12`
 - [x] (suggestion) README says any slow-mode axis below zero gives full speed; the code needs a finite negative value (-inf keeps slow mode); say so in the table and the Slow Mode section — `joy_to_helm/README.md:20`
+
+## Implementation
+**Status**: complete
+**When**: 2026-11-30 20:23 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**PR**: #441 at `39549d2f`
+**Addressed**: Local Review at `596bb94a` (2026-11-30 20:19 -05:00)
+**Commits**: ea8a593a, c3a7a365, 39549d2f
+
+### Old behaviour on `origin/jazzy` for a short pad
+The old `joystickCallback` read `msg.buttons[manual]`, `[autonomous]`, `[standby]`, then `msg.buttons[9]`, then `msg.buttons[10] and self.allow_differential_drive` (button 10 read first, so even while differential drive was disallowed), and only then published `piloting_mode`; the whole body sat in `try/except IndexError: pass`. A pad reporting 10 or fewer buttons therefore raised IndexError on button 10 (or 9) before the publish, and its standby, manual and autonomous presses were silently dropped on every message, and no helm was ever sent. So item 1 fixes old behaviour that this change carried over (and made reachable through other indices), not something this change introduced.
+
+### Actions
+- [x] (must-fix) Mode request dispatched before the drive buttons are read; the differential-drive button is read only while `allow_differential_drive` is true (`and` order swapped). The rule for a missing enabled index is unchanged (reading stops there, what came before stays done); only the order moved. Now, with a pad lacking buttons 9 and 10: standby, manual and autonomous are published (that message's helm is still dropped by the missing helm-drive button); with a 10-button pad and differential disallowed, the mode is sent and helm is driven. Real-node tests: 6 parametrised short-pad cases (standby/manual/autonomous x differential allowed/disallowed), the 10-button disallowed case, and a full-pad case showing mode and drive buttons unchanged. README read-order paragraph rewritten to the new order — `joy_to_helm/joy_to_helm/joy_to_helm.py:417`, `joy_to_helm/README.md:36` (ea8a593a)
+- [x] (suggestion) `<depend>rcl_interfaces</depend>` added, same tag kind as rclpy and sensor_msgs — `joy_to_helm/package.xml:13` (c3a7a365)
+- [x] (suggestion) README table rows (`slow_mode_axes`, both factors), the Slow Mode section and the axis-list paragraph now say a finite value below zero is needed; NaN or -inf keeps slow mode — `joy_to_helm/README.md:20` (39549d2f)
+
+### Verification
+- `source .../issue-project11-rolker-unh_marine_autonomy-439/env.sh`; `export PYTHONPATH=$PWD/joy_to_helm:$PYTHONPATH`; module path: `.../core_ws/src/unh_marine_autonomy/joy_to_helm/joy_to_helm/joy_to_helm.py`
+- `cd joy_to_helm && python3 -m pytest -p no:cacheprovider test`: `108 passed` (100 before, 8 new); real-node default test `test_defaults_declared_applied_and_old_behaviour`: `1 passed`
+- `ament_flake8`: `10 files checked / No problems found`; `ament_pep257 . test --add-ignore D213`: `No problems found`
