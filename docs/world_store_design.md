@@ -285,6 +285,9 @@ pipeline.
 
 - **One shared reader.** Every tool reads the store through the same reader, so that each
   tool does not chase its own version of the same bugs.
+- **The reader and the export do not depend on ROS.** A tool outside the robot's software
+  can use them. For now a person who wants a product asks for a file; nothing in the store
+  prevents a tool they run themselves.
 - **Products are found by asking the reader**, never by listing directories. A tool can
   search by type, place, time, level and what a product was built from.
 - **The operator sees three kinds of data apart** (goal 2), and each follows from a tile's
@@ -548,6 +551,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **the reader and the export do not depend on ROS** (Roland: "the middle
+  position works, they'd mostly ask for a file for now"), one entry under "How tools read
+  the store", from the same story. Not checked: which of today's store packages mix the
+  reader with ROS code; separating them is roadmap work.
 
 - 2026-12-01 — **export of a product converts** (Roland: "yes, export should convert"),
   from walking his story of someone not versed in ROS who wants a product. One entry added

@@ -367,3 +367,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: "export of a product converts" is IN the design document (entry plus goal 4's sentence reworded). Next in
   the second story's walk: question 2 (who runs the export), then 3 (soundings and features exportable) and 4 (does the
   store remember its exports).
+- 2026-12-01: "the reader and the export do not depend on ROS" is IN the design document. Next in the second story's
+  walk: question 3 (soundings and features exportable in common formats), then 4 (does the store remember its exports).
