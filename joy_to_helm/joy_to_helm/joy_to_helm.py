@@ -141,6 +141,8 @@ def pick_axis(axes, indices) -> Optional[float]:
 def any_axis_negative(axes, indices) -> Optional[bool]:
     """Return whether any listed, present axis is below zero.
 
+    A non-finite value (NaN, -inf) counts as present but not pulled, so a
+    glitching trigger leaves slow mode on rather than lifting the limit.
     Returns None when none of the listed axes is present in ``axes``.
     """
     present = False
@@ -148,7 +150,8 @@ def any_axis_negative(axes, indices) -> Optional[bool]:
         if i < 0 or i >= len(axes):
             continue
         present = True
-        if axes[i] < 0:
+        v = float(axes[i])
+        if math.isfinite(v) and v < 0:
             return True
     return False if present else None
 

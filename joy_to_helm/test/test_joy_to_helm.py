@@ -1339,6 +1339,20 @@ class TestAxisLists:
         assert any_axis_negative([1.0, 0.0], [5, -1]) is None
         assert any_axis_negative([1.0, 0.0], []) is None
 
+    def test_any_axis_negative_skips_non_finite(self):
+        """A NaN or -inf slow-mode value is present but not pulled."""
+        from joy_to_helm.joy_to_helm import any_axis_negative
+        nan, inf = float('nan'), float('inf')
+        assert any_axis_negative([-inf], [0]) is False
+        assert any_axis_negative([nan], [0]) is False
+        assert any_axis_negative([-inf, -0.5], [0, 1]) is True
+
+    def test_negative_inf_slow_mode_axis_keeps_slow_mode(self):
+        """A -inf slow-mode sample does not lift the limit to full_mode_factor."""
+        node, _ = _manual_helm_node()
+        assert _drive(node, [0.0, 0.8, float('-inf'), 0.0]).throttle == (
+            0.8 * 0.35)
+
     def test_all_listed_axes_missing_ignores_message(self):
         """A list with no present axis makes the message unusable: no helm."""
         node, helm_pub = _manual_helm_node()
