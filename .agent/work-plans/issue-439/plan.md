@@ -15,6 +15,7 @@ One field commit, `8c7d5f38` (parent `d9122f8f`, +837/-94, three files in `joy_t
 3. **Follow-up commit: one real-node test**, `joy_to_helm/test/test_joy_to_helm_real_node.py`, run under the package's existing pytest setup (`ament_add_pytest`-style via `setup.py`/colcon; `test_depend python3-pytest` is already declared). Design below.
 4. **Local verification (Rolling).** `source ../../../env.sh` (from the package worktree: `/opt/ros/rolling`, underlay, and `~/project11/rolling/core/install`, which provides `marine_interfaces`; use that, not `/home/roland/p11-rolling-test`). Put the worktree's `joy_to_helm` package dir first on `PYTHONPATH` (the core install also holds a `joy_to_helm`, which must not shadow it), then `python3 -m pytest joy_to_helm/test` (expect 77 + 1 passed, plus the existing `test_placeholder`, copyright/flake8/pep257 files) and `ament_flake8` / `ament_pep257` on the package (pep257 D213 is ignored by the package's own `test_pep257.py`). A revert check: break one default in a scratch copy and see the new test fail.
 5. **Publish** (host): one pull request to `jazzy`, body starting `Part of #439` (not `Closes`: the `rolling` step remains), the carried hashes (`8c7d5f38`, the merge commit, the test commit, plan commits), a level-2 `## Decision summary` heading. Records ride in the pull request. Merge with a merge commit (`merge_pr.sh` default).
+3a. **Review-driven edits (added after the plan, from the pre-push and integrated reviews; each its own commit).** In `joy_to_helm.py`: start-up values are validated at activate by the set-parameters rules, every invalid one is logged, then activate fails (the node stays inactive); the five button values are applied at configure (an invalid one is disabled, -1), since the pad's mode buttons act on an inactive node; a thrust axis of -1 gives zero thrust; `ros2 param delete` of the node's parameters is refused; a non-finite axis value is skipped (`pick_axis`; a NaN or -inf slow-mode sample counts as not pulled); disallowing differential drive while selected returns the drive mode to helm. README corrected to match (short `Joy` arrays, atomic vs one-at-a-time sets, live-change ordering, factor typing, wrongly typed start-up values, inactive-node buttons). Tests: unit tests for each, and the real-node file grew from one test to several (defaults, good and bad start-up files, inactive-node buttons, delete refusal, differential reset). Defaults and behaviour with no parameter changed are unchanged.
 6. **Later step, own owner checkpoint, not in this pull request: bring it to `rolling`.** `joy_to_helm.py` is unchanged on `rolling` since the fork, so it applies verbatim: branch from `rolling`, `git cherry-pick -x 8c7d5f38 <test commit>` (the field commit by hash is reachable once merged to `jazzy`), second pull request to `rolling` saying `Part of #439` (and `Closes` only there once the owner agrees), CI as the check.
 
 ## The real-node test
@@ -29,8 +30,8 @@ One field commit, `8c7d5f38` (parent `d9122f8f`, +837/-94, three files in `joy_t
 
 | File | Change |
 |------|--------|
-| `joy_to_helm/joy_to_helm/joy_to_helm.py`, `joy_to_helm/README.md`, `joy_to_helm/test/test_joy_to_helm.py` | Arrive by the merge of `8c7d5f38`, unedited |
-| `joy_to_helm/test/test_joy_to_helm_real_node.py` | New: the one real-node test (follow-up commit) |
+| `joy_to_helm/joy_to_helm/joy_to_helm.py`, `joy_to_helm/README.md`, `joy_to_helm/test/test_joy_to_helm.py` | Arrive by the merge of `8c7d5f38`, then the review-driven edits of step 3a |
+| `joy_to_helm/test/test_joy_to_helm_real_node.py` | New: the real-node test (follow-up commit), extended by step 3a to several real-node cases |
 
 ## Prior Art
 
