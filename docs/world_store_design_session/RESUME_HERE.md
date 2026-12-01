@@ -369,3 +369,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   store remember its exports).
 - 2026-12-01: "the reader and the export do not depend on ROS" is IN the design document. Next in the second story's
   walk: question 3 (soundings and features exportable in common formats), then 4 (does the store remember its exports).
+- 2026-12-01: the second story's walk is FINISHED (export covers every kind of product, in the design; no list of
+  exports, parked). Next: his third story, the lab for moving CCOM research into production.

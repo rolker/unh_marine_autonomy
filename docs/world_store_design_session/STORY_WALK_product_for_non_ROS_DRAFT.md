@@ -98,3 +98,9 @@ it themselves" and recommended a middle position: the reader and the export do n
 on ROS, so self-service stays possible, without promising a self-service tool. Roland: "the
 middle position works, they'd mostly ask for a file for now". Wording proposed, waiting for
 his yes.
+
+Question 2 written into the design document on his yes. Questions 3 and 4 (2026-12-01),
+Roland: "yes to both". Question 3: one sentence added to the export entry (every kind of
+product, no formats named). Question 4: the store keeps no list of exports; row added to
+the side-thoughts queue. Step 3's gap (a description a person can read, with the file) was
+not raised with him. This walk is finished.

@@ -126,7 +126,9 @@ related sensors.
   uncertainty the conversion adds. The store's own frame is one of the choices. A datum
   model is a source like any other, identified by its content and edition. Today:
   `marine_vertical_datum` already resolves chart datum from NOAA's VDatum grids, and from a
-  user-defined datum where VDatum has no coverage, as was done for Lake Massabesic.
+  user-defined datum where VDatum has no coverage, as was done for Lake Massabesic. This
+  holds for every kind of product, each in a format commonly used for it: surfaces as
+  rasters, soundings as point data, features as vector data.
 - **Why export matters.** In 2026 the ROS side recorded on every deployment and the survey
   software did not, and the survey software has no driver for the Garmin sidescan. Export
   works around a missing driver or nobody being available to run the survey side.
@@ -551,6 +553,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **export covers every kind of product** (Roland), one sentence added to
+  "Export of a product converts to what the person asks for": surfaces as rasters,
+  soundings as point data, features as vector data. No formats are named. Decided the same
+  day, with no edit: the store keeps no list of the exports made, since the exported file
+  carries its own record and nothing would read such a list.
 
 - 2026-12-01 — **the reader and the export do not depend on ROS** (Roland: "the middle
   position works, they'd mostly ask for a file for now"), one entry under "How tools read
