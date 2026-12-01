@@ -148,3 +148,8 @@ Left out and not ruled: the file format, whether a sounding carries its backscat
 whether rejected soundings are kept with a mark. The index from a place to recordings (step
 9's first missing piece) is no longer needed for the point cloud; whether it is needed for
 anything else is not examined.
+
+Question 2 (2026-12-01). Put to him as three rows: within minutes of docking (build on the
+boat during the deployment), about an hour (a fast build once the recordings arrive), the
+same evening or next morning (an unattended build). Roland: "between an hour and same
+evening". A line for the design document proposed, waiting for his yes.
