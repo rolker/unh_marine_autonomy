@@ -381,8 +381,9 @@ class JoyToHelm(Node):
     def buttonPressed(self, msg, index: int) -> bool:
         """Return whether button ``index`` is pressed; NONE is never pressed.
 
-        An enabled button that the pad does not report raises IndexError, so
-        a pad with too few buttons is ignored as a whole (as it always was).
+        An enabled button that the pad does not report raises IndexError,
+        which ends joystickCallback for that message (as it always did):
+        what was done before it, such as a drive mode selected, stays done.
         """
         if index == NONE:
             return False

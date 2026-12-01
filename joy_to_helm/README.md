@@ -33,7 +33,12 @@ Write the two factors with a decimal point (`1.0`, not `1`): they are declared a
 
 The defaults reproduce the node's original fixed behaviour: one axis per function, the left trigger as slow-mode toggle, buttons 0/1/2 for the piloting modes and 9/10 for the drive modes.
 
-An index that the pad does not report is handled as it always was: a `Joy` message whose `axes` or `buttons` array is too short for an **enabled** index is ignored as a whole (no helm, no mode change). A disabled index (-1) is never read, so a pad reporting fewer buttons still drives once every button is disabled. For an axis list, only the listed axes that are present count; a list with none present ignores the message.
+An index that the pad does not report is handled as it always was, which is not all-or-nothing. Each `Joy` message is read in this order: the manual, autonomous and standby buttons, the helm-drive button, the differential-drive button, then (in manual mode) the axes. Reading stops at the first **enabled** index the `buttons` or `axes` array is too short for, and what was done before it stays done:
+
+- a missing mode or drive button: no `piloting_mode` command is sent for that message, but a pressed `helm_drive_button`, read before a missing `differential_drive_button`, has already selected helm mode;
+- a missing axis: the `piloting_mode` command a pressed mode button requested has already been sent (and a drive mode selected); only the `helm` or `differential_drive` message is dropped.
+
+A disabled index (-1) is never read, so a pad reporting fewer buttons still drives once every button is disabled. For an axis list, only the listed axes that are present count; a list with none present drops that message's `helm`, as a missing axis does.
 
 ### Live parameter changes
 
