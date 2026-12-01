@@ -402,8 +402,8 @@ class JoyToHelm(Node):
         """Return whether button ``index`` is pressed; NONE is never pressed.
 
         An enabled button that the pad does not report raises IndexError,
-        which ends joystickCallback for that message (as it always did):
-        what was done before it, such as a drive mode selected, stays done.
+        which ends joystickCallback for that message: what was done before
+        it, such as a piloting_mode command sent, stays done.
         """
         if index == NONE:
             return False
@@ -423,15 +423,8 @@ class JoyToHelm(Node):
                 state_request = 'autonomous'
             if self.buttonPressed(msg, self.standby_button):
                 state_request = 'standby'
-            if self.buttonPressed(msg, self.helm_drive_button):
-                self.drive_mode = 'helm'
-                self.get_logger().info(
-                    'drive_mode %s' % self.drive_mode)
-            if (self.buttonPressed(msg, self.differential_drive_button)
-                    and self.allow_differential_drive):
-                self.drive_mode = 'differential'
-                self.get_logger().info(
-                    'drive_mode %s' % self.drive_mode)
+            # The mode request is sent before the drive buttons are read, so
+            # a drive button the pad does not report cannot drop it.
             if state_request is not None and state_request != self.state:
                 piloting_mode_command = String()
                 piloting_mode_command.data = (
@@ -439,6 +432,17 @@ class JoyToHelm(Node):
                 self.piloting_mode_publisher.publish(
                     piloting_mode_command)
                 self.state = state_request
+            if self.buttonPressed(msg, self.helm_drive_button):
+                self.drive_mode = 'helm'
+                self.get_logger().info(
+                    'drive_mode %s' % self.drive_mode)
+            # Not read at all while differential drive is disallowed.
+            if (self.allow_differential_drive
+                    and self.buttonPressed(
+                        msg, self.differential_drive_button)):
+                self.drive_mode = 'differential'
+                self.get_logger().info(
+                    'drive_mode %s' % self.drive_mode)
 
             if self.state == 'manual':
                 if self.drive_mode == 'helm':
