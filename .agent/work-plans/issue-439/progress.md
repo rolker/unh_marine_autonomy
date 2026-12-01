@@ -210,3 +210,13 @@ Ran on Rolling: `97 passed in 0.87s` (worktree module imported); `ament_flake8`:
 - [ ] (suggestion) `any_axis_negative` lets a `-inf` slow-mode sample lift the limit to `full_mode_factor` (gemini, codex), unlike `pick_axis`'s non-finite skip; the old code did the same and a joy driver reports [-1, 1], so not a regression; consider `math.isfinite(v) and v < 0` with a unit test — `joy_to_helm/joy_to_helm/joy_to_helm.py:151`
 - [ ] (suggestion) `on_activate` returns on the first invalid start-up value, so an operator with several bad entries finds them one activate at a time; log every invalid value, then fail (gemini) — `joy_to_helm/joy_to_helm/joy_to_helm.py:242-248`
 - [ ] (suggestion) plan.md still says the node, README and unit tests arrive by the merge unedited and lists one real-node test; the review-driven edits (validation at activate, buttons at configure, thrust -1, delete refusal, NaN skip) are on the timeline only. Update Files to Change/Approach so the plan matches (repo AGENTS.md) — `.agent/work-plans/issue-439/plan.md:28-33`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 19:57 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: publish
+**Decision**: publish
+
+Asked: "Publish now (push and open the pull request to `jazzy`), with the mode-button design as it is and F1 to F6 fixed in one round after CI?", with the design stated (on an inactive node the mode buttons are the configured ones, or disabled if invalid; the alternative, blocking all mode commands until activation, would remove the pad's standby on an inactive node). Owner's answer: "Publish; F1 to F6 after CI (Recommended)". So the design stands, and round 2's six suggestions (three README corrections, `-inf` on the slow-mode axis, logging every invalid start-up value before failing, bringing plan.md up to date) are fixed in the first round after CI. Also asked whether to open the configure-after-cleanup follow-up issue; owner's answer: "Open it (Recommended)". Opened as 440.
