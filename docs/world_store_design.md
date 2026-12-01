@@ -44,9 +44,10 @@ focus is marine robots; that does not mean it cannot be used in other domains.
      traditional hydrographic processing stays possible when the robot's own recording is
      the only one.
    - A store product can also be exported as a single file for sharing or for viewing in
-     other software. That is a copy of what the store holds, with its frame and build
-     record, and not a hydrographic deliverable. The store has no "published" state: a
-     frozen version handed to someone is such a copy.
+     other software. That file is made from what the store holds, in the coordinate system
+     and vertical reference the person asks for, with its build record. It is not a
+     hydrographic deliverable. The store has no "published" state: a frozen version handed
+     to someone is such a file.
 
 **Not goals:**
 
@@ -119,6 +120,13 @@ related sensors.
 - **Moving data between machines** is described generically, in its own section below.
 - **Export of recordings has three forms**: the data as recorded; as recorded with filters applied but no
   further corrections; and with corrections applied.
+- **Export of a product converts to what the person asks for**: a coordinate system, a
+  vertical reference and one resolution. The exported file names its coordinate system and
+  vertical reference with specific codes, the transformation and datum model used, and the
+  uncertainty the conversion adds. The store's own frame is one of the choices. A datum
+  model is a source like any other, identified by its content and edition. Today:
+  `marine_vertical_datum` already resolves chart datum from NOAA's VDatum grids, and from a
+  user-defined datum where VDatum has no coverage, as was done for Lake Massabesic.
 - **Why export matters.** In 2026 the ROS side recorded on every deployment and the survey
   software did not, and the survey software has no driver for the Garmin sidescan. Export
   works around a missing driver or nobody being available to run the survey side.
@@ -540,6 +548,15 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **export of a product converts** (Roland: "yes, export should convert"),
+  from walking his story of someone not versed in ROS who wants a product. One entry added
+  to "What follows from the goals", and goal 4's sentence on product export reworded: it
+  said the export was a copy of what the store holds with its frame, which would hand an
+  outside user ITRF2020 and ellipsoidal heights. The entry names the existing tool at
+  Roland's request ("we already have tools to use vdatum as well as user defined datums
+  which we used for massabesic"); the agent read `marine_vertical_datum`'s README to
+  confirm. Not decided: which datum models are held, and for which waters.
 
 - 2026-12-01 — **a tile's record names the other layers it was built with** (Roland), added
   to "Each tile's record says what it was built from", from step 4 of the target-search

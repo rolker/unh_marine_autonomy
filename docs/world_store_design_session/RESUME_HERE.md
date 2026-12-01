@@ -364,3 +364,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   his second story (a product for someone not versed in ROS), then the lab story.
 - 2026-12-01: second story walked by the agent, draft in STORY_WALK_product_for_non_ROS_DRAFT.md (9 steps, 4 questions);
   question 1 (does an export convert to the frame and vertical reference the person asks for) put to Roland.
+- 2026-12-01: "export of a product converts" is IN the design document (entry plus goal 4's sentence reworded). Next in
+  the second story's walk: question 2 (who runs the export), then 3 (soundings and features exportable) and 4 (does the
+  store remember its exports).

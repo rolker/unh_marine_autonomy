@@ -83,3 +83,12 @@ data into formats commonly used for that data product."
 Question 1: the agent recommended that export converts and that the file names the
 transformation and datum model used. Roland: "yes, export should convert". Wording for the
 design document proposed, waiting for his yes.
+
+Written into the design document on his yes, with his note: "we already have tools to use
+vdatum as well as user defined datums which we used for massabesic". The agent read
+`marine_vertical_datum/README.md` in the Rolling tree: a ROS-free library that resolves
+chart datum (MLLW, optionally MHHW) by a chain of lake value, override polygons, VDatum
+grids, fallback polygons. Two things seen there, not raised with Roland yet: its README
+states heights "relative to the WGS84 ellipsoid", which is the ambiguous label the design's
+frame section rules out; and it says conversion happens at import time only, while the
+design now also converts at export.
