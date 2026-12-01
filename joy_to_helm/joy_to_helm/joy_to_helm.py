@@ -28,6 +28,7 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import math
 from typing import List, Optional
 
 from marine_interfaces.msg import DifferentialDrive
@@ -116,15 +117,24 @@ def pick_axis(axes, indices) -> Optional[float]:
     ``indices`` lists axis indices in priority order; an index that is not
     present in ``axes`` (or is NONE) is skipped. On a tie the first listed axis
     wins, so opposing sticks of equal deflection resolve deterministically.
-    Returns None when none of the listed axes is present.
+    A non-finite value (NaN, inf) is skipped: NaN compares false, so it would
+    otherwise win over a healthy second stick. Returns None when none of the
+    listed axes is present, and 0.0 (as for a disabled axis) when every
+    present one is non-finite.
     """
     best = None
+    present = False
     for i in indices:
         if i < 0 or i >= len(axes):
             continue
+        present = True
         v = float(axes[i])
+        if not math.isfinite(v):
+            continue
         if best is None or abs(v) > abs(best):
             best = v
+    if best is None and present:
+        return 0.0
     return best
 
 

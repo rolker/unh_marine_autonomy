@@ -1232,6 +1232,24 @@ class TestAxisLists:
         assert pick_axis([0.0, 0.4], [7, 9]) is None
         assert pick_axis([0.0, 0.4], []) is None
 
+    def test_pick_axis_skips_non_finite(self):
+        """A NaN or inf axis never wins; all non-finite gives 0.0."""
+        from joy_to_helm.joy_to_helm import pick_axis
+        nan, inf = float('nan'), float('inf')
+        assert pick_axis([0.0, nan, 0.0, 0.0, 0.6], [1, 4]) == 0.6
+        assert pick_axis([0.0, -inf, 0.0, 0.0, -0.3], [1, 4]) == -0.3
+        assert pick_axis([0.0, nan, 0.0, 0.0, inf], [1, 4]) == 0.0
+        assert pick_axis([nan], [0]) == 0.0
+        assert pick_axis([nan], [3]) is None
+
+    def test_nan_stick_does_not_mask_healthy_one(self):
+        """A NaN on the first listed stick: the second one drives."""
+        node, _ = _manual_helm_node()
+        node.throttle_axes = [1, 4]
+        helm = _drive(node, [0.0, float('nan'), -1.0, 0.0, 0.5])
+        assert helm is not None
+        assert helm.throttle == 0.5
+
     def test_throttle_from_either_stick(self):
         """throttle_axes [1, 4]: the stick pushed further sets the throttle."""
         node, helm_pub = _manual_helm_node()

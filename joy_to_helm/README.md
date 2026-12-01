@@ -15,8 +15,8 @@ The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_config
 | `throttle_axis` | int | 1 | Joystick axis index for throttle (helm mode); -1 disables (throttle 0). Used only while `throttle_axes` is empty |
 | `rudder_axis` | int | 3 | Joystick axis index for rudder (helm mode); -1 disables (rudder 0). Used only while `rudder_axes` is empty |
 | `slow_mode_axis` | int | 2 | Joystick axis index for the slow-mode toggle; -1 disables (always `full_mode_factor`). Used only while `slow_mode_axes` is empty |
-| `throttle_axes` | int[] | [] | Axes merged for throttle: the one with the largest magnitude wins (ties: first listed). Non-empty replaces `throttle_axis` |
-| `rudder_axes` | int[] | [] | Axes merged for rudder, largest magnitude wins. Non-empty replaces `rudder_axis` |
+| `throttle_axes` | int[] | [] | Axes merged for throttle: the one with the largest magnitude wins (ties: first listed; a NaN or infinite value is skipped, and throttle is 0 when every listed axis is non-finite). Non-empty replaces `throttle_axis` |
+| `rudder_axes` | int[] | [] | Axes merged for rudder, largest magnitude wins (non-finite values skipped as for `throttle_axes`). Non-empty replaces `rudder_axis` |
 | `slow_mode_axes` | int[] | [] | Slow-mode axes: any one below zero gives full speed. Non-empty replaces `slow_mode_axis` |
 | `slow_mode_factor` | float | 0.35 | Throttle factor while no slow-mode axis is pulled below zero; in [0, 1] |
 | `full_mode_factor` | float | 1.0 | Throttle factor while a slow-mode axis is below zero, or when there is no slow-mode axis; in [0, 1] |
@@ -99,7 +99,7 @@ Rudder is always passed through at full scale, negated from the joystick axis. E
 
 ## Several axes per function
 
-`throttle_axes` and `rudder_axes` let more than one axis drive a function, for a pad where either stick should steer the boat. On each message the listed axis with the largest magnitude is used (on a tie, the first listed one), so two sticks pushed in opposite directions resolve to the harder push rather than cancelling. The slow-mode list is different: a released trigger reports +1, so there any listed axis below zero lifts the limit.
+`throttle_axes` and `rudder_axes` let more than one axis drive a function, for a pad where either stick should steer the boat. On each message the listed axis with the largest magnitude is used (on a tie, the first listed one), so two sticks pushed in opposite directions resolve to the harder push rather than cancelling. A NaN or infinite axis value never wins (a glitching stick cannot mask a healthy one); when every listed axis, or the single scalar axis, is non-finite the function gives 0, as a disabled axis does. The slow-mode list is different: a released trigger reports +1, so there any listed axis below zero lifts the limit.
 
 ## Usage
 
