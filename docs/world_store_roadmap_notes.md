@@ -687,3 +687,28 @@ salmon's logs in place; the reference-frame EPSG codes verified in PROJ before t
 written (the **store frame's** code is now verified — EPSG:9989, §4, 2026-09-22; the
 product and source frames a given import declares are still verified case by case); ADR cuts for the decided sections, and the amendments to ADR-0002, -0004, -0006,
 -0010, -0013 they imply (Appendix A lists the register rows).
+
+## Removed from the design on 2026-12-01: "Labels every product carries"
+
+Removed because nothing a label said was missing from a tile's record, and "reviewed" had
+no named use (Roland: "why do we need labels?"). If a story needs "reviewed" again, for
+example a product handed to someone outside who asks whether a person checked it, decide
+first what is reviewed: the data going in (a record about a recording, which survives
+rebuilds) or a result (a layer at a recipe revision over an area, which lapses on rebuild).
+The section as it stood:
+
+## Labels every product carries
+
+*To be thought about further (Roland, 2026-11-24); see the open questions.*
+
+- **Built from**: the live stream, or the recordings ("Live tiles and rebuilt tiles").
+- **Reviewed**: whether a person has accepted it, and who. Optional: a store works with
+  nothing reviewed.
+- **Origin**: surveyed by us, or received from outside.
+
+The three kinds of data the operator sees apart (goal 2) follow from these labels and a
+project's tags: being gathered now is built from the live stream; gathered so far in the
+project is rebuilt, ours and within the project's recordings; reference is everything else.
+
+There is no "published" label. A frozen version handed to someone is a copy made by export,
+with its build record.

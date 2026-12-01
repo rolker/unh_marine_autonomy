@@ -267,3 +267,11 @@ tile edge affect the neighbouring tile. The live builder on the boat is already 
 tile. A rebuild-by-default makes the cost of reading and correcting recordings matter,
 which is a second reason to keep corrected positioned soundings as a product (story walk,
 step 9, still open).
+
+### Question 2 (where the labels live) CLOSED by removing the labels (2026-12-01)
+
+The agent proposed storing each label once, on the thing it is a fact about, and added a
+fourth label (production or trial). Roland: "why do we need labels?" Tested against who
+reads each one, none needed to exist apart from a tile's record, and "reviewed" had no
+reader at all. Roland said yes to removing the section from the design document (see its
+change log, 2026-12-01). The picture's three questions are now all answered.

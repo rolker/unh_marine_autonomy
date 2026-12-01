@@ -338,3 +338,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: "how an all-data layer takes in a new deployment" SETTLED in the session record (same file): rebuild from
   the recordings is the default; continuing a tile only with the builder's whole working state saved (CUBE context); the
   way a layer takes in new data is part of its recipe. Next: picture question 2 (where the labels live).
+- 2026-12-01: the labels section REMOVED from the design document on Roland's yes ("why do we need labels?"); picture
+  question 2 closed with it. All three picture questions are answered. Next: propose writing the picture (source,
+  records, recipe, layer, reader) into the design document, then walk the target-search story with him.

@@ -45,7 +45,8 @@ focus is marine robots; that does not mean it cannot be used in other domains.
      the only one.
    - A store product can also be exported as a single file for sharing or for viewing in
      other software. That is a copy of what the store holds, with its frame and build
-     record, and not a hydrographic deliverable.
+     record, and not a hydrographic deliverable. The store has no "published" state: a
+     frozen version handed to someone is such a copy.
 
 **Not goals:**
 
@@ -63,7 +64,7 @@ be processed are still to be determined as we experiment; decisions that result 
 processes that might change are revisable, and the stores must balance being usable with
 being flexible enough to support research.* Every decision here is therefore one of two
 kinds. **Structural** decisions change rarely and deliberately: how sources are identified,
-the frame, the labels, what the store holds, corrections as records, and what a tool can
+the frame, what the store holds, corrections as records, and what a tool can
 rely on when it reads. **Process-derived** decisions are provisional by default: readers,
 file formats, quality rules, statistics and how coarse levels are computed. The store stays
 usable through their change, because a changed process means a rebuild, never a migration.
@@ -166,22 +167,6 @@ own.
   correcting for plate motion, about 12 cm in New Hampshire for 2026 data; and expecting
   NATRF2022 to be close to this frame is a bet until NOAA publishes.
 
-## Labels every product carries
-
-*To be thought about further (Roland, 2026-11-24); see the open questions.*
-
-- **Built from**: the live stream, or the recordings ("Live tiles and rebuilt tiles").
-- **Reviewed**: whether a person has accepted it, and who. Optional: a store works with
-  nothing reviewed.
-- **Origin**: surveyed by us, or received from outside.
-
-The three kinds of data the operator sees apart (goal 2) follow from these labels and a
-project's tags: being gathered now is built from the live stream; gathered so far in the
-project is rebuilt, ours and within the project's recordings; reference is everything else.
-
-There is no "published" label. A frozen version handed to someone is a copy made by export,
-with its build record.
-
 ## Live tiles and rebuilt tiles
 
 *Serves goals 1 and 2.*
@@ -201,10 +186,10 @@ live data.
 - **Every tile says what it was built from**: the live stream, where pings may be missing,
   or the full recording. A robot planning its own coverage has to work from either, because
   data rates and available processing vary, so it must be able to tell which one it is
-  reading. The operator's display uses the same label to show live coverage distinctly.
+  reading. The operator's display uses the same statement to show live coverage distinctly.
 - **On the boat, live tiles are part of the store.** They hold full values and more than one
   tool uses them, so they are kept in the store's format, read through the same reader as
-  any other tile, and labelled as live. They persist, so the live builder can reload them
+  any other tile, and say that they are live. They persist, so the live builder can reload them
   after a restart. The store can replace or remove them once rebuilt tiles exist.
 - **A new live session is a normal operation, not a delete.** Live tiles from different
   sessions can be told apart, on disk and in the display, which is what separates what is
@@ -244,7 +229,11 @@ pipeline.
 - **One shared reader.** Every tool reads the store through the same reader, so that each
   tool does not chase its own version of the same bugs.
 - **Products are found by asking the reader**, never by listing directories. A tool can
-  search by type, labels, place, time, level and what a product was built from.
+  search by type, place, time, level and what a product was built from.
+- **The operator sees three kinds of data apart** (goal 2), and each follows from a tile's
+  record and a project's tags: being gathered now is built from the live stream; gathered
+  so far in the project is rebuilt, ours and within the project's recordings; reference is
+  everything else.
 - **A tool reads the store for what the store holds**, and the recordings only for what it
   does not, such as the individual pings.
 - **Store access and domain access.** Store access gives the individual layers, in no
@@ -373,7 +362,7 @@ passes side by side; and what a coarse sidescan tile shows.
 *Serves goals 1 and 3.*
 
 - **Features are stored as vector data**: contacts, shorelines, boundaries and the objects
-  of a chart. They carry the same labels and the same kind of record as the gridded types.
+  of a chart. They carry the same kind of record as the gridded types.
 - **The vector is the record.** A raster made from features is a product made from them,
   with a record of which features and which rule. It can be stored, and it can be built
   again.
@@ -429,8 +418,6 @@ technology will change.
   roadmap notes.
 - **Whether decision records (ADRs) are cut from this document**, or the document and its
   change log are the record.
-- **The labels a product carries.** "Built from", an optional "reviewed" and "origin" replace
-  rev 3's three states; agreed on 2026-11-24 with more thought owed.
 - **Whether intermediate results are stored**: the boat's position against time, and sensor
   samples before a position is applied. Set aside on 2026-10-01 in favour of reading the
   recordings directly; to revisit if rebuilds prove too slow.
@@ -456,8 +443,8 @@ Tracked by
 and rev 3 of 2026-09-21, was checked against the goals block by block and the check
 finished on 2026-11-30. What was kept is in the sections above; the rest is in
 [`world_store_roadmap_notes.md`](world_store_roadmap_notes.md), unedited, as input for the
-roadmap and for each data type's own design. The labels a product carries are provisional,
-and the pipeline section is not written yet.
+roadmap and for each data type's own design. The pipeline section is
+not written yet.
 
 **The record.** Changes are recorded in the change log at the end, and the discussion
 behind them in [`world_store_design_session/`](world_store_design_session/). The existing
@@ -484,6 +471,15 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **the section "Labels every product carries" removed** (Roland: "why do we
+  need labels?"). Each label was tested against who reads it. "Built from" is already an
+  entry under "Live tiles and rebuilt tiles". "Origin" follows from the sources a tile's
+  record names. "Reviewed" had no tool or decision that reads it and is dropped; it comes
+  back if a story needs it. The paragraph on the three kinds of data the operator sees
+  apart moved to "How tools read the store"; the sentence that there is no "published"
+  state moved to goal 4's export entry. Mentions of labels elsewhere reworded, and the
+  open question on labels removed.
 
 - 2026-11-30 — **wording**: "an earlier outing's data" becomes "an earlier deployment's
   data" in "Live tiles and rebuilt tiles" (Roland: "I've been calling outings deployments").
