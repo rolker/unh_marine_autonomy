@@ -356,7 +356,8 @@ pipeline.
   data that is not yet in it.
 
 - **Every product says when its data was observed.** The interval comes from its sources,
-  never from a file's date. A product that cannot be dated is not written.
+  never from a file's date. A product whose data cannot be dated is still written, and
+  says its date is unknown; it is never given a date from somewhere else.
 
 **Building from recordings**
 
@@ -557,6 +558,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **a product that cannot be dated is still written** (Roland), in "Every
+  product says when its data was observed". The sentence "A product that cannot be dated is
+  not written", from 2026-11-30, could stop the boat from using its own data when a clock
+  or time source fails. The product now says its date is unknown and is never given a date
+  from somewhere else. Found by checking the document's blocking rules against his
+  instruction to inform and never block; the rules that protect data (a recording is never
+  rewritten, a writer never saves over a tile it could not read) were left as they are.
 
 - 2026-12-01 — **"continued only if the builder saved its whole working state" reworded**
   (Roland) in "How the parts fit". It read as a prohibition and overlapped with the older
