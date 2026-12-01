@@ -369,8 +369,14 @@ class JoyToHelm(Node):
                 if self.drive_mode == 'differential':
                     d = DifferentialDrive()
                     d.header.stamp = self.get_clock().now().to_msg()
-                    d.left_thrust = msg.axes[self.left_thrust_axis]
-                    d.right_thrust = msg.axes[self.right_thrust_axis]
+                    # NONE gives no thrust on that side; indexing with it
+                    # would read the pad's last axis.
+                    d.left_thrust = (
+                        0.0 if self.left_thrust_axis == NONE
+                        else msg.axes[self.left_thrust_axis])
+                    d.right_thrust = (
+                        0.0 if self.right_thrust_axis == NONE
+                        else msg.axes[self.right_thrust_axis])
                     self.dd_publisher.publish(d)
         except IndexError:
             pass

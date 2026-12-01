@@ -435,6 +435,31 @@ class TestJoystickDifferentialMode:
         assert mock_dd.left_thrust == 0.3
         assert mock_dd.right_thrust == 0.9
 
+    def test_dd_disabled_axis_gives_zero_thrust(self):
+        """A thrust axis of NONE (-1) gives 0.0, not the pad's last axis."""
+        node = _make_node()
+        _, dd_pub, _ = _configure_node(node)
+        _activate_node(node, allow_dd=True)
+        node.state = 'manual'
+        node.drive_mode = 'differential'
+        node.left_thrust_axis = -1
+        node.right_thrust_axis = 4
+
+        joy = _make_joy_msg(
+            axes=[0.0, 0.5, 0.0, 0.0, 0.8],
+            buttons=[0] * 11
+        )
+
+        with patch('joy_to_helm.joy_to_helm.DifferentialDrive') as MockDD, \
+                patch('joy_to_helm.joy_to_helm.String'):
+            mock_dd = MagicMock()
+            MockDD.return_value = mock_dd
+            node.joystickCallback(joy)
+
+        assert mock_dd.left_thrust == 0.0
+        assert mock_dd.right_thrust == 0.8
+        dd_pub.publish.assert_called_once_with(mock_dd)
+
     def test_dd_timestamp_uses_to_msg(self):
         """Differential drive timestamp uses .to_msg()."""
         node = _make_node()
