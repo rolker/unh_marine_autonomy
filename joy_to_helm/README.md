@@ -47,6 +47,8 @@ ros2 param set /joy_to_helm throttle_axes "[]"         # back to throttle_axis
 
 Rejected with a reason (the value stays as it was): a scalar index below -1, a list holding a negative index or a non-integer, a factor outside [0, 1], a value of the wrong type. One rejected value rejects the whole request. The `*_axes` lists are declared without a fixed type so that `"[]"` (which `ros2 param set` types as an empty bool array) is accepted.
 
+Values given at start-up (a parameter file or `-p`) are checked by the same rules when the node activates. A bad one is logged as an error naming the parameter, its value and the allowed range, and the activate transition fails: the node stays inactive and publishes no `helm` or `differential_drive` message until the value is corrected with `ros2 param set` and the node is activated again.
+
 ## Subscribed Topics
 
 | Topic | Type | Description |

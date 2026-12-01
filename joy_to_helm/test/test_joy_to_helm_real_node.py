@@ -43,6 +43,7 @@ see no change.
 import pytest
 import rclpy
 from rclpy.lifecycle import TransitionCallbackReturn
+from rclpy.parameter import Parameter
 import rclpy.publisher
 from sensor_msgs.msg import Joy
 
@@ -155,3 +156,85 @@ def test_defaults_declared_applied_and_old_behaviour(ros, sent):
     assert helms[0].rudder == pytest.approx(-0.5)
     assert helms[1].throttle == pytest.approx(0.8)
     assert helms[1].rudder == pytest.approx(0.25)
+
+
+def _params_file(tmp_path, lines):
+    """Write a parameter file for the test node and return its --ros-args."""
+    path = tmp_path / 'joy_to_helm_params.yaml'
+    path.write_text(
+        '%s:\n  ros__parameters:\n' % NODE_NAME
+        + ''.join('    %s\n' % line for line in lines))
+    return ['--ros-args', '--params-file', str(path)]
+
+
+def test_good_startup_file_is_applied(ros, sent, tmp_path):
+    """Valid values from a parameter file are applied at activate."""
+    node = ros(_params_file(tmp_path, [
+        'throttle_axes: [1, 4]',
+        'slow_mode_axis: -1',
+        'full_mode_factor: 0.6',
+        'manual_button: -1',
+    ]))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+
+    assert node.throttle_axes == [1, 4]
+    assert node.slow_mode_axis == -1
+    assert node.full_mode_factor == 0.6
+    assert node.manual_button == -1
+
+    node.state = 'manual'
+    # The right stick's Y (axis 4) is the larger push; no slow-mode axis.
+    node.joystickCallback(_joy([0.0, 0.2, 1.0, 0.0, -0.5]))
+    assert [topic for topic, _ in sent] == ['/helm']
+    assert sent[0][1].throttle == pytest.approx(-0.5 * 0.6)
+
+
+@pytest.mark.parametrize('name, value, where', [
+    ('throttle_axis', -3, 'cli'),
+    ('slow_mode_factor', 2.0, 'file'),
+    ('full_mode_factor', -0.5, 'file'),
+    ('rudder_axes', [3, -2], 'file'),
+])
+def test_bad_startup_value_fails_activate(
+        ros, sent, tmp_path, monkeypatch, name, value, where):
+    """A bad start-up value fails activate, is logged, and nothing is sent."""
+    if where == 'cli':
+        cli_args = ['--ros-args', '-p', '%s:=%s' % (name, value)]
+    else:
+        cli_args = _params_file(tmp_path, ['%s: %s' % (name, value)])
+    node = ros(cli_args)
+
+    errors = []
+    logger = node.get_logger()
+    original_error = logger.error
+
+    def recording_error(message, *args, **kwargs):
+        errors.append(message)
+        return original_error(message, *args, **kwargs)
+
+    monkeypatch.setattr(logger, 'error', recording_error)
+
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
+
+    assert len(errors) == 1
+    assert name in errors[0]
+    assert repr(value) in errors[0]
+    # The allowed range comes from validateParameter's reason.
+    assert ('[0, 1]' in errors[0]) or ('>= 0' in errors[0])
+    # The bad value was not applied.
+    assert _applied(node, name) == OLD_FIXED_BEHAVIOUR[name]
+
+    node.state = 'manual'
+    node.joystickCallback(_joy([0.0, 0.8, -1.0, 0.5, 0.0]))
+    assert sent == []
+
+    # Corrected through the set-parameters callback, the node activates.
+    good = OLD_FIXED_BEHAVIOUR[name]
+    kind = (Parameter.Type.INTEGER_ARRAY if isinstance(good, list)
+            else Parameter.Type.from_parameter_value(good))
+    assert node.set_parameters([Parameter(name, kind, good)])[0].successful
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+    node.joystickCallback(_joy([0.0, 0.8, -1.0, 0.5, 0.0]))
+    assert [topic for topic, _ in sent] == ['/helm']

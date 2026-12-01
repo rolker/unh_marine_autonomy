@@ -208,9 +208,21 @@ class JoyToHelm(Node):
         # Values given at start (parameter file, -p) were set before the
         # callback existed, so read everything once here; later changes
         # arrive through parametersCallback and apply at once.
-        self.applyParameters(self.get_parameters(
+        params = self.get_parameters(
             list(_BOOL_PARAMS + _INT_PARAMS + _INT_LIST_PARAMS
-                 + _FACTOR_PARAMS)))
+                 + _FACTOR_PARAMS))
+        # Start-up values bypassed parametersCallback, so check them by the
+        # same rules here. A bad one fails the transition: the node stays
+        # inactive (publishing nothing) until the value is corrected with
+        # `ros2 param set` and the node is activated again.
+        for param in params:
+            reason = self.validateParameter(param)
+            if reason is not None:
+                self.get_logger().error(
+                    'start-up parameter %s = %r rejected: %s; not activating'
+                    % (param.name, param.value, reason))
+                return TransitionCallbackReturn.FAILURE
+        self.applyParameters(params)
 
         for name in (_BOOL_PARAMS + _INT_PARAMS + _INT_LIST_PARAMS
                      + _FACTOR_PARAMS):
