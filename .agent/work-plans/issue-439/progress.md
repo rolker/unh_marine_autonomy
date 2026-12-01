@@ -220,3 +220,26 @@ Ran on Rolling: `97 passed in 0.87s` (worktree module imported); `ament_flake8`:
 **Decision**: publish
 
 Asked: "Publish now (push and open the pull request to `jazzy`), with the mode-button design as it is and F1 to F6 fixed in one round after CI?", with the design stated (on an inactive node the mode buttons are the configured ones, or disabled if invalid; the alternative, blocking all mode commands until activation, would remove the pad's standby on an inactive node). Owner's answer: "Publish; F1 to F6 after CI (Recommended)". So the design stands, and round 2's six suggestions (three README corrections, `-inf` on the slow-mode axis, logging every invalid start-up value before failing, bringing plan.md up to date) are fixed in the first round after CI. Also asked whether to open the configure-after-cleanup follow-up issue; owner's answer: "Open it (Recommended)". Opened as 440.
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-11-30 20:05 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #441 at `7c879b2`
+**Sources**: 2 (Local Review (Pre-Push) @ `28a07b9` (covers 7c879b2 via bookkeeping), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: all-pass
+
+No hosted review and no conversation comment on the pull request (no Copilot review requested yet). CI: `build-and-test (jazzy)` passed (run 46549390368, first run of this code on Jazzy); `build-and-test (rolling)` skipped by design on a pull request to `jazzy`. All six pre-push suggestions re-checked against the head and still apply; the owner's publish checkpoint decided all six are fixed in the first round after CI.
+
+### Findings
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) README says an inactive node cannot select differential before a successful activate, but `allow_differential_drive` set live on an inactive node is applied at once and button 10 then selects differential; reword as "not unless `allow_differential_drive` is set live" — `joy_to_helm/README.md:64`
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) "`ros2 param set` with several names" does not exist on Jazzy (ros2cli `jazzy` `set` takes one name and value); say "`ros2 param load` (and, on newer distributions, `ros2 param set` with several names)" or drop it — `joy_to_helm/README.md:57`
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) A wrongly typed start-up value of a statically typed parameter makes configure return ERROR before the joy subscription exists (no standby at all); the "checked by the same rules" / "invalid one is disabled" paragraphs cover only values of the right type, and the factor note's "on Rolling" undersells it (Jazzy rejects too). Documentation only — `joy_to_helm/README.md:32,59,61`
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) `any_axis_negative` lets a `-inf` slow-mode sample lift the limit to `full_mode_factor`, unlike `pick_axis`'s non-finite skip; use `math.isfinite(v) and v < 0` with a unit test — `joy_to_helm/joy_to_helm/joy_to_helm.py:151`
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) `on_activate` returns on the first invalid start-up value, so several bad entries are found one activate at a time; log every invalid value, then fail — `joy_to_helm/joy_to_helm/joy_to_helm.py:242-248`
+- [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) plan.md still says the node, README and unit tests arrive by the merge unedited and lists one real-node test; update Files to Change/Approach for the review-driven edits (validation at activate, buttons at configure, thrust -1, delete refusal, NaN skip) — `.agent/work-plans/issue-439/plan.md:28-33`
+
+### False positives
