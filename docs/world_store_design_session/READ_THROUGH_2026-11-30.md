@@ -122,5 +122,5 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 17 | The labels section's "built from" | closed with the section's removal |
 | 18 | The governing principle lists "the labels" | fixed |
 | 19 | Layout of "Every product says when its data was observed" | open |
-| 20 | "Named uses" lacks Roland's two uses | open |
+| 20 | "Named uses" lacks Roland's two uses | fixed 2026-12-01 |
 | 21 | "The next field season" will age | open |

@@ -78,7 +78,9 @@ the records kept with them.
 Who the design is for, beyond the goals' robot and operator: chart display and the costmap
 (the navigation surface); survey exploration; geology and bottom classification; marine
 archaeology (the Massabesic turret search is already one); and other uses of sonars and
-related sensors.
+related sensors. Two more that shaped the design: someone not versed in ROS who wants a
+product in a form their own software reads; and a lab where methods from research at CCOM
+are tried on existing data before they are adopted.
 
 ## What follows from the goals
 
@@ -562,6 +564,9 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **"Named uses" gains two uses** (Roland), from his stories of 2026-11-30:
+  someone not versed in ROS who wants a product, and the lab. Read-through finding 20.
 
 - 2026-12-01 — **removing a layer, and choosing which layers are copied** (Roland), from
   the lab story's last gap. One entry in "How the parts fit": a layer can be removed and its
