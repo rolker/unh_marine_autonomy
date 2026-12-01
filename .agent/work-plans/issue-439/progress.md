@@ -243,3 +243,13 @@ No hosted review and no conversation comment on the pull request (no Copilot rev
 - [ ] (suggestion, Local Review (Pre-Push) @ 28a07b9) plan.md still says the node, README and unit tests arrive by the merge unedited and lists one real-node test; update Files to Change/Approach for the review-driven edits (validation at activate, buttons at configure, thrust -1, delete refusal, NaN skip) — `.agent/work-plans/issue-439/plan.md:28-33`
 
 ### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 20:06 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: findings
+**Decision**: address
+
+Not asked again: the owner answered this at the publish checkpoint, before the pull request existed. Asked then: "Publish now (push and open the pull request to `jazzy`), with the mode-button design as it is and F1 to F6 fixed in one round after CI?" His answer: "Publish; F1 to F6 after CI (Recommended)". CI has since passed on `7c879b2` (joy_to_helm: 97 passed on Jazzy; 2207 tests, 0 failures). The six open boxes of the Integrated Review are those six.
