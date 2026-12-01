@@ -277,3 +277,22 @@ Not asked again: the owner answered this at the publish checkpoint, before the p
 - Real-node default test re-run: `test_defaults_declared_applied_and_old_behaviour` 1 passed.
 - `ament_flake8`: 10 files checked, No problems found. `ament_pep257 . test --add-ignore D213`: rc 0.
 - Jazzy is checked by CI after the host's push.
+
+## Local Review
+**Status**: complete
+**When**: 2026-11-30 20:19 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**PR**: #441 at `596bb94a`
+**Depth**: Deep (reason: cold read, cross-model only: codex, per handoff)
+**Must-fix**: 1 | **Suggestions**: 2
+**CI**: build-and-test (jazzy) pass (10m45s); build-and-test (rolling) skipping
+**Local tests (Rolling, worktree code)**: 100 passed in 0.87s
+
+Codex ran (title, URL and diff only). Its findings 1 (wrong-typed start-up factor fails configure) and 3 (configure after cleanup fails) restate known items tracked in #440 and are not counted. The lead judged finding 2 a must-fix: the behavior is the same as before the change with the default buttons (the base read buttons 9 and 10 before publishing), but the buttons are now configurable and the fix is a mechanical reorder.
+
+### Findings
+- [ ] (must-fix) A drive-mode button index the pad does not report (e.g. differential_drive_button beyond msg.buttons, read even while differential drive is disallowed) raises IndexError before the piloting_mode publish, so a standby/manual/autonomous press in the same message is dropped; publish the state request before reading the drive-mode buttons (or guard them), and add a test — `joy_to_helm/joy_to_helm/joy_to_helm.py:426`
+- [ ] (suggestion) The node now imports rcl_interfaces (ParameterDescriptor, ParameterType, SetParametersResult) but package.xml has no `<depend>rcl_interfaces</depend>` — `joy_to_helm/package.xml:12`
+- [ ] (suggestion) README says any slow-mode axis below zero gives full speed; the code needs a finite negative value (-inf keeps slow mode); say so in the table and the Slow Mode section — `joy_to_helm/README.md:20`
