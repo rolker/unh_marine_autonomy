@@ -344,3 +344,24 @@ def test_axis_list_cannot_be_deleted(ros, sent, name):
         [Parameter(name, Parameter.Type.BOOL_ARRAY, [])])[0].successful
     assert _applied(node, name) == []
     assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+
+
+def test_disallowing_differential_returns_to_helm(ros, sent, tmp_path):
+    """allow_differential_drive set false live while differential: helm."""
+    node = ros(_params_file(tmp_path, [
+        'allow_differential_drive: true',
+        'helm_drive_button: -1',
+    ]))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
+    node.state = 'manual'
+    node.joystickCallback(_press(10))
+    assert node.drive_mode == 'differential'
+    assert [topic for topic, _ in sent] == ['/differential_drive']
+
+    assert node.set_parameters(
+        [Parameter('allow_differential_drive', Parameter.Type.BOOL,
+                   False)])[0].successful
+    assert node.drive_mode == 'helm'
+    node.joystickCallback(_joy([0.0, 0.8, 1.0, 0.5, 0.0]))
+    assert [topic for topic, _ in sent] == ['/differential_drive', '/helm']

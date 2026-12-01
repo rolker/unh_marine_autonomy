@@ -325,6 +325,16 @@ class JoyToHelm(Node):
             value = param.get_parameter_value()
             if name in _BOOL_PARAMS:
                 setattr(self, name, bool(value.bool_value))
+                # Differential drive disallowed while selected: back to helm,
+                # or the node would keep publishing differential_drive (and
+                # with helm_drive_button -1 the pad has no way back).
+                if (name == 'allow_differential_drive'
+                        and not self.allow_differential_drive
+                        and self.drive_mode == 'differential'):
+                    self.drive_mode = 'helm'
+                    self.get_logger().info(
+                        'drive_mode %s (differential drive disallowed)'
+                        % self.drive_mode)
             elif name in _INT_PARAMS:
                 setattr(self, name, int(value.integer_value))
             elif name in _INT_LIST_PARAMS:

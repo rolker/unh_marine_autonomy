@@ -77,7 +77,7 @@ The buttons act while the node is inactive (before any activate, or after a fail
 The node supports two drive modes, selectable via joystick buttons:
 
 - **Helm** (default): Publishes `Helm` messages with throttle and rudder. `helm_drive_button` (default 9) switches to helm mode.
-- **Differential**: Publishes `DifferentialDrive` messages with independent left/right thrust. `differential_drive_button` (default 10) switches to differential mode, but only when `allow_differential_drive` is `true`.
+- **Differential**: Publishes `DifferentialDrive` messages with independent left/right thrust. `differential_drive_button` (default 10) switches to differential mode, but only when `allow_differential_drive` is `true`. Setting `allow_differential_drive` to `false` while in differential mode returns the node to helm mode.
 
 Commands are only published when the piloting mode is `manual`.
 
