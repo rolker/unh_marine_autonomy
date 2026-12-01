@@ -115,3 +115,13 @@ The plan is ready. The real-node test closes the gap the Issue Review named (rea
 - [ ] Add findings 1 and 2 (integer factor rejected / configure fails; start-up values not validated) to the step 2 review checklist, and carry them to the follow-up issue or the review-code entry.
 - [ ] Check the field server's other repositories for files setting the new parameters, or state the search's scope in the pull request body.
 - [ ] In step 4, print the imported module's path to show the worktree's code is under test.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-11-30 19:08 -05:00
+**By**: Claude Code Agent (claude-fable-5-2)
+**Decided-by**: owner
+**After**: plan
+**Decision**: proceed
+
+Asked: "Proceed to implementation, and should F1 and F2 be fixed in this pull request?" (F1: an integer value for a factor parameter makes `on_configure` fail; F2: values from a parameter file or `-p` are applied in `on_activate` without `validateParameter`, so a bad start-up value is applied unchecked, and a `throttle_axis` below -1 silently drops every helm message). Owner's answer: "Proceed; fix F2, document F1 (Recommended)". So start-up values go through the same validation as later sets and a bad one makes the node refuse to activate with a clear error, with a test; F1 gets a README line; the pull request states the scope of the parameter-file search (this repository and `~/project11/rolling/*/src`, not the field server's other repositories); the verification prints the imported module's path.
