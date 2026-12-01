@@ -1137,7 +1137,12 @@ class TestParametersCallback:
         assert node.throttle_axis == 1
 
     def test_factor_range(self):
-        """Factors are accepted in [0, 1] (int or float) and rejected outside."""
+        """Factors are accepted in [0, 1] (int or float) and rejected outside.
+
+        The integer case only exercises validateParameter's INTEGER branch: on
+        a real node a factor is a static double and rclpy refuses an integer
+        before this callback runs.
+        """
         node = _make_node()
         _configure_node(node)
         _activate_node(node)

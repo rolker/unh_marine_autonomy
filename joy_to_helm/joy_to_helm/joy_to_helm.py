@@ -318,6 +318,8 @@ class JoyToHelm(Node):
             if any(i < 0 for i in indices):
                 return '%s must list axis indices >= 0' % name
         elif name in _FACTOR_PARAMS:
+            # INTEGER is unreachable on a real node (factors are declared as
+            # static doubles; the owner chose not to accept integers).
             if value.type not in (ParameterType.PARAMETER_DOUBLE,
                                   ParameterType.PARAMETER_INTEGER):
                 return '%s must be a number' % name
