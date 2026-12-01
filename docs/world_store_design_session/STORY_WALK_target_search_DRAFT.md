@@ -134,3 +134,11 @@ October inventory in `RESUME_HERE.md` section 5 and was not re-checked.
 3. Is looking at one pass at a time a need of this story, or is one best image per place
    enough for a first review?
 4. Should a search record where was looked and nothing was found?
+
+## Discussed with Roland, 2026-12-01
+
+Question 1 put to him with a table of (a) against (b) and the agent's recommendation of
+(b), noting that rebuilding as the default (settled the same morning) and the lab story are
+two more reasons for it, and that disk and build time are not measured. Roland: "let's go
+with b". So the build writes corrected, positioned soundings as a product. Wording for the
+design document proposed to him next; questions 2 to 4 still open.

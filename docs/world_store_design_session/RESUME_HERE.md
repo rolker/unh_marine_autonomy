@@ -344,3 +344,5 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: the picture is IN the design document as the section "How the parts fit"; the word is "definition", not
   "recipe" (Roland's choice). Not ruled: "a live session is a layer", "each chart is a layer", the undefined terms from
   the read-through. Next: walk the target-search story with him (STORY_WALK_target_search_DRAFT.md, four questions).
+- 2026-12-01: story walk question 1 DECIDED by Roland: (b), the build writes corrected, positioned soundings as a
+  product ("let's go with b"). Wording for the design document proposed, waiting for his yes. Walk questions 2 to 4 open.
