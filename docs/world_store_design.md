@@ -186,6 +186,8 @@ own.
   of its definition's revisions, and each tile's record names the revision that built it.
   The reader can say whether a layer is all at one revision. Keeping the old result is a
   deliberate act: copy the definition under a new name.
+- **A layer can be removed.** Its tiles are deleted. Its definition can be kept, so the
+  layer can be built again.
 - **A layer can be revised during a deployment.** While it is being rebuilt it holds tiles
   from two revisions; the reader says so, and a tool that decides from it can tell.
 - **Rebuilding a tile from the recordings is always valid, and is the default.** A tile can
@@ -475,6 +477,8 @@ movement are handled in two ways.
   what it lacks or holds stale.
 - **Store sync.** Between machines that hold stores, tiles are copied as files with an
   existing tool, such as rsync or rclone. The store does not provide its own transport.
+- **Which layers are copied is chosen per machine.** A layer made for a trial or for one
+  project goes to another machine only when someone sends it.
 
 Two rules hold for both:
 
@@ -558,6 +562,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **removing a layer, and choosing which layers are copied** (Roland), from
+  the lab story's last gap. One entry in "How the parts fit": a layer can be removed and its
+  definition kept. One entry in "Moving data between machines": which layers are copied is
+  chosen per machine, and a trial or project layer goes elsewhere only when someone sends
+  it.
 
 - 2026-12-01 — **a product that cannot be dated is still written** (Roland), in "Every
   product says when its data was observed". The sentence "A product that cannot be dated is

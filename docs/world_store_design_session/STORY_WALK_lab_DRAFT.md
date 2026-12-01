@@ -112,3 +112,9 @@ not a released version) remains and was put to him next.
 Step 5 written into the design document on his yes: "Yes, and don't restrict what the boat
 can use in the field". The agent then noticed that the morning's entry "A layer the robot
 decides from is not revised during a deployment" is such a restriction, and put that to him.
+
+Step 9's gaps written into the design document on his yes (removing a layer; which layers
+are copied is chosen per machine). Step 3's second case, a method that changes how
+soundings are made, still waits for the pipeline section. Questions 2 to 4 were not put to
+him: 2 and 3 were answered by his reply to question 1 and the commit entry; 4 was dropped.
+This walk is finished.

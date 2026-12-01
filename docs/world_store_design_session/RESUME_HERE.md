@@ -387,3 +387,13 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: "a product that cannot be dated is still written" is IN the design document. The check of blocking rules
   against "inform, never block" is done; data-protecting rules left alone. Left from the lab walk: removing a layer;
   trial layers and store sync. All three of Roland's stories have now been walked.
+
+**STOP POINT 2026-12-01 (afternoon).** All three of Roland's stories are walked and their results are in the design
+document: "How the parts fit" (new section; the word is "definition"), soundings stored as a product, sidescan kept pass
+by pass, a time target for review (an hour to the same evening), export converts and covers every product, the reader
+and export free of ROS, records naming other layers and the exact commit, open-ended corrections, removing and copying
+layers. The labels section is gone. Standing instruction: inform, never block; do not restrict what the boat can use in
+the field. Not done: the read-through's 21 findings (READ_THROUGH_2026-11-30.md, none ruled; some are now answered by
+today's edits and the list needs a pass to say which); the three research reports, unread by him; whether "a live
+session is a layer" and "each chart is a layer"; the pipeline section; then the parts split, the shared-library
+discussion, the roadmap.
