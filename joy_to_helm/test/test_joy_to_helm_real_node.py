@@ -121,6 +121,32 @@ def _joy(axes):
     return msg
 
 
+def _press(button):
+    """Return a Joy with only ``button`` pressed and every axis centred."""
+    msg = _joy([0.0, 0.0, 1.0, 0.0, 0.0])
+    msg.buttons[button] = 1
+    return msg
+
+
+def _commands(sent):
+    """Return the piloting_mode commands sent, as strings."""
+    return [msg.data for topic, msg in sent if topic == '/marine/send_command']
+
+
+def _record_errors(node, monkeypatch):
+    """Record every ERROR the node logs from now on; return the list."""
+    errors = []
+    logger = node.get_logger()
+    original_error = logger.error
+
+    def recording_error(message, *args, **kwargs):
+        errors.append(message)
+        return original_error(message, *args, **kwargs)
+
+    monkeypatch.setattr(logger, 'error', recording_error)
+    return errors
+
+
 def _applied(node, name):
     value = getattr(node, name)
     return list(value) if isinstance(value, list) else value
@@ -198,22 +224,13 @@ def test_good_startup_file_is_applied(ros, sent, tmp_path):
 ])
 def test_bad_startup_value_fails_activate(
         ros, sent, tmp_path, monkeypatch, name, value, where):
-    """A bad start-up value fails activate, is logged, and nothing is sent."""
+    """A bad start-up value fails activate, is logged, and no helm is sent."""
     if where == 'cli':
         cli_args = ['--ros-args', '-p', '%s:=%s' % (name, value)]
     else:
         cli_args = _params_file(tmp_path, ['%s: %s' % (name, value)])
     node = ros(cli_args)
-
-    errors = []
-    logger = node.get_logger()
-    original_error = logger.error
-
-    def recording_error(message, *args, **kwargs):
-        errors.append(message)
-        return original_error(message, *args, **kwargs)
-
-    monkeypatch.setattr(logger, 'error', recording_error)
+    errors = _record_errors(node, monkeypatch)
 
     assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
     assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
@@ -238,3 +255,71 @@ def test_bad_startup_value_fails_activate(
     assert node.trigger_activate() == TransitionCallbackReturn.SUCCESS
     node.joystickCallback(_joy([0.0, 0.8, -1.0, 0.5, 0.0]))
     assert [topic for topic, _ in sent] == ['/helm']
+
+
+def test_default_standby_button_works_before_activate(ros, sent):
+    """With defaults, the pad's standby button works on an inactive node."""
+    node = ros()
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    node.state = 'manual'
+    node.joystickCallback(_press(1))
+    assert _commands(sent) == ['piloting_mode standby']
+
+
+def test_disabled_mode_buttons_stay_disabled_after_failed_activate(
+        ros, sent, tmp_path):
+    """Mode buttons disabled in the file send nothing while inactive."""
+    node = ros(_params_file(tmp_path, [
+        'manual_button: -1',
+        'standby_button: -1',
+        'autonomous_button: -1',
+        'slow_mode_factor: 1.5',
+    ]))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
+
+    for button in (0, 1, 2):
+        # A state none of the buttons asks for, so any request would be sent.
+        node.state = 'unknown'
+        node.joystickCallback(_press(button))
+    assert sent == []
+
+
+def test_remapped_standby_button_after_failed_activate(ros, sent, tmp_path):
+    """A remapped standby button works while inactive; its old one does not."""
+    node = ros(_params_file(tmp_path, [
+        'standby_button: 5',
+        'full_mode_factor: -0.5',
+    ]))
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
+
+    node.state = 'manual'
+    node.joystickCallback(_press(1))
+    assert sent == []
+    node.joystickCallback(_press(5))
+    assert _commands(sent) == ['piloting_mode standby']
+    assert [topic for topic, _ in sent] == ['/marine/send_command']
+
+
+def test_invalid_startup_button_is_disabled_and_logged(
+        ros, sent, tmp_path, monkeypatch):
+    """An invalid start-up button is disabled (not left on its default)."""
+    node = ros(_params_file(tmp_path, ['autonomous_button: -4']))
+    errors = _record_errors(node, monkeypatch)
+
+    assert node.trigger_configure() == TransitionCallbackReturn.SUCCESS
+    assert node.autonomous_button == -1
+    assert len(errors) == 1
+    assert 'autonomous_button' in errors[0]
+    assert 'disabled' in errors[0]
+
+    node.state = 'manual'
+    node.joystickCallback(_press(2))
+    assert sent == []
+
+    # Activate still refuses the bad value.
+    assert node.trigger_activate() == TransitionCallbackReturn.FAILURE
+    assert len(errors) == 2
+    node.joystickCallback(_press(2))
+    assert sent == []

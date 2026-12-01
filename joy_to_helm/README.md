@@ -6,7 +6,7 @@ A ROS 2 lifecycle node that converts joystick input to marine helm or differenti
 
 `joy_to_helm` translates `sensor_msgs/Joy` messages into `marine_interfaces/Helm` or `marine_interfaces/DifferentialDrive` commands for marine vessel control. It supports two drive modes (helm and differential), three piloting modes (manual, autonomous, standby), and a slow-mode throttle limiter.
 
-The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_configure` and read in `on_activate`, and every parameter can also be changed while the node runs (see Live parameter changes). Lifecycle publishers for `helm` and `differential_drive` only publish when the node is active. The `marine/send_command` publisher is a regular publisher that works in all states.
+The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_configure` and read in `on_activate` (the buttons already at configure, see below), and every parameter can also be changed while the node runs (see Live parameter changes). Lifecycle publishers for `helm` and `differential_drive` only publish when the node is active. The `marine/send_command` publisher is a regular publisher that works in all states.
 
 ## Parameters
 
@@ -50,6 +50,12 @@ ros2 param set /joy_to_helm throttle_axes "[]"         # back to throttle_axis
 Rejected with a reason (the value stays as it was): a scalar index below -1, a list holding a negative index or a non-integer, a factor outside [0, 1], a value of the wrong type. One rejected value rejects the whole request. The `*_axes` lists are declared without a fixed type so that `"[]"` (which `ros2 param set` types as an empty bool array) is accepted.
 
 Values given at start-up (a parameter file or `-p`) are checked by the same rules when the node activates. A bad one is logged as an error naming the parameter, its value and the allowed range, and the activate transition fails: the node stays inactive and publishes no `helm` or `differential_drive` message until the value is corrected with `ros2 param set` and the node is activated again.
+
+The buttons act while the node is inactive (before any activate, or after a failed one): `marine/send_command` is a regular publisher, so the pad's standby button works without an activated node. Their start-up values (`manual_button`, `standby_button`, `autonomous_button`, `helm_drive_button`, `differential_drive_button`) are therefore applied at configure, checked by the same rules; an invalid one is logged as an error and **disabled** (-1), never left on its default, and activate still fails on it. So an inactive node:
+
+- sends `piloting_mode manual/standby/autonomous` from the configured mode buttons only (a button the file disabled sends nothing, a remapped one works from its new index, the default index no longer does);
+- lets the configured drive-mode buttons select helm, but not differential before a successful activate (`allow_differential_drive` is applied at activate);
+- publishes no `helm` or `differential_drive`; every other start-up value waits for a successful activate.
 
 ## Subscribed Topics
 

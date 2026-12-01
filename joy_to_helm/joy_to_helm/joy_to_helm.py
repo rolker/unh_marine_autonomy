@@ -66,6 +66,14 @@ _INT_LIST_PARAMS = ('throttle_axes', 'slow_mode_axes', 'rudder_axes')
 # Throttle factors, each in [0, 1].
 _FACTOR_PARAMS = ('slow_mode_factor', 'full_mode_factor')
 _BOOL_PARAMS = ('allow_differential_drive',)
+# The buttons, which act while the node is inactive too: marine/send_command is
+# a plain publisher (the pad's standby works without an activated node) and the
+# drive-mode buttons latch drive_mode. Their start-up values are applied at
+# configure; every other value waits for a successful activate.
+_BUTTON_PARAMS = (
+    'manual_button', 'autonomous_button', 'standby_button',
+    'helm_drive_button', 'differential_drive_button',
+)
 
 # Array parameter types an *_axes value may arrive as: the integer array itself,
 # or an EMPTY array that `ros2 param set node throttle_axes "[]"` types as a bool
@@ -202,6 +210,8 @@ class JoyToHelm(Node):
         self.heartbeat_subscriber = self.create_subscription(
             Heartbeat, 'marine/heartbeat',
             self.heartbeatCallback, 10)
+
+        self.applyStartupButtons()
         return TransitionCallbackReturn.SUCCESS
 
     def on_activate(self, state: State) -> TransitionCallbackReturn:
@@ -213,8 +223,9 @@ class JoyToHelm(Node):
                  + _FACTOR_PARAMS))
         # Start-up values bypassed parametersCallback, so check them by the
         # same rules here. A bad one fails the transition: the node stays
-        # inactive (publishing nothing) until the value is corrected with
-        # `ros2 param set` and the node is activated again.
+        # inactive (no helm or differential_drive; the buttons applied at
+        # configure still send piloting_mode) until the value is corrected
+        # with `ros2 param set` and the node is activated again.
         for param in params:
             reason = self.validateParameter(param)
             if reason is not None:
@@ -229,6 +240,30 @@ class JoyToHelm(Node):
             self.get_logger().info('%s: %s' % (name, getattr(self, name)))
 
         return super().on_activate(state)
+
+    def applyStartupButtons(self) -> None:
+        """Apply the start-up button values, disabling any invalid one.
+
+        The joy subscription and the marine/send_command publisher are live
+        from configure on, so without this an inactive node (before any
+        activate, or after a failed one) would send piloting_mode commands
+        from the default buttons 0/1/2 even when the operator's parameter
+        file disabled or moved them. A button whose start-up value is invalid
+        is DISABLED (NONE), never left on its default; on_activate still
+        fails on it until it is corrected. Configure itself still succeeds:
+        a failed configure cannot be retried (the parameters are already
+        declared).
+        """
+        for param in self.get_parameters(list(_BUTTON_PARAMS)):
+            reason = self.validateParameter(param)
+            if reason is None:
+                self.applyParameters([param])
+            else:
+                setattr(self, param.name, NONE)
+                self.get_logger().error(
+                    'start-up parameter %s = %r rejected: %s; button '
+                    'disabled until corrected' % (
+                        param.name, param.value, reason))
 
     def on_deactivate(self, state: State) -> TransitionCallbackReturn:
         return super().on_deactivate(state)
