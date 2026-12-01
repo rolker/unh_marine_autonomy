@@ -96,3 +96,31 @@ not seen or ruled on any of them. Line numbers are of the document at commit f07
 No statement was found that contradicts a goal. Nothing in the current sections still uses
 rev 3's states, section numbers, STAC or fingerprints, apart from the open questions that
 name them as candidates and the direction note's stub.
+
+## Status of the 21 findings after 2026-12-01 (the agent's pass, not checked by Roland)
+
+Line numbers above are from 2026-11-30 and no longer match the document.
+
+| # | Finding | Status |
+|---|---|---|
+| 1 | Charts: "resolution" against "features" | open |
+| 2 | Chart depths and the store's frame | open |
+| 3 | "Being gathered now" defined two ways | open; the labels section is gone but its paragraph moved to "How tools read the store" unchanged |
+| 4 | The build record's unit | open |
+| 5 | Exported products and the frame | fixed: export converts, goal 4 reworded |
+| 6 | "Deployment" has three meanings | open |
+| 7 | Coverage of a coarse cell | open |
+| 8 | "Searched, nothing found" for features | parked by Roland (side-thoughts queue) |
+| 9 | "Stale" undefined | open |
+| 10 | How records about sources move | open |
+| 11 | Features in sync | open |
+| 12 | Sounding identity | fixed: a sounding names its recording and ping |
+| 13 | The survey index absent from the design | open; no longer needed for the point cloud, not examined for other uses |
+| 14 | Undefined terms | started: "layer" and "definition" are now defined in "How the parts fit"; product, type, record, support item, pipeline, GGGS are not |
+| 15 | The pipeline section promised | open |
+| 16 | Features list wording | open |
+| 17 | The labels section's "built from" | closed with the section's removal |
+| 18 | The governing principle lists "the labels" | fixed |
+| 19 | Layout of "Every product says when its data was observed" | open |
+| 20 | "Named uses" lacks Roland's two uses | open |
+| 21 | "The next field season" will age | open |
