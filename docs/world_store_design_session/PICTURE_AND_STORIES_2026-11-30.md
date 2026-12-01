@@ -275,3 +275,12 @@ fourth label (production or trial). Roland: "why do we need labels?" Tested agai
 reads each one, none needed to exist apart from a tile's record, and "reviewed" had no
 reader at all. Roland said yes to removing the section from the design document (see its
 change log, 2026-12-01). The picture's three questions are now all answered.
+
+### The picture WRITTEN into the design document (2026-12-01)
+
+Roland asked for another word for "recipe"; from a table of candidates he took "definition"
+("yes, use definition"). The section "How the parts fit" was added after "What the store
+holds" with the diagram and ten entries. Wherever this file says "recipe", the design
+document says "definition". Left out on purpose and not ruled: the term table (the
+read-through's undefined terms are a separate finding), "a live session is a layer", and
+"each chart is a layer".

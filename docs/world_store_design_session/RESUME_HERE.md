@@ -341,3 +341,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: the labels section REMOVED from the design document on Roland's yes ("why do we need labels?"); picture
   question 2 closed with it. All three picture questions are answered. Next: propose writing the picture (source,
   records, recipe, layer, reader) into the design document, then walk the target-search story with him.
+- 2026-12-01: the picture is IN the design document as the section "How the parts fit"; the word is "definition", not
+  "recipe" (Roland's choice). Not ruled: "a live session is a layer", "each chart is a layer", the undefined terms from
+  the read-through. Next: walk the target-search story with him (STORY_WALK_target_search_DRAFT.md, four questions).

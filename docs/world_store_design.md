@@ -140,6 +140,46 @@ related sensors.
 The store's location is a setting, never fixed in code, so a test or a simulator uses its
 own.
 
+## How the parts fit
+
+```
+ SOURCES                      RECORDS ABOUT SOURCES
+ as received, never changed   corrections, exclusions, tags
+           \                    /
+            v                  v
+       BUILD, following a layer's DEFINITION
+                   |
+                   v
+       LAYER: tiles, features or profiles,
+              each with its own record
+                   |
+                   v
+       READER  ->  TOOLS
+```
+
+- **A layer is everything one definition made.** Within a layer there is at most one tile
+  for a place and level.
+- **A layer's definition says** its type, which sources it takes, and the rule and settings
+  that turn them into data. The store keeps the definition with the layer.
+- **A layer can be a source for another layer's build.**
+- **Which layers exist depends on where the store is used.** In the field: the live
+  sessions, then a layer for the deployment. At the office: a layer of all the data for each
+  type. A layer for one project or one deployment is made when someone needs it.
+- **A project is a selection of recordings by tag**, not a standing layer.
+- **A trial of a new method is a new definition**, so a new layer beside the existing one.
+  That is the same mechanism as a layer made for one project.
+- **A definition can be revised in place, never silently.** The layer keeps a numbered list
+  of its definition's revisions, and each tile's record names the revision that built it.
+  The reader can say whether a layer is all at one revision. Keeping the old result is a
+  deliberate act: copy the definition under a new name.
+- **A layer the robot decides from is not revised during a deployment**, only between
+  deployments.
+- **Rebuilding a tile from the recordings is always valid, and is the default.** A tile may
+  be continued with new data only if the builder saved its whole working state with the
+  tile, and the tile's record says it was continued and from what. A rebuild may always
+  replace a continued tile.
+- **How a layer takes in new data is part of its definition**, so it can differ by type.
+
 ## Identifying recordings and other sources
 
 - **A source is identified by its content**, never by its name, its location or a label. Two
@@ -471,6 +511,17 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **new section "How the parts fit"** (Roland), after "What the store holds":
+  a picture of sources, records about sources, the build, layers, the reader and tools, and
+  ten entries. A layer is everything one definition made; which layers exist in the field
+  and at the office; a project is a selection by tag; a trial is a new definition; a
+  definition is revised in place with numbered revisions, never silently; no revision
+  during a deployment for a layer the robot decides from; rebuilding from the recordings is
+  the default and a tile is continued only with the builder's whole working state saved
+  (raised by Roland in the context of CUBE); how a layer takes in new data is part of its
+  definition. "Definition" is Roland's choice over the draft's "recipe". Discussion in
+  `world_store_design_session/PICTURE_AND_STORIES_2026-11-30.md`.
 
 - 2026-12-01 — **the section "Labels every product carries" removed** (Roland: "why do we
   need labels?"). Each label was tested against who reads it. "Built from" is already an
