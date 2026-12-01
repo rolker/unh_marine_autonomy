@@ -20,8 +20,8 @@ The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_config
 | `slow_mode_axes` | int[] | [] | Slow-mode axes: any one below zero gives full speed. Non-empty replaces `slow_mode_axis` |
 | `slow_mode_factor` | float | 0.35 | Throttle factor while no slow-mode axis is pulled below zero; in [0, 1] |
 | `full_mode_factor` | float | 1.0 | Throttle factor while a slow-mode axis is below zero, or when there is no slow-mode axis; in [0, 1] |
-| `left_thrust_axis` | int | 1 | Joystick axis index for left thrust (differential mode) |
-| `right_thrust_axis` | int | 4 | Joystick axis index for right thrust (differential mode) |
+| `left_thrust_axis` | int | 1 | Joystick axis index for left thrust (differential mode); -1 disables (left thrust 0) |
+| `right_thrust_axis` | int | 4 | Joystick axis index for right thrust (differential mode); -1 disables (right thrust 0) |
 | `manual_button` | int | 0 | Joystick button index to request manual mode; -1 disables |
 | `autonomous_button` | int | 2 | Joystick button index to request autonomous mode; -1 disables |
 | `standby_button` | int | 1 | Joystick button index to request standby mode; -1 disables |
