@@ -1071,18 +1071,23 @@ class TestParametersCallback:
         assert result.successful is True
         assert node.rudder_axes == []
 
-    def test_accepts_not_set_as_empty_list(self):
-        """A `[]` in a parameter file loads as NOT_SET: an empty list."""
+    def test_not_set_valid_at_start_up_but_refused_as_a_set(self):
+        """NOT_SET: a start-up `[]` in a file (valid), or a delete (refused)."""
+        from joy_to_helm.joy_to_helm import JoyToHelm
         node = _make_node()
         _configure_node(node)
         _activate_node(node)
         node.throttle_axes = [1, 4]
+        not_set = _param('throttle_axes', None, Parameter.Type.NOT_SET)
 
-        result = node.parametersCallback(
-            [_param('throttle_axes', None, Parameter.Type.NOT_SET)])
+        # on_activate reads a file's `[]` as NOT_SET: an empty list.
+        assert JoyToHelm.validateParameter(not_set) is None
+        # Through the callback it can only be `ros2 param delete`.
+        result = node.parametersCallback([not_set])
 
-        assert result.successful is True
-        assert node.throttle_axes == []
+        assert result.successful is False
+        assert 'deleted' in result.reason
+        assert node.throttle_axes == [1, 4]
 
     def test_rejects_non_integer_list(self):
         """A list of the wrong element type is rejected with a reason."""
