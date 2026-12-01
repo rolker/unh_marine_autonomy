@@ -214,3 +214,25 @@ for the lab, possibly heavy for routine work such as changing a filter threshold
 recipe can be revised in place with the tiles rebuilt and each tile's record showing which
 revision built it. Nothing written into the design document.
 
+### Question 3 RESULT (2026-12-01)
+
+Roland first: "I don't know, we need to discuss the pros/cons". The agent set out always a
+new layer against revise in place (disk, repointing tools, comparing before and after, the
+mixed state during a rebuild, the same layer at different revisions on two machines,
+clutter) and recommended a middle option. Roland: "The middle option works, and no
+revisions during a deployment is fine".
+
+Agreed, in the agent's wording (not yet in the design document):
+
+- A layer is defined by its recipe, and the store keeps the recipe with the layer.
+- A recipe can be revised in place. The layer keeps a numbered list of its recipe's
+  revisions, and every tile's record names the revision that built it. Never a silent
+  change.
+- The reader can say whether a layer is all at one revision or mixed.
+- Keeping the old result is a deliberate act: copy the recipe under a new name, which makes
+  a new layer. Same mechanism as the ad-hoc project layers and the lab's trial layers.
+- A layer the robot makes live decisions from is not revised during a deployment, only
+  between deployments.
+- Taking in a new deployment is not a recipe change: an all-data recipe is the same recipe
+  with more recordings.
+

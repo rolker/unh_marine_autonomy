@@ -331,3 +331,7 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01, Roland's answers: the thesis is confirmed ("2 yes": Natalie Cook's is the one he meant). On picture
   question 3 (a changed recipe is always a new layer, or can be revised in place): "I don't know, we need to discuss the
   pros/cons". The agent laid out the two options and a middle one in the conversation; no ruling yet.
+- 2026-12-01: picture question 3 SETTLED in the session record (PICTURE_AND_STORIES_2026-11-30.md, "Question 3 RESULT"):
+  recipes revised in place with numbered revisions named in each tile's record; a new layer is a deliberate copy; no
+  revisions during a deployment for layers the robot decides from. Not in the design document. Next put to him: how an
+  all-data layer takes in a new deployment, then question 2 (where the labels live).
