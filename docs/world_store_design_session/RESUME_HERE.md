@@ -378,3 +378,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   instruction that the store does not restrict what the boat can use in the field. Put to him next: whether the
   morning's "not revised during a deployment" entry conflicts with that instruction. After that: the "Adding to a tile
   without all its earlier inputs" finding, and the lab walk's small gaps (removing a layer; trial layers and sync).
+- 2026-12-01: the "not revised during a deployment" entry is REPLACED in the design document (revision allowed, the
+  reader says when a layer is mixed). Standing instruction from Roland for this design: do not restrict what the boat
+  can use in the field; inform, never block. Next: the "Adding to a tile without all its earlier inputs" finding.

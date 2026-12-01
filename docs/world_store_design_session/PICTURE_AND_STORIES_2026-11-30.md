@@ -284,3 +284,8 @@ holds" with the diagram and ten entries. Wherever this file says "recipe", the d
 document says "definition". Left out on purpose and not ruled: the term table (the
 read-through's undefined terms are a separate finding), "a live session is a layer", and
 "each chart is a layer".
+
+Correction to "Question 3 RESULT", the same afternoon: the point "a layer the robot makes
+live decisions from is not revised during a deployment" is WITHDRAWN. Roland, on another
+entry: "don't restrict what the boat can use in the field". The design document now says a
+layer can be revised during a deployment and the reader says when it is mixed.

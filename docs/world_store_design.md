@@ -186,8 +186,8 @@ own.
   of its definition's revisions, and each tile's record names the revision that built it.
   The reader can say whether a layer is all at one revision. Keeping the old result is a
   deliberate act: copy the definition under a new name.
-- **A layer the robot decides from is not revised during a deployment**, only between
-  deployments.
+- **A layer can be revised during a deployment.** While it is being rebuilt it holds tiles
+  from two revisions; the reader says so, and a tool that decides from it can tell.
 - **Rebuilding a tile from the recordings is always valid, and is the default.** A tile may
   be continued with new data only if the builder saved its whole working state with the
   tile, and the tile's record says it was continued and from what. A rebuild may always
@@ -556,6 +556,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **"A layer the robot decides from is not revised during a deployment"
+  replaced** (Roland) in "How the parts fit". Written that morning, it conflicted with his
+  instruction of the same afternoon not to restrict what the boat can use in the field. A
+  layer can be revised during a deployment; the reader says when it holds tiles from two
+  revisions.
 
 - 2026-12-01 — **a tile's record names the exact commit, and says if the code had
   uncommitted changes** (Roland: "Yes, and don't restrict what the boat can use in the
