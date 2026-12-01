@@ -359,3 +359,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
   (a product for someone not versed in ROS; the lab).
 - 2026-12-01: open-ended correction windows are IN the design document. Next: step 4's gap (the sidescan layer names the
   depth layer it used), then his other two stories.
+- 2026-12-01: "a tile's record names the other layers it was built with" is IN the design document. The target-search
+  walk is finished (its step 13, the identity of a sounding for a mark, was covered by the soundings entries). Next: walk
+  his second story (a product for someone not versed in ROS), then the lab story.

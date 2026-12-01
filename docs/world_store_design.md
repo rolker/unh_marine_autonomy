@@ -357,7 +357,9 @@ pipeline.
 - **Recordings carry tags.** Tags are free-form and optional and can be edited later. A
   project is a selection of recordings by tag, not a label fixed at recording time.
 - **Each tile's record says what it was built from**: which recordings, which corrections
-  and exclusions, which edition of each support item, and which version of the code.
+  and exclusions, which edition of each support item, which version of the code, and which
+  other layers at which revision. A tile built with the help of another layer is out of
+  date when that layer's tiles for the same place have been rebuilt.
 - **A build reports an outcome for every recording it looked at**, per data type: used,
   excluded, nothing to process, or incomplete. Counts of pings used and dropped, and why, go
   with it.
@@ -538,6 +540,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **a tile's record names the other layers it was built with** (Roland), added
+  to "Each tile's record says what it was built from", from step 4 of the target-search
+  walk: the sidescan build places its samples using the depth surface, so a rebuilt depth
+  layer makes those sidescan tiles out of date. Consequences noted, not ruled: builds have
+  an order, and whether a small depth change forces a sidescan rebuild is left to the
+  sidescan type's own design.
 
 - 2026-12-01 — **a correction's window can be left open at its end** (Roland), one sentence
   added to "Corrections are records, applied at build", from step 2 of the target-search
