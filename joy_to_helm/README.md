@@ -29,7 +29,7 @@ The node uses the ROS 2 lifecycle pattern: parameters are declared in `on_config
 | `differential_drive_button` | int | 10 | Joystick button index that selects differential drive mode (needs `allow_differential_drive`); -1 disables |
 | `allow_differential_drive` | bool | false | Enable switching to differential drive mode |
 
-Write the two factors with a decimal point (`1.0`, not `1`): they are declared as doubles, so on Rolling an integer in a parameter file or `-p` stops the node from configuring, and `ros2 param set` rejects one.
+Write the two factors with a decimal point (`1.0`, not `1`): they are declared as doubles, so on Jazzy and Rolling an integer in a parameter file or `-p` stops the node from configuring (see Live parameter changes), and `ros2 param set` rejects one.
 
 The defaults reproduce the node's original fixed behaviour: one axis per function, the left trigger as slow-mode toggle, buttons 0/1/2 for the piloting modes and 9/10 for the drive modes.
 
@@ -56,7 +56,9 @@ Each change acts on the very next `Joy` message, also while the boat is under ma
 
 Rejected with a reason (the value stays as it was): a scalar index below -1, a list holding a negative index or a non-integer, a factor outside [0, 1], a value of the wrong type, and `ros2 param delete` of any of these parameters (set a list to `"[]"` or an index to -1 instead). An atomic request (`set_parameters_atomically`) is accepted or rejected as a whole; `ros2 param load` (and, on newer distributions, `ros2 param set` with several names) sets the parameters one at a time, so the valid ones are applied and only the bad ones are rejected. The `*_axes` lists are declared without a fixed type so that `"[]"` (which `ros2 param set` types as an empty bool array) is accepted.
 
-Values given at start-up (a parameter file or `-p`) are checked by the same rules when the node activates. A bad one is logged as an error naming the parameter, its value and the allowed range, and the activate transition fails: the node stays inactive and publishes no `helm` or `differential_drive` message until the value is corrected with `ros2 param set` and the node is activated again.
+A start-up value (a parameter file or `-p`) of the wrong type for a statically typed parameter (every one except the `*_axes` lists: for example `manual_button: true`, `manual_button:=1.0` or `allow_differential_drive:=1`) is refused by rclpy when the node declares it: configure returns ERROR before the `joy` subscription exists, so the pad has no standby at all until the value is fixed and the node is started again. The two paragraphs below cover start-up values of the right type.
+
+Values given at start-up of the right type are checked by the same rules when the node activates. A bad one is logged as an error naming the parameter, its value and the allowed range, and the activate transition fails: the node stays inactive and publishes no `helm` or `differential_drive` message until the value is corrected with `ros2 param set` and the node is activated again.
 
 The buttons act while the node is inactive (before any activate, or after a failed one): `marine/send_command` is a regular publisher, so the pad's standby button works without an activated node. Their start-up values (`manual_button`, `standby_button`, `autonomous_button`, `helm_drive_button`, `differential_drive_button`) are therefore applied at configure, checked by the same rules; an invalid one is logged as an error and **disabled** (-1), never left on its default, and activate still fails on it. So an inactive node:
 
