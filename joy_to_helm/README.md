@@ -42,10 +42,12 @@ Every parameter above is validated and applied by a set-parameters callback, so 
 ```bash
 ros2 param set /joy_to_helm throttle_axes "[1, 4]"     # either stick's Y
 ros2 param set /joy_to_helm rudder_axes "[3, 0]"       # either stick's X
-ros2 param set /joy_to_helm slow_mode_axis -1          # no trigger needed
-ros2 param set /joy_to_helm full_mode_factor 0.6       # 60 % always (with the line above)
+ros2 param set /joy_to_helm full_mode_factor 0.6       # lower the full-speed factor first
+ros2 param set /joy_to_helm slow_mode_axis -1          # then no trigger: 60 % always
 ros2 param set /joy_to_helm throttle_axes "[]"         # back to throttle_axis
 ```
+
+Each change acts on the very next `Joy` message, also while the boat is under manual control, so a sequence of changes is driven through step by step: order it so that no step in between gives more throttle than intended. Above, lowering `full_mode_factor` first keeps throttle at or below 60 %; disabling the slow-mode axis first would give full throttle (factor 1.0) until the second command arrives.
 
 Rejected with a reason (the value stays as it was): a scalar index below -1, a list holding a negative index or a non-integer, a factor outside [0, 1], a value of the wrong type, and `ros2 param delete` of any of these parameters (set a list to `"[]"` or an index to -1 instead). One rejected value rejects the whole request. The `*_axes` lists are declared without a fixed type so that `"[]"` (which `ros2 param set` types as an empty bool array) is accepted.
 
