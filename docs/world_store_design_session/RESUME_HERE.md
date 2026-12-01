@@ -381,3 +381,6 @@ OPEN WITH A SIT-REP. Roland came back from a break with no recall of the goals; 
 - 2026-12-01: the "not revised during a deployment" entry is REPLACED in the design document (revision allowed, the
   reader says when a layer is mixed). Standing instruction from Roland for this design: do not restrict what the boat
   can use in the field; inform, never block. Next: the "Adding to a tile without all its earlier inputs" finding.
+- 2026-12-01: the "continued" entry is REWORDED in the design document (allowed and reported, not forbidden). Left from
+  the lab walk: removing a layer; trial layers and store sync. Other entries that block and were not reviewed against
+  "inform, never block": "A product that cannot be dated is not written".

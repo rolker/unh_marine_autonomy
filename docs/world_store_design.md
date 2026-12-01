@@ -188,10 +188,11 @@ own.
   deliberate act: copy the definition under a new name.
 - **A layer can be revised during a deployment.** While it is being rebuilt it holds tiles
   from two revisions; the reader says so, and a tool that decides from it can tell.
-- **Rebuilding a tile from the recordings is always valid, and is the default.** A tile may
-  be continued with new data only if the builder saved its whole working state with the
-  tile, and the tile's record says it was continued and from what. A rebuild may always
-  replace a continued tile.
+- **Rebuilding a tile from the recordings is always valid, and is the default.** A tile can
+  also be continued with new data. Whether the result then equals a rebuild depends on the
+  type's rule and on whether the builder saved its working state with the tile; the tile's
+  record says it was continued, from what, and whether it equals a rebuild. A rebuild may
+  always replace a continued tile.
 - **How a layer takes in new data is part of its definition**, so it can differ by type.
 
 ## Identifying recordings and other sources
@@ -556,6 +557,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **"continued only if the builder saved its whole working state" reworded**
+  (Roland) in "How the parts fit". It read as a prohibition and overlapped with the older
+  entry "Adding to a tile without all its earlier inputs is possible" under "Writing
+  tiles", which permits and marks. Continuing is allowed; the tile's record says it was
+  continued, from what, and whether the result equals a rebuild. The older entry is
+  unchanged.
 
 - 2026-12-01 — **"A layer the robot decides from is not revised during a deployment"
   replaced** (Roland) in "How the parts fit". Written that morning, it conflicted with his
