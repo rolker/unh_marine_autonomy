@@ -481,3 +481,4 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   parked items, sources to obtain); add to that list instead of asking. The "shoalest estimate" sentence was added to
   it on his "Sure". Back to the high-level design: what is left there is whether "a live session is a layer" and "each
   chart is a layer"; then the parts split, the shared-library discussion, the roadmap.
+- 2026-12-02: "a live session is a layer" is IN the design document. Next put to him: "each chart is a layer".

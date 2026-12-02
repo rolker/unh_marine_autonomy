@@ -182,6 +182,8 @@ own.
 - **A layer's definition says** its type, which sources it takes, and the rule and settings
   that turn them into data. The store keeps the definition with the layer.
 - **A layer can be a source for another layer's build.**
+- **A live session is a layer.** Its definition is the live builder's settings, and its
+  tiles say they were built from the live stream.
 - **Which layers exist depends on where the store is used.** In the field: the live
   sessions, then a layer for the deployment. At the office: a layer of all the data for each
   type. A layer for one project or one deployment is made when someone needs it.
@@ -618,6 +620,10 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a live session is a layer** (Roland: "I think that makes sense"), one entry
+  in "How the parts fit". It had been in the picture's draft of 2026-11-30 without a
+  ruling.
 
 - 2026-12-02 — **depth-specific entries moved to a bathymetry design** (Roland: "I'm
   wondering if this belongs in the store's high level design, or a sub-design focusing on
