@@ -18,6 +18,79 @@ post-processed afterwards, and how its uncertainty is carried. What every type s
   given it later. The store design's rule applies: a recording carries what reprocessing
   and export need.
 
+## What rolker/ice_cube learned (read 2026-12-02)
+
+Roland: "My experience with rolker/ice_cube has me want to record raw GPS data from the SBG
+next season so we can post-process it." The agent read, in a clone of the public
+repository: `docs/howto/base-station.md` and `docs/howto/rtk-test-2026-10-26.md` in full,
+the first 135 lines and the limits of `docs/howto/ice-cube.md`, and the lines of
+`docs/log.md` and `logger/README.md` that mention raw data, post-processing or frames. The
+code was not read. Numbers are that project's own, from a land survey with a pole, on a
+state network about 25 km from the nearest station and later on a base of its own.
+
+**Why raw data has to be recorded**
+
+- A log of positions without raw measurements "cannot be reprocessed". That project's
+  first RTK test had only such a log.
+- Real-time and post-processed heights agreed to about 3 cm once a fix was more than 90 s
+  old. The first one to two minutes after a re-fix from a long float could be 10 to 30 cm
+  off while reporting fixed.
+- A link that drops data hurts post-processing more than the real-time fix: Bluetooth lost
+  0.8 % of positions and about 11 % of raw epochs, and only 35 % of epochs then fixed in
+  post-processing. Raw data is logged at the receiver, or over a link that does not drop.
+- Raw logs are never changed, and always hold the antenna's position.
+
+**What the receiver's own accuracy figure misses**
+
+- On the network, height drifted 8.4 cm over 10 minutes while the receiver reported RTK
+  fixed with about 1 cm vertical accuracy. Short-term scatter was about 0.5 cm, so
+  averaging longer at a point did not remove it.
+- The reported sigma matched the scatter within a stretch and missed both the drift over
+  minutes and the offsets between correction sources.
+- Switching correction source left lasting offsets of several centimetres, not short
+  transients. After a switch the receiver kept reporting fixed for 5 to 20 s on
+  corrections from the old stream. Stale corrections biased height a few centimetres low.
+- So: a position's fix state, the age of its corrections and the identity of its
+  correction source are part of the record, and the reported sigma is not the position's
+  uncertainty.
+
+**Frames**
+
+- The network's positions were in NAD83(2011) at epoch 2010.00; the project's own base is
+  in ITRF2020 at the epoch of observation. At that site the two differ by more than a
+  metre in north and in height. Measured on one spot with both, the difference matched
+  the published transformation within 5 cm.
+- "Record which, with the frame and epoch, next to every coordinate", including whether a
+  height is at the antenna's phase centre or its reference point.
+- A frame check by label is not enough: two surveys labelled with the same frame on
+  different base coordinates will be differenced as if they agreed.
+- A base's survey-in average was 1.5 m too high while claiming 1.2 cm. Its coordinate came
+  from PPP on days of raw data (RINEX made with RTKLIB, submitted to CSRS-PPP).
+- Every coordinate put into a receiver is logged, and checked against what the receiver
+  then transmits.
+
+**A bias shared by a whole pass**
+
+- That project's estimator (after CUBE) treats the dominant error as a slowly varying
+  vertical bias shared by every point of a pass. It estimates one bias per pass from
+  where passes cross, with a prior so that a pass with too little overlap is held at zero
+  and reported as such; without the prior, an earlier tool "invented about 15 cm of drift"
+  on a stable session.
+- "The bias part does not average down inside a pass: ten points from one pass are not ten
+  independent measurements." A node's uncertainty keeps a noise part and a bias part.
+- This is the same point as the shared-error floor in the bathymetry design's list (item
+  1), reached from a different direction.
+
+**What this suggests for our recordings** (the agent's reading, not decided)
+
+- Record the raw GPS measurements on the boat, and the base's or network's raw or
+  correction data needed to process them.
+- Record with every position: fix state, correction age, correction source, and the frame
+  and epoch of the corrections.
+- Treat the time since a re-fix as a quality input: positions in the first minutes after
+  one are suspect.
+- Carry a pass-wide position bias as its own part of a sounding's uncertainty.
+
 ## To deal with when this design is worked on
 
 Nothing below is decided. Each item says where its material is.

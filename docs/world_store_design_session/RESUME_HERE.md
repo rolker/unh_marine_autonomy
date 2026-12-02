@@ -527,3 +527,9 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   looked at. He has read about 240 of the design's 579 lines; the rest is unreviewed. Sub-designs now: bathymetry,
   charts, navigation data (started); sidescan, backscatter (wanted, not started); a sonar data design parallel to the
   store (wanted; docs/sonar_processing_chain.md in the main tree is most of one).
+- 2026-12-02: Roland has no bandwidth to keep reading the design now (about 240 of 579 lines reviewed). He asked for the
+  relevant parts of rolker/ice_cube: read from a clone (two how-to pages in full, parts of a third, journal lines; code
+  not read) and written into docs/world_store_navigation_data_design.md, "What rolker/ice_cube learned", with a pointer
+  as item 16 of the bathymetry design's list. Waiting on him for nothing. Unreviewed by him: lines 240 to 579 of the
+  design; the 24 rules and 11 scenarios from the closed-issues research; the Navigation Surface report; the inventory of
+  existing documents.

@@ -165,6 +165,13 @@ design." Nothing below is decided. Each item says where its material is.
     so. The 2002 paper grows the uncertainty with distance from data and with roughness,
     and caps it where sidescan shows no significant contact.
 
+16. **A position bias shared by a whole pass, and adjusting passes where they cross.** From
+    rolker/ice_cube's CUBE-derived estimator: the bias does not average down within a pass,
+    a node's uncertainty keeps a noise part and a bias part, one bias per pass is estimated
+    from crossings with a prior, and the result does not depend on the order of the
+    soundings. Summary in `world_store_navigation_data_design.md`; its own description is
+    `docs/howto/ice-cube.md` in that repository. Bears on items 1 and 6.
+
 **Parked by Roland, listed so they are not lost**
 
 - Recording where a person searched and found nothing, and per-area feature detection
