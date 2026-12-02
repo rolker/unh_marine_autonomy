@@ -557,3 +557,5 @@ NEXT, in the order the agent would suggest, none started:
 4. Then the parts split, the shared-library discussion, the roadmap.
 Dated outside this design: record raw GPS from the SBG before the 2027 season (unh_echoboats_project11#495,
 unh_marine_autonomy#444).
+- 2026-12-02 (after the stop point): Roland asked to go over the scenarios from the fixes. Log of that in
+  SCENARIOS_FROM_FIXES_2026-12-02.md. Scenario 1 done: overnight rebuild target IN the design.

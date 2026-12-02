@@ -328,6 +328,9 @@ live data.
   recordings. An unattended build that starts when the deployment ends meets this; building
   on the boat during the deployment is not required. A first look from live tiles is
   possible sooner. Whether today's build meets it has not been measured.
+- **In a campaign of several days, each night's rebuild is finished before the next day's
+  survey starts**, so the boat and the operator plan from rebuilt data and not from
+  yesterday's live tiles.
 - **A build records what went into it**: which recordings, which corrections, which version
   of the code. That is what lets a copy stand in for a rebuild, and lets two machines tell
   whether they hold the same surface or which one is more complete.
@@ -636,6 +639,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a second time target: the overnight rebuild in a multi-day campaign**
+  (Roland: "I think so"), one entry under "Live tiles and rebuilt tiles". From the first of
+  eleven scenarios found in closed issues (uma#308, "the store gets worse by surveying").
+  The design already keeps a live session in its own layer, which is what prevents that
+  bug.
 
 - 2026-12-02 — **Roland's review notes, round 1** (nine notes on lines 1 to 239, made in
   the review window; copied to `world_store_design_session/review/`). The opening no longer
