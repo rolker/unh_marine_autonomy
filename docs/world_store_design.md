@@ -360,6 +360,10 @@ pipeline.
   coarse level, as a long transit needs, when it reads the shoalest value and knows how much
   of the cell has data. A mean never clears water. Where a coarse cell does not clear, the
   planner looks finer or stays out.
+- **The planning depths honour a feature's depth** where it is shoaler than the surface,
+  even where sonar covers the place. The depth layer keeps its computed value, so what a
+  person set and what was computed stay apart. An export that needs them merged, such as a
+  BAG with designated soundings, merges them then.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
@@ -525,6 +529,8 @@ or passes are kept apart as they are for sidescan; and what a coarse sidescan ti
   When that data is corrected, the feature moves with it.
 - **A change to a feature is a new version.** Earlier versions are kept, and so is a
   rejection: a feature a person rejected stays on record as rejected.
+- **A feature can carry a depth**: the least depth over a wreck, a rock or an obstruction,
+  with its uncertainty, how it was obtained and by whom.
 - **A feature's position carries its uncertainty.** Unknown is stated as unknown, never as
   zero.
 - **A boundary says what lies beyond it**: shallower water, land, or the end of the data.
@@ -645,6 +651,15 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a person's override of a depth is held as a feature** (Roland), from the
+  Navigation Surface research. One entry in "Features": a feature can carry a depth, with
+  its uncertainty, how it was obtained and by whom. One entry in "How tools read the
+  store": the planning depths honour a feature's depth where it is shoaler than the
+  surface. Established practice (the Navigation Surface, BAG's tracking list, NOAA's
+  designated soundings) changes the grid node and keeps the computed value in an audit
+  list; the design keeps the computed surface untouched and merges at read and at export.
+  Same effect for a planner, different mechanism; recorded in the practice register.
 
 - 2026-12-02 — **pointer to the practice register** (Roland), one sentence in "About this
   document". The register, `world_store_practice_register.md`, was created the same day at

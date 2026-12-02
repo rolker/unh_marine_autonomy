@@ -455,3 +455,8 @@ shared-library discussion, the roadmap.
 - 2026-12-02: the design document points to the practice register. A cross-session message from "project11 on deadpool"
   asking for deadpool tasks was answered with "none" by this session; Roland then said it was meant for the port
   session and to disregard it. Next: Navigation Surface idea 2 (a person's override with an audit trail).
+- 2026-12-02: Navigation Surface idea 2 is IN the design document (a person's override is a feature with a depth; the
+  planning depths honour it). Roland then asked: "speaking of BAGs (bathy, not ros), do we support all the features it
+  contains related to the Navigation Surface and following products?" Answered from the research with a table of BAG's
+  contents against the design; gaps named. Remaining Navigation Surface ideas: what was searched; horizontal
+  uncertainty in the safety rule; "shoalest" as the shoalest estimate.
