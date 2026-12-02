@@ -82,8 +82,9 @@ the records kept with them.
 
 Who the design is for, beyond the goals' robot and operator: chart display and the costmap
 (the planning depths); survey exploration; geology and bottom classification; marine
-archaeology (the Massabesic turret search is already one); and other uses of sonars and
-related sensors. Two more that shaped the design: someone not versed in ROS who wants a
+archaeology (the Massabesic turret search is already one); a public view of where a boat is
+and what it has covered, for outreach, which the boat feeds one-way; and other uses of
+sonars and related sensors. Two more that shaped the design: someone not versed in ROS who wants a
 product in a form their own software reads; and a lab where methods from research at CCOM
 are tried on existing data before they are adopted. The wider aim: over more than 25 years
 much research has been done at CCOM, and some of it is in products. The research that makes
@@ -656,6 +657,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **"Named uses" gains the public view for outreach** (Roland), from the last
+  of eleven scenarios found in closed issues (`marine_web_view`; uma#351, uma#357, eb#467).
+  He added that the work "was also a toe in the water for a web-based operator station
+  where that would not be read-only"; that is noted for the roadmap and not written here.
+  This ends the pass over those scenarios: 1, 2, 3, 4, 5, 9, 10 and 11 led to a sentence or
+  an entry each; 6, 7 and 8 were filed in the field data management and charts designs.
 
 - 2026-12-02 — **several boats in one area named in the opening** (Roland: "It should
   probably support it soon. It is on our long-term roadmap so not something that needs to

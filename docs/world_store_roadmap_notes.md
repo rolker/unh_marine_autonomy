@@ -722,3 +722,12 @@ by what path; a `map` frame anchored differently per boat (mru_transform#49); cr
 coverage per boat (unh_marine_simulation#88); the open question on tiles of one place built
 on different machines. Decision records 0005 and 0006 have "multi-platform" in their titles
 and were not read for this note.
+
+## Noted on 2026-12-02 for the roadmap: a web-based operator station
+
+Roland, on the public web view of coverage (`marine_web_view`): "One detail about that work
+is that it was also a toe in the water for a web-based operator station where that would
+not be read-only." Bears on: the reader and the export not depending on ROS (in the design
+since 2026-12-01); how live view tiles and the store's tiles reach a browser; and, since it
+would not be read-only, how commands and marks made in a browser reach the boat, which is
+outside the store.

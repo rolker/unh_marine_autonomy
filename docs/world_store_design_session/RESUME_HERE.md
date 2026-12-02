@@ -570,3 +570,10 @@ unh_marine_autonomy#444).
 - 2026-12-02: scenarios 4, 5, 9 and 10 done, each as one sentence at the idea level in the design; scenario 8 filed in
   the charts list. REMINDER, learned again today: an answer from Roland on the substance is not a yes to wording he has
   not seen. Show the sentence, then edit. Left: scenario 11 (a public view of coverage for outreach).
+
+**STOP POINT 2026-12-02 (late).** The pass over the eleven scenarios from past fixes is finished; summary table at the
+end of SCENARIOS_FROM_FIXES_2026-12-02.md. New this evening: docs/field_data_management_design.md (a stub beside the
+store's design). Two working rules reinforced by Roland today: (1) at the high level state the idea in one sentence and
+file the rules behind it in a sub-design's list; (2) show the wording before editing the design, even when he has
+answered the substance. Still to do: sort the remaining rules from the closed-issues research by where they belong;
+his review of lines 240 onward of the design; then the parts split, the shared library, the roadmap.

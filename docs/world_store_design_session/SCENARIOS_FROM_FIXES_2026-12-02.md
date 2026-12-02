@@ -97,3 +97,30 @@ options I think". A sentence for the opening paragraph was drafted and put to hi
 written into the design document until he says yes to the wording.
 Roland said yes to the wording; the sentence is in the opening paragraph and a note is in
 the roadmap notes.
+
+## 11. A public view of coverage, for outreach
+
+Put to him as one more named use. Roland: "yes. One detail about that work is that it was
+also a toe in the water for a web-based operator station where that would not be
+read-only." Outcome: added to "Named uses"; his detail is in the roadmap notes.
+
+## Summary of the pass (2026-12-02)
+
+| Scenario | Outcome |
+|---|---|
+| 1 Multi-day campaign loop | overnight rebuild target, in the design |
+| 2 Operator station restarts or loses the link | two entries on live delivery, in the design |
+| 3 Boat restarts or loses power | "robust to a power cycle", in the design; rules in the bathymetry list |
+| 4 Sensor fault found weeks later | a changed correction says what it affects, in the design |
+| 5 Moving to a new site | "changes no settings", in the design; rules in the charts list |
+| 6 The archive moves | field data management design, item 8 |
+| 7 A borrowed sonar with a return date | field data management design, item 9 |
+| 8 Updating charts in a region | charts design, items 4 and 11 |
+| 9 Zoomed far out | an answer at every coarser level, in the design |
+| 10 Several boats | named in the opening; roadmap note |
+| 11 Public view for outreach | a named use; roadmap note on a web-based operator station |
+
+Not done: the 24 rules from the same research have not been sorted by where they belong.
+Several were filed along the way (in the bathymetry, charts, navigation data and field data
+management lists and the side-thoughts queue); the rest are still only in the research
+report.
