@@ -429,3 +429,7 @@ discussion, the roadmap.
   area"). Next put to him: per-tile geometric error; then the licence; then finding 15; then the five Navigation Surface
   ideas, largest first (supersede or blend across surveys).
 - 2026-12-02: per-tile geometric error is back IN the design document. Next put to him: the licence on received data.
+- 2026-12-02: terms of received sources are IN the design document. The three items from the removed-with-a-use check
+  are done; the roadmap notes' other sections (categories, source identity, frame, overview bands, fold rule, water,
+  features, fingerprints, processes, owed list) were NOT read for that check. Next: read-through finding 15 (the
+  pipeline section), then the five Navigation Surface ideas.

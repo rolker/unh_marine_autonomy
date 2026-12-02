@@ -244,6 +244,9 @@ own.
   before it.
 - **A recording says which software wrote it**, with versions. The 2026 recordings do not,
   and that is supplied as a record.
+- **A source received from outside says the terms it came under**, or that they are unknown.
+  An export lists the terms of every source the product was built from. The store informs;
+  it does not stop an export.
 
 ## The store's frame
 
@@ -624,6 +627,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a source received from outside says the terms it came under** (Roland),
+  one entry in "Identifying recordings and other sources". Rev 3 had a licence field on
+  every product, marked undecided on 2026-11-30 and moved to the roadmap notes. Here the
+  terms are stated once, on the source, and an export lists them. Third and last item from
+  the check that nothing with a good use was removed; the notes' other sections were not
+  read for that check.
 
 - 2026-12-02 — **each tile says how much is lost by drawing it without its finer tiles**
   (Roland), one entry in "What every gridded type has". This is the per-tile geometric
