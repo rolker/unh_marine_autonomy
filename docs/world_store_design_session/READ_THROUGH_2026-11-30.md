@@ -116,14 +116,14 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 11 | Features in sync | fixed 2026-12-02 |
 | 12 | Sounding identity | fixed: a sounding names its recording and ping |
 | 13 | The survey index absent from the design | open; no longer needed for the point cloud, not examined for other uses |
-| 14 | Undefined terms | started: "layer" and "definition" are now defined in "How the parts fit"; product, type, record, support item, pipeline, GGGS are not |
+| 14 | Undefined terms | fixed 2026-12-02: section "Terms"; "navigation surface" held for a rename |
 | 15 | The pipeline section promised | open |
 | 16 | Features list wording | fixed 2026-12-02 |
 | 17 | The labels section's "built from" | closed with the section's removal |
 | 18 | The governing principle lists "the labels" | fixed |
-| 19 | Layout of "Every product says when its data was observed" | open |
+| 19 | Layout of "Every product says when its data was observed" | fixed 2026-12-02: moved to "What the store holds" |
 | 20 | "Named uses" lacks Roland's two uses | fixed 2026-12-01 |
-| 21 | "The next field season" will age | open |
+| 21 | "The next field season" will age | fixed 2026-12-02 |
 
 ## Findings 1 and 2 discussed, 2026-12-02
 

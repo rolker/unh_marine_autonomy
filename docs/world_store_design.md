@@ -45,7 +45,7 @@ focus is marine robots; that does not mean it cannot be used in other domains.
      the only one.
    - A store product can also be exported as a single file for sharing or for viewing in
      other software. That file is made from what the store holds, in the coordinate system
-     and vertical reference the person asks for, with its build record. It is not a
+     and vertical reference the person asks for, with its record. It is not a
      hydrographic deliverable. The store has no "published" state: a frozen version handed
      to someone is such a file.
 
@@ -153,6 +153,9 @@ are tried on existing data before they are adopted.
   pipeline's choice, and the tile's record names it.
 - **Features**: contacts, shorelines, boundaries and the objects of a chart, as vector data.
 - **Products made from other products**, such as a seafloor classification.
+- **Every product says when its data was observed.** The interval comes from its sources,
+  never from a file's date. A product whose data cannot be dated is still written, and
+  says its date is unknown; it is never given a date from somewhere else.
 
 The store's location is a setting, never fixed in code, so a test or a simulator uses its
 own.
@@ -201,6 +204,25 @@ own.
   record says it was continued, from what, and whether it equals a rebuild. A rebuild may
   always replace a continued tile.
 - **How a layer takes in new data is part of its definition**, so it can differ by type.
+
+## Terms
+
+- **Source**: anything as received, such as a recording, a chart, a datum grid, a cast or a
+  forecast.
+- **Record about a source**: a correction, an exclusion or a tag.
+- **Type**: the kind of data, such as depth, backscatter, sidescan, soundings, a kind of
+  feature, or a water measurement.
+- **Product**: anything in the store that was built: a tile, a set of soundings, a feature.
+- **A tile's record**: what a tile says about itself: what it was built from, with which
+  code, in which frame, and when its data was observed. Soundings and features have the
+  same.
+- **A build's report**: what one run of a build says about every recording it looked at.
+- **Support item**: material a build uses besides recordings, such as a datum grid or a
+  sound-speed profile. Each has an edition.
+- **Pipeline**: the steps that turn recordings into one type's products.
+- **Level**: one step of resolution in the tile grid.
+- **GGGS**: the Global Geographic Grid System, the tile grid the store uses.
+- **Live session**: one run of the live builder, from start to stop.
 
 ## Identifying recordings and other sources
 
@@ -259,7 +281,7 @@ live data.
   sessions' live tiles stay readable, by the costmap among others, until rebuilt tiles
   replace them.
 - **A rebuild is as complete as the recording allows.** A ping with no usable position is
-  left out, and the build record holds the counts: pings used, pings dropped, and why. The
+  left out, and the build's report holds the counts: pings used, pings dropped, and why. The
   reader looks across the boundary between one bag and the next for position data, so a
   ping at the start of a bag is not dropped when the previous bag could place it.
 - **On the operator machine, live view tiles are not part of the store.** Their values are
@@ -336,7 +358,7 @@ pipeline.
   Anything built from them to make lookups fast, such as a list of what covers a place, can
   be thrown away and built again. It is rebuilt on each machine, not copied between them.
 - **Format version.** A store declares its format version, starting with the baseline ready
-  for the next field season; nothing before that baseline is supported. The reader checks
+  for the 2027 field season; nothing before that baseline is supported. The reader checks
   the version and refuses loudly what it cannot read. "Cannot read" is always kept apart
   from "no data".
 - **Unreadable tiles are reported, never hidden.** A tile that cannot be read is reported as
@@ -361,10 +383,6 @@ pipeline.
   not the same as a rebuild from scratch. A boat can add its own data to a tile it received,
   and when a newer version of that tile arrives, build again from the newer one plus its own
   data that is not yet in it.
-
-- **Every product says when its data was observed.** The interval comes from its sources,
-  never from a file's date. A product whose data cannot be dated is still written, and
-  says its date is unknown; it is never given a date from somewhere else.
 
 **Building from recordings**
 
@@ -588,6 +606,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **new section "Terms"; two smaller fixes** (Roland), read-through findings
+  14, 19 and 21. Eleven terms defined after "How the parts fit". "Build record" in goal 4
+  becomes "its record", and under live and rebuilt tiles "the build's report". "Every
+  product says when its data was observed" moves, unchanged, from "Writing tiles" to "What
+  the store holds". The format baseline is "ready for the 2027 field season". Held back at
+  Roland's request: a definition of "navigation surface", until the term is checked against
+  its established meaning at CCOM and NOAA.
 
 - 2026-12-02 — **uncertainty grows with the age of the data** (Roland: "Instead of leaving
   it up to the consumer, we may want to adjust the uncertainty of old data"; and, on when:
