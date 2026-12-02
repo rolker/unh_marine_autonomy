@@ -231,7 +231,8 @@ own. The default is `~/data/world`.
   also be continued with new data. Whether the result then equals a rebuild depends on the
   type's rule and on whether the builder saved its working state with the tile; the tile's
   record says it was continued, from what, and whether it equals a rebuild. A rebuild may
-  always replace a continued tile.
+  always replace a continued tile. A recording already in a tile is never added to it
+  again; the tile's own record is what tells.
 - **How a layer takes in new data is part of its definition**, so it can differ by type.
 
 ## Terms
@@ -661,6 +662,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **the same recording is never counted twice** (Roland), one sentence added
+  to "Rebuilding a tile from the recordings is always valid, and is the default". From a
+  past fix: double counting was avoided only by a list of imported bags kept by hand on
+  each machine (eb#352).
 
 - 2026-12-02 — **a tool that keeps running sees the store change** (Roland), one entry in
   "How tools read the store". From a past finding: the costmap re-read a tile only after

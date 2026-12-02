@@ -143,3 +143,5 @@ looked at".
 
 B: Roland "yes". One entry in "How tools read the store"; the mechanism is queued for the
 shared-library discussion.
+
+C: Roland "yes". One sentence added to the entry on rebuilding and continuing a tile.
