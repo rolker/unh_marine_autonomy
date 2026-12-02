@@ -172,6 +172,15 @@ design." Nothing below is decided. Each item says where its material is.
     soundings. Summary in `world_store_navigation_data_design.md`; its own description is
     `docs/howto/ice-cube.md` in that repository. Bears on items 1 and 6.
 
+17. **What makes the live builder robust to a power cycle** (the store's design states the
+    idea; these are the rules past fixes point to): a tile is saved before it leaves
+    memory; a tile loaded again behaves exactly as if it had never left, including its
+    guide surface (cube#118, where a reloaded tile silently lost outlier rejection); a
+    power cut costs at most the live data since the last save; memory is bounded by the
+    working window and not by the survey (cube#92, cube#93). Also from the same research:
+    a build says per tile whether its guide was actually applied, and a guide works at
+    whatever level it exists (cube#115, cube#119).
+
 **Parked by Roland, listed so they are not lost**
 
 - Recording where a person searched and found nothing, and per-area feature detection

@@ -122,7 +122,8 @@ together, as a showcase for the lab's work and possibly a reference implementati
   coarser levels built the same way, and tools pick a level from what is on screen.
 - **Holding up in the field.** The store runs on the robot. Memory and message sizes are
   bounded, a tile can be read while it is being written, and a power loss does not destroy a
-  good tile.
+  good tile. Live data collection is robust to a power cycle: when the boat's software
+  restarts or loses power, it picks up where it was, with the data gathered before intact.
 - **A recording carries what reprocessing and export need.** The recordings alone hold
   everything needed to export files in the formats a traditional hydrographic pipeline
   ingests. What a recording lacks is
@@ -644,6 +645,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **live data collection is robust to a power cycle** (Roland), one sentence
+  added to "Holding up in the field". From the third scenario found in closed issues
+  (cube#135, cube#21, cube#118, cube#92). The agent had proposed three implementation rules
+  (save a tile before it leaves memory; a reloaded tile behaves as if it never left; what a
+  power cut costs); Roland: "we are going into implementation details of a higer level idea
+  which is the rlive data collection part is robust to a power cycle." The idea is stated
+  here and the rules are kept in the bathymetry design's list.
 
 - 2026-12-02 — **live delivery: the list is of the whole store, and silence is visible**
   (Roland), two entries in "Moving data between machines". From the second scenario found

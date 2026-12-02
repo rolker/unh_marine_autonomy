@@ -43,3 +43,14 @@ Put to him: the design has the periodic complete list and bounded messages; unst
 that the list is of the whole store on disk and not of memory (cube#106), and that a quiet
 link is visible (eb#484, camp#169). Roland: "yes". Outcome: two entries in "Moving data
 between machines".
+
+## 3. The boat's software restarts, or loses power, mid-survey
+
+Put to him: an entry with three rules (save before a tile leaves memory; a reloaded tile
+behaves as if it never left, guide included; what a power cut costs). Roland: "Sure, but we
+are going into implementation details of a higer level idea which is the rlive data
+collection part is robust to a power cycle." Outcome: the idea is one sentence in "Holding
+up in the field"; the rules are item 17 of the bathymetry design's list.
+
+LESSON FOR THE REST OF THIS LIST: bring him the higher-level idea a scenario stands for,
+in one sentence, and file the rules behind it in a sub-design's list.

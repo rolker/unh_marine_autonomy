@@ -563,3 +563,7 @@ unh_marine_autonomy#444).
   hint that archived-recording rules may belong to "field data management". Nine items, none decided. Same rule as the
   other stubs: add to its list, do not bring its questions to him until he turns to it. Scenarios 6 (the archive
   moves) and 7 (a borrowed sonar) are filed there as items 8 and 9.
+- 2026-12-02: scenarios 2 and 3 done (live delivery entries; "robust to a power cycle" in the design). Roland's
+  correction on scenario 3: state the higher-level idea, not implementation rules, in the high-level design. APPLY TO
+  EVERY PROPOSAL: one sentence for the idea at the high level; the rules behind it go to a sub-design's list. The two
+  entries added for scenario 2 are at rule level and may deserve the same treatment; offered to him.
