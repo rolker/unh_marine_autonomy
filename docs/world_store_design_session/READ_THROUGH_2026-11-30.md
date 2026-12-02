@@ -124,3 +124,19 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 19 | Layout of "Every product says when its data was observed" | open |
 | 20 | "Named uses" lacks Roland's two uses | fixed 2026-12-01 |
 | 21 | "The next field season" will age | open |
+
+## Findings 1 and 2 discussed, 2026-12-01
+
+The agent proposed (1) rewording "at the resolution its scale supports" to "as its
+features", and (2) keeping a chart's depths as charted, relative to chart datum, as an
+exception to conversion on the way in. Roland did not accept either: "The chart is imported
+as both a raster for the depths, converted to ellipsoidal, and vector for the rest, also
+converted to ellipsoidal I think. The original charts should still be around if anyone
+needs to look at the original data".
+
+So: no exception to conversion on the way in; the chart file, kept as received, is where
+the original values are; depths are a raster, the rest is features. Finding 1 is withdrawn
+(a depth raster does have a resolution). This differs from the entry agreed on 2026-11-30,
+"A chart is imported as its features ... a depth area keeps both its limits", which had the
+depths as features and the raster as a product made from them. A reworded entry was put to
+him.
