@@ -108,9 +108,9 @@ are tried on existing data before they are adopted.
 - **Kinds of "no value".** A reader can tell apart: never surveyed; surveyed with nothing
   found; data that is out of date; and a store or tile that could not be read. Data is out
   of date when newer or changed sources exist than it was built from: a new recording, a
-  changed correction, a revised definition. Whether data is too old to trust is a different
-  question, and the consumer's judgement, from the date the data was observed. What to do
-  with each is the consumer's choice. None of them may look like safe water, and none may look
+  changed correction, a revised definition. Age is a different question: data that is
+  merely old is not "no value", and its uncertainty grows with its age ("What every gridded
+  type has"). What to do with each is the consumer's choice. None of them may look like safe water, and none may look
   like "nothing there".
 - **Level of detail.** The data is explored the way a globe is, so every gridded type has
   coarser levels built the same way, and tools pick a level from what is on screen.
@@ -429,6 +429,11 @@ own design.
   holds, its units and its no-data value.
 - **A coarse cell says how much of it has data**, for every type. The reader's display of
   coarse cells and the safety rule both depend on it.
+- **Uncertainty grows with the age of the data.** The measured uncertainty is kept as
+  measured. An allowance for change since the data was observed is worked out from its date
+  by a stated rule, and kept apart from the measured part. The reader applies it, so every
+  tool gets the same answer, and a build that combines data of different ages applies it
+  and names the rule in the tile's record.
 - **An uncertainty band says what it means**: the uncertainty of which quantity, and at what
   confidence. One standard deviation and 95% are never left to be guessed.
 - **A band with no agreed rule is left empty and says so.** A tile never carries a guessed
@@ -530,6 +535,8 @@ technology will change.
   samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
   stored (2026-12-01); these earlier stages are not.
 - **What stored soundings cost** in disk and build time. Not measured.
+- **The rule for how uncertainty grows with age**, and how its rate varies by place. To be
+  researched against common practice.
 - **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
@@ -581,6 +588,15 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **uncertainty grows with the age of the data** (Roland: "Instead of leaving
+  it up to the consumer, we may want to adjust the uncertainty of old data"; and, on when:
+  "computing from the date works"). One entry in "What every gridded type has": the
+  measured uncertainty is kept as measured, and an allowance for change since the data was
+  observed is worked out from its date by a stated rule, applied by the reader and by a
+  build that combines data of different ages. The sentence written earlier the same day,
+  that being too old to trust is the consumer's judgement, is replaced. New open question:
+  the rule and how its rate varies by place.
 
 - 2026-12-02 — **three read-through findings** (Roland), 7, 9 and 4. "What every gridded
   type has" gains: a coarse cell says how much of it has data, for every type. In the kinds

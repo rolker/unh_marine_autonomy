@@ -409,3 +409,6 @@ discussion, the roadmap.
   "let's also consider how we treat uncertainy as we import older data. Instead of leaving it up to the consumer, we may
   want to adjust the uncertainty of old data." Under discussion; the "too old to trust is the consumer's judgement"
   sentence written the same day will need changing once this is decided.
+- 2026-12-02: "uncertainty grows with the age of the data" is IN the design document (computed from the date by the
+  reader and by builds that combine ages; measured value kept apart). The rule itself is an open question and a research
+  item, not started. Open read-through findings: 13, 14 (started), 15, 19, 21.
