@@ -140,3 +140,6 @@ time, each as one sentence:
 
 A: Roland "yes". Two sentences added to "A build reports an outcome for every recording it
 looked at".
+
+B: Roland "yes". One entry in "How tools read the store"; the mechanism is queued for the
+shared-library discussion.

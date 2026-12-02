@@ -388,6 +388,9 @@ pipeline.
   empty.
 - **A safety decision never reads a value that can hide a shoal.** What that means for
   depths, charts and the planning depths is in the bathymetry design.
+- **A tool that keeps running sees the store change.** When a tile is written or replaced, a
+  reader that holds it learns of it and can read the new one, without restarting and
+  without having to move away and come back.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
@@ -658,6 +661,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a tool that keeps running sees the store change** (Roland), one entry in
+  "How tools read the store". From a past finding: the costmap re-read a tile only after
+  dropping it from memory, so on a small lake "the planner's bathymetry is frozen at
+  startup" (eb#482). It is what goal 1's "depths that update its navigation costmaps as it
+  surveys" requires. How a reader learns of a change is left to the shared-library
+  discussion.
 
 - 2026-12-02 — **whatever loses data says how much** (Roland), two sentences added to "A
   build reports an outcome for every recording it looked at". From past fixes: an import
