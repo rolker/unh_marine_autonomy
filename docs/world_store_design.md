@@ -621,6 +621,12 @@ log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
 
+- 2026-12-02 — **no change to the entries; a charts design is started** as
+  `world_store_charts_design.md`. Asked whether each chart is its own layer, Roland said
+  the question belongs in a design of its own. The question, its three options and the
+  other chart matters are listed there, undecided. The chart entries in "Features" and in
+  the bathymetry design have not been moved.
+
 - 2026-12-02 — **a live session is a layer** (Roland: "I think that makes sense"), one entry
   in "How the parts fit". It had been in the picture's draft of 2026-11-30 without a
   ruling.

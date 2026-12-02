@@ -482,3 +482,8 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   it on his "Sure". Back to the high-level design: what is left there is whether "a live session is a layer" and "each
   chart is a layer"; then the parts split, the shared-library discussion, the roadmap.
 - 2026-12-02: "a live session is a layer" is IN the design document. Next put to him: "each chart is a layer".
+- 2026-12-02: "each chart is a layer" NOT ruled: Roland, "I think this belongs into it's own design." Created
+  docs/world_store_charts_design.md with the question, its options and nine other chart matters, all undecided; existing
+  chart entries not moved. SAME RULE AS BATHYMETRY: do not bring chart questions to him until he turns to that design;
+  add to its list. The practice register's header should name this sub-design too. Left at the high level: whether
+  sidescan and backscatter get sub-designs now; the parts split; the shared-library discussion; the roadmap.

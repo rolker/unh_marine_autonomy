@@ -6,7 +6,8 @@ papers about it later." He also asked that such decisions stay "open for update 
 implement and tests these".
 
 One row per decision in [`world_store_design.md`](world_store_design.md) or its sub-designs
-([`world_store_bathymetry_design.md`](world_store_bathymetry_design.md)) that has an
+([`world_store_bathymetry_design.md`](world_store_bathymetry_design.md),
+[`world_store_charts_design.md`](world_store_charts_design.md)) that has an
 established practice to compare with. A row is added when the decision is made and updated
 when it is implemented, tested or changed.
 
