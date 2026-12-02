@@ -460,3 +460,8 @@ shared-library discussion, the roadmap.
   contains related to the Navigation Surface and following products?" Answered from the research with a table of BAG's
   contents against the design; gaps named. Remaining Navigation Surface ideas: what was searched; horizontal
   uncertainty in the safety rule; "shoalest" as the shoalest estimate.
+- 2026-12-02: Roland keeps BAG and S-102 as interoperability only and warned against added complexity ("I don't want to
+  support everything at the cost of making the design more complex than it already is"). APPLY THIS: propose an addition
+  only where one of the design's own goals needs it. Put to him next, one at a time: "shoalest" at coarse levels is the
+  shoalest estimate, not the shoalest raw sounding; then whether horizontal uncertainty belongs in the safety rule or is
+  parked.

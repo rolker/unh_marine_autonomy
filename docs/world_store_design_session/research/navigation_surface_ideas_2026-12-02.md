@@ -265,3 +265,22 @@ values. The design already carries the mechanism (a layer can be a source for an
 layer's build; a tile's record names the other layers it was built with). What it adds: a
 sounding rejected against the guide should be kept and marked, since a real change in the
 seabed looks the same as bad data. Wording put to him.
+
+## Discussed with Roland, 2026-12-02: ideas 1 and 2, and BAG coverage
+
+Idea 1 written into the design (one survey supplies the value by default; earlier data as a
+guide). Idea 2 written into the design as a feature carrying a depth, honoured by the
+planning depths.
+
+Roland then asked whether the design supports everything a BAG contains. The agent answered
+with a table and named four gaps (horizontal uncertainty per area; feature detection; the
+CUBE hypothesis layers; whether a value is a point or an area), and asked whether the
+non-goal "publishing in BAG or S-102 is interoperability, not a requirement" should become
+a firmer aim. Roland: "I'm not sure about your question, I'm leaning keep it as is. I don't
+want to support everything at the cost of making the design more complex than it already
+is."
+
+So: the non-goal stands. A BAG feature is taken up only where one of the design's own goals
+needs it. Not pursued for BAG's sake: the CUBE hypothesis layers (left to depth's own
+design), ISO metadata, datum correctors stored with the grid, feature detection (already
+parked on 2026-12-01).
