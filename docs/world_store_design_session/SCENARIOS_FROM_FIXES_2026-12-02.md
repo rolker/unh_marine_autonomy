@@ -54,3 +54,16 @@ up in the field"; the rules are item 17 of the bathymetry design's list.
 
 LESSON FOR THE REST OF THIS LIST: bring him the higher-level idea a scenario stands for,
 in one sentence, and file the rules behind it in a sub-design's list.
+
+The agent offered to raise scenario 2's two entries to one sentence at the idea level (the
+operator's view recovers on its own after a restart or a lost link). Roland did not take it
+up; they stay as written.
+
+## 4. A sensor fault found weeks later
+
+Put to him as an idea: a fault found later is fixed by declaring it once, and the store
+rebuilds what it affects and nothing else. Roland: "yes". Outcome: one sentence added to
+"Corrections are records, applied at build". Rules filed: a clock correction that steps
+inside one recording (navigation data design, item 6); calibration and unrecorded sensor
+state (side-thoughts queue, for a backscatter design); bags already rewritten (field data
+management design, item 7).

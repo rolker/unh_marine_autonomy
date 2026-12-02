@@ -417,7 +417,8 @@ pipeline.
 - **Corrections are records, applied at build.** A recording is never rewritten. A
   correction names what it corrects, over which recordings or time window, and why. A
   window can be left open at its end, so the correction applies to recordings made later,
-  until a record of the fix closes it.
+  until a record of the fix closes it. When a correction is added or changed, the store can
+  say which products it affects, and only those are rebuilt.
   Examples: a sensor's clock offset over a stated window; the frame a position source was
   really in; a value the recorder did not capture.
 - **Excluding a recording is also a record**: the recording, the reason, and who decided. It
@@ -645,6 +646,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **a changed correction says what it affects** (Roland), one sentence added
+  to "Corrections are records, applied at build". From the fourth scenario found in closed
+  issues: faults found weeks after recording (a 6 s clock error, eb#342; a wrong transducer
+  offset, eb#307; a 23 dB gain step, cube#176), which last season were fixed by rewriting
+  bags.
 
 - 2026-12-02 — **live data collection is robust to a power cycle** (Roland), one sentence
   added to "Holding up in the field". From the third scenario found in closed issues
