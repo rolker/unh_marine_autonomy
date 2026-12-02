@@ -17,6 +17,15 @@ post-processed afterwards, and how its uncertainty is carried. What every type s
   is a change to what is recorded, so it has a date: recordings made without it cannot be
   given it later. The store design's rule applies: a recording carries what reprocessing
   and export need.
+  Tracked in rolker/unh_echoboats_project11#495 (opened 2026-12-02). Today the SBG driver's
+  config on BizzyBoat has no raw log enabled; the driver offers `log_gps1_raw`, published
+  as `sbg_driver/SbgGpsRaw` (a header and bytes).
+- **Decide how raw GNSS data is carried in a bag.** Tracked in
+  rolker/unh_marine_autonomy#444 (opened 2026-12-02).
+- **The second receiver, the CUAV C-RTK 2HP**, cannot supply raw data through the flight
+  controller as connected today (a Unicore UM982 over DroneCAN; ArduPilot's raw logging
+  covers u-blox and Septentrio only). Whether one of its own ports can output raw
+  observations is not verified. Findings and sources are in issue 495.
 
 ## What rolker/ice_cube learned (read 2026-12-02)
 

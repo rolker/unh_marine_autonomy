@@ -533,3 +533,7 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   as item 16 of the bathymetry design's list. Waiting on him for nothing. Unreviewed by him: lines 240 to 579 of the
   design; the 24 rules and 11 scenarios from the closed-issues research; the Navigation Surface report; the inventory of
   existing documents.
+- 2026-12-02: on Roland's request, two issues opened: rolker/unh_echoboats_project11#495 (record raw GPS data from the
+  SBG on BizzyBoat; includes the CUAV C-RTK 2HP investigation: UM982 over DroneCAN, no raw data through the flight
+  controller, a spare port untested) and rolker/unh_marine_autonomy#444 (how raw GNSS data is carried in bag
+  recordings). No earlier issue covered either. Both are pointed to from the navigation data design.
