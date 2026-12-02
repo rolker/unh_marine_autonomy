@@ -486,6 +486,12 @@ movement are handled in two ways.
   existing tool, such as rsync or rclone. The store does not provide its own transport.
 - **Which layers are copied is chosen per machine.** A layer made for a trial or for one
   project goes to another machine only when someone sends it.
+- **Records about sources move with the store**: corrections, exclusions and tags are copied
+  between machines the same way tiles are. A machine that builds says which records it
+  built with, so a tile built without a correction can be told from one built with it.
+- **Two machines can each add records.** Records are added, not edited in place, so copies
+  from two machines combine without one overwriting the other. Where two records disagree
+  about the same thing, both are kept and the build reports it; a person decides.
 
 Two rules hold for both:
 
@@ -569,6 +575,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **records about sources move between machines** (Roland), read-through
+  finding 10. Two entries in "Moving data between machines": corrections, exclusions and
+  tags are copied the same way tiles are; records are added and not edited in place, and
+  where two disagree both are kept, the build reports it and a person decides. Left to the
+  pipeline section: which record a build uses until a person has decided.
 
 - 2026-12-02 — **"A chart is imported as its features" replaced** (Roland), read-through
   findings 1 and 2. A chart is imported as a depth raster and as features, both converted
