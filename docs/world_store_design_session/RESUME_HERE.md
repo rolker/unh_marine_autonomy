@@ -421,3 +421,7 @@ discussion, the roadmap.
   check of the roadmap notes for removed items with a use found three (READ_THROUGH file, last section): the explorer
   loop, per-tile geometric error, a licence on received data. The first put to Roland. Only finding 15 (the pipeline
   section) is left from the read-through. The Navigation Surface research agent is still running.
+- 2026-12-02: the Navigation Surface research is back and saved, not read by Roland:
+  research/navigation_surface_ideas_2026-12-02.md (the 2002 paper and two follow-ups read in full, HSSD and BAG 1.0 in
+  part, the 2003 thesis NOT obtained). Five ideas proposed for adoption, none ruled. Still waiting for his yes or no on
+  the explorer-loop entry; then per-tile geometric error and the licence; then finding 15 (the pipeline section).
