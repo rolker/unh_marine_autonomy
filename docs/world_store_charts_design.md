@@ -61,3 +61,13 @@ Nothing below is decided.
 9. **The planner's side**: stepping between scales; treating "might be too shallow" apart
    from "is too shallow" (see the bathymetry design's list, item 14).
 10. **Whether the chart entries listed above should move here.**
+11. **Rules from past fixes when sites changed** (the store's design states the idea,
+    "moving to a new site changes no settings"): "known to be land" is a statement of its
+    own and not "no data" (land stored as an elevation of 1.0 became navigable at a tide
+    above 1 m; a coarse chart's land painted navigable water as no-go: s57_tools#21, #34,
+    unh_marine_autonomy#216, #220, unh_echoboats_project11#481); a datum conversion fails
+    loudly outside its model's coverage and never falls back to none; a datum value has one
+    home (the lake's existed as two values in two repositories: unh_marine_autonomy#315);
+    a new chart edition replaces the old one whole, with the swap checked before the work
+    (s57_tools#28, #39). Material:
+    `world_store_design_session/research/closed_issues_and_the_store_2026-12-02.md`.

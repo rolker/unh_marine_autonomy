@@ -120,6 +120,10 @@ together, as a showcase for the lab's work and possibly a reference implementati
   like "nothing there".
 - **Level of detail.** The data is explored the way a globe is, so every gridded type has
   coarser levels built the same way, and tools pick a level from what is on screen.
+- **Moving to a new site changes no settings.** What is known about a place, such as its
+  charts, its datum, earlier surveys and where the land is, is data in the store and has one
+  home. The same software runs on a lake and on an open coast. A place the store knows
+  nothing about says so, and so does a store that cannot be found.
 - **Holding up in the field.** The store runs on the robot. Memory and message sizes are
   bounded, a tile can be read while it is being written, and a power loss does not destroy a
   good tile. Live data collection is robust to a power cycle: when the boat's software
@@ -646,6 +650,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **moving to a new site changes no settings** (Roland: "A lot of the work in
+  the field was done to get things working and I didn't have time to make sure things
+  worked seamlesly when changing sites despite my desire to do so"), one entry in "What
+  follows from the goals". From the fifth scenario found in closed issues: lake to open
+  coast and back (eb#459, eb#481, eb#482, uma#216, uma#310, uma#315).
 
 - 2026-12-02 — **a changed correction says what it affects** (Roland), one sentence added
   to "Corrections are records, applied at build". From the fourth scenario found in closed

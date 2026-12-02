@@ -67,3 +67,13 @@ rebuilds what it affects and nothing else. Roland: "yes". Outcome: one sentence 
 inside one recording (navigation data design, item 6); calibration and unrecorded sensor
 state (side-thoughts queue, for a backscatter design); bags already rewritten (field data
 management design, item 7).
+
+## 5. Moving to a new site with different priors
+
+Put to him as an idea: what is known about a place is data in the store, in one place, so
+going to a new site changes no settings or code. Roland: "Yes, I think that sounds right. A
+lot of the work in the field was done to get things working and I didn't have time to make
+sure things worked seamlesly when changing sites despite my desire to do so." Outcome: one
+entry in "What follows from the goals". Rules filed as item 11 of the charts design's list.
+Scenario 8 (updating charts in a region) is filed in the same item and in the charts
+design's item 4, and is not brought to him.
