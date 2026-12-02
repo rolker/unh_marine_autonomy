@@ -248,3 +248,20 @@ buffering and certification; keep one frame with ellipsoidal heights and convert
 - The session agent's earlier memory of NOAA's health model is confirmed in outline (a
   score that decays with age, weighted by changeability); its equations were not read.
 - Roland, as a member of CCOM, can probably obtain the thesis directly.
+
+## Discussed with Roland, 2026-12-02: idea 1 (supersede or blend)
+
+The agent recommended one survey supplying the value at each place as the default for the
+all-data depth layer, with blending as a definition's choice. Roland: "I think that makes
+sense for a default, but we should still consider alternatives as part of the research
+angle if we have a good reason. One place where previous data is combined is in priming
+cube to reject invalid data during a new survey. Invalid data has been seen in practice
+from fish schools masking the true bottom, or range settings in the sonar causing large
+errors in bottom detections."
+
+The agent's reading: a third relation between old and new data, beside "supplies the value"
+and "is blended in": earlier data guides the build of the new data without supplying its
+values. The design already carries the mechanism (a layer can be a source for another
+layer's build; a tile's record names the other layers it was built with). What it adds: a
+sounding rejected against the guide should be kept and marked, since a real change in the
+seabed looks the same as bad data. Wording put to him.
