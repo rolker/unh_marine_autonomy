@@ -155,7 +155,8 @@ together, as a showcase for the lab's work and possibly a reference implementati
   `marine_vertical_datum` already resolves chart datum from NOAA's VDatum grids, and from a
   user-defined datum where VDatum has no coverage, as was done for Lake Massabesic. This
   holds for every kind of product, each in a format commonly used for it: surfaces as
-  rasters, soundings as point data, features as vector data.
+  rasters, soundings as point data, features as vector data. An export never claims a finer
+  resolution than the data supports.
 - **Why export matters.** In 2026 the ROS side recorded on every deployment and the survey
   software did not, and the survey software has no driver for the Garmin sidescan. Export
   works around a missing driver or nobody being available to run the survey side.
@@ -664,6 +665,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **an export never claims a finer resolution than the data supports**
+  (Roland), one sentence added to "Export of a product converts to what the person asks
+  for". The rule is already in today's export of a box (uma#370). Last of five high-level
+  ideas drawn from the rules that past fixes encode; the other rules are filed in the
+  sub-designs' lists and the side-thoughts queue, as listed at the end of
+  `world_store_design_session/research/closed_issues_and_the_store_2026-12-02.md`.
 
 - 2026-12-02 — **the same inputs give the same product** (Roland), one sentence added to "A
   build records what went into it", which already relied on it. From a past fix: chart

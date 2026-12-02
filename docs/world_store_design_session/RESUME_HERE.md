@@ -577,3 +577,11 @@ store's design). Two working rules reinforced by Roland today: (1) at the high l
 file the rules behind it in a sub-design's list; (2) show the wording before editing the design, even when he has
 answered the substance. Still to do: sort the remaining rules from the closed-issues research by where they belong;
 his review of lines 240 onward of the design; then the parts split, the shared library, the roadmap.
+
+**STOP POINT 2026-12-02 (final).** The closed-issues research is fully worked through: eleven scenarios (table in
+SCENARIOS_FROM_FIXES_2026-12-02.md) and the 24 rules (sorted; table at the end of the research report). Five high-level
+ideas from the rules are IN the design, each as one sentence on his yes: whatever loses data says how much; a tool that
+keeps running sees the store change; the same recording is never counted twice; the same inputs give the same product;
+an export never claims a finer resolution than the data supports. A summary of the day was sent to his home session on
+deadpool at its request. Owed by Roland: review of the design from about line 240 (line numbers have shifted since his
+first round; the review window highlights changes). Next after that: the parts split, the shared library, the roadmap.

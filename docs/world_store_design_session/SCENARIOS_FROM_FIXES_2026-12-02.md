@@ -148,3 +148,5 @@ C: Roland "yes". One sentence added to the entry on rebuilding and continuing a 
 
 D: Roland "yes". One sentence added to "A build records what went into it"; what "the same"
 means between machines is queued.
+
+E: Roland "yes". One sentence added to the export entry. All five ideas are in the design.
