@@ -24,3 +24,10 @@ not in it yet:
   with nothing automatic;
 - that disk filled up partly because nothing made sure the recordings reached the shared
   drive at CCOM.
+
+The agent then proposed a store-design entry: each machine knows which of its recordings
+have a verified copy in the archive. Roland: "I think so, if it belongs here and not is
+some other place we haven't created yet about field data management." The agent judged it
+belongs there: the store's design itself says how recordings move "is separate". Created
+`docs/field_data_management_design.md` as a stub beside the store's design, with this as
+item 1 and his three details as items 2 to 4. Nothing added to the store's design.

@@ -559,3 +559,7 @@ Dated outside this design: record raw GPS from the SBG before the 2027 season (u
 unh_marine_autonomy#444).
 - 2026-12-02 (after the stop point): Roland asked to go over the scenarios from the fixes. Log of that in
   SCENARIOS_FROM_FIXES_2026-12-02.md. Scenario 1 done: overnight rebuild target IN the design.
+- 2026-12-02: created docs/field_data_management_design.md (a stub beside the store's design, not under it) at Roland's
+  hint that archived-recording rules may belong to "field data management". Nine items, none decided. Same rule as the
+  other stubs: add to its list, do not bring its questions to him until he turns to it. Scenarios 6 (the archive
+  moves) and 7 (a borrowed sonar) are filed there as items 8 and 9.
