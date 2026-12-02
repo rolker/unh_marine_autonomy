@@ -712,3 +712,13 @@ project is rebuilt, ours and within the project's recordings; reference is every
 
 There is no "published" label. A frozen version handed to someone is a copy made by export,
 with its build record.
+
+## Noted on 2026-12-02 for the roadmap: several boats in one area
+
+Roland: "It should probably support it soon. It is on our long-term roadmap so not
+something that needs to be implemented today." The design's opening names it. To settle
+when it is taken up: whether one boat sees what another has gathered during a survey, and
+by what path; a `map` frame anchored differently per boat (mru_transform#49); credit for
+coverage per boat (unh_marine_simulation#88); the open question on tiles of one place built
+on different machines. Decision records 0005 and 0006 have "multi-platform" in their titles
+and were not read for this note.

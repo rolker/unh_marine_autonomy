@@ -567,3 +567,6 @@ unh_marine_autonomy#444).
   correction on scenario 3: state the higher-level idea, not implementation rules, in the high-level design. APPLY TO
   EVERY PROPOSAL: one sentence for the idea at the high level; the rules behind it go to a sub-design's list. The two
   entries added for scenario 2 are at rule level and may deserve the same treatment; offered to him.
+- 2026-12-02: scenarios 4, 5, 9 and 10 done, each as one sentence at the idea level in the design; scenario 8 filed in
+  the charts list. REMINDER, learned again today: an answer from Roland on the substance is not a yes to wording he has
+  not seen. Show the sentence, then edit. Left: scenario 11 (a public view of coverage for outreach).

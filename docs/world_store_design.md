@@ -4,7 +4,10 @@ This is the design for data stores for marine robots, with a focus on mapping ro
 
 Seafloor mapping from the surface is the case it starts with. Other cases, such as
 underwater vehicles and midwater targets from water-column data, are meant to be supported
-and are not designed yet; nothing here should stand in their way. For example, nothing should assume that navigation comes from RTK GPS. The
+and are not designed yet; nothing here should stand in their way. Several boats working the
+same area at the same time is nearer than those: it is on the long-term roadmap and should
+be supported soon, so decisions made now are checked against it, though it is not designed
+yet either. For example, nothing should assume that navigation comes from RTK GPS. The
 focus is marine robots; that does not mean it cannot be used in other domains.
 
 ## Goals
@@ -653,6 +656,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **several boats in one area named in the opening** (Roland: "It should
+  probably support it soon. It is on our long-term roadmap so not something that needs to
+  be implemented today"), one sentence. From the tenth scenario found in closed issues
+  (simulation#88, mru#49, read by title and opening only). The design says nothing else
+  about more than one boat; whether one boat sees another's coverage during a survey is
+  not designed.
 
 - 2026-12-02 — **an answer at every coarser level** (Roland), one sentence added to "Level
   of detail". From the ninth scenario found in closed issues: reference and chart depths

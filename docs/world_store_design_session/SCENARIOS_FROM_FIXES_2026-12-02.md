@@ -95,3 +95,5 @@ out. Roland: "It should probably support it soon. It is on our long-term roadmap
 something that needs to be implemented today. So my answer is in between your prosed
 options I think". A sentence for the opening paragraph was drafted and put to him; not
 written into the design document until he says yes to the wording.
+Roland said yes to the wording; the sentence is in the opening paragraph and a note is in
+the roadmap notes.
