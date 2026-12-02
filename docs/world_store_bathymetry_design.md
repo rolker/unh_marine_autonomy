@@ -42,6 +42,16 @@ Where a decision follows established practice and where it deviates is tracked i
 - **A sounding's record says which corrections, position and sound speed it was made with**,
   the same as a tile's.
 
+## How it works today
+
+*Moved from "Live tiles and rebuilt tiles" on 2026-12-02.*
+
+**Today**: the live CUBE node reads live data, not bag files; it saves its tiles to a draft
+directory at an interval and reloads them when it starts. The costmap's bathymetry layer
+reads the depth store's layers from disk, the draft layer included, but does not yet re-read
+them as the boat surveys. Live view tiles reach the operator as `SonarVisualizationTile`
+messages.
+
 ## Building depth surfaces
 
 *Moved from "What every gridded type has". The first entry was the depth part of "How
@@ -101,6 +111,9 @@ passes combine is stated per type".*
   levels needs the uncertainty of the shoalest value. Candidates and measurements are in the
   roadmap notes.
 - **What stored soundings cost** in disk and build time. Not measured.
+- **How much weight manual cleaning gets.** Nobody wants to clean by hand, but target
+  searching and marine archaeology may need it to make the data usable.
+- **The rule for which water measurement or estimate a build uses.**
 - **What counts as one survey**, for the rule that one survey supplies the value at a place.
   For our own data, possibly one deployment.
 
@@ -190,7 +203,7 @@ design." Nothing below is decided. Each item says where its material is.
 - Recording where a person searched and found nothing, and per-area feature detection
   (2026-12-01).
 - BAG contents the design does not hold; BAG stays interoperability only (2026-12-02).
-- How much weight manual cleaning gets (an open question in the store design).
+- How much weight manual cleaning gets (now among the open questions above).
 
 **Sources to obtain**
 

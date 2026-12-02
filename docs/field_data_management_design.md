@@ -1,7 +1,7 @@
 # Field data management design
 
 **Status: started 2026-12-02 as a place to put questions about recordings in the field.
-Nothing here is decided.** It sits beside the world store's design
+Nothing here is decided except the entries moved from the store's design, below.** It sits beside the world store's design
 ([`world_store_design.md`](world_store_design.md)), not under it: it is about the
 recordings themselves, which the store is built from. Roland, when asked whether a rule
 about archived recordings belongs in the store's design: "if it belongs here and not is
@@ -23,6 +23,22 @@ operator station, or a separate machine for the processing. Last season, much wa
 scritps that ran manually and no automatic process was in place for the processing to a
 product ready for the next deployment. Par of the issue with disc space is not having a
 system to make sure the data makes it to the shared drive at CCOM."
+
+## Decided, moved from the store's design (2026-12-02, unedited)
+
+These were entries of `world_store_design.md`; their history is in its change log.
+
+- **A correction for a recorder defect covers the recordings made before the fix and
+  nothing after.** (This was the last sentence of "A recording carries what reprocessing
+  and export need".)
+- **A recorder fix is not finished until a correction exists** for the recordings made
+  before it.
+- **A recording says which software wrote it**, with versions. The 2026 recordings do not,
+  and that is supplied as a record.
+- **Why export matters.** In 2026 the ROS side recorded on every deployment and the survey
+  software did not, and the survey software has no driver for the Garmin sidescan. Export
+  works around a missing driver or nobody being available to run the survey side.
+- From "Moving data between machines": "How the recordings themselves move is separate. In 2026 full bag files were trickled over a satellite link while the boat was deployed and copied over faster wifi at the dock; that technology will change."
 
 ## To deal with when this design is worked on
 

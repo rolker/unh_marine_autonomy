@@ -11,12 +11,18 @@ How nautical charts (S-57 ENCs today) come into the store and are read from it: 
 are arranged into layers, what is taken from them, and how a new edition replaces an old
 one. What every type shares is in the store's design.
 
+## Decided, moved from the store's design (2026-12-02, unedited)
+
+- **A chart is imported as a depth raster and as features**, both converted to the store's
+  frame on the way in. The raster holds the depths. The features hold the rest, and the
+  chart says what scale it was compiled at. The chart file is kept as received, for anyone
+  who needs the original values.
+
 ## Where the chart decisions made so far live
 
-They have not been moved here.
+The entries about depths from charts stay in the bathymetry design.
 
-- In the store's design, "Features": a chart is imported as a depth raster and as features,
-  both converted to the store's frame on the way in; the chart file is kept as received.
+- The entry on how a chart is imported is above, moved from the store's design.
 - In [`world_store_bathymetry_design.md`](world_store_bathymetry_design.md), "Depths from
   charts": a place can be covered by several charts at different scales, each kept whole;
   a charted depth range is stored as its middle value and half its width, declared as a

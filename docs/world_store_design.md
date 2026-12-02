@@ -48,11 +48,10 @@ focus is marine robots; that does not mean it cannot be used in other domains.
      traditional hydrographic processing stays possible when the robot's own recording is
      the only one.
    - A store product can also be exported as a single file, or as a set of files where that
-     is more practical, for sharing or for viewing in
-     other software. That file is made from what the store holds, in the coordinate system
-     and vertical reference the person asks for, with its record. It is not a
-     hydrographic deliverable. The store has no "published" state: a frozen version handed
-     to someone is such a file.
+     is more practical, for sharing or for viewing in other software. That file is made
+     from what the store holds, in the coordinate system and vertical reference the person
+     asks for, with its record. It is not a hydrographic deliverable. The store has no
+     "published" state: a frozen version handed to someone is such a file.
 
 **Not goals:**
 
@@ -84,9 +83,9 @@ Who the design is for, beyond the goals' robot and operator: chart display and t
 (the planning depths); survey exploration; geology and bottom classification; marine
 archaeology (the Massabesic turret search is already one); a public view of where a boat is
 and what it has covered, for outreach, which the boat feeds one-way; and other uses of
-sonars and related sensors. Two more that shaped the design: someone not versed in ROS who wants a
-product in a form their own software reads; and a lab where methods from research at CCOM
-are tried on existing data before they are adopted. The wider aim: over more than 25 years
+sonars and related sensors. Two more that shaped the design: someone not versed in ROS who
+wants a product in a form their own software reads; and a lab where methods from research
+at CCOM are tried on existing data before they are adopted. The wider aim: over more than 25 years
 much research has been done at CCOM, and some of it is in products. The research that makes
 sense for marine robotics is brought into one framework where the methods can be used
 together, as a showcase for the lab's work and possibly a reference implementation.
@@ -99,8 +98,8 @@ together, as a showcase for the lab's work and possibly a reference implementati
   [Appendix C](world_store_prior_art.md).
 - **Scope.** The store includes the data needed to support collecting and processing data
   for the stores, such as charts, datum grids, sound-speed measurements and earlier surveys.
-  Sound speed is a large topic of its own. That is the line between
-  what goes in and what stays out.
+  Sound speed is a large topic of its own. That is the line between what goes in and what
+  stays out.
 - **REP 156** defines coordinate frame conventions for marine robots. It is a proposal
   ([ros-infrastructure/rep#398](https://github.com/ros-infrastructure/rep/pull/398)), open
   since March 2024 and not accepted as of 2026-10-02.
@@ -120,8 +119,8 @@ together, as a showcase for the lab's work and possibly a reference implementati
   of date when newer or changed sources exist than it was built from: a new recording, a
   changed correction, a revised definition. Age is a different question: data that is
   merely old is not "no value", and its uncertainty grows with its age ("What every gridded
-  type has"). What to do with each is the consumer's choice. None of them may look like safe water, and none may look
-  like "nothing there".
+  type has"). What to do with each is the consumer's choice. None of them may look like safe
+  water, and none may look like "nothing there".
 - **Level of detail.** The data is explored the way a globe is, so every gridded type has
   coarser levels built the same way, and tools pick a level from what is on screen. Wherever
   there is data there is an answer at every coarser level, including where a layer's data
@@ -137,14 +136,15 @@ together, as a showcase for the lab's work and possibly a reference implementati
   restarts or loses power, it picks up where it was, with the data gathered before intact.
 - **A recording carries what reprocessing and export need.** The recordings alone hold
   everything needed to export files in the formats a traditional hydrographic pipeline
-  ingests. What a recording lacks is
-  supplied as a record kept with the corrections. A correction for a recorder defect covers
-  the recordings made before the fix and nothing after.
+  ingests. What a recording lacks is supplied as a record kept with the corrections. What is
+  recorded, and how recordings move and are archived, is in the field data management
+  design, [`field_data_management_design.md`](field_data_management_design.md).
 - **Vector data.** Robot decisions use objects as well as grids: contacts, shorelines,
   boundaries. Midwater targets fit here too.
 - **Moving data between machines** is described generically, in its own section below.
-- **Export of recordings has three forms**: the data as recorded; as recorded with filters applied but no
-  further corrections; and with corrections applied. None of the three needs a built store:
+- **Export of recordings has three forms**: the data as recorded; as recorded with filters
+  applied but no further corrections; and with corrections applied. None of the three needs
+  a built store:
   the first two need only the recordings, and the third needs the recordings and the
   correction records.
 - **Export of a product converts to what the person asks for**: a coordinate system, a
@@ -157,9 +157,6 @@ together, as a showcase for the lab's work and possibly a reference implementati
   holds for every kind of product, each in a format commonly used for it: surfaces as
   rasters, soundings as point data, features as vector data. An export never claims a finer
   resolution than the data supports.
-- **Why export matters.** In 2026 the ROS side recorded on every deployment and the survey
-  software did not, and the survey software has no driver for the Garmin sidescan. Export
-  works around a missing driver or nobody being available to run the survey side.
 
 ## What the store holds
 
@@ -168,7 +165,7 @@ together, as a showcase for the lab's work and possibly a reference implementati
 - **Records that change how that material is read**: corrections, exclusions and tags.
 - **Gridded types**: depths, backscatter and sidescan.
 - **Soundings**: the corrected, positioned depth points that the depth surfaces are built
-  from.
+  from. The build writes them as a product (see the bathymetry design).
 - **Water measurements and estimates**: sound-speed profiles and water level. Each says how
   it was obtained: measured, estimated from our own data, or taken from a model or forecast.
   Each carries its uncertainty. A value that was padded, extrapolated or filled across a gap
@@ -266,10 +263,6 @@ own. The default is `~/data/world`.
   start time are for looking it up.
 - **Reprocessing never changes a source's identity.** It changes the record of what was
   built from it.
-- **A recorder fix is not finished until a correction exists** for the recordings made
-  before it.
-- **A recording says which software wrote it**, with versions. The 2026 recordings do not,
-  and that is supplied as a record.
 - **A source does not have to be where its products are.** Recordings move: to a shared
   drive at the office, or off the boat. A machine can hold and use a product whose sources
   are elsewhere.
@@ -285,15 +278,12 @@ own. The default is `~/data/world`.
 
 - **Working choice: ITRF2020 at coordinate epoch 2020.0**, with ellipsoidal heights in the
   same frame (EPSG:9989). It can change; a change is a rebuild, not a migration.
-- **Every source declares its frame and epoch.** For an RTK position that is the correction
-  network's frame, read from the recorded correction stream where possible.
+- **Every source declares its frame and epoch.**
 - **Conversion happens on the way in**, and the tile's record names the transformation used.
 - **A tile states its frame with a specific code**, never an ambiguous label such as
   "WGS84".
-- **Costs accepted with this choice:** US products and correction networks are NAD83(2011),
-  so a time-dependent transformation is needed in any case; holding a fixed epoch means
-  correcting for plate motion, about 12 cm in New Hampshire for 2026 data; and expecting
-  NATRF2022 to be close to this frame is a bet until NOAA publishes.
+- What the choice costs, and how positions get into this frame, is in the navigation data
+  design, [`world_store_navigation_data_design.md`](world_store_navigation_data_design.md).
 
 ## Live tiles and rebuilt tiles
 
@@ -317,23 +307,19 @@ live data.
   reading. The operator's display uses the same statement to show live coverage distinctly.
 - **On the boat, live tiles are part of the store.** They hold full values and more than one
   tool uses them, so they are kept in the store's format, read through the same reader as
-  any other tile, and say that they are live. They persist, so the live builder can reload them
-  after a restart. The store can replace or remove them once rebuilt tiles exist.
+  any other tile, and say that they are live. They persist, so the live builder can reload
+  them after a restart. The store can replace or remove them once rebuilt tiles exist.
 - **A new live session is a normal operation, not a delete.** Live tiles from different
   sessions can be told apart, on disk and in the display, which is what separates what is
-  being gathered now from an earlier deployment's data that has not been processed yet. Earlier
-  sessions' live tiles stay readable, by the costmap among others, until rebuilt tiles
+  being gathered now from an earlier deployment's data that has not been processed yet.
+  Earlier sessions' live tiles stay readable, by the costmap among others, until rebuilt tiles
   replace them.
-- **A rebuild is as complete as the recording allows.** A ping with no usable position is
-  left out, and the build's report holds the counts: pings used, pings dropped, and why. The
-  reader looks across the boundary between one bag and the next for position data, so a
-  ping at the start of a bag is not dropped when the previous bag could place it.
 - **On the operator machine, live view tiles are not part of the store.** Their values are
   reduced for display and nothing is built from them. They are a display cache: it persists
   across a restart of the viewer, it can be shared by the tools on that machine that show
   live coverage, and its tiles are thrown away once real tiles replace them. Live view tiles
   can have more than one consumer, such as the operator's map and a web view.
-- **Where a surface is built depends on the link between machines.** When the link between machines is
+- **Where a surface is built depends on the link between machines.** When the link is
   expensive, the boat and the operator station each build from the recording they hold.
   When it is not, one machine builds and the others copy the result. The same build runs in
   either place.
@@ -350,12 +336,6 @@ live data.
   whether they hold the same surface or which one is more complete. A rebuild from the same
   inputs gives the same product on any machine, because the build takes its sources in a
   fixed order and not in the order they arrived.
-
-**Today**: the live CUBE node reads live data, not bag files; it saves its tiles to a draft
-directory at an interval and reloads them when it starts. The costmap's bathymetry layer
-reads the depth store's layers from disk, the draft layer included, but does not yet re-read
-them as the boat surveys. Live view tiles reach the operator as `SonarVisualizationTile`
-messages.
 
 ## How tools read the store
 
@@ -454,11 +434,6 @@ pipeline.
   excluded, nothing to process, or incomplete. Counts of pings used and dropped, and why, go
   with it. A recording that had pings and produced nothing is a failure, and is reported as
   one. The live builder reports what it dropped in the same way.
-- **A build checks what it can.** It compares sensor clocks against each other and flags a
-  recording whose offset is outside a threshold.
-- **The build writes its corrected, positioned soundings as a product.** The recordings stay
-  the authority, and the soundings can always be rebuilt from them. The rest is in the
-  bathymetry design.
 - **The build keeps an index from a place to the recordings and passes that cover it.** It
   tells a build which tiles a new recording touches, it is what a pass layer is cut from,
   and it lets an interactive explorer go from a place to the passes over it and the
@@ -478,7 +453,8 @@ pipeline.
 
 Depths, backscatter and sidescan are different data, but they are stored the same way. What
 follows holds for every gridded type; what is specific to one type belongs in that type's
-own design. The first of those is the bathymetry design, [`world_store_bathymetry_design.md`](world_store_bathymetry_design.md).
+own design. The first of those is the bathymetry design,
+[`world_store_bathymetry_design.md`](world_store_bathymetry_design.md).
 
 - **One tile grid for every type, covering the whole globe.** All gridded types use the same
   grid (GGGS), poles included, so a place has the same tile address in every type.
@@ -537,10 +513,8 @@ or passes are kept apart as they are for sidescan; and what a coarse sidescan ti
 - **The vector is the record.** A raster made from features is a product made from them,
   with a record of which features and which rule. It can be stored, and it can be built
   again.
-- **A chart is imported as a depth raster and as features**, both converted to the store's
-  frame on the way in. The raster holds the depths. The features hold the rest, and the
-  chart says what scale it was compiled at. The chart file is kept as received, for anyone
-  who needs the original values.
+- **A chart supplies both depths and features.** How it is imported is in the charts design,
+  [`world_store_charts_design.md`](world_store_charts_design.md).
 - **A feature has an identity that does not change**, and names the data it was found in.
   When that data is corrected, the feature moves with it.
 - **A change to a feature is a new version.** Earlier versions are kept, and so is a
@@ -587,30 +561,23 @@ Two rules hold for both:
 - **A receiver never deletes a tile it did not get from that sender.** A host's own data is
   safe from another host's list.
 
-How the recordings themselves move is separate. In 2026 full bag files were trickled over a
-satellite link while the boat was deployed and copied over faster wifi at the dock; that
-technology will change.
+How the recordings themselves move is in the field data management design.
 
 ## Open questions
 
-Open questions about depths are in the bathymetry design.
+Open questions about depths are in the bathymetry design, and about positions in the
+navigation data design.
 
-- **How much weight manual cleaning gets.** Nobody wants to clean by hand, but target
-  searching and marine archaeology may need it to make the data usable.
 - **How a machine knows the full data for a live tile has arrived**, so that the live tile
   can be replaced.
 - **Whether live data survives in a rebuilt tile's holes**, or the rebuild replaces the live
   tile outright.
 - **Whether decision records (ADRs) are cut from this document**, or the document and its
   change log are the record.
-- **Whether intermediate results are stored**: the boat's position against time, and sensor
-  samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
-  stored (2026-12-01); these earlier stages are not.
 - **The rule for how uncertainty grows with age**, and how its rate varies by place. To be
   researched against common practice.
 - **Which record a build uses when two disagree**, until a person has decided.
 - **How the store reports recordings that no build has looked at yet.**
-- **The rule for which water measurement or estimate a build uses.**
 - **Which steps of a build can be replaced for a trial**, and which stay fixed around them.
 - **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
@@ -665,6 +632,22 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **details moved out to the sub-designs** (Roland: "run a review on the
+  design, and if you find details that can move to sub-designs, do so"). Moved unedited. To
+  `field_data_management_design.md`: a correction for a recorder defect covers the
+  recordings made before the fix; a recorder fix is not finished until a correction exists;
+  a recording says which software wrote it; "Why export matters"; how recordings moved in
+  2026. To `world_store_navigation_data_design.md`: the costs accepted with the frame; an
+  RTK position's frame read from the correction stream; "A rebuild is as complete as the
+  recording allows" (positions across bag boundaries); "A build checks what it can" (sensor
+  clocks); the open question on stored intermediate results. To
+  `world_store_bathymetry_design.md`: the "Today" note on the live CUBE node and the
+  costmap; the open questions on manual cleaning and on which water measurement a build
+  uses; and the entry on the build writing soundings, whose statement is now one clause in
+  "What the store holds". To `world_store_charts_design.md`: how a chart is imported. A
+  pointer is left where each idea was. Lines left ragged by earlier edits were re-wrapped,
+  with no change of wording.
 
 - 2026-12-02 — **an export never claims a finer resolution than the data supports**
   (Roland), one sentence added to "Export of a product converts to what the person asks

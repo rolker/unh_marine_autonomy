@@ -1,7 +1,7 @@
 # World store: navigation data design
 
 **Status: started 2026-12-02 as a place to put navigation-data questions. Nothing here is
-decided.** Roland, in the review of the store's design: "we need a sub-design for the
+decided except the entries moved from the store's design, below.** Roland, in the review of the store's design: "we need a sub-design for the
 handling of navigation data. My experience with rolker/ice_cube has me want to record raw
 GPS data from the SBG next season so we can post-process it."
 
@@ -26,6 +26,34 @@ post-processed afterwards, and how its uncertainty is carried. What every type s
   controller as connected today (a Unicore UM982 over DroneCAN; ArduPilot's raw logging
   covers u-blox and Septentrio only). Whether one of its own ports can output raw
   observations is not verified. Findings and sources are in issue 495.
+
+## Decided, moved from the store's design (2026-12-02, unedited)
+
+These were entries of `world_store_design.md`; their history is in its change log.
+
+*From "The store's frame":*
+
+- **Every source declares its frame and epoch.** For an RTK position that is the correction
+  network's frame, read from the recorded correction stream where possible.
+- **Costs accepted with this choice:** US products and correction networks are NAD83(2011),
+  so a time-dependent transformation is needed in any case; holding a fixed epoch means
+  correcting for plate motion, about 12 cm in New Hampshire for 2026 data; and expecting
+  NATRF2022 to be close to this frame is a bet until NOAA publishes.
+
+*From "Live tiles and rebuilt tiles" and "Building from recordings":*
+
+- **A rebuild is as complete as the recording allows.** A ping with no usable position is
+  left out, and the build's report holds the counts: pings used, pings dropped, and why. The
+  reader looks across the boundary between one bag and the next for position data, so a
+  ping at the start of a bag is not dropped when the previous bag could place it.
+- **A build checks what it can.** It compares sensor clocks against each other and flags a
+  recording whose offset is outside a threshold.
+
+*From the store design's open questions:*
+
+- **Whether intermediate results are stored**: the boat's position against time, and sensor
+  samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
+  stored (2026-12-01); these earlier stages are not.
 
 ## What rolker/ice_cube learned (read 2026-12-02)
 
