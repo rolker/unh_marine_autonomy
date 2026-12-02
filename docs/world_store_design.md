@@ -541,6 +541,11 @@ movement are handled in two ways.
 - **Live delivery.** While the boat surveys, it pushes changed live view tiles to the
   operator, and periodically sends the complete list of what it holds. The receiver asks for
   what it lacks or holds stale.
+- **The list a boat sends is of everything its store holds**, on disk as well as in memory.
+  A receiver that removes tiles missing from a list relies on that.
+- **A link that has gone quiet is visible.** The operator can tell that no coverage is
+  arriving, apart from the sonar having stopped, and a boat sending to no receiver reports
+  it.
 - **Store sync.** Between machines that hold stores, tiles, soundings and features are
   copied as files with an existing tool, such as rsync or rclone. The store does not provide
   its own transport. A feature changed on two machines keeps both versions, as any change
@@ -639,6 +644,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **live delivery: the list is of the whole store, and silence is visible**
+  (Roland), two entries in "Moving data between machines". From the second scenario found
+  in closed issues: a boat that listed only the tiles in memory, so the operator's display
+  deleted the rest (cube#106); a display that never asked again after a restart (camp#169);
+  a list relayed so that receivers got nothing, with no warning (eb#484).
 
 - 2026-12-02 — **a second time target: the overnight rebuild in a multi-day campaign**
   (Roland: "I think so"), one entry under "Live tiles and rebuilt tiles". From the first of

@@ -31,3 +31,15 @@ some other place we haven't created yet about field data management." The agent 
 belongs there: the store's design itself says how recordings move "is separate". Created
 `docs/field_data_management_design.md` as a stub beside the store's design, with this as
 item 1 and his three details as items 2 to 4. Nothing added to the store's design.
+
+## 6 and 7. The archive moves; a borrowed sonar with a return date
+
+Not discussed: both are about recordings, and were filed as items 8 and 9 of
+`docs/field_data_management_design.md`.
+
+## 2. The operator station restarts or loses the link mid-survey
+
+Put to him: the design has the periodic complete list and bounded messages; unstated are
+that the list is of the whole store on disk and not of memory (cube#106), and that a quiet
+link is visible (eb#484, camp#169). Roland: "yes". Outcome: two entries in "Moving data
+between machines".
