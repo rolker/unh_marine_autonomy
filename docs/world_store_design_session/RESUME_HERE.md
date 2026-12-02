@@ -425,3 +425,6 @@ discussion, the roadmap.
   research/navigation_surface_ideas_2026-12-02.md (the 2002 paper and two follow-ups read in full, HSSD and BAG 1.0 in
   part, the 2003 thesis NOT obtained). Five ideas proposed for adoption, none ruled. Still waiting for his yes or no on
   the explorer-loop entry; then per-tile geometric error and the licence; then finding 15 (the pipeline section).
+- 2026-12-02: the explorer loop is back IN the design document ("A definition's settings can be tuned on a small
+  area"). Next put to him: per-tile geometric error; then the licence; then finding 15; then the five Navigation Surface
+  ideas, largest first (supersede or blend across surveys).

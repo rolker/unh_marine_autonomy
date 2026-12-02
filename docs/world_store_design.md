@@ -194,6 +194,11 @@ own.
   of its definition's revisions, and each tile's record names the revision that built it.
   The reader can say whether a layer is all at one revision. Keeping the old result is a
   deliberate act: copy the definition under a new name.
+- **A definition's settings can be tuned on a small area before they are applied
+  everywhere.** A tool selects a box, runs the real build code on the soundings in it with
+  trial settings, and shows the result. Settings that are kept become a revision of the
+  definition, and the ordinary build applies them with the same code. What is tuned is the
+  settings, never the data.
 - **A layer can be removed.** Its tiles are deleted. Its definition can be kept, so the
   layer can be built again.
 - **A layer can be revised during a deployment.** While it is being rebuilt it holds tiles
@@ -614,6 +619,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **tuning a definition's settings on a small area** (Roland), one entry in
+  "How the parts fit". This is the explorer loop from his direction of 2026-10-01 ("What
+  gets tuned is the algorithm's parameters, never the data"), which had been moved to the
+  roadmap notes; restated in today's terms. Found by the check he asked for, that nothing
+  with a good use was removed.
 
 - 2026-12-02 — **the index from a place to recordings and passes is in the design**
   (Roland: "the index is important for the interactive data explorer, so let's make sure we
