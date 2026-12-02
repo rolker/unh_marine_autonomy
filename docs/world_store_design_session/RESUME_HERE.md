@@ -487,3 +487,16 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   chart entries not moved. SAME RULE AS BATHYMETRY: do not bring chart questions to him until he turns to that design;
   add to its list. The practice register's header should name this sub-design too. Left at the high level: whether
   sidescan and backscatter get sub-designs now; the parts split; the shared-library discussion; the roadmap.
+- 2026-12-02, Roland on how the designs relate: "sidescan and backscatter should have their own design but it doesn't
+  need to be done at this instant. I think we already have some of the ideas documented and implemented in various
+  places. About sonar data in general, that itself is it's own important topic that should be parallel to the stores
+  design. The sub-designs for the various components such as bathy, backscatter, sidescan, etc should be for the how the
+  store handles the ideas from the higher level sonar data design I think." So: a SONAR DATA design, parallel to the
+  store's design, holds the ideas (how soundings, backscatter and sidescan are made and judged); each store sub-design
+  says how the store handles them. Neither the sonar data design nor the sidescan and backscatter sub-designs exist
+  yet; not started. Consequence not yet discussed with him: much of the bathymetry design's "to deal with" list
+  (uncertainty rules, CUBE priming, sound speed) may belong to the sonar data design rather than to the store.
+- 2026-12-02: he asked how big the design document is and to see it in the workspace's review tool. Sizes: current
+  sections 579 lines, about 6,400 words, 142 entries; change log and appendices 640 lines. Launched
+  agent_workspace/.agent/scripts/review_viewer.py on docs/world_store_design.md, notes in
+  ~/agent_workspace/.agent/scratchpad/world_store_review/world_store_design.notes.md (outside the repository).
