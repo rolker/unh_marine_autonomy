@@ -77,3 +77,9 @@ sure things worked seamlesly when changing sites despite my desire to do so." Ou
 entry in "What follows from the goals". Rules filed as item 11 of the charts design's list.
 Scenario 8 (updating charts in a region) is filed in the same item and in the charts
 design's item 4, and is not brought to him.
+
+## 9. A transit planner, or a display, zoomed far out
+
+Put to him as an idea: wherever the store has data it has an answer at every coarser level.
+Roland: "yes". Outcome: one sentence added to "Level of detail". Rules filed in the
+side-thoughts queue for the shared-library discussion.

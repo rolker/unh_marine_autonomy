@@ -119,7 +119,10 @@ together, as a showcase for the lab's work and possibly a reference implementati
   type has"). What to do with each is the consumer's choice. None of them may look like safe water, and none may look
   like "nothing there".
 - **Level of detail.** The data is explored the way a globe is, so every gridded type has
-  coarser levels built the same way, and tools pick a level from what is on screen.
+  coarser levels built the same way, and tools pick a level from what is on screen. Wherever
+  there is data there is an answer at every coarser level, including where a layer's data
+  sits at different levels in different places, so a view or a plan zoomed far out never
+  goes blank.
 - **Moving to a new site changes no settings.** What is known about a place, such as its
   charts, its datum, earlier surveys and where the land is, is data in the store and has one
   home. The same software runs on a lake and on an open coast. A place the store knows
@@ -650,6 +653,10 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **an answer at every coarser level** (Roland), one sentence added to "Level
+  of detail". From the ninth scenario found in closed issues: reference and chart depths
+  went blank when zoomed out past a region's coarsest data (uma#331, camp#194, uma#337).
 
 - 2026-12-02 — **moving to a new site changes no settings** (Roland: "A lot of the work in
   the field was done to get things working and I didn't have time to make sure things
