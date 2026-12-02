@@ -518,3 +518,12 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   review/REVIEW_NOTES_2026-12-02_round1.md. Line numbers refer to the document at commit 2ab0d56b (the snapshot is
   ~/agent_workspace/.agent/scratchpad/world_store_review/world_store_design.reviewed). Being worked through with him one
   at a time. The 24 rules from the closed-issues research wait until after.
+- 2026-12-02: all nine review notes are IN the design document on Roland's "Yes" (change log, "review notes, round 1").
+  He clarified note 5: "the ROS bags should carry all the data necessary to export files in formats that a traditional
+  hydrographic pipeline can ingest", which he calls slightly upstream of the stores. And: "we need a sub-design for the
+  handling of navigation data. My experience with rolker/ice_cube has me want to record raw GPS data from the SBG next
+  season so we can post-process it." Created docs/world_store_navigation_data_design.md (a stub like the charts one;
+  one dated item: record raw GPS from the SBG before the 2027 season; nine items to deal with). rolker/ice_cube was NOT
+  looked at. He has read about 240 of the design's 579 lines; the rest is unreviewed. Sub-designs now: bathymetry,
+  charts, navigation data (started); sidescan, backscatter (wanted, not started); a sonar data design parallel to the
+  store (wanted; docs/sonar_processing_chain.md in the main tree is most of one).

@@ -2,16 +2,17 @@
 
 This is the design for data stores for marine robots, with a focus on mapping robots.
 
-Seafloor mapping from the surface is the case it starts with. Midwater targets from
-water-column data, and underwater vehicles, are not designed in, but the design should not
-preclude them. For example, nothing should assume that navigation comes from RTK GPS. The
+Seafloor mapping from the surface is the case it starts with. Other cases, such as
+underwater vehicles and midwater targets from water-column data, are meant to be supported
+and are not designed yet; nothing here should stand in their way. For example, nothing should assume that navigation comes from RTK GPS. The
 focus is marine robots; that does not mean it cannot be used in other domains.
 
 ## Goals
 
 1. **Support live decision making on ROS 2 marine robots.** The store gives a robot
-   up-to-date navigation data, and supports on-board quality assessment and automated
-   coverage planning. This is the primary goal.
+   up-to-date navigation data, including the depths that update its navigation costmaps as
+   it surveys, and supports on-board quality assessment and automated coverage planning.
+   This is the primary goal.
    - Favor robotics standards. The robots run ROS 2, so raw data is recorded in ROS bag
      files and conventions follow the ROS REPs: REP 103 for units and axes, REP 105 for
      coordinate frames, and the proposed REP 156 for marine coordinate frames.
@@ -43,7 +44,8 @@ focus is marine robots; that does not mean it cannot be used in other domains.
    - The data can be exported to common hydrographic formats, such as GSF and XTF, so that
      traditional hydrographic processing stays possible when the robot's own recording is
      the only one.
-   - A store product can also be exported as a single file for sharing or for viewing in
+   - A store product can also be exported as a single file, or as a set of files where that
+     is more practical, for sharing or for viewing in
      other software. That file is made from what the store holds, in the coordinate system
      and vertical reference the person asks for, with its record. It is not a
      hydrographic deliverable. The store has no "published" state: a frozen version handed
@@ -80,7 +82,10 @@ Who the design is for, beyond the goals' robot and operator: chart display and t
 archaeology (the Massabesic turret search is already one); and other uses of sonars and
 related sensors. Two more that shaped the design: someone not versed in ROS who wants a
 product in a form their own software reads; and a lab where methods from research at CCOM
-are tried on existing data before they are adopted.
+are tried on existing data before they are adopted. The wider aim: over more than 25 years
+much research has been done at CCOM, and some of it is in products. The research that makes
+sense for marine robotics is brought into one framework where the methods can be used
+together, as a showcase for the lab's work and possibly a reference implementation.
 
 ## What follows from the goals
 
@@ -89,7 +94,8 @@ are tried on existing data before they are adopted.
   against a goal, the goal wins. How the design compares with existing systems is in
   [Appendix C](world_store_prior_art.md).
 - **Scope.** The store includes the data needed to support collecting and processing data
-  for the stores, such as charts, datum grids and earlier surveys. That is the line between
+  for the stores, such as charts, datum grids, sound-speed measurements and earlier surveys.
+  Sound speed is a large topic of its own. That is the line between
   what goes in and what stays out.
 - **REP 156** defines coordinate frame conventions for marine robots. It is a proposal
   ([ros-infrastructure/rep#398](https://github.com/ros-infrastructure/rep/pull/398)), open
@@ -117,14 +123,18 @@ are tried on existing data before they are adopted.
 - **Holding up in the field.** The store runs on the robot. Memory and message sizes are
   bounded, a tile can be read while it is being written, and a power loss does not destroy a
   good tile.
-- **A recording carries what reprocessing and export need.** What a recording lacks is
+- **A recording carries what reprocessing and export need.** The recordings alone hold
+  everything needed to export files in the formats a traditional hydrographic pipeline
+  ingests. What a recording lacks is
   supplied as a record kept with the corrections. A correction for a recorder defect covers
   the recordings made before the fix and nothing after.
 - **Vector data.** Robot decisions use objects as well as grids: contacts, shorelines,
   boundaries. Midwater targets fit here too.
 - **Moving data between machines** is described generically, in its own section below.
 - **Export of recordings has three forms**: the data as recorded; as recorded with filters applied but no
-  further corrections; and with corrections applied.
+  further corrections; and with corrections applied. None of the three needs a built store:
+  the first two need only the recordings, and the third needs the recordings and the
+  correction records.
 - **Export of a product converts to what the person asks for**: a coordinate system, a
   vertical reference and one resolution. The exported file names its coordinate system and
   vertical reference with specific codes, the transformation and datum model used, and the
@@ -158,7 +168,7 @@ are tried on existing data before they are adopted.
   says its date is unknown; it is never given a date from somewhere else.
 
 The store's location is a setting, never fixed in code, so a test or a simulator uses its
-own.
+own. The default is `~/data/world`.
 
 ## How the parts fit
 
@@ -246,6 +256,13 @@ own.
   before it.
 - **A recording says which software wrote it**, with versions. The 2026 recordings do not,
   and that is supplied as a record.
+- **A source does not have to be where its products are.** Recordings move: to a shared
+  drive at the office, or off the boat. A machine can hold and use a product whose sources
+  are elsewhere.
+- **A missing source is reported, never a failure.** A product whose sources are not present
+  says it cannot be rebuilt here, and stays usable.
+- **Public sources can be fetched and kept locally**, such as charts and datum grids.
+  Fetching them automatically is partly implemented today.
 - **A source received from outside says the terms it came under**, or that they are unknown.
   An export lists the terms of every source the product was built from. The store informs;
   it does not stop an export.
@@ -571,8 +588,7 @@ Open questions about depths are in the bathymetry design.
   hash are not fixed. Rev 3's formula is in the roadmap notes.
 - **The form of a tile's record.** Whether it lives in the tile file, beside it or in a
   catalog, and in which format. STAC is the candidate from rev 3; see the roadmap notes.
-- **Source tracking.** Whether a build first checks that its source recordings are present,
-  and how a host knows where they are.
+- **Source tracking.** How a machine knows where a source that is not present can be found.
 - **Tiles of the same recording built on different hosts.** Proposed: their accumulations
   are never added together, and the answer is a rebuild. The same goes for two copies of a
   tile where neither was built from everything the other was. Not decided.
@@ -620,6 +636,19 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **Roland's review notes, round 1** (nine notes on lines 1 to 239, made in
+  the review window; copied to `world_store_design_session/review/`). The opening no longer
+  reads as excluding underwater vehicles and water-column data. Goal 1 names the costmaps
+  updated as the robot surveys. A product export can be a set of files. "Named uses" gains
+  his wider aim for CCOM's research. Scope names sound speed. "A recording carries what
+  reprocessing and export need" now says the recordings alone are enough to export to the
+  formats a traditional hydrographic pipeline ingests (his point: "the ROS bags should
+  carry all the data necessary"), and the export entry says no form needs a built store.
+  The default store location is `~/data/world`. Three entries on sources that are not
+  present: a source need not be where its products are; a missing source is reported and
+  the product stays usable; public sources can be fetched. The open question on source
+  tracking is narrowed.
 
 - 2026-12-02 — **no change to the entries; a charts design is started** as
   `world_store_charts_design.md`. Asked whether each chart is its own layer, Roland said
