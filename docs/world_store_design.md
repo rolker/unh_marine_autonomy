@@ -76,7 +76,7 @@ the records kept with them.
 ## Named uses
 
 Who the design is for, beyond the goals' robot and operator: chart display and the costmap
-(the navigation surface); survey exploration; geology and bottom classification; marine
+(the planning depths); survey exploration; geology and bottom classification; marine
 archaeology (the Massabesic turret search is already one); and other uses of sonars and
 related sensors. Two more that shaped the design: someone not versed in ROS who wants a
 product in a form their own software reads; and a lab where methods from research at CCOM
@@ -223,6 +223,9 @@ own.
 - **Level**: one step of resolution in the tile grid.
 - **GGGS**: the Global Geographic Grid System, the tile grid the store uses.
 - **Live session**: one run of the live builder, from start to stop.
+- **Planning depths**: the depths a planner reads, combined from the layers that cover a
+  place. Not the Navigation Surface of hydrographic practice, which is a survey's own grid
+  with uncertainty.
 
 ## Identifying recordings and other sources
 
@@ -330,7 +333,7 @@ pipeline.
   does not, such as raw sensor samples.
 - **Store access and domain access.** Store access gives the individual layers, in no
   order. Domain access, used when a tool chooses to, combines layers for a purpose, such as
-  the navigation surface. Domain access is one common library, so every tool that uses it
+  the planning depths. Domain access is one common library, so every tool that uses it
   shares one understanding of it. A tool can show both: the layers, and the combined
   surface.
 - **The consumer owns the order.** The store does not rank its layers; a tool, or the domain
@@ -606,6 +609,16 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **"the navigation surface" renamed "the planning depths"** (Roland), in
+  "Named uses" and "Store access and domain access", with a definition in "Terms". At CCOM
+  and NOAA, Navigation Surface means a survey's grid with an uncertainty at every node, the
+  archive that products are made from (Smith, Alexander and Armstrong 2002; Smith's UNH
+  thesis, 2003; the BAG format). The design had used the name for a combination of layers
+  made for a planner. Lookup in
+  `world_store_design_session/research/navigation_surface_term_2026-12-02.md`. Asked for by
+  Roland and started: research into the Navigation Surface's details, to find ideas the
+  design may have missed.
 
 - 2026-12-02 — **new section "Terms"; two smaller fixes** (Roland), read-through findings
   14, 19 and 21. Eleven terms defined after "How the parts fit". "Build record" in goal 4

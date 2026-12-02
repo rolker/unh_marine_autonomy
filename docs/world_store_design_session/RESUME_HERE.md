@@ -412,3 +412,8 @@ discussion, the roadmap.
 - 2026-12-02: "uncertainty grows with the age of the data" is IN the design document (computed from the date by the
   reader and by builds that combine ages; measured value kept apart). The rule itself is an open question and a research
   item, not started. Open read-through findings: 13, 14 (started), 15, 19, 21.
+- 2026-12-02: read-through findings 14, 19, 21 fixed (new "Terms" section). "Navigation surface" renamed "planning
+  depths" on Roland's word after a lookup of the CCOM/NOAA meaning. Open read-through findings: 13 (the survey index) and
+  15 (the pipeline section). Roland asked for research into the Navigation Surface's details and what the design may
+  have missed ("This aligns with my wish to incorporate CCOM research into project11"); a research agent was started,
+  its report goes to research/navigation_surface_ideas_2026-12-02.md.
