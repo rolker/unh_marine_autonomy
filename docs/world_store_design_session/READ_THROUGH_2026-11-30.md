@@ -155,3 +155,31 @@ right is the kind of uncertainty: a half-width is a bound, and read as one stand
 deviation widened to 95 % it gives about -2.4 to 7.4 m for a 0 to 5 m area. Written into
 the design document on his yes. Findings 1 and 2 are closed. Owed, read-only: check what
 the costmap's bathymetry layer does with the chart raster's uncertainty today.
+
+## Check asked by Roland, 2026-12-02: was anything with a good use removed?
+
+Roland, on the index: "let's make sure we don't remove items from the design that has a
+good use. We can change it if we have a better alternative." The agent read the parts of
+`world_store_roadmap_notes.md` that bear on exploring data (the direction note of
+2026-10-01, rev 3 section 6, the record and views entry, the consumer contract). Not read
+for this check: the sections on categories, source identity, the frame, the overview bands,
+the fold rule, water, features, fingerprints, processes and the owed list.
+
+Found in the notes, with a use, and not in the design document:
+
+1. **The explorer loop** (Roland's direction, 2026-10-01): select a small box, get its
+   pings, run the real estimator with its parameters, view the result, save the parameters
+   as a record, and let a batch run apply them over the site with the same code. "What gets
+   tuned is the algorithm's parameters, never the data." Maps onto today's terms: the
+   parameters are a definition's settings, the pings are the stored soundings.
+2. **Per-tile geometric error** (uma ADR-0013, uma#395): each tile says the error
+   introduced if it is drawn and its children are not, and a parent's is never smaller than
+   its children's; absent means absent, never zero. It is what lets a tool "pick a level
+   from what is on screen" with one selection rule.
+3. **A licence on received data**, marked undecided on 2026-11-30; matters when sharing a
+   product built from someone else's survey or chart.
+
+Also there and partly covered: "one index across tiles, features and raw pings" (the design
+now has the index from a place to recordings and passes, and products found by asking the
+reader); NBS's hierarchy as the documented default order for what are now the planning
+depths (input for that library's design).

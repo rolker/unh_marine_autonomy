@@ -417,3 +417,7 @@ discussion, the roadmap.
   15 (the pipeline section). Roland asked for research into the Navigation Surface's details and what the design may
   have missed ("This aligns with my wish to incorporate CCOM research into project11"); a research agent was started,
   its report goes to research/navigation_surface_ideas_2026-12-02.md.
+- 2026-12-02: read-through finding 13 fixed (the index is in the design; Roland: keep items that have a good use). A
+  check of the roadmap notes for removed items with a use found three (READ_THROUGH file, last section): the explorer
+  loop, per-tile geometric error, a licence on received data. The first put to Roland. Only finding 15 (the pipeline
+  section) is left from the read-through. The Navigation Surface research agent is still running.
