@@ -421,6 +421,11 @@ pipeline.
   surfaces built from them.
 - **A sounding's record says which corrections, position and sound speed it was made with**,
   the same as a tile's.
+- **The build keeps an index from a place to the recordings and passes that cover it.** It
+  tells a build which tiles a new recording touches, it is what a pass layer is cut from,
+  and it lets an interactive explorer go from a place to the passes over it and the
+  recorded data behind each. It is derived and can be rebuilt, and it names recordings by
+  their content, as everything else does.
 - **Whether a tile is up to date is decided from its record**, never from a file's date.
 - **A build can be stopped and resumed.** It skips a tile whose record already matches what
   the build would use.
@@ -609,6 +614,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **the index from a place to recordings and passes is in the design**
+  (Roland: "the index is important for the interactive data explorer, so let's make sure we
+  don't remove items from the design that has a good use. We can change it if we have a
+  better alternative."), read-through finding 13. One entry under "Building from
+  recordings". Today's `marine_survey_index` does this and identifies a bag by path, size
+  and file time, which the entry replaces with identity by content.
 
 - 2026-12-02 — **"the navigation surface" renamed "the planning depths"** (Roland), in
   "Named uses" and "Store access and domain access", with a definition in "Terms". At CCOM

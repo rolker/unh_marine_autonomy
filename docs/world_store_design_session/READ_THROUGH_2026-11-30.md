@@ -115,7 +115,7 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 10 | How records about sources move | fixed 2026-12-02 |
 | 11 | Features in sync | fixed 2026-12-02 |
 | 12 | Sounding identity | fixed: a sounding names its recording and ping |
-| 13 | The survey index absent from the design | open; no longer needed for the point cloud, not examined for other uses |
+| 13 | The survey index absent from the design | fixed 2026-12-02 |
 | 14 | Undefined terms | fixed 2026-12-02: section "Terms"; "navigation surface" held for a rename |
 | 15 | The pipeline section promised | open |
 | 16 | Features list wording | fixed 2026-12-02 |
