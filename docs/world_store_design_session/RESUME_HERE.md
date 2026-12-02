@@ -452,3 +452,6 @@ shared-library discussion, the roadmap.
   has an established practice to compare with. A pointer to it from the design document is proposed, waiting for his
   yes. Next Navigation Surface ideas: the override with an audit trail; what was searched; horizontal uncertainty in the
   safety rule; "shoalest" as the shoalest estimate.
+- 2026-12-02: the design document points to the practice register. A cross-session message from "project11 on deadpool"
+  asking for deadpool tasks was answered with "none" by this session; Roland then said it was meant for the port
+  session and to disregard it. Next: Navigation Surface idea 2 (a person's override with an audit trail).

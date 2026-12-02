@@ -621,7 +621,9 @@ to that type's own design, and parts of them are still research.
 **The record.** Changes are recorded in the change log at the end, and the discussion
 behind them in [`world_store_design_session/`](world_store_design_session/). The existing
 decision records (ADRs) remain the record of what was decided when, and each carries a
-pointer here. Whether new decision records are cut from this document is undecided.
+pointer here. Whether new decision records are cut from this document is undecided. Where
+a decision follows established practice, and where it deviates, is tracked in
+[`world_store_practice_register.md`](world_store_practice_register.md).
 
 **Evidence and history** are in three appendices:
 [A — decision register, safety review, open questions](world_store_register.md),
@@ -643,6 +645,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **pointer to the practice register** (Roland), one sentence in "About this
+  document". The register, `world_store_practice_register.md`, was created the same day at
+  his request, to track where the design follows established practice and where it
+  deviates, with a view to writing it up later.
 
 - 2026-12-02 — **surveys of different dates, and earlier data as a guide** (Roland), two
   changes in "What every gridded type has", from the Navigation Surface research. "Depth
