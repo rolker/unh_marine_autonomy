@@ -428,3 +428,4 @@ discussion, the roadmap.
 - 2026-12-02: the explorer loop is back IN the design document ("A definition's settings can be tuned on a small
   area"). Next put to him: per-tile geometric error; then the licence; then finding 15; then the five Navigation Surface
   ideas, largest first (supersede or blend across surveys).
+- 2026-12-02: per-tile geometric error is back IN the design document. Next put to him: the licence on received data.

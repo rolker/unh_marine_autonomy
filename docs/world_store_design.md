@@ -458,6 +458,11 @@ own design.
   why it could not be finer.
 - **Bands describe themselves.** Every band declares, in the tile, its name, the quantity it
   holds, its units and its no-data value.
+- **Each tile says how much is lost by drawing it without the finer tiles beneath it**, as
+  one number. A parent's is never smaller than its children's. A tool picks a level with
+  one rule for every type: refine until that loss is smaller than a pixel on screen. A tile
+  without the number says so, and never states zero. This is a number for display, not the
+  uncertainty of the data.
 - **A coarse cell says how much of it has data**, for every type. The reader's display of
   coarse cells and the safety rule both depend on it.
 - **Uncertainty grows with the age of the data.** The measured uncertainty is kept as
@@ -619,6 +624,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **each tile says how much is lost by drawing it without its finer tiles**
+  (Roland), one entry in "What every gridded type has". This is the per-tile geometric
+  error of ADR-0013 and uma#395, which rev 3 carried in its consumer contract and which had
+  been moved to the roadmap notes. Second item from the check that nothing with a good use
+  was removed.
 
 - 2026-12-02 — **tuning a definition's settings on a small area** (Roland), one entry in
   "How the parts fit". This is the explorer loop from his direction of 2026-10-01 ("What
