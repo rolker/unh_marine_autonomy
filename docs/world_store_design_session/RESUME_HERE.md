@@ -397,3 +397,8 @@ the field. Not done: the read-through's 21 findings (READ_THROUGH_2026-11-30.md,
 today's edits and the list needs a pass to say which); the three research reports, unread by him; whether "a live
 session is a layer" and "each chart is a layer"; the pipeline section; then the parts split, the shared-library
 discussion, the roadmap.
+- 2026-12-01 (evening): read-through findings 20, 6, 3, 1 and 2 closed. The chart entry in "Features" is replaced: a
+  chart is a depth raster plus features, both converted; a charted range is middle value and half-width, declared as a
+  bound (Roland's Massabesic reason is in the change log). This supersedes the 2026-11-30 row "charts as features" in
+  the side-thoughts queue as far as depths go. Open read-through findings: 4, 7, 9, 10, 11, 13, 14 (started), 15, 16,
+  19, 21. Next: finding 16 (the features list wording) or 10 and 11 (how records and features move between machines).

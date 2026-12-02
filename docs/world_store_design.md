@@ -455,9 +455,14 @@ or passes are kept apart as they are for sidescan; and what a coarse sidescan ti
 - **The vector is the record.** A raster made from features is a product made from them,
   with a record of which features and which rule. It can be stored, and it can be built
   again.
-- **A chart is imported as its features**, with their attributes: a depth area keeps both
-  its limits, a sounding its value, and the chart its compilation scale. What a planner
-  reads from them, such as the shoal limit, is the planner's choice.
+- **A chart is imported as a depth raster and as features**, both converted to the store's
+  frame on the way in. The raster holds the depths. The features hold the rest, and the
+  chart says what scale it was compiled at. The chart file is kept as received, for anyone
+  who needs the original values.
+- **A charted depth range is stored as its middle value and half its width**, and the raster
+  says that this uncertainty is the half-width of a range, not a standard deviation. A
+  planner can then tell "might be too shallow" from "is too shallow", and treat the first
+  with caution instead of as no-go. How it does so is the planner's choice.
 - **A feature has an identity that does not change**, and names the data it was found in.
   When that data is corrected, the feature moves with it.
 - **A change to a feature is a new version.** Earlier versions are kept, and so is a
@@ -564,6 +569,18 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **"A chart is imported as its features" replaced** (Roland), read-through
+  findings 1 and 2. A chart is imported as a depth raster and as features, both converted
+  to the store's frame; the chart file, kept as received, holds the original values. A
+  charted depth range is stored as its middle value and half its width, declared as the
+  half-width of a range and not a standard deviation. Roland's reason for the middle value:
+  on Lake Massabesic the area from 0 to the next contour was no-go when read
+  conservatively, and the middle value with its uncertainty lets a planner allow the area
+  with caution. The entry of 2026-11-30 had the depths as features and kept both limits;
+  the agent's proposals to keep depths as charted, and to add a shoal-limit band, were both
+  dropped. Not checked: whether today's importer and costmap agree on what the uncertainty
+  means.
 
 - 2026-12-01 — **wording** (Roland), read-through findings 6 and 3. "Deployment" is kept
   for one boat from launch to recovery: "Where a surface is built is a deployment choice"

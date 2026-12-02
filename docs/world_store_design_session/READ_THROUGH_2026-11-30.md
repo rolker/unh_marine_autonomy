@@ -103,8 +103,8 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 
 | # | Finding | Status |
 |---|---|---|
-| 1 | Charts: "resolution" against "features" | open |
-| 2 | Chart depths and the store's frame | open |
+| 1 | Charts: "resolution" against "features" | withdrawn 2026-12-01: the depths are a raster |
+| 2 | Chart depths and the store's frame | fixed 2026-12-01: converted on the way in, the chart file holds the original |
 | 3 | "Being gathered now" defined two ways | fixed 2026-12-01 |
 | 4 | The build record's unit | open |
 | 5 | Exported products and the frame | fixed: export converts, goal 4 reworded |
@@ -140,3 +140,18 @@ the original values are; depths are a raster, the rest is features. Finding 1 is
 "A chart is imported as its features ... a depth area keeps both its limits", which had the
 depths as features and the raster as a product made from them. A reworded entry was put to
 him.
+
+The agent then asked whether the raster should also carry the shoal limit as its own band.
+Roland: "So, the situation that brought me to decide to try midpoint plus uncertainty is
+from the massabesic depth contours where the 0 to the next contour area was treated as
+no-go if being conservative. The mid plus uncertaintiy that suggests that depths could be
+zero was meant to have the planner allow the area, but be cautious about it. I think to do
+that the conversion to a costmap had to take that into account. What do you think?"
+
+The agent agreed and withdrew the band: the shoal limit of that area is 0, so a band of it
+brings the no-go back; middle value and half-width hold the same information; the decision
+is the costmap's (no-go, free, or allowed with caution). The one thing the store must get
+right is the kind of uncertainty: a half-width is a bound, and read as one standard
+deviation widened to 95 % it gives about -2.4 to 7.4 m for a 0 to 5 m area. Written into
+the design document on his yes. Findings 1 and 2 are closed. Owed, read-only: check what
+the costmap's bathymetry layer does with the chart raster's uncertainty today.
