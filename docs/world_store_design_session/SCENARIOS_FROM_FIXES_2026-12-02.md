@@ -83,3 +83,15 @@ design's item 4, and is not brought to him.
 Put to him as an idea: wherever the store has data it has an answer at every coarser level.
 Roland: "yes". Outcome: one sentence added to "Level of detail". Rules filed in the
 side-thoughts queue for the shared-library discussion.
+
+## 8. Updating charts in a region
+
+Not brought to him: filed in the charts design's list (items 4 and 11).
+
+## 10. Several boats in one store
+
+Asked whether the design should support several boats in one area now, or only not rule it
+out. Roland: "It should probably support it soon. It is on our long-term roadmap so not
+something that needs to be implemented today. So my answer is in between your prosed
+options I think". A sentence for the opening paragraph was drafted and put to him; not
+written into the design document until he says yes to the wording.
