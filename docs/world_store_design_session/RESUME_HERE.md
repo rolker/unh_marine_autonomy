@@ -404,3 +404,4 @@ discussion, the roadmap.
   19, 21. Next: finding 16 (the features list wording) or 10 and 11 (how records and features move between machines).
 - 2026-12-02: read-through finding 10 fixed (records about sources move between machines; added, not edited in place).
   Open: 4, 7, 9, 11, 13, 14 (started), 15, 16, 19, 21. Next put to him: 11 (features in sync) with 16 (wording).
+- 2026-12-02: read-through findings 11 and 16 fixed. Open: 4, 7, 9, 13, 14 (started), 15, 19, 21.

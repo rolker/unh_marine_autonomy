@@ -138,7 +138,7 @@ are tried on existing data before they are adopted.
 ## What the store holds
 
 - **Recordings and other material as received**: bag files, charts, datum grids, sound-speed
-  casts. Never changed.
+  casts, forecasts and other people's surveys. Never changed.
 - **Records that change how that material is read**: corrections, exclusions and tags.
 - **Gridded types**: depths, backscatter and sidescan.
 - **Soundings**: the corrected, positioned depth points that the depth surfaces are built
@@ -148,7 +148,7 @@ are tried on existing data before they are adopted.
   Each carries its uncertainty. A value that was padded, extrapolated or filled across a gap
   is marked. Nothing that was not measured passes as measured. Which one a build uses is the
   pipeline's choice, and the tile's record names it.
-- **Features**: contacts, shorelines and boundaries, as vector data.
+- **Features**: contacts, shorelines, boundaries and the objects of a chart, as vector data.
 - **Products made from other products**, such as a seafloor classification.
 
 The store's location is a setting, never fixed in code, so a test or a simulator uses its
@@ -482,8 +482,10 @@ movement are handled in two ways.
 - **Live delivery.** While the boat surveys, it pushes changed live view tiles to the
   operator, and periodically sends the complete list of what it holds. The receiver asks for
   what it lacks or holds stale.
-- **Store sync.** Between machines that hold stores, tiles are copied as files with an
-  existing tool, such as rsync or rclone. The store does not provide its own transport.
+- **Store sync.** Between machines that hold stores, tiles, soundings and features are
+  copied as files with an existing tool, such as rsync or rclone. The store does not provide
+  its own transport. A feature changed on two machines keeps both versions, as any change
+  to a feature does.
 - **Which layers are copied is chosen per machine.** A layer made for a trial or for one
   project goes to another machine only when someone sends it.
 - **Records about sources move with the store**: corrections, exclusions and tags are copied
@@ -575,6 +577,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **two lists brought up to date** (Roland), read-through findings 11 and 16.
+  Store sync now names soundings and features as well as tiles, and says a feature changed
+  on two machines keeps both versions. "What the store holds" lists forecasts and other
+  people's surveys among the material as received, and the objects of a chart among the
+  features.
 
 - 2026-12-02 — **records about sources move between machines** (Roland), read-through
   finding 10. Two entries in "Moving data between machines": corrections, exclusions and
