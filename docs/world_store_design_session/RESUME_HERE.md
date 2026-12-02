@@ -465,3 +465,13 @@ shared-library discussion, the roadmap.
   only where one of the design's own goals needs it. Put to him next, one at a time: "shoalest" at coarse levels is the
   shoalest estimate, not the shoalest raw sounding; then whether horizontal uncertainty belongs in the safety rule or is
   parked.
+
+**STOP POINT 2026-12-02 (later).** Roland asked whether depth-specific answers belong in the high-level design or a
+sub-design, then: "start it and move the relevant stuff". Created docs/world_store_bathymetry_design.md and moved the
+depth-specific entries there UNEDITED (list in the design document's change log, 2026-12-02), leaving a one-line
+statement and pointer for each. THE RULE FROM NOW ON: a sentence that would not be true for sidescan and backscatter
+goes to the type's own design, not the high-level document. Edits to the bathymetry design also wait for his yes. Left
+in the high-level document on purpose: uncertainty grows with age; sidescan kept pass by pass (no sidescan design yet).
+Pending with him: the "shoalest is the shoalest estimate" sentence, now proposed for the bathymetry design; then
+whether horizontal uncertainty belongs in the safety rule or is parked. The bathymetry design ends with a list,
+"Waiting to be brought in" (roadmap-notes depth material, research findings).

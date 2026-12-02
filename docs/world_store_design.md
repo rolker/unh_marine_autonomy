@@ -346,24 +346,14 @@ pipeline.
   surface.
 - **The consumer owns the order.** The store does not rank its layers; a tool, or the domain
   library it uses, decides which layer wins.
-- **A place can be covered by several charts at different scales.** Each is kept whole, at
-  the resolution its scale supports, and says what scale it was compiled at. The reader can
-  list what covers a place. Which chart a plan uses, and when it steps to a finer one, is
-  the planner's choice.
 - **Mixed levels.** Tiles are at the resolution their data supports, so the reader handles
   tiles at different levels side by side, for every gridded type.
 - **Coarse cells.** A cell at a coarse level stands for one pixel of a view at that scale.
   When only a coarse tile is loaded, a tool shows its value and its coverage until finer
   data loads: children that have data take the parent's value, and children without stay
   empty.
-- **A safety decision never reads a value that can hide a shoal.** A planner may work at a
-  coarse level, as a long transit needs, when it reads the shoalest value and knows how much
-  of the cell has data. A mean never clears water. Where a coarse cell does not clear, the
-  planner looks finer or stays out.
-- **The planning depths honour a feature's depth** where it is shoaler than the surface,
-  even where sonar covers the place. The depth layer keeps its computed value, so what a
-  person set and what was computed stay apart. An export that needs them merged, such as a
-  BAG with designated soundings, merges them then.
+- **A safety decision never reads a value that can hide a shoal.** What that means for
+  depths, charts and the planning depths is in the bathymetry design.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
@@ -423,16 +413,9 @@ pipeline.
   with it.
 - **A build checks what it can.** It compares sensor clocks against each other and flags a
   recording whose offset is outside a threshold.
-- **The build writes its corrected, positioned soundings as a product**, in tiles on the
-  same grid as everything else. Depth surfaces are built from these soundings, and a tool
-  shows them as a point cloud, so the points and the surface agree by construction.
-- **A sounding names the recording and the ping it came from, and carries its uncertainty.**
-  A mark made by a person refers to it by that name.
-- **The recordings stay the authority.** The soundings can always be rebuilt from them. When
-  a correction changes, the soundings of the affected recordings are rewritten, and then the
-  surfaces built from them.
-- **A sounding's record says which corrections, position and sound speed it was made with**,
-  the same as a tile's.
+- **The build writes its corrected, positioned soundings as a product.** The recordings stay
+  the authority, and the soundings can always be rebuilt from them. The rest is in the
+  bathymetry design.
 - **The build keeps an index from a place to the recordings and passes that cover it.** It
   tells a build which tiles a new recording touches, it is what a pass layer is cut from,
   and it lets an interactive explorer go from a place to the passes over it and the
@@ -452,7 +435,7 @@ pipeline.
 
 Depths, backscatter and sidescan are different data, but they are stored the same way. What
 follows holds for every gridded type; what is specific to one type belongs in that type's
-own design.
+own design. The first of those is the bathymetry design, [`world_store_bathymetry_design.md`](world_store_bathymetry_design.md).
 
 - **One tile grid for every type, covering the whole globe.** All gridded types use the same
   grid (GGGS), poles included, so a place has the same tile address in every type.
@@ -481,18 +464,12 @@ own design.
   confidence. One standard deviation and 95% are never left to be guessed.
 - **A band with no agreed rule is left empty and says so.** A tile never carries a guessed
   value. When the rule is decided, the tiles are rebuilt.
-- **How passes combine is stated per type.** Depth combines the passes of one survey
-  statistically. Where surveys of different dates cover a place, by default one supplies
-  the value, chosen by an order the layer's definition states, and each cell says which
-  survey it came from. A definition can choose otherwise, such as blending, and says so.
-  Backscatter and sidescan are not averaged across passes by default, because averaging
-  removes the contacts and shadows that detection needs.
-- **Earlier data can guide a build without supplying its values.** An example is priming
-  CUBE with an earlier surface, so that soundings from a fish school or a wrong sonar range
-  setting are rejected. The tile's record names the layer used as the guide. A sounding
-  rejected against the guide is kept and marked, and the build reports how many there were,
-  because a real change in the seabed looks the same as bad data. How earlier data is best
-  used this way is to be settled by implementing and testing it.
+- **How passes combine is stated per type.** Depth's rule, within one survey and across
+  surveys of different dates, is in the bathymetry design. Backscatter and sidescan are not
+  averaged across passes by default, because averaging removes the contacts and shadows
+  that detection needs.
+- **Earlier data can guide a build without supplying its values.** The tile's record names
+  the layer used as the guide. The case of depths is in the bathymetry design.
 - **Sidescan is kept pass by pass.** Each pass over a place is its own layer, and the mosaic
   is a layer built from the passes. A tool can show any one pass without reading the
   recordings, and the way the mosaic is put together can change without reading them
@@ -521,16 +498,12 @@ or passes are kept apart as they are for sidescan; and what a coarse sidescan ti
   frame on the way in. The raster holds the depths. The features hold the rest, and the
   chart says what scale it was compiled at. The chart file is kept as received, for anyone
   who needs the original values.
-- **A charted depth range is stored as its middle value and half its width**, and the raster
-  says that this uncertainty is the half-width of a range, not a standard deviation. A
-  planner can then tell "might be too shallow" from "is too shallow", and treat the first
-  with caution instead of as no-go. How it does so is the planner's choice.
 - **A feature has an identity that does not change**, and names the data it was found in.
   When that data is corrected, the feature moves with it.
 - **A change to a feature is a new version.** Earlier versions are kept, and so is a
   rejection: a feature a person rejected stays on record as rejected.
-- **A feature can carry a depth**: the least depth over a wreck, a rock or an obstruction,
-  with its uncertainty, how it was obtained and by whom.
+- **A feature can carry a depth**, such as the least depth over a wreck. How depths read
+  from the store honour it is in the bathymetry design.
 - **A feature's position carries its uncertainty.** Unknown is stated as unknown, never as
   zero.
 - **A boundary says what lies beyond it**: shallower water, land, or the end of the data.
@@ -572,31 +545,25 @@ technology will change.
 
 ## Open questions
 
+Open questions about depths are in the bathymetry design.
+
 - **How much weight manual cleaning gets.** Nobody wants to clean by hand, but target
   searching and marine archaeology may need it to make the data usable.
 - **How a machine knows the full data for a live tile has arrived**, so that the live tile
   can be replaced.
 - **Whether live data survives in a rebuilt tile's holes**, or the rebuild replaces the live
   tile outright.
-- **The uncertainty of a coarse cell.** How it is computed is not decided. Whatever is
-  decided has to be statistically sound, and has to agree with common practice where that is
-  practical and the practice is correct. Display can do without it; planning from coarse
-  levels needs the uncertainty of the shoalest value. Candidates and measurements are in the
-  roadmap notes.
 - **Whether decision records (ADRs) are cut from this document**, or the document and its
   change log are the record.
 - **Whether intermediate results are stored**: the boat's position against time, and sensor
   samples before a position is applied. Set aside on 2026-10-01. Finished soundings are
   stored (2026-12-01); these earlier stages are not.
-- **What stored soundings cost** in disk and build time. Not measured.
 - **The rule for how uncertainty grows with age**, and how its rate varies by place. To be
   researched against common practice.
 - **Which record a build uses when two disagree**, until a person has decided.
 - **How the store reports recordings that no build has looked at yet.**
 - **The rule for which water measurement or estimate a build uses.**
 - **Which steps of a build can be replaced for a trial**, and which stay fixed around them.
-- **What counts as one survey**, for the rule that one survey supplies the value at a place.
-  For our own data, possibly one deployment.
 - **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
@@ -651,6 +618,20 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **depth-specific entries moved to a bathymetry design** (Roland: "I'm
+  wondering if this belongs in the store's high level design, or a sub-design focusing on
+  bathymetry?"; then "start it and move the relevant stuff"). The test: a sentence that
+  would not be true for sidescan and backscatter belongs to the type. Moved unedited to
+  `world_store_bathymetry_design.md`: charts at different scales; the detail of the safety
+  rule; the planning depths honouring a feature's depth; three entries on stored soundings;
+  how depth combines within a survey and across surveys; priming CUBE with earlier data;
+  the charted depth range; what a feature's depth holds; and three open questions (the
+  uncertainty of a coarse cell, what stored soundings cost, what counts as one survey). A
+  one-line statement and a pointer stay where each principle was. Left here on purpose:
+  "uncertainty grows with the age of the data", written for every gridded type; "sidescan
+  is kept pass by pass", until sidescan has a design of its own; and "for depth, the
+  shoalest value as well as the mean" as the example in the entry on coarser levels.
 
 - 2026-12-02 — **a person's override of a depth is held as a feature** (Roland), from the
   Navigation Surface research. One entry in "Features": a feature can carry a depth, with
