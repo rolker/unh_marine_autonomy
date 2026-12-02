@@ -444,3 +444,11 @@ research/navigation_surface_ideas_2026-12-02.md, largest first (supersede or ble
 "a live session is a layer" and "each chart is a layer"; the three sound-speed and coarse-cell research reports, unread
 by him; the costmap's reading of the chart raster's uncertainty (read-only check owed); then the parts split, the
 shared-library discussion, the roadmap.
+- 2026-12-02: Navigation Surface idea 1 is IN the design document (one survey supplies the value by default; earlier data
+  can guide a build, Roland's CUBE-priming example). NEW STANDING REQUESTS from Roland: decisions like these stay "open
+  for update as we implement and tests these"; and "keep track of when we follow established practice and when we
+  deviate from it so we can potentially write up research papers about it later". For the second, the agent created
+  docs/world_store_practice_register.md (19 rows, each with how far its source was read). ADD A ROW whenever a decision
+  has an established practice to compare with. A pointer to it from the design document is proposed, waiting for his
+  yes. Next Navigation Surface ideas: the override with an audit trail; what was searched; horizontal uncertainty in the
+  safety rule; "shoalest" as the shoalest estimate.

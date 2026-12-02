@@ -477,9 +477,18 @@ own design.
   confidence. One standard deviation and 95% are never left to be guessed.
 - **A band with no agreed rule is left empty and says so.** A tile never carries a guessed
   value. When the rule is decided, the tiles are rebuilt.
-- **How passes combine is stated per type.** Depth combines passes statistically.
+- **How passes combine is stated per type.** Depth combines the passes of one survey
+  statistically. Where surveys of different dates cover a place, by default one supplies
+  the value, chosen by an order the layer's definition states, and each cell says which
+  survey it came from. A definition can choose otherwise, such as blending, and says so.
   Backscatter and sidescan are not averaged across passes by default, because averaging
   removes the contacts and shadows that detection needs.
+- **Earlier data can guide a build without supplying its values.** An example is priming
+  CUBE with an earlier surface, so that soundings from a fish school or a wrong sonar range
+  setting are rejected. The tile's record names the layer used as the guide. A sounding
+  rejected against the guide is kept and marked, and the build reports how many there were,
+  because a real change in the seabed looks the same as bad data. How earlier data is best
+  used this way is to be settled by implementing and testing it.
 - **Sidescan is kept pass by pass.** Each pass over a place is its own layer, and the mosaic
   is a layer built from the passes. A tool can show any one pass without reading the
   recordings, and the way the mosaic is put together can change without reading them
@@ -580,6 +589,8 @@ technology will change.
 - **How the store reports recordings that no build has looked at yet.**
 - **The rule for which water measurement or estimate a build uses.**
 - **Which steps of a build can be replaced for a trial**, and which stay fixed around them.
+- **What counts as one survey**, for the rule that one survey supplies the value at a place.
+  For our own data, possibly one deployment.
 - **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
@@ -632,6 +643,19 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **surveys of different dates, and earlier data as a guide** (Roland), two
+  changes in "What every gridded type has", from the Navigation Surface research. "Depth
+  combines passes statistically" now says the passes of one survey; across surveys of
+  different dates one supplies the value by default, by a stated order, and each cell says
+  which (NOAA's National Bathymetric Source does not blend across surveys). Roland: "that
+  makes sense for a default, but we should still consider alternatives as part of the
+  research angle if we have a good reason." New entry from his example: earlier data can
+  guide a build without supplying values, as when CUBE is primed to reject soundings from
+  fish schools or wrong range settings; soundings rejected against the guide are kept and
+  marked. He asked that such decisions stay open to change as they are implemented and
+  tested, and that the project track where it follows established practice and where it
+  deviates. New open question: what counts as one survey.
 
 - 2026-12-02 — **the promise of a pipeline section is withdrawn** (Roland, who doubted on
   2026-11-30 that it can be written while parts are research), read-through finding 15.
