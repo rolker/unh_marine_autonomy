@@ -500,3 +500,9 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   sections 579 lines, about 6,400 words, 142 entries; change log and appendices 640 lines. Launched
   agent_workspace/.agent/scripts/review_viewer.py on docs/world_store_design.md, notes in
   ~/agent_workspace/.agent/scratchpad/world_store_review/world_store_design.notes.md (outside the repository).
+- 2026-12-02: inventory of existing design documents written while Roland reads the design in the review window:
+  EXISTING_DOCS_2026-12-02.md (outlines read, not full texts). Main finds: docs/sonar_processing_chain.md (969 lines) is
+  most of a sonar data design already; priming CUBE from an earlier tile is implemented (cube ADR-0008), so the practice
+  register's row was corrected; Calder's notes and code are vendored locally; divergences_from_calder.md already tracks
+  practice for CUBE; the staleness fingerprint (cube ADR-0003) implements "out of date from the record". The review
+  window is still open; read its notes file when it closes.
