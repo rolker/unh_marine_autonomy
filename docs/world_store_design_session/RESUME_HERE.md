@@ -585,3 +585,8 @@ keeps running sees the store change; the same recording is never counted twice; 
 an export never claims a finer resolution than the data supports. A summary of the day was sent to his home session on
 deadpool at its request. Owed by Roland: review of the design from about line 240 (line numbers have shifted since his
 first round; the review window highlights changes). Next after that: the parts split, the shared library, the roadmap.
+- 2026-12-02: at Roland's request the agent reviewed the whole design. Pass 1 DONE: details moved unedited to the field
+  data management, navigation data, bathymetry and charts designs (commit efc4d42f; the design is 591 lines). Pass 2
+  written up, NOT applied: REVIEW_2026-12-02_agent.md (9 wordings that invite a wrong reading, 11 repeated statements,
+  7 structure findings, a suggested section order). Proposed to him: four small fixes on his yes, and a tightened copy
+  drafted BESIDE the design for him to compare in the review window, the design itself untouched until he says.
