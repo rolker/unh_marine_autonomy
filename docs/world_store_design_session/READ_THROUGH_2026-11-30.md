@@ -103,8 +103,8 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 
 | # | Finding | Status |
 |---|---|---|
-| 1 | Charts: "resolution" against "features" | withdrawn 2026-12-01: the depths are a raster |
-| 2 | Chart depths and the store's frame | fixed 2026-12-01: converted on the way in, the chart file holds the original |
+| 1 | Charts: "resolution" against "features" | withdrawn 2026-12-02: the depths are a raster |
+| 2 | Chart depths and the store's frame | fixed 2026-12-02: converted on the way in, the chart file holds the original |
 | 3 | "Being gathered now" defined two ways | fixed 2026-12-01 |
 | 4 | The build record's unit | open |
 | 5 | Exported products and the frame | fixed: export converts, goal 4 reworded |
@@ -125,7 +125,7 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 20 | "Named uses" lacks Roland's two uses | fixed 2026-12-01 |
 | 21 | "The next field season" will age | open |
 
-## Findings 1 and 2 discussed, 2026-12-01
+## Findings 1 and 2 discussed, 2026-12-02
 
 The agent proposed (1) rewording "at the resolution its scale supports" to "as its
 features", and (2) keeping a chart's depths as charted, relative to chart datum, as an

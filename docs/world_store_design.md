@@ -570,7 +570,7 @@ log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
 
-- 2026-12-01 — **"A chart is imported as its features" replaced** (Roland), read-through
+- 2026-12-02 — **"A chart is imported as its features" replaced** (Roland), read-through
   findings 1 and 2. A chart is imported as a depth raster and as features, both converted
   to the store's frame; the chart file, kept as received, holds the original values. A
   charted depth range is stored as its middle value and half its width, declared as the
