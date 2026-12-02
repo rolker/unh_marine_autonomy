@@ -445,7 +445,8 @@ pipeline.
   use in the field.
 - **A build reports an outcome for every recording it looked at**, per data type: used,
   excluded, nothing to process, or incomplete. Counts of pings used and dropped, and why, go
-  with it.
+  with it. A recording that had pings and produced nothing is a failure, and is reported as
+  one. The live builder reports what it dropped in the same way.
 - **A build checks what it can.** It compares sensor clocks against each other and flags a
   recording whose offset is outside a threshold.
 - **The build writes its corrected, positioned soundings as a product.** The recordings stay
@@ -657,6 +658,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **whatever loses data says how much** (Roland), two sentences added to "A
+  build reports an outcome for every recording it looked at". From past fixes: an import
+  that took in 351,545 pings, produced no tiles and reported nothing wrong (cube#63), and a
+  live builder that dropped soundings under load without a count (cube#188). First of five
+  high-level ideas drawn from the rules those fixes encode.
 
 - 2026-12-02 — **"Named uses" gains the public view for outreach** (Roland), from the last
   of eleven scenarios found in closed issues (`marine_web_view`; uma#351, uma#357, eb#467).

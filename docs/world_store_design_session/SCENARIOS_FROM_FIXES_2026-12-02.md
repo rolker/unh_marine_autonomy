@@ -137,3 +137,6 @@ time, each as one sentence:
 - C. The same recording is never counted twice (rule 12).
 - D. The same inputs give the same product, on any machine and in any order (rule 13).
 - E. An export never claims more resolution than the data has (rule 23).
+
+A: Roland "yes". Two sentences added to "A build reports an outcome for every recording it
+looked at".
