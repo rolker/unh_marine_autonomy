@@ -37,15 +37,16 @@ Nothing below is decided.
    | A new edition | rebuild that chart's layers | rebuild part of a shared layer | rebuild part and re-clip neighbours |
    | What a planner can do | pick any chart covering a place | pick a band | take what it is given |
 
-   The agent recommended one layer per chart. Today's importer (`s57_to_geotiff`, read in
-   its README) does the third: "largest scale governs". That conflicts with "each is kept
-   whole" (Roland, 2026-11-30), which was decided so a planner can use a small-scale chart
-   for a long transit and finer ones at its ends.
+   The agent recommended one layer per chart. Corrected 2026-12-02: the importer
+   (`s57_to_geotiff`) no longer does the third. It exports every chart whole since
+   2026-08-22 (s57#49, commit a8d8137, checked in the code); only its README still
+   describes "largest scale governs". So "each is kept whole" (Roland, 2026-11-30) is
+   already how the importer works, and the README is what is out of date.
 2. **A chart gives more than one layer**, since a layer has one type: a depth raster and
    features.
 3. **The importer's own choices** (read in its README on 2026-11-30): the middle value of a
    depth area with half the range as its uncertainty; uncertainty from CATZOC; the tile
-   level from the compilation scale at 0.5 mm; the clipping above.
+   level from the compilation scale at 0.5 mm.
 4. **New editions and updates.** How a new edition replaces the old layers, and what
    `enc_updater` does today. Not read.
 5. **Charts beside our own surveys.** NOAA's National Bathymetric Source rates charts

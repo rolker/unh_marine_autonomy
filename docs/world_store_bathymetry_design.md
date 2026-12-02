@@ -158,8 +158,9 @@ design." Nothing below is decided. Each item says where its material is.
     side-thoughts queue.
 14. **The costmap's side of charted depth ranges**: treating "might be too shallow" apart
     from "is too shallow". Owed, read-only: what the bathymetry layer does today with the
-    chart raster's uncertainty. Also the chart importer's "largest scale governs" clipping
-    (side-thoughts queue).
+    chart raster's uncertainty. (The chart importer's "largest scale governs" clipping,
+    noted here earlier, was withdrawn from the code on 2026-08-22; only its README still
+    describes it.)
 15. **Interpolated cells and their uncertainty.** The store design says a filled cell says
     so. The 2002 paper grows the uncertainty with distance from data and with roughness,
     and caps it where sidescan shows no significant contact.

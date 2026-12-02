@@ -506,3 +506,10 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   register's row was corrected; Calder's notes and code are vendored locally; divergences_from_calder.md already tracks
   practice for CUBE; the staleness fingerprint (cube ADR-0003) implements "out of date from the record". The review
   window is still open; read its notes file when it closes.
+- 2026-12-02: closed-issues research is back and saved, not read by Roland:
+  research/closed_issues_and_the_store_2026-12-02.md. 24 rules that fixes encode and the design does not state or only
+  partly states (most serious: pings in and no product out is a failure; a build says whether its guide was applied; a
+  list that drives deletion must be complete; a long-running reader learns a tile changed; nothing stored passes
+  through the map frame), and 11 scenarios beyond his three stories. Correction made to the charts and bathymetry
+  designs: the chart importer stopped clipping by largest scale on 2026-08-22 (s57#49); only its README is stale. None
+  of the 24 rules is in the design document; they wait for his review notes first.
