@@ -124,3 +124,16 @@ Not done: the 24 rules from the same research have not been sorted by where they
 Several were filed along the way (in the bathymetry, charts, navigation data and field data
 management lists and the side-thoughts queue); the rest are still only in the research
 report.
+
+## High-level ideas from the rules (started 2026-12-02)
+
+The 24 rules were sorted (table at the end of the research report). Nineteen are in a
+design or a list already. Five ideas were judged high-level and are put to Roland one at a
+time, each as one sentence:
+
+- A. Whatever loses data says how much, and a recording that went in with pings and came
+  out with nothing is a failure (rules 1 and 19).
+- B. A tool that keeps running sees the store change, without restarting (rule 4).
+- C. The same recording is never counted twice (rule 12).
+- D. The same inputs give the same product, on any machine and in any order (rule 13).
+- E. An export never claims more resolution than the data has (rule 23).

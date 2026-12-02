@@ -181,6 +181,10 @@ design." Nothing below is decided. Each item says where its material is.
     a build says per tile whether its guide was actually applied, and a guide works at
     whatever level it exists (cube#115, cube#119).
 
+18. **Live inputs to a depth decision have an age, and a stale one fails closed.** A dead
+    publisher's last water level kept clearance high (unh_marine_autonomy#223). The store's
+    "out of date" covers built products only.
+
 **Parked by Roland, listed so they are not lost**
 
 - Recording where a person searched and found nothing, and per-area feature detection

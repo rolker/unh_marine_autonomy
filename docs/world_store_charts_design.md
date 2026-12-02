@@ -71,3 +71,11 @@ Nothing below is decided.
     a new chart edition replaces the old one whole, with the swap checked before the work
     (s57_tools#28, #39). Material:
     `world_store_design_session/research/closed_issues_and_the_store_2026-12-02.md`.
+12. **Several charts feeding one tile** (unh_marine_autonomy#339; #316 is still open):
+    staging chart cells one after another replaced whole tiles, so the last one staged won
+    and coverage was 15.3 % where about 58 % was expected. The result must not depend on
+    the order of import, and a superseding import removes what it no longer covers. If
+    each chart becomes its own layers (item 1), the first half goes away.
+13. **Material fetched from outside is checked before it is kept**: a server error returned
+    as a normal response was cached as a tile and stayed (camp#177); renamed and retired
+    chart cells (s57_tools#28).

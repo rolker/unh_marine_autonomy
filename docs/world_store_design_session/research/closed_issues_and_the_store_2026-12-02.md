@@ -175,3 +175,35 @@ corrected on 2026-12-02.
   carry was not checked.
 - Open issues seen in passing and relevant: uma#256, uma#316, mpt#53, mru#48, cube#104,
   cube#110, cube#112, cube#164.
+
+## Where each of the 24 rules went (sorted 2026-12-02, at Roland's request)
+
+"Idea" means it was judged a high-level idea and put to Roland in one sentence; the outcome
+of each is in `SCENARIOS_FROM_FIXES_2026-12-02.md` under "High-level ideas from the rules".
+
+| Rule | Where |
+|---|---|
+| 1 Pings in and no product out is a failure | idea A |
+| 2 A build says whether its guide was applied | bathymetry design, list item 17 |
+| 3 A list that drives deletion is complete | in the store design (scenario 2) |
+| 4 A long-running reader learns a tile changed | idea B |
+| 5 Live inputs to a depth decision have an age | bathymetry design, list item 18 |
+| 6 Nothing stored passes through the map frame | navigation data design, list item 5 |
+| 7 Eviction persists first; a reloaded tile is identical | bathymetry design, list item 17; the idea is in the store design (scenario 3) |
+| 8 Units and meaning declared for what comes out of recordings | side-thoughts queue, for a sonar data design |
+| 9 Calibration from our own recordings; unrecorded sensor state | side-thoughts queue, for a backscatter design |
+| 10 A clock correction can be per message | navigation data design, list item 6 |
+| 11 Bags already rewritten | field data management design, list item 7 |
+| 12 A continued tile refuses a recording it already contains | idea C |
+| 13 Results do not depend on import order | idea D; the chart case is charts design, list item 12 |
+| 14 A coarser tile is out of date when anything beneath it changes | side-thoughts queue, for the shared-library discussion |
+| 15 An answer at every coarser level | in the store design (scenario 9) |
+| 16 "Known to be land" is not "no data" | charts design, list item 11 |
+| 17 A datum conversion fails loudly; a datum value has one home | charts design, list item 11 |
+| 18 A calendar day is never a boundary | side-thoughts queue |
+| 19 A live session reports its drops | idea A |
+| 20 Validate a tile message; a version means one thing | side-thoughts queue |
+| 21 A chart edition replaces the previous one whole | charts design, list item 11 |
+| 22 A missing or wrong store location is reported | in the store design (scenario 5) |
+| 23 Export refuses to upsample and is bounded | idea E |
+| 24 Downloaded material is validated before it is kept | charts design, list item 13 |
