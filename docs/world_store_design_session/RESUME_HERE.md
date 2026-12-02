@@ -475,3 +475,9 @@ in the high-level document on purpose: uncertainty grows with age; sidescan kept
 Pending with him: the "shoalest is the shoalest estimate" sentence, now proposed for the bathymetry design; then
 whether horizontal uncertainty belongs in the safety rule or is parked. The bathymetry design ends with a list,
 "Waiting to be brought in" (roadmap-notes depth material, research findings).
+- 2026-12-02: Roland: "the point of the spliting out the sub design is to not need to worry about it now, so write what
+  we need to remeber to deal with it when we focus on the bathy design." DO NOT bring bathymetry questions to him until
+  he turns to that design. The bathymetry design now ends with "To deal with when this design is worked on" (15 items,
+  parked items, sources to obtain); add to that list instead of asking. The "shoalest estimate" sentence was added to
+  it on his "Sure". Back to the high-level design: what is left there is whether "a live session is a layer" and "each
+  chart is a layer"; then the parts split, the shared-library discussion, the roadmap.

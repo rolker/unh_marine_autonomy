@@ -79,6 +79,11 @@ passes combine is stated per type".*
   coarse level, as a long transit needs, when it reads the shoalest value and knows how much
   of the cell has data. A mean never clears water. Where a coarse cell does not clear, the
   planner looks finer or stays out.
+- **The shoalest value of a coarse cell is the shoalest of the finer cells' estimates
+  beneath it**, not the shoalest single sounding, which grows shoaler with the number of
+  soundings whether or not the seabed does. (Added 2026-12-02, Roland; from the 2002
+  Navigation Surface paper's example of 0.55 m of shoal bias for 8000 soundings with 0.15 m
+  of noise.)
 - **A feature can carry a depth**: the least depth over a wreck, a rock or an obstruction,
   with its uncertainty, how it was obtained and by whom.
 - **The planning depths honour a feature's depth** where it is shoaler than the surface,
@@ -99,18 +104,76 @@ passes combine is stated per type".*
 - **What counts as one survey**, for the rule that one survey supplies the value at a place.
   For our own data, possibly one deployment.
 
-## Waiting to be brought in
+## To deal with when this design is worked on
 
-Not written here yet. Each needs Roland's word before it becomes part of this design.
+Roland, 2026-12-02: "the point of the spliting out the sub design is to not need to worry
+about it now, so write what we need to remeber to deal with it when we focus on the bathy
+design." Nothing below is decided. Each item says where its material is.
 
-- From [`world_store_roadmap_notes.md`](world_store_roadmap_notes.md), kept there as input
-  for this document: the overview bands of a depth tile (shoalest, mean, count, spread);
-  the candidates and measurements for combining uncertainty; the formula that picks a depth
-  tile's resolution.
-- From the research on the Navigation Surface
-  (`world_store_design_session/research/navigation_surface_ideas_2026-12-02.md`): that the
-  shoalest value of a coarse cell should be the shoalest of the finer cells' estimates and
-  not the shoalest single sounding (proposed to Roland, not yet answered); horizontal
-  uncertainty in the safety rule; a floor on uncertainty for errors that soundings share.
-- From the research on a coarse cell's uncertainty and on sound speed, in the same folder.
-- Which bands a depth tile has at its finest level, including anything CUBE produces.
+**Questions put aside**
+
+1. **The uncertainty of a coarse cell** (open question above). Material:
+   `world_store_design_session/research/coarse_cell_uncertainty_2026-11-30.md` (no standard
+   prescribes it; GDAL's rules; a recommendation of two variances for the mean, and for the
+   shoalest value the supplying cell's uncertainty); the candidates and measurements in
+   `world_store_roadmap_notes.md`; and from the Navigation Surface research, that errors
+   soundings share (tide, sound speed, draft) do not shrink with count, for which the 2002
+   study set a floor of 0.2 m.
+2. **The rule for how uncertainty grows with age.** The principle is in the store design.
+   Starting candidate from the 2002 paper: a coefficient per place times the age, added to
+   the measured uncertainty and capped, with events (a storm, dredging) as separate
+   records. NOAA's hydrographic health model and Bongiovanni et al. 2021 were seen in
+   summary only.
+3. **Horizontal uncertainty in the safety rule.** The rule is vertical only. Where position
+   is poor (old surveys, charts) a shoal may be beside where the data puts it. The 2002
+   paper's "defocusing" is the established answer. Not put to Roland.
+4. **The order by which one survey supplies the value** across surveys of different dates.
+   NOAA's National Bathymetric Source uses: best quality after allowing for age, finest
+   resolution, least depth. Needs a quality measure per survey. Also what counts as one
+   survey (open question above).
+5. **Priming CUBE with earlier data**: how, with what settings, and how much real change it
+   would reject. To be settled by implementing and testing (Roland). Nothing was looked up
+   about CUBE's own support for a prior surface.
+6. **Whether a continued CUBE tile equals a rebuilt one.** Order may matter; to be measured.
+   The working state to save was listed from memory of Calder and Mayer's paper, not
+   checked: every hypothesis at each node, the outlier filter's queue, the recordings
+   already in, the definition's revision.
+7. **Rejected soundings.** Kept and marked when rejected against a guide surface (decided).
+   Whether every rejected sounding is kept with a mark is not decided.
+8. **Whether a sounding carries its backscatter value.** Not asked for; noted when
+   soundings became a product.
+9. **The file format for stored soundings**, and their cost in disk and build time (open
+   question above).
+10. **Which bands a depth tile has at its finest level**, including what CUBE produces
+    (number of hypotheses, hypothesis strength). The roadmap notes hold the overview bands
+    (shoalest, mean, count, spread) and the formula that picks a depth tile's resolution
+    (register R13, uma#386, uma#395).
+11. **A stated target for soundings per cell** when choosing a tile's level. NOAA uses at
+    least 5 soundings per node and 15 points per cell for variable resolution.
+12. **Whether a value is a point or stands for its cell's area.** BAG says node; this design
+    does not say. It matters most for the shoalest value.
+13. **Sound speed.** Which measurement or estimate a build uses, and the loop where sound
+    speed is estimated from depths that are then rebuilt with it. Material: the two
+    sound-speed research reports of 2026-11-30 in the research folder, and the
+    side-thoughts queue.
+14. **The costmap's side of charted depth ranges**: treating "might be too shallow" apart
+    from "is too shallow". Owed, read-only: what the bathymetry layer does today with the
+    chart raster's uncertainty. Also the chart importer's "largest scale governs" clipping
+    (side-thoughts queue).
+15. **Interpolated cells and their uncertainty.** The store design says a filled cell says
+    so. The 2002 paper grows the uncertainty with distance from data and with roughness,
+    and caps it where sidescan shows no significant contact.
+
+**Parked by Roland, listed so they are not lost**
+
+- Recording where a person searched and found nothing, and per-area feature detection
+  (2026-12-01).
+- BAG contents the design does not hold; BAG stays interoperability only (2026-12-02).
+- How much weight manual cleaning gets (an open question in the store design).
+
+**Sources to obtain**
+
+- Smith's 2003 UNH thesis, "The Navigation Surface: A Multipurpose Bathymetric Database".
+  No copy was found online; probably available at CCOM.
+- Natalie Cook's UNH thesis (defended 2026-09-14), on forecast-model sound speed.
+- Calder and Mayer's CUBE paper, to check item 6.
