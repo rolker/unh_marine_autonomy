@@ -576,6 +576,10 @@ technology will change.
 - **What stored soundings cost** in disk and build time. Not measured.
 - **The rule for how uncertainty grows with age**, and how its rate varies by place. To be
   researched against common practice.
+- **Which record a build uses when two disagree**, until a person has decided.
+- **How the store reports recordings that no build has looked at yet.**
+- **The rule for which water measurement or estimate a build uses.**
+- **Which steps of a build can be replaced for a trial**, and which stay fixed around them.
 - **What counts as a pass**, and what decides where one ends and the next begins.
 - **The exact form of a source's identity.** A hash of its content; which files and which
   hash are not fixed. Rev 3's formula is in the roadmap notes.
@@ -599,8 +603,9 @@ Tracked by
 and rev 3 of 2026-09-21, was checked against the goals block by block and the check
 finished on 2026-11-30. What was kept is in the sections above; the rest is in
 [`world_store_roadmap_notes.md`](world_store_roadmap_notes.md), unedited, as input for the
-roadmap and for each data type's own design. The pipeline section is
-not written yet.
+roadmap and for each data type's own design. This document says what every build must do,
+in "Writing tiles and building from recordings". The steps of each type's pipeline belong
+to that type's own design, and parts of them are still research.
 
 **The record.** Changes are recorded in the change log at the end, and the discussion
 behind them in [`world_store_design_session/`](world_store_design_session/). The existing
@@ -627,6 +632,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **the promise of a pipeline section is withdrawn** (Roland, who doubted on
+  2026-11-30 that it can be written while parts are research), read-through finding 15.
+  "About this document" now says that this document states what every build must do and
+  that each type's pipeline belongs to that type's own design. Four things that had been
+  left "to the pipeline section" become open questions. With this, all 21 findings of the
+  read-through of 2026-11-30 are fixed, withdrawn or parked.
 
 - 2026-12-02 — **a source received from outside says the terms it came under** (Roland),
   one entry in "Identifying recordings and other sources". Rev 3 had a licence field on

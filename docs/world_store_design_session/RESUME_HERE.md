@@ -433,3 +433,14 @@ discussion, the roadmap.
   are done; the roadmap notes' other sections (categories, source identity, frame, overview bands, fold rule, water,
   features, fingerprints, processes, owed list) were NOT read for that check. Next: read-through finding 15 (the
   pipeline section), then the five Navigation Surface ideas.
+
+**STOP POINT 2026-12-02.** The read-through's 21 findings are all closed (fixed, withdrawn or parked). The promise of a
+pipeline section is withdrawn; each type's pipeline belongs to that type's own design. In the design since the last stop
+point: "Terms"; "planning depths" for what was "the navigation surface"; charts as a depth raster plus features with a
+charted range declared as a bound; uncertainty grows with age, computed from the date; out of date defined; records
+about sources move between machines; the index from a place to recordings and passes; the explorer loop; per-tile
+geometric error; terms of received sources. Next, in order: the five Navigation Surface ideas from
+research/navigation_surface_ideas_2026-12-02.md, largest first (supersede or blend across surveys of different dates);
+"a live session is a layer" and "each chart is a layer"; the three sound-speed and coarse-cell research reports, unread
+by him; the costmap's reading of the chart raster's uncertainty (read-only check owed); then the parts split, the
+shared-library discussion, the roadmap.

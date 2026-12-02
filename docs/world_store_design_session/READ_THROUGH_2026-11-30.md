@@ -117,7 +117,7 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 12 | Sounding identity | fixed: a sounding names its recording and ping |
 | 13 | The survey index absent from the design | fixed 2026-12-02 |
 | 14 | Undefined terms | fixed 2026-12-02: section "Terms"; "navigation surface" held for a rename |
-| 15 | The pipeline section promised | open |
+| 15 | The pipeline section promised | fixed 2026-12-02: the promise is withdrawn, four deferred items became open questions |
 | 16 | Features list wording | fixed 2026-12-02 |
 | 17 | The labels section's "built from" | closed with the section's removal |
 | 18 | The governing principle lists "the labels" | fixed |
