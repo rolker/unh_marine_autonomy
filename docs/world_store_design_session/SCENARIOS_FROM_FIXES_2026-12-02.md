@@ -145,3 +145,6 @@ B: Roland "yes". One entry in "How tools read the store"; the mechanism is queue
 shared-library discussion.
 
 C: Roland "yes". One sentence added to the entry on rebuilding and continuing a tile.
+
+D: Roland "yes". One sentence added to "A build records what went into it"; what "the same"
+means between machines is queued.

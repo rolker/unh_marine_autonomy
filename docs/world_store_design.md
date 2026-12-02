@@ -346,7 +346,9 @@ live data.
   yesterday's live tiles.
 - **A build records what went into it**: which recordings, which corrections, which version
   of the code. That is what lets a copy stand in for a rebuild, and lets two machines tell
-  whether they hold the same surface or which one is more complete.
+  whether they hold the same surface or which one is more complete. A rebuild from the same
+  inputs gives the same product on any machine, because the build takes its sources in a
+  fixed order and not in the order they arrived.
 
 **Today**: the live CUBE node reads live data, not bag files; it saves its tiles to a draft
 directory at an interval and reloads them when it starts. The costmap's bathymetry layer
@@ -662,6 +664,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **the same inputs give the same product** (Roland), one sentence added to "A
+  build records what went into it", which already relied on it. From a past fix: chart
+  cells staged one after another, where the last one won and the result changed with the
+  order (uma#339). Not promised: identical to the last bit; how two products are compared
+  is left to the shared-library discussion.
 
 - 2026-12-02 — **the same recording is never counted twice** (Roland), one sentence added
   to "Rebuilding a tile from the recordings is always valid, and is the default". From a
