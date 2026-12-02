@@ -513,3 +513,8 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   through the map frame), and 11 scenarios beyond his three stories. Correction made to the charts and bathymetry
   designs: the chart importer stopped clipping by largest scale on 2026-08-22 (s57#49); only its README is stale. None
   of the 24 rules is in the design document; they wait for his review notes first.
+- 2026-12-02 12:17: Roland closed the review window. 9 notes, decision "none (notes only)", the last note at line 239,
+  so he had read about 240 of the design's 579 lines. His notes are copied verbatim to
+  review/REVIEW_NOTES_2026-12-02_round1.md. Line numbers refer to the document at commit 2ab0d56b (the snapshot is
+  ~/agent_workspace/.agent/scratchpad/world_store_review/world_store_design.reviewed). Being worked through with him one
+  at a time. The 24 rules from the closed-issues research wait until after.
