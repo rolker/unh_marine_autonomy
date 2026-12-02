@@ -264,7 +264,7 @@ live data.
   across a restart of the viewer, it can be shared by the tools on that machine that show
   live coverage, and its tiles are thrown away once real tiles replace them. Live view tiles
   can have more than one consumer, such as the operator's map and a web view.
-- **Where a surface is built is a deployment choice.** When the link between machines is
+- **Where a surface is built depends on the link between machines.** When the link between machines is
   expensive, the boat and the operator station each build from the recording they hold.
   When it is not, one machine builds and the others copy the result. The same build runs in
   either place.
@@ -298,9 +298,9 @@ pipeline.
 - **Products are found by asking the reader**, never by listing directories. A tool can
   search by type, place, time, level and what a product was built from.
 - **The operator sees three kinds of data apart** (goal 2), and each follows from a tile's
-  record and a project's tags: being gathered now is built from the live stream; gathered
-  so far in the project is rebuilt, ours and within the project's recordings; reference is
-  everything else.
+  record and a project's tags: being gathered now is built from the live stream, in the
+  current session; gathered so far in the project is rebuilt, ours and within the project's
+  recordings; reference is everything else.
 - **A tool reads the store for what the store holds**, and the recordings only for what it
   does not, such as raw sensor samples.
 - **Store access and domain access.** Store access gives the individual layers, in no
@@ -403,7 +403,7 @@ pipeline.
 - **The build is one general process, configured per platform.** No platform keeps its own
   build script. The design names roles, such as the machine that builds live and the one
   that holds the archive. Which machine plays which role is written in the platform's own
-  deployment document.
+  setup document.
 
 ## What every gridded type has
 
@@ -564,6 +564,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-01 — **wording** (Roland), read-through findings 6 and 3. "Deployment" is kept
+  for one boat from launch to recovery: "Where a surface is built is a deployment choice"
+  becomes "depends on the link between machines", and "the platform's own deployment
+  document" becomes "setup document". "Being gathered now" is built from the live stream
+  "in the current session", so an earlier deployment's unprocessed live tiles do not count
+  as now.
 
 - 2026-12-01 — **"Named uses" gains two uses** (Roland), from his stories of 2026-11-30:
   someone not versed in ROS who wants a product, and the lab. Read-through finding 20.

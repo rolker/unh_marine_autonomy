@@ -105,10 +105,10 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 |---|---|---|
 | 1 | Charts: "resolution" against "features" | open |
 | 2 | Chart depths and the store's frame | open |
-| 3 | "Being gathered now" defined two ways | open; the labels section is gone but its paragraph moved to "How tools read the store" unchanged |
+| 3 | "Being gathered now" defined two ways | fixed 2026-12-01 |
 | 4 | The build record's unit | open |
 | 5 | Exported products and the frame | fixed: export converts, goal 4 reworded |
-| 6 | "Deployment" has three meanings | open |
+| 6 | "Deployment" has three meanings | fixed 2026-12-01 |
 | 7 | Coverage of a coarse cell | open |
 | 8 | "Searched, nothing found" for features | parked by Roland (side-thoughts queue) |
 | 9 | "Stale" undefined | open |
