@@ -537,3 +537,23 @@ whether horizontal uncertainty belongs in the safety rule or is parked. The bath
   SBG on BizzyBoat; includes the CUAV C-RTK 2HP investigation: UM982 over DroneCAN, no raw data through the flight
   controller, a spare port untested) and rolker/unh_marine_autonomy#444 (how raw GNSS data is carried in bag
   recordings). No earlier issue covered either. Both are pointed to from the navigation data design.
+
+**STOP POINT 2026-12-02 (end of day; Roland: "I'm running out of brain power for today").** Nothing is running. A reply
+on improving the workspace's design process was sent to his agent_workspace session on deadpool at his relayed request.
+
+FOR ROLAND WHEN HE RETURNS (say this first, in plain words):
+- The four goals: live decisions on the robot (primary); show the operator useful data live and between deployments;
+  explore all the data together; keep the data intact and usable beyond the store.
+- The high-level design is docs/world_store_design.md, 579 lines of current design. He has reviewed lines 1 to 239 in
+  the review window; his nine notes are in. Lines 240 onward are unreviewed.
+- Type-specific questions now have homes he does not need to think about yet: bathymetry (started), charts and
+  navigation data (lists only). Sidescan, backscatter and a sonar data design parallel to the store are wanted, not
+  started.
+
+NEXT, in the order the agent would suggest, none started:
+1. Reopen the review window for lines 240 to 579 (it will highlight what changed since his first round).
+2. Sort the 24 rules from the closed-issues research by where each belongs, and bring him only the high-level ones.
+3. The 11 scenarios from that research, as candidates for more user stories (the multi-day campaign loop first).
+4. Then the parts split, the shared-library discussion, the roadmap.
+Dated outside this design: record raw GPS from the SBG before the 2027 season (unh_echoboats_project11#495,
+unh_marine_autonomy#444).
