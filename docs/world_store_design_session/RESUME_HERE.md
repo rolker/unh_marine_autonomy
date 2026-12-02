@@ -405,3 +405,7 @@ discussion, the roadmap.
 - 2026-12-02: read-through finding 10 fixed (records about sources move between machines; added, not edited in place).
   Open: 4, 7, 9, 11, 13, 14 (started), 15, 16, 19, 21. Next put to him: 11 (features in sync) with 16 (wording).
 - 2026-12-02: read-through findings 11 and 16 fixed. Open: 4, 7, 9, 13, 14 (started), 15, 19, 21.
+- 2026-12-02: read-through findings 7, 9 and 4 fixed. Open: 13, 14 (started), 15, 19, 21. NEW TOPIC from Roland:
+  "let's also consider how we treat uncertainy as we import older data. Instead of leaving it up to the consumer, we may
+  want to adjust the uncertainty of old data." Under discussion; the "too old to trust is the consumer's judgement"
+  sentence written the same day will need changing once this is decided.

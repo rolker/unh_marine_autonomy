@@ -106,8 +106,11 @@ are tried on existing data before they are adopted.
 - **Uncertainty.** Safe navigation and coverage planning both need to know how good a value
   is, so values carry their uncertainty.
 - **Kinds of "no value".** A reader can tell apart: never surveyed; surveyed with nothing
-  found; data that is stale; and a store or tile that could not be read. What to do with
-  each is the consumer's choice. None of them may look like safe water, and none may look
+  found; data that is out of date; and a store or tile that could not be read. Data is out
+  of date when newer or changed sources exist than it was built from: a new recording, a
+  changed correction, a revised definition. Whether data is too old to trust is a different
+  question, and the consumer's judgement, from the date the data was observed. What to do
+  with each is the consumer's choice. None of them may look like safe water, and none may look
   like "nothing there".
 - **Level of detail.** The data is explored the way a globe is, so every gridded type has
   coarser levels built the same way, and tools pick a level from what is on screen.
@@ -424,6 +427,8 @@ own design.
   why it could not be finer.
 - **Bands describe themselves.** Every band declares, in the tile, its name, the quantity it
   holds, its units and its no-data value.
+- **A coarse cell says how much of it has data**, for every type. The reader's display of
+  coarse cells and the safety rule both depend on it.
 - **An uncertainty band says what it means**: the uncertainty of which quantity, and at what
   confidence. One standard deviation and 95% are never left to be guessed.
 - **A band with no agreed rule is left empty and says so.** A tile never carries a guessed
@@ -510,7 +515,6 @@ technology will change.
 
 - **How much weight manual cleaning gets.** Nobody wants to clean by hand, but target
   searching and marine archaeology may need it to make the data usable.
-- **How big a unit a build record covers**: a tile, a bag, a survey day or a site.
 - **How a machine knows the full data for a live tile has arrived**, so that the live tile
   can be replaced.
 - **Whether live data survives in a rebuilt tile's holes**, or the rebuild replaces the live
@@ -577,6 +581,16 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **three read-through findings** (Roland), 7, 9 and 4. "What every gridded
+  type has" gains: a coarse cell says how much of it has data, for every type. In the kinds
+  of "no value", "stale" becomes "out of date" and is defined as newer or changed sources
+  existing than the data was built from (Roland: "that might depend of the availability of
+  new source data?"); being too old to trust is named as a different question. The open
+  question "How big a unit a build record covers" is removed as answered: each tile has a
+  record, and a build reports on every recording it looked at. Raised by Roland the same
+  day and not yet written: adjusting the uncertainty of old data instead of leaving its age
+  to the consumer.
 
 - 2026-12-02 — **two lists brought up to date** (Roland), read-through findings 11 and 16.
   Store sync now names soundings and features as well as tiles, and says a feature changed

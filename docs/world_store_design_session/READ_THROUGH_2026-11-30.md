@@ -106,12 +106,12 @@ Line numbers above are from 2026-11-30 and no longer match the document.
 | 1 | Charts: "resolution" against "features" | withdrawn 2026-12-02: the depths are a raster |
 | 2 | Chart depths and the store's frame | fixed 2026-12-02: converted on the way in, the chart file holds the original |
 | 3 | "Being gathered now" defined two ways | fixed 2026-12-01 |
-| 4 | The build record's unit | open |
+| 4 | The build record's unit | fixed 2026-12-02: open question removed |
 | 5 | Exported products and the frame | fixed: export converts, goal 4 reworded |
 | 6 | "Deployment" has three meanings | fixed 2026-12-01 |
-| 7 | Coverage of a coarse cell | open |
+| 7 | Coverage of a coarse cell | fixed 2026-12-02 |
 | 8 | "Searched, nothing found" for features | parked by Roland (side-thoughts queue) |
-| 9 | "Stale" undefined | open |
+| 9 | "Stale" undefined | fixed 2026-12-02: reworded to "out of date" |
 | 10 | How records about sources move | fixed 2026-12-02 |
 | 11 | Features in sync | fixed 2026-12-02 |
 | 12 | Sounding identity | fixed: a sounding names its recording and ping |
