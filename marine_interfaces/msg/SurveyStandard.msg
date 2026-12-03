@@ -12,10 +12,8 @@
 # height, positive up) is converted by the assessor. A cell meets the
 # standard when its uncertainty (also 95 %, which is what the CUBE grid's
 # uncertainty layer carries at its default 1.96 sigma scale) is at most
-# allowed(depth) for its own depth, taken as 0 for a cell above the
-# instantaneous water surface, so the allowance there is a: the assessor's
-# fail-closed choice, consistent with IHO S-44 6.1.0 3.2.2; see
-# CoverageAssessment.
+# allowed(depth) for its own depth, taken as 0 above the instantaneous
+# water surface (see CoverageAssessment).
 #
 # Shared by the survey request, the planner, the assessment, and any
 # display, so there is exactly one definition of "good enough" in flight.
