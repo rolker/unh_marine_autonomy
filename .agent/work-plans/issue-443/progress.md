@@ -124,3 +124,11 @@ The rule summary in the plan matches cube_bathymetry `fef36ef`/`ff47b98`, and th
 **Decision**: revise
 
 Revise the plan to take in the Plan Review's three must-fix findings (docs/interfaces.md line 305 area_meeting_standard bullet and a wider check grep; SurveyStandard.msg lines 12-15 comment; the consumer consequence that the assessment's area_meeting_standard can still fall at low water while each source's own can only rise) and its three suggestions. SurveyStandard.msg is added as a comment-only change: it states the same rule, so it is inside the issue's goal.
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-03 12:25 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-443/plan.md` at `8453c7e4`
+
+Revision: takes in the three must-fix findings (interfaces.md line 305 judged depth; SurveyStandard.msg lines 12-15 comment-only; the consumer consequence that the assessment's area_meeting_standard can still fall at low water while per-source can only rise) and the three suggestions (drop "negative" for depth and say "judged depth" and the per-source clamp; "no longer depend on the water surface" for area_covered/area_unique; ADR row 0001-0013). Check grep widened to allowed(depth) and own depth.
