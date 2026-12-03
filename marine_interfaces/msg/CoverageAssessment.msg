@@ -14,18 +14,34 @@
 # consumer to compute.
 # The per-source areas in sources are measured on this same raster, after
 # resampling each source grid to it and clipping to the polygon.
-# A cell is covered by a source when that source has a finite depth >= 0 for
-# it (a cell above the water surface has no survey depth); uncertainty is not
-# required for coverage, only for meeting the standard. A cell is covered
-# when any source covers it. To test the standard, only sources with both a
-# finite depth >= 0 and a finite uncertainty >= 0 in that cell compete (NaN,
-# infinite, negative or nodata-sentinel values do not).
-# The one with the smallest uncertainty supplies the depth, and the cell
-# meets the standard when that uncertainty is at most
-# standard.allowed(depth). Ties for the smallest uncertainty go to the
-# shallower depth (the smaller depth, depth being positive down), the
-# fail-closed choice, since allowed(depth) grows with depth. A covered cell
-# where no source competes does not meet the standard.
+# Depth is h_surface - elevation, positive down, and is negative for a cell
+# above the instantaneous water surface (a drying height).
+# A cell is covered by a source when that source has a finite elevation for
+# it, whatever the sign of the depth: seafloor that dries at low tide is
+# surveyed seafloor. Uncertainty is not required for coverage, only for
+# meeting the standard. A cell is covered when any source covers it.
+# The standard is judged at max(depth, 0), the judged depth: a cell above the
+# surface gets the allowance at depth 0, which is a (fail closed; IHO S-44
+# 6.1.0 3.2.2). To test the standard, only sources with both a finite
+# elevation and a finite uncertainty >= 0 in that cell compete (NaN or
+# infinite values, a negative uncertainty, or nodata-sentinel values do not).
+# The one with the smallest uncertainty supplies the judged depth, and the
+# cell meets the standard when that uncertainty is at most
+# standard.allowed(max(depth, 0)). Ties for the smallest uncertainty go to
+# the shallower judged depth (the smaller one, depth being positive down),
+# the fail-closed choice, since allowed(depth) grows with depth. The clamp is
+# applied before the tie-break and before the standard test, for the union
+# and per source alike. A covered cell where no source competes does not
+# meet the standard.
+# For consumers: area_covered, and each source's area_covered and
+# area_unique, do not depend on the water surface at all. A per-source
+# area_meeting_standard can only rise as the tide falls, but this message's
+# area_meeting_standard can still fall: where a dried source has a smaller or
+# equal uncertainty than a submerged one, it wins, is judged at a, and can
+# fail where the submerged one met. So a wrong tide, datum or sign cannot
+# show in any area_covered, and can show only in area_meeting_standard and in
+# the assessor's above-surface WARN, which sees only cells more than 1 m
+# above the surface; a smaller surface error may show nowhere.
 # header.frame_id is the frame of the assessment raster, a projected metric
 # frame (metres). The polygon is projected into it and cell_size is metres
 # in it. Source grids may be published in other frames (each boat has its
@@ -46,6 +62,6 @@ std_msgs/Header        header      # stamp: assessment time. frame_id: the asses
 SurveyArea             area        # the area and standard this was judged against
 float64                cell_size   # metres
 float64                area_total              # m^2: the rasterised polygon
-float64                area_covered            # m^2: any source covers it (finite depth >= 0)
+float64                area_covered            # m^2: any source covers it (finite elevation)
 float64                area_meeting_standard   # m^2: covered and meets the standard
 CoverageContribution[] sources     # one per grid, same order every message
