@@ -5,15 +5,13 @@
 # resampled to it and clipped to the polygon, so cells outside the polygon
 # are counted in none of these areas. Coverage and meeting the standard are
 # judged from this source alone, independent of the others. A cell is covered
-# by this source when it has a finite elevation for it, whatever the tide
-# (uncertainty is not required for coverage, only for meeting the standard);
-# area_covered and area_unique inherit that rule. As in the union test, a
-# cell meets the standard for a source only if that source has a finite
-# elevation and a finite uncertainty >= 0 there, and that uncertainty is at
-# most allowed(max(depth, 0)), the clamp applied per source as in the union;
-# anything else does not meet it. Sums across
-# sources can exceed the totals, because sources overlap; area_unique is the
-# part that cannot.
+# by this source when its elevation there is finite (uncertainty is not
+# required for coverage); area_covered and area_unique inherit that rule. A
+# cell meets the standard for this source when it has a finite elevation and
+# a finite uncertainty >= 0 there and that uncertainty is at most
+# allowed(max(depth, 0)), compared as float32, as in CoverageAssessment;
+# anything else does not meet it. Sums across sources can exceed the
+# totals, because sources overlap; area_unique is the part that cannot.
 #
 # Invariants: area_meeting_standard <= area_covered and
 # area_unique <= area_covered. area_unique concerns covered cells only and
