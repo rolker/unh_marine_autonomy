@@ -345,3 +345,20 @@ The Integrated Review's only open box was "No open findings.", a non-finding the
 
 ### Actions
 - [x] "No open findings." — progress.md Integrated Review (deferred: not a finding; nothing to fix)
+
+## Local Review
+**Status**: complete
+**When**: 2026-12-03 12:44 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #446 at `33a259b`
+**Depth**: Standard (reason: cold read, cross-model only: codex, per handoff)
+**Must-fix**: 0 | **Suggestions**: 3
+
+Codex ran (EXIT=0) on title, URL and final diff only. It reported 1 must-fix and 2 suggestions. The lead judged them as follows: the float-rounding must-fix becomes a suggestion, because it is an omission the old text already had and lies outside the drying rule. The before/after-rule comparison is dropped: a field comment states the current rule, not its history. The output-scope finding is split in two.
+
+### Findings
+- [ ] (suggestion) The stated comparison `u <= allowed(max(depth, 0))` omits that the assessor rounds the allowance to float before comparing (`SurveyStandard::meets` in cube_bathymetry `area_registry.h`). At the threshold, e.g. a drying cell with a = 0.1 and u = 0.1f, a consumer comparing in double disagrees with the producer. Say so in the union and per-source text. — `docs/interfaces.md:285`, `marine_interfaces/msg/CoverageAssessment.msg:39`
+- [ ] (suggestion) "A wrong tide, datum or sign ... can show only in area_meeting_standard and in the above-surface WARN" leaves out the published `coverage_grid` meets-standard layer, which shows it too. — `marine_interfaces/msg/CoverageAssessment.msg:52`, `docs/interfaces.md:287`
+- [ ] (suggestion) The WARN is described as "a count of cells", but the node sums per-area counts (`coverage_assessment_node.hpp:1650`), so a cell inside overlapping survey areas counts more than once. Say it is summed over areas. — `marine_interfaces/msg/CoverageAssessment.msg:55`, `docs/interfaces.md:287`
