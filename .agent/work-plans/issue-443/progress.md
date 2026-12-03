@@ -411,3 +411,22 @@ All three suggestions checked against cube_bathymetry (rolling clone): area_regi
 - [x] (suggestion) Union test now says the uncertainty and allowed(max(depth, 0)) are compared as float32, for the union and per source — `marine_interfaces/msg/CoverageAssessment.msg:41-43`, `docs/interfaces.md:285`
 - [x] (suggestion) The coverage_grid `meets_standard` layer named beside area_meeting_standard and the WARN as where a wrong surface can show — `CoverageAssessment.msg:55-58`, `docs/interfaces.md:286`
 - [x] (suggestion) The WARN count is summed over areas, so a cell inside overlapping areas counts once per area — `CoverageAssessment.msg:58-60`, `docs/interfaces.md:286`
+
+## Local Review
+**Status**: complete
+**When**: 2026-12-03 12:51 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #446 at `c9ffca8`
+**Depth**: Standard (reason: fix-round re-review classified on the whole diff, comment/doc-only in 4 files plus .agent records; static, governance, plan drift, Claude adversarial, gemini + codex)
+**Must-fix**: 0 | **Suggestions**: 5
+
+Fix 9be20698 verified against cube_bathymetry rolling (dd36299): float32 compare (`area_registry.h:67-69`), meets_standard layer from the same verdicts (`assessment_raster.h:49-53`), WARN per area and summed (`coverage_assessor.cpp:88-113`, `coverage_assessment_node.hpp:1648-1650`). With comments stripped, every .msg field line is identical to origin/rolling. Dropped as false positive: gemini's non-finite h_surface fail-open (std::max(NaN, 0.0) returns NaN and meets() then fails closed; the node skips scoring without an accepted surface); gemini's float-narrowing, elevation-vs-depth grid and layer-coupling notes (out of scope or below threshold).
+
+### Findings
+- [ ] (suggestion) Reflow the paragraph 9be20698 left unevenly wrapped: line 42 is 91 columns, line 60 stops at "trips" — `marine_interfaces/msg/CoverageAssessment.msg:42,60` (Claude adversarial, gemini)
+- [ ] (suggestion) WARN count is a threshold count, so "a surface set too low raises the count; one set too high lowers it" should be "can only raise or keep / lower or keep" — `marine_interfaces/msg/CoverageAssessment.msg:62`, `docs/interfaces.md:286` (Claude adversarial, codex, gemini)
+- [ ] (suggestion) "can show only in area_meeting_standard, ..." holds for an accepted surface; when the surface is unavailable, stale, too far or misconfigured the node skips scoring and the last assessment stays latched (`coverage_assessment_node.hpp:1598-1620`); say so or scope the sentence — `marine_interfaces/msg/CoverageAssessment.msg:53-57`, `docs/interfaces.md:286` (codex)
+- [ ] (suggestion) PR body lists three comment commits for the Jazzy cherry-pick and three review rounds; 9be20698 is a fourth comment-only commit and the cold read plus this re-review are missing — PR #446 body (lead)
+- [ ] (suggestion) Pre-existing, follow-up rather than this PR: "depth below the instantaneous water surface, as S-44 defines it" may misattribute; S-44 6.1.0 3.2.1 speaks of reduced depth in a vertical reference frame (codex; S-44 text not checked locally) — `marine_interfaces/msg/SurveyStandard.msg:9-10`
