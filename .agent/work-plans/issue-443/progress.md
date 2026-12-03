@@ -59,3 +59,11 @@ issue: 443
 **Decision**: proceed
 
 The Issue Review's actions (restate the rule everywhere it appears, including docs/interfaces.md lines 311-312, CoverageAssessment.msg line 49 and CoverageContribution.msg lines 11 and 30; say what the union test and area_meeting_standard do with an above-surface source; re-check the line-280 wording; check against cube_bathymetry fef36ef/ff47b98; stay comment-only) are all inside the issue's goal of restating the new rule, so they go to the plan.
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-03 12:09 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-443/plan.md` at `4c61c5a8`
+
+Restate the new coverage rule (any finite elevation covers; standard judged at max(depth,0); consumer consequences) in the three message comments and six places in docs/interfaces.md, including the five the issue omits; comment-only, separate commits so they cherry-pick to jazzy. Open: stale "pending" notes in cube_bathymetry need a follow-up there (owner's call).
