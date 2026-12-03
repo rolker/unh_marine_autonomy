@@ -454,3 +454,15 @@ Not boxed: the stale PR #446 body (it lists three comment-only commits for the J
 
 ### False positives
 None.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 13:35 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: findings
+**Decision**: address
+
+The host explained that the review rounds kept finding fault with consequence prose (tide trend, WARN meaning, surface-error detection) rather than with the rule, and proposed trimming the comments to a short statement of the rule with a pointer to cube_bathymetry's README for the consequences, plus a separate design issue on which water level the standard is judged against. The owner answered: "yes, trim #446 and draft the datum issue. For simple coverage, the water level shouldn even matter."
+
+Direction for the fix pass: state the rule briefly (coverage = finite elevation, independent of the water surface; competing sources = finite elevation and finite uncertainty >= 0; standard judged at max(depth, 0) per source and in the union, compared in float32; missing elevation as NaN; h_surface defined). Remove the consequence paragraphs (tide trend, WARN behaviour, surface-error detection) from the .msg files and docs/interfaces.md, replacing them with one sentence pointing to cube_bathymetry's coverage_assessment README ("The drying rule") for how results move with the water surface. This closes the three open boxes (F1 reflow, F2 raises-or-keeps, F3 accepted surface) by removing the text they are about.
