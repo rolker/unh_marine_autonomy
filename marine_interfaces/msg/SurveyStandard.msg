@@ -12,7 +12,8 @@
 # height, positive up) is converted by the assessor. A cell meets the
 # standard when its uncertainty (also 95 %, which is what the CUBE grid's
 # uncertainty layer carries at its default 1.96 sigma scale) is at most
-# allowed(depth) for its own depth.
+# allowed(depth) for its own depth, taken as 0 above the instantaneous
+# water surface (see CoverageAssessment).
 #
 # Shared by the survey request, the planner, the assessment, and any
 # display, so there is exactly one definition of "good enough" in flight.

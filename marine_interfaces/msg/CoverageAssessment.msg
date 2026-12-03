@@ -14,18 +14,26 @@
 # consumer to compute.
 # The per-source areas in sources are measured on this same raster, after
 # resampling each source grid to it and clipping to the polygon.
-# A cell is covered by a source when that source has a finite depth >= 0 for
-# it (a cell above the water surface has no survey depth); uncertainty is not
-# required for coverage, only for meeting the standard. A cell is covered
-# when any source covers it. To test the standard, only sources with both a
-# finite depth >= 0 and a finite uncertainty >= 0 in that cell compete (NaN,
-# infinite, negative or nodata-sentinel values do not).
-# The one with the smallest uncertainty supplies the depth, and the cell
-# meets the standard when that uncertainty is at most
-# standard.allowed(depth). Ties for the smallest uncertainty go to the
-# shallower depth (the smaller depth, depth being positive down), the
-# fail-closed choice, since allowed(depth) grows with depth. A covered cell
-# where no source competes does not meet the standard.
+# h_surface is the height of the instantaneous water surface, positive up,
+# in the same vertical datum as the grid's elevation; depth = h_surface -
+# elevation, positive down.
+# A source covers a cell when its elevation there is finite, so coverage
+# does not depend on the water surface; uncertainty is not required for
+# coverage. A cell is covered when any source covers it. Missing elevation
+# must arrive as NaN (a finite sentinel such as -9999 counts as measured).
+# For the standard, only sources with a finite elevation and a finite
+# uncertainty >= 0 in the cell compete. The standard is judged at
+# max(depth, 0), the judged depth, per source and in the union, so a cell
+# above the surface gets the allowance at depth 0, which is a (the
+# assessor's fail-closed choice, consistent with IHO S-44 6.1.0 3.2.2).
+# The union takes the verdict from the competing source with the smallest
+# uncertainty, ties going to the shallower judged depth: the cell meets the
+# standard when that uncertainty is at most standard.allowed(max(depth, 0)),
+# both compared as float32 (the grids carry float uncertainty). A covered
+# cell where no source competes does not meet the standard.
+# For how these results move with the water surface, see the
+# coverage_assessment README in rolker/cube_bathymetry, section "The drying
+# rule".
 # header.frame_id is the frame of the assessment raster, a projected metric
 # frame (metres). The polygon is projected into it and cell_size is metres
 # in it. Source grids may be published in other frames (each boat has its
@@ -46,6 +54,6 @@ std_msgs/Header        header      # stamp: assessment time. frame_id: the asses
 SurveyArea             area        # the area and standard this was judged against
 float64                cell_size   # metres
 float64                area_total              # m^2: the rasterised polygon
-float64                area_covered            # m^2: any source covers it (finite depth >= 0)
+float64                area_covered            # m^2: any source covers it (finite elevation)
 float64                area_meeting_standard   # m^2: covered and meets the standard
 CoverageContribution[] sources     # one per grid, same order every message
