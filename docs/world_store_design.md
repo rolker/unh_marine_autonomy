@@ -4,11 +4,11 @@ This is the design for data stores for marine robots, with a focus on mapping ro
 
 Seafloor mapping from the surface is the case it starts with. Other cases, such as
 underwater vehicles and midwater targets from water-column data, are meant to be supported
-and are not designed yet; nothing here should stand in their way. Several boats working the
-same area at the same time is nearer than those: it is on the long-term roadmap and should
-be supported soon, so decisions made now are checked against it, though it is not designed
-yet either. For example, nothing should assume that navigation comes from RTK GPS. The
-focus is marine robots; that does not mean it cannot be used in other domains.
+and are not designed yet; nothing here should stand in their way. For example, nothing
+should assume that navigation comes from RTK GPS. Several boats working the same area at
+the same time is nearer than those: it is on the long-term roadmap and should be supported
+soon, so decisions made now are checked against it, though it is not designed yet either.
+The focus is marine robots; that does not mean it cannot be used in other domains.
 
 ## Goals
 
@@ -108,8 +108,8 @@ together, as a showcase for the lab's work and possibly a reference implementati
   position is really in its correction network's frame, so every source declares the frame
   it is actually in. Each pipeline converts into the store frame and states the uncertainty
   of doing so. RTK GPS is a detail of the current pipeline, not an assumption of the store.
-  Conversion to chart datum happens only at import and where a person reads a value, and
-  every interface names its vertical reference. The store frame is a working choice and can
+  Conversion from chart datum happens at import, and conversion to it only where a person
+  reads a value; every interface names its vertical reference. The store frame is a working choice and can
   change; because every source and tile declares its frame, a change is a rebuild and not a
   migration.
 - **Uncertainty.** Safe navigation and coverage planning both need to know how good a value
@@ -141,7 +141,6 @@ together, as a showcase for the lab's work and possibly a reference implementati
   design, [`field_data_management_design.md`](field_data_management_design.md).
 - **Vector data.** Robot decisions use objects as well as grids: contacts, shorelines,
   boundaries. Midwater targets fit here too.
-- **Moving data between machines** is described generically, in its own section below.
 - **Export of recordings has three forms**: the data as recorded; as recorded with filters
   applied but no further corrections; and with corrections applied. None of the three needs
   a built store:
@@ -302,7 +301,7 @@ That is acceptable for watching. Where a rebuilt tile has data, it takes the pla
 live data.
 
 - **Every tile says what it was built from**: the live stream, where pings may be missing,
-  or the full recording. A robot planning its own coverage has to work from either, because
+  the full recording, or a tile that was continued with new data. A robot planning its own coverage has to work from either, because
   data rates and available processing vary, so it must be able to tell which one it is
   reading. The operator's display uses the same statement to show live coverage distinctly.
 - **On the boat, live tiles are part of the store.** They hold full values and more than one
@@ -632,6 +631,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-02 — **four wording fixes from the agent's review** (Roland). In the opening, the
+  example about RTK GPS is back beside underwater vehicles, where it belongs; an edit
+  earlier that day had left it after the sentence on several boats. "One frame" now says
+  conversion from chart datum at import and to it where a person reads a value. "Every
+  tile says what it was built from" names the third value, continued. The entry under
+  "What follows from the goals" that was only a pointer to "Moving data between machines"
+  is removed. The review is in `world_store_design_session/REVIEW_2026-12-02_agent.md`.
 
 - 2026-12-02 — **details moved out to the sub-designs** (Roland: "run a review on the
   design, and if you find details that can move to sub-designs, do so"). Moved unedited. To
