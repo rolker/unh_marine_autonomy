@@ -316,7 +316,7 @@ Published to `rolling` as "Part of #443"; the jazzy cherry-pick of the three com
 Three pre-push rounds: round 1 (5 findings) and round 2 (4 findings) were all fixed and ticked; round 3 at `568ae497` approved with 0 must-fix and 0 suggestions. The head adds only the issue-443 progress commits. No GitHub reviews or conversation comments; no Copilot review was requested. CI `build-and-test (rolling)` and `build-and-test (jazzy)` were still running when read.
 
 ### Findings
-- [ ] No open findings.
+- [x] No open findings. (deferred: not a finding: the triage's 'no open findings' line written as a checkbox; nothing to fix)
 
 ### False positives
 - None.
@@ -330,3 +330,18 @@ Three pre-push rounds: round 1 (5 findings) and round 2 (4 findings) were all fi
 **Decision**: address
 
 CI passed on head 0a170ac: build-and-test (jazzy) pass 10m0s, build-and-test (rolling) pass 7m19s. The fix pass ticks the non-finding box with a note and changes no code; the PR-mode re-review after it runs as the cold read.
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-03 12:42 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aaa445b9ce902ca72, resume 2 of 3)
+
+**PR**: #446 at `def4ad28`
+**Addressed**: Integrated Review at `0a170ac` (2026-12-03 12:31 -05:00)
+**Commits**: none (no code or docs changed)
+
+The Integrated Review's only open box was "No open findings.", a non-finding the triage wrote as a checkbox. It is ticked with that note; no code, message or doc changed, so no rebuild or suite was needed. CI on 0a170ac passed (per the Checkpoint at 12:42).
+
+### Actions
+- [x] "No open findings." — progress.md Integrated Review (deferred: not a finding; nothing to fix)
