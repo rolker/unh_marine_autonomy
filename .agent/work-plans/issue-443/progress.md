@@ -195,3 +195,24 @@ Directions for the implement pass, from the second Plan Review: (1) the consumer
 - `docs/interfaces.md`: Conventions depth bullet, new coverage bullet, union test, consumer-consequences bullet, defaults bullet, `CoverageAssessment.area_covered`/`area_meeting_standard`, `CoverageContribution.area_covered`/`area_meeting_standard`, invariants "takes the verdict from".
 - Comment-only: field lines change only in trailing comments; grep finds no old-rule statement left. `marine_interfaces` builds (`build.sh --packages-select marine_interfaces --parallel-workers 4`).
 - Code commit `20310bcf` is separate from `.agent/` record commits, for a clean jazzy cherry-pick.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-03 12:22 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-443 at `22e287eb`
+**Base**: origin/rolling
+**Depth**: Deep (reason: 355 changed lines incl. the .agent records; 30 lines of comment/doc text in 4 files)
+**Must-fix**: 2 | **Suggestions**: 3
+**Round**: 1 | **Ship**: continue — round 1: 2 must-fix; first round always re-reviews after fixes
+
+Checked against cube_bathymetry rolling (`coverage_assessor.cpp` assessArea, `coverage_assessor.h`, `coverage_assessment_node.hpp` WARN, README "The drying rule"): coverage on finite elevation, competition on finite elevation and finite u >= 0, clamp `max(depth, 0)` before tie-break and test for union and per source, ties to the shallower judged depth, WARN at depth < -1 m, S-44 6.1.0 3.2.2 citation all match. Field lines of all three .msg files are identical to origin/rolling with comments stripped. No old-rule wording left outside `.agent/`. Reviewers: Claude adversarial, gemini and codex all completed.
+
+### Findings
+- [ ] (must-fix) Tide trend is backwards: as the tide falls the judged depth and allowed() shrink, so every area_meeting_standard (per source and union) can only stay or fall; the README's "can only rise / can fall" compares the new rule with the old one at a fixed tide, not a falling tide. Restate both points correctly — `marine_interfaces/msg/CoverageAssessment.msg:37-41`, `docs/interfaces.md:286` (all 3 reviewers + lead)
+- [ ] (must-fix) "a smaller surface error may show nowhere" implies a large one shows; a surface set too high never trips the WARN at any size and only loosens the standard. Say the WARN catches only a surface too low by more than 1 m — `marine_interfaces/msg/CoverageAssessment.msg:42-44`, `docs/interfaces.md:286` (Claude adversarial, gemini)
+- [ ] (suggestion) Nodata sentinels: the union test says they do not compete but coverage says any finite elevation covers, and the assessor only tests isfinite; say nodata must arrive as NaN (or apply one predicate to both) — `marine_interfaces/msg/CoverageAssessment.msg:19,27`, `docs/interfaces.md:284-285` (all 3 reviewers)
+- [ ] (suggestion) `h_surface` is never defined (instantaneous water-surface height, positive up, in the grid's vertical datum), and "(a drying height)" is a chart-datum term; say "drying at the current tide" — `marine_interfaces/msg/CoverageAssessment.msg:17-18`, `docs/interfaces.md:280`
+- [ ] (suggestion) The citation reads as if S-44 3.2.2 prescribes depth 0; it caps drying-zone uncertainty at the adjacent submerged limit. Present the clamp as the assessor's fail-closed choice consistent with 3.2.2 — `marine_interfaces/msg/SurveyStandard.msg:15`, `CoverageAssessment.msg:24-25`, `docs/interfaces.md:280` (codex)
