@@ -114,3 +114,13 @@ The rule summary in the plan matches cube_bathymetry `fef36ef`/`ff47b98`, and th
 - [ ] Add the consumer consequence: the assessment's `area_meeting_standard` can still fall at low water when a dried source wins on uncertainty; per-source `area_meeting_standard` can only rise.
 - [ ] (Suggestion) Drop "negative" for depth from the union-test parenthetical; "supplies the judged depth"; state the clamp applies per source too.
 - [ ] (Suggestion) Use "no longer depend on the water surface" for `area_covered`/`area_unique`; ADR row 0001-0013.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 12:12 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: plan review needs-work with 3 must-fix; all within the issue's goal of restating the new rule)
+**After**: plan
+**Decision**: revise
+
+Revise the plan to take in the Plan Review's three must-fix findings (docs/interfaces.md line 305 area_meeting_standard bullet and a wider check grep; SurveyStandard.msg lines 12-15 comment; the consumer consequence that the assessment's area_meeting_standard can still fall at low water while each source's own can only rise) and its three suggestions. SurveyStandard.msg is added as a comment-only change: it states the same rule, so it is inside the issue's goal.
