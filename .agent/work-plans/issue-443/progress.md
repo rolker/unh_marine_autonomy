@@ -132,3 +132,43 @@ Revise the plan to take in the Plan Review's three must-fix findings (docs/inter
 **Plan**: `.agent/work-plans/issue-443/plan.md` at `8453c7e4`
 
 Revision: takes in the three must-fix findings (interfaces.md line 305 judged depth; SurveyStandard.msg lines 12-15 comment-only; the consumer consequence that the assessment's area_meeting_standard can still fall at low water while per-source can only rise) and the three suggestions (drop "negative" for depth and say "judged depth" and the per-source clamp; "no longer depend on the water surface" for area_covered/area_unique; ADR row 0001-0013). Check grep widened to allowed(depth) and own depth.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-03 12:13 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: ready
+
+**Issue**: #443 — marine_interfaces: coverage messages and docs/interfaces.md still state the old "above the water surface is not covered" rule
+**Plan**: `.agent/work-plans/issue-443/plan.md` at `8453c7e4`
+**Branch**: `feature/issue-443`
+**Repository**: rolker/unh_marine_autonomy
+**Serves**: none: the project keeps no goals document; it keeps the interface statement in step with rolker/cube_bathymetry#188 (the owner's 2026-12-01 decision to take the field rule). Design section: none.
+
+Review of the revised plan. Rule wording re-checked against rolker/cube_bathymetry (read-only clone at ~/project11/rolling/sensors/src/cube_bathymetry, `rolling`): `coverage_assessor.cpp` (cover on finite elevation; compete on finite u >= 0; `judged = std::max(depth, 0.0)`; `meets(u, judged)`; tie `u == win_u && judged < win_depth`), `coverage_assessor.h` rules block and README "The drying rule" / "What an operator should know" (ff47b98). The plan's rule summary matches on every point, including the clamp before the tie-break and per source. Whole-repo grep (`depth >= 0`, `above the (water) surface`, `allowed(depth)`, `own depth`, `finite depth`, `low water|low tide|drying`, and every file naming `area_covered`/`CoverageAssessment`/`CoverageContribution`) finds the old rule only in the places the plan lists: CoverageAssessment.msg 17-28 and 49, CoverageContribution.msg 7-12 and 30, SurveyStandard.msg 12-15, docs/interfaces.md 280, 284, 285, 304, 305, 311, 312. No other package or README carries it.
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Comment and doc text in four files; no field line; one PR, cherry-picks cleanly to jazzy. |
+| Issue alignment | Good | Previous must-fix 1 (interfaces.md 305, judged depth `allowed(max(depth, 0))`), 2 (SurveyStandard.msg 12-15, depth taken as 0 above the surface, S-44 6.1.0 3.2.2; self-check row corrected) and 3 (assessment's `area_meeting_standard` can still fall when a dried source wins on smaller or equal uncertainty; per-source can only rise) are all taken in. Suggestions 4-6 taken in too. Serves "none" acceptable (no project goals document). |
+| File targeting | Good | Matches the grep above; line 313 (`area_unique`, "by the same rule") and line 289 (formula) rightly left alone. |
+| Consequences | Good | Message hash unaffected; cube_bathymetry "pending" notes left as an owner follow-up; jazzy cherry-pick. One wording nuance (finding 1). |
+| Principle alignment | Good | One statement for producer and consumers; "Test what breaks": comment-only, build of marine_interfaces plus grep is the right check. |
+| ADR compliance | Good | Local ADRs 0001-0013, none triggered. |
+| ROS conventions | Good | Comment-only `.msg` edits, trailing field comments only; build with a job count. |
+
+### Findings
+
+1. **[Consequences] suggestion** — The plan's consumer sentence ends "a fall in the assessment's `area_meeting_standard` at low water is not by itself a tide or datum fault (the assessor's above-surface WARN is the check)". The README is narrower: the WARN and count see only cells more than 1 m above the surface, and a surface off by less than that can show in the standard alone, "and need not show there either" (a dried cell that still passes at `a`). Do not present the WARN as the complete check; say it catches cells more than 1 m above the surface, as the README does.
+2. **[Issue alignment] suggestion** — CoverageContribution.msg lines 21-23 and interfaces.md line 314 explain that a single source's `area_meeting_standard` can exceed the assessment's "because the union test takes depth from the source with the smallest uncertainty". Not wrong, but under the new rule the README's phrasing ("the union takes the verdict from the smallest uncertainty") is the accurate one, since the winner's judged depth is clamped; optionally align these two sentences while the paragraphs are open.
+
+### Summary
+
+The revision takes in all three must-fix findings and the three suggestions of the previous review, its rule wording matches the cube_bathymetry code and README, and no statement of the old rule is left outside the plan's list. Ready for implementation; two wording suggestions.
+
+### Recommended Actions
+
+- [ ] (Suggestion) Qualify the WARN in the consumer sentence: it sees only cells more than 1 m above the surface.
+- [ ] (Suggestion) Optionally say "takes the verdict from" in CoverageContribution.msg 21-23 and interfaces.md 314.
