@@ -22,14 +22,17 @@
 # it, whatever the sign of the depth: seafloor that dries at low tide is
 # surveyed seafloor. Uncertainty is not required for coverage, only for
 # meeting the standard. A cell is covered when any source covers it.
-# Missing data must arrive as NaN: the assessor tests only that a value is
-# finite, so a finite nodata sentinel (e.g. -9999) would count as a
-# measured elevation, covering the cell, and as a measured uncertainty.
+# Missing elevation must arrive as NaN: elevation is tested only for being
+# finite, so a finite nodata sentinel (e.g. -9999) counts as a measured
+# elevation, covers the cell and is judged at a meaningless depth. An
+# uncertainty must be finite and >= 0 to count, so a negative sentinel is
+# treated as missing, but a finite non-negative one counts as measured.
 # The standard is judged at max(depth, 0), the judged depth: a cell above the
 # surface gets the allowance at depth 0, which is a, the smallest allowance
 # anywhere. That clamp is the assessor's fail-closed choice, not prescribed
-# by IHO S-44 6.1.0; it is consistent with 3.2.2, which caps the uncertainty
-# in a drying zone at that allowed in the adjacent submerged area. To test
+# by IHO S-44 6.1.0; it is consistent with 3.2.2, under which the
+# uncertainty in a drying zone that is navigable at high tide must not
+# exceed that specified for the submerged area outside it. To test
 # the standard, only sources with both a finite elevation and a finite
 # uncertainty >= 0 in that cell compete (NaN or infinite values and a
 # negative uncertainty do not).
@@ -42,16 +45,19 @@
 # and per source alike. A covered cell where no source competes does not
 # meet the standard.
 # For consumers: area_covered, and each source's area_covered and
-# area_unique, do not depend on the water surface at all. As the tide falls,
-# every judged depth and so every allowance shrinks, so this message's
-# area_meeting_standard and each source's can only stay the same or fall
-# (and only rise as it rises). A wrong tide, datum or sign cannot show in
-# any area_covered; it can show only in area_meeting_standard and in the
-# assessor's above-surface WARN, which counts cells more than 1 m above the
-# surface it was given. A surface set too high never trips that WARN,
-# however large the error: it deepens every judged depth and only loosens
-# the standard. Only a surface set too low by more than 1 m can trip it, and
-# only where surveyed seafloor then lies more than 1 m above it.
+# area_unique, do not depend on the water surface at all. With the grids
+# and the standard unchanged, as the tide falls no judged depth grows (a
+# cell already clamped at 0 stays there), so no allowance grows, and this
+# message's area_meeting_standard and each source's can only stay the same
+# or fall; as it rises they can only stay the same or rise. A wrong tide,
+# datum or sign cannot show in any area_covered; it can show only in
+# area_meeting_standard and in the assessor's above-surface WARN. That WARN
+# is a count of cells where some source's seafloor lies more than 1 m above
+# the surface it was given, not an error detector: real drying ground trips
+# it with a correct surface, and it cannot tell drying ground from a surface
+# error. A surface set too low raises the count; one set too high lowers it
+# (it can still fire), and then no judged depth gets shallower, so the
+# standard never gets stricter.
 # header.frame_id is the frame of the assessment raster, a projected metric
 # frame (metres). The polygon is projected into it and cell_size is metres
 # in it. Source grids may be published in other frames (each boat has its
