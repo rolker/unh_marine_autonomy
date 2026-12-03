@@ -320,3 +320,13 @@ Three pre-push rounds: round 1 (5 findings) and round 2 (4 findings) were all fi
 
 ### False positives
 - None.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 12:42 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: the only open box is "- [ ] No open findings.", a non-finding the triage wrote as a checkbox; merging past it would be the owner's answer, so the fix pass closes it)
+**After**: findings
+**Decision**: address
+
+CI passed on head 0a170ac: build-and-test (jazzy) pass 10m0s, build-and-test (rolling) pass 7m19s. The fix pass ticks the non-finding box with a note and changes no code; the PR-mode re-review after it runs as the cold read.
