@@ -590,3 +590,13 @@ first round; the review window highlights changes). Next after that: the parts s
   written up, NOT applied: REVIEW_2026-12-02_agent.md (9 wordings that invite a wrong reading, 11 repeated statements,
   7 structure findings, a suggested section order). Proposed to him: four small fixes on his yes, and a tightened copy
   drafted BESIDE the design for him to compare in the review window, the design itself untouched until he says.
+
+**STOP POINT 2026-12-03 (Roland power-cycling the machine).** Since the last stop point: the agent's review of the
+design (REVIEW_2026-12-02_agent.md); details moved to the four sub-designs (efc4d42f); four wording fixes on his yes
+(84451f8c); a TIGHTENED DRAFT written beside the design for comparison, NOT applied:
+review/world_store_design_TIGHTENED_DRAFT.md. Honest result: it is about the same length as the design (593 lines
+against 589; 6,537 words against 6,627; 133 entries against 139). The agent's estimate of 480 to 520 lines was wrong.
+What it gains is that each idea is stated once and the sections are coherent (table "What this draft changes" at its
+end), not fewer words. Next with Roland: compare the two in the review window
+(review_viewer.py <draft> --previous docs/world_store_design.md) and decide whether to adopt it, in whole or in part;
+then his review of the rest of the design; then the parts split, the shared library, the roadmap.
