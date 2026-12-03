@@ -44,7 +44,10 @@ repositories:
     absent: true
     distros:
       rolling:
-        version: main
+        # Pinned before nav2 32d3136e ("using new tf manager", 2026-11-24), which
+        # replaces costmap Layer::tf_ with a TfManager; ais_layer, bathymetry_layer
+        # and s57_layer use tf_. Unpin once they are adapted to the TfManager API.
+        version: 9113449e1d855592fe7fc410a41ceced4871a928
   grid_map:
     type: git
     url: https://github.com/ANYbotics/grid_map.git
