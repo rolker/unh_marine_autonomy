@@ -362,3 +362,25 @@ Codex ran (EXIT=0) on title, URL and final diff only. It reported 1 must-fix and
 - [ ] (suggestion) The stated comparison `u <= allowed(max(depth, 0))` omits that the assessor rounds the allowance to float before comparing (`SurveyStandard::meets` in cube_bathymetry `area_registry.h`). At the threshold, e.g. a drying cell with a = 0.1 and u = 0.1f, a consumer comparing in double disagrees with the producer. Say so in the union and per-source text. — `docs/interfaces.md:285`, `marine_interfaces/msg/CoverageAssessment.msg:39`
 - [ ] (suggestion) "A wrong tide, datum or sign ... can show only in area_meeting_standard and in the above-surface WARN" leaves out the published `coverage_grid` meets-standard layer, which shows it too. — `marine_interfaces/msg/CoverageAssessment.msg:52`, `docs/interfaces.md:287`
 - [ ] (suggestion) The WARN is described as "a count of cells", but the node sums per-area counts (`coverage_assessment_node.hpp:1650`), so a cell inside overlapping survey areas counts more than once. Say it is summed over areas. — `marine_interfaces/msg/CoverageAssessment.msg:55`, `docs/interfaces.md:287`
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-03 12:44 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent af8afb006f2549249, resume 1 of 3)
+**Reviews-read**: none
+
+**PR**: #446 at `4f84184`
+**Sources**: 2 (Local Review @ `33a259b` (covers 4f84184 via bookkeeping; codex cold read), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+CI on GitHub head 33a259b was re-running (both jobs pending) when read; the same comment-only content passed on 0a170ac (jazzy, rolling). No GitHub reviews or conversation comments; no Copilot review requested. The cold read's three suggestions were checked against cube_bathymetry rolling (dd36299) and all three hold. None is must-fix; all are one-clause wording fixes.
+
+### Findings
+- [ ] (suggestion, Local Review @ `33a259b`) The stated test `u <= allowed(max(depth, 0))` omits that the assessor compares in float: `SurveyStandard::meets` is `float(u) <= float(allowed(depth))` (`coverage_assessment/include/coverage_assessment/area_registry.h:67-69`), so a consumer comparing in double can disagree at the threshold. Present before this PR (the old text said `allowed(depth)` the same way), so it lies outside the drying rule, but the text claims "producer and consumers read one statement"; add "compared in float32" to the union test — `marine_interfaces/msg/CoverageAssessment.msg:41`, `docs/interfaces.md:285`
+- [ ] (suggestion, Local Review @ `33a259b`) "it can show only in area_meeting_standard and in the assessor's above-surface WARN" leaves out the published `coverage_grid` layer `meets_standard`, built from the same per-cell verdicts (`assessment_raster.h:46-52`, `coverage_assessment_node.hpp` buildCoverageGrid after the WARN). Name it too — `marine_interfaces/msg/CoverageAssessment.msg:53-54`, `docs/interfaces.md:286`
+- [ ] (suggestion, Local Review @ `33a259b`) The WARN is called "a count of cells", but the assessor counts each cell once per area (`coverage_assessor.cpp:88-113`) and the node sums over areas (`coverage_assessment_node.hpp:1649-1650`), so a cell inside overlapping areas counts once per area. Say "summed over areas" — `marine_interfaces/msg/CoverageAssessment.msg:55`, `docs/interfaces.md:286`
+
+### False positives
+None.
