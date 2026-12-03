@@ -38,7 +38,8 @@
 # negative uncertainty do not).
 # The one with the smallest uncertainty supplies the judged depth, and the
 # cell meets the standard when that uncertainty is at most
-# standard.allowed(max(depth, 0)). Ties for the smallest uncertainty go to
+# standard.allowed(max(depth, 0)), both compared as float32 (the grids carry
+# float uncertainty), for the union and per source. Ties for the smallest uncertainty go to
 # the shallower judged depth (the smaller one, depth being positive down),
 # the fail-closed choice, since allowed(depth) grows with depth. The clamp is
 # applied before the tie-break and before the standard test, for the union
@@ -51,9 +52,12 @@
 # message's area_meeting_standard and each source's can only stay the same
 # or fall; as it rises they can only stay the same or rise. A wrong tide,
 # datum or sign cannot show in any area_covered; it can show only in
-# area_meeting_standard and in the assessor's above-surface WARN. That WARN
-# is a count of cells where some source's seafloor lies more than 1 m above
-# the surface it was given, not an error detector: real drying ground trips
+# area_meeting_standard, in the meets_standard layer of the assessor's
+# coverage_grid (built from the same per-cell verdicts), and in the
+# assessor's above-surface WARN. That WARN is a count, summed over areas (so
+# a cell inside overlapping areas counts once per area), of cells where some
+# source's seafloor lies more than 1 m above the surface it was given, not
+# an error detector: real drying ground trips
 # it with a correct surface, and it cannot tell drying ground from a surface
 # error. A surface set too low raises the count; one set too high lowers it
 # (it can still fire), and then no judged depth gets shallower, so the
