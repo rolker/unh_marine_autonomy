@@ -234,3 +234,24 @@ All five findings checked against cube_bathymetry (rolling clone) coverage_asses
 - [x] (suggestion) Nodata must arrive as NaN: assessor and accumulator test only isfinite (and u >= 0), no sentinel handling; the union test's "nodata-sentinel values do not" claim removed — `CoverageAssessment.msg:25-27`, `docs/interfaces.md:284-285`
 - [x] (suggestion) h_surface defined (instantaneous water-surface height, positive up, grid's vertical datum; the node logs it as ellipsoid height) and "drying at the current tide" — `CoverageAssessment.msg:17-20`, `docs/interfaces.md:280`
 - [x] (suggestion) Depth-0 clamp presented as the assessor's fail-closed choice, consistent with S-44 6.1.0 3.2.2 — `SurveyStandard.msg:15-18`, `CoverageAssessment.msg:28-35`, `docs/interfaces.md:280`
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-03 12:29 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+**Dispatch**: resumed (agent a115437589956ddf7, resume 1 of 3)
+
+**Branch**: feature/issue-443 at `1dfbdd34`
+**Base**: origin/rolling
+**Depth**: Deep (reason: whole-diff classification, 6 files incl. the .agent records; about 50 lines of comment/doc text in 4 files)
+**Must-fix**: 2 | **Suggestions**: 2
+**Round**: 2 | **Ship**: recommended — round 2: 2 mechanical must-fix (prev 2), not rising — fix and ship rather than another full round
+
+Round 1's fixes checked against cube_bathymetry rolling (`coverage_assessor.cpp`, `source_accumulator.cpp:182-194`, `coverage_assessment_node.hpp:1669-1676`, README). Correct now: tide trend (all area_meeting_standard non-increasing as the tide falls, union included), h_surface definition (ellipsoid height, as the node logs it), "drying at the current tide", the S-44 framing as the assessor's fail-closed choice, removal of the unbacked nodata-sentinel exclusion. Field lines of all three .msg files still identical to origin/rolling with comments stripped. Reviewers: Claude adversarial (fresh), gemini and codex all completed. Dropped: gemini's non-finite h_surface (assessArea throws and the node refuses the surface; raised and dropped in round 1 too) and two points on pre-existing wording.
+
+### Findings
+- [ ] (must-fix) WARN statements are false: it fires for any cell where some source's seafloor lies more than 1 m above the given surface, so real drying ground trips it with a correct surface, a surface too low by under 1 m can trip it, and a surface too high only lowers the count (it can still fire). Say that, and that it cannot tell drying ground from an error — `marine_interfaces/msg/CoverageAssessment.msg:49-54`, `docs/interfaces.md:286` (all 3 reviewers + lead)
+- [ ] (must-fix) Nodata: "-9999 ... would count as a measured uncertainty" is wrong; uncertainty must be finite and >= 0 (`coverage_assessor.cpp:95`, `source_accumulator.cpp:186`), so a negative sentinel is treated as missing. Only elevation is tested for finiteness alone: a finite elevation sentinel covers (and is judged at a huge depth); a finite non-negative uncertainty sentinel would count as measured — `marine_interfaces/msg/CoverageAssessment.msg:25-27`, `docs/interfaces.md:284` (adversarial, gemini, codex)
+- [ ] (suggestion) Tide-trend wording: state it holds for unchanged grids and standard; "every judged depth shrinks" → "no judged depth grows" (cells clamped at 0 stay); "(and only rise as it rises)" → "can only stay the same or rise"; "deepens every judged depth and only loosens the standard" → "no judged depth gets shallower, so the standard never gets stricter" — `marine_interfaces/msg/CoverageAssessment.msg:45-53`, `docs/interfaces.md:286` (adversarial, codex)
+- [ ] (suggestion) S-44 3.2.2 paraphrase: add "navigable at high tide" and "submerged area outside it" (the README's quote) — `marine_interfaces/msg/CoverageAssessment.msg:31-33`, `docs/interfaces.md:280` (adversarial)
