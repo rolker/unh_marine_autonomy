@@ -291,3 +291,13 @@ Scope: round 2's four findings and the fix diff 0e5ac910..08cc44f1 (outside `.ag
 
 ### Findings
 - [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 12:30 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round-3 convergence check approved, 0 must-fix, 0 suggestions)
+**After**: publish
+**Decision**: publish
+
+Published to `rolling` as "Part of #443"; the jazzy cherry-pick of the three comment-only commits (20310bcf, 760ff6bf, 08cc44f1) is for the deadpool agent.
