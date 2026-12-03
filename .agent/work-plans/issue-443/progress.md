@@ -522,3 +522,13 @@ None open.
 
 ### False positives
 None.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 14:18 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: merge
+**Decision**: merge
+
+Owner answered "Merge (Recommended)" for #446 into rolling with Rolling CI red: three runs on 8773ffee timed out waiting for the Navigator=done heartbeat in mission launch tests (navigation_override twice, navigation_failure once); c9ffca81 re-ran green; the change is comment-only. Merged with --no-wait under the owner's port rule.
