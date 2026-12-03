@@ -67,3 +67,50 @@ The Issue Review's actions (restate the rule everywhere it appears, including do
 **Plan**: `.agent/work-plans/issue-443/plan.md` at `4c61c5a8`
 
 Restate the new coverage rule (any finite elevation covers; standard judged at max(depth,0); consumer consequences) in the three message comments and six places in docs/interfaces.md, including the five the issue omits; comment-only, separate commits so they cherry-pick to jazzy. Open: stale "pending" notes in cube_bathymetry need a follow-up there (owner's call).
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-03 12:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: needs-work
+
+**Issue**: #443 — marine_interfaces: coverage messages and docs/interfaces.md still state the old "above the water surface is not covered" rule
+**Plan**: `.agent/work-plans/issue-443/plan.md` at `4c61c5a8`
+**Branch**: `feature/issue-443`
+**Repository**: rolker/unh_marine_autonomy
+**Serves**: none: the project keeps no goals document; it keeps the interface statement in step with rolker/cube_bathymetry#188 (the owner's 2026-12-01 decision to take the field rule). Design section: none.
+
+Checked against the source of truth: rolker/cube_bathymetry `fef36ef` (coverage_assessor.cpp/.h, node WARN) and `ff47b98` (coverage_assessment/README.md "The drying rule"), both on cube_bathymetry `rolling` and `jazzy` (read-only clone at ~/project11/rolling/sensors/src/cube_bathymetry). The plan's rule summary matches the code (covers on finite elevation; competes on finite elevation and finite u >= 0; judged depth `max(depth, 0)`; tie on the smaller judged depth; covered-but-no-competitor does not meet). The gaps are places and consequences the plan does not carry.
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Comment and doc text only, one PR, no field lines; cherry-picks cleanly to jazzy. |
+| Issue alignment | Needs work | All the issue's places and the Issue Review's extra ones are listed, and the issue's two consumer consequences are carried. Two places that state the old judged depth are missed (findings 1, 2), and one consumer consequence from the source README is missing (finding 3). Serves line checked: no goals document, "none" is acceptable. |
+| File targeting | Needs work | Missing `docs/interfaces.md` line 305 and `marine_interfaces/msg/SurveyStandard.msg` lines 12-15. |
+| Consequences | Needs work | Consumer consequence that the assessment's `area_meeting_standard` can still fall at low water is absent; the cube_bathymetry "pending" follow-up is correctly left as an open question for the owner. |
+| Principle alignment | Needs work | "A change includes its consequences": the Principles Self-Check states that `SurveyStandard.msg` wording "stays right", but its "allowed(depth) for its own depth" now contradicts the clamp for a drying cell (finding 2). "Test what breaks": comment-only; the build check is the right verification. |
+| ADR compliance | Good | No ADR triggered. Minor: local ADRs now run to 0013, not 0010 (none of 0011-0013 is triggered). |
+| ROS conventions | Good | Comment-only `.msg` edits; no field, type or hash change; build via the package's build.sh with a job count. |
+
+### Findings
+
+1. **[File targeting] must-fix** — `docs/interfaces.md` line 305 (`CoverageAssessment.area_meeting_standard`: "smallest uncertainty across competing sources is at most `allowed(depth)`, depth from that source") is not in the plan. Under the new rule it is `allowed(max(depth, 0))`, the judged depth (coverage_assessor.cpp: `judged = std::max(depth, 0.0)`; `meets(u, judged)`). Add it to step 2 and the Files table. The planned grep (`depth >= 0\|above the water surface`) would not catch it; also grep for `allowed(depth)` and `own depth` over `marine_interfaces` and `docs`.
+2. **[Principle alignment] must-fix** — `SurveyStandard.msg` lines 12-15 say a cell meets "when its uncertainty ... is at most allowed(depth) for its own depth". For a cell above the surface the depth is negative and `sqrt(a^2 + (b*depth)^2)` would exceed `a`, whereas the assessor uses `a` (depth 0). The plan's self-check says this wording "stays right"; it does not. Add a comment-only change there (e.g. "for its own depth, taken as 0 for a cell above the instantaneous surface (IHO S-44 6.1.0 3.2.2); see CoverageAssessment"), or say explicitly why the assessment's statement alone suffices. The interfaces.md `SurveyStandard.a` bullet (line 289) reads fine as a formula and needs no change.
+3. **[Consequences] must-fix** — The plan writes only "`area_covered` no longer drops at low water; a wrong tide ... can show only in `area_meeting_standard` and the WARN". The source README (ff47b98, "What an operator should know") adds a consumer-visible case: the assessment's `area_meeting_standard` can still **fall** as the tide falls, when a dried source has a smaller or equal uncertainty than a submerged one (it wins, is judged at `a`, and can fail where the submerged one met; test `ADriedWinnerCanLowerTheUnionMeetingArea`), while a per-source `area_meeting_standard` can only rise. Without it, a consumer reading the new statement would take every drop in `area_meeting_standard` at low water as a tide/datum fault. Add it to the one consumer-consequences sentence.
+4. **[Issue alignment] suggestion** — In the union-test text, the parenthetical "(NaN, infinite, negative or nodata-sentinel values do not)" must not survive as is: "negative" now applies to uncertainty only, never to depth. Also write "supplies the (judged) depth" rather than "supplies the depth", and state that the clamp applies per source too (README: "The clamp is applied before the tie-break and before the standard test, for the union and per source alike"), in the `CoverageContribution.msg` header and interfaces.md line 312.
+5. **[Consequences] suggestion** — The README says `area_covered`, per-source `area_covered` and `area_unique` "no longer depend on the water surface at all"; that is a cleaner consumer statement than "no longer drops at low water" and also covers `area_unique` (interfaces.md line 313 "by the same rule" then needs no change).
+6. **[ADR compliance] suggestion** — Correct the ADR row to "Local ADRs 0001-0013: none triggered".
+
+### Summary
+
+The rule summary in the plan matches cube_bathymetry `fef36ef`/`ff47b98`, and the plan is well scoped and comment-only. It misses two places that still state the unclamped judged depth (interfaces.md line 305, SurveyStandard.msg lines 12-15) and one consumer consequence (the union meeting area can still fall at low water). Add those and it is ready.
+
+### Recommended Actions
+
+- [ ] Add `docs/interfaces.md` line 305 to step 2 and the Files table: `allowed(max(depth, 0))`, the judged depth; widen the step 3 grep to `allowed(depth)` and `own depth`.
+- [ ] Add `marine_interfaces/msg/SurveyStandard.msg` lines 12-15 (comment-only) so "its own depth" is taken as 0 above the surface, and fix the Principles Self-Check row that says its wording stays right.
+- [ ] Add the consumer consequence: the assessment's `area_meeting_standard` can still fall at low water when a dried source wins on uncertainty; per-source `area_meeting_standard` can only rise.
+- [ ] (Suggestion) Drop "negative" for depth from the union-test parenthetical; "supplies the judged depth"; state the clamp applies per source too.
+- [ ] (Suggestion) Use "no longer depend on the water surface" for `area_covered`/`area_unique`; ADR row 0001-0013.
