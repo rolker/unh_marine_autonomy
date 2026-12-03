@@ -301,3 +301,22 @@ Scope: round 2's four findings and the fix diff 0e5ac910..08cc44f1 (outside `.ag
 **Decision**: publish
 
 Published to `rolling` as "Part of #443"; the jazzy cherry-pick of the three comment-only commits (20310bcf, 760ff6bf, 08cc44f1) is for the deadpool agent.
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-03 12:31 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #446 at `0a170ac`
+**Sources**: 2 (Local Review (Pre-Push) @ `568ae497` (covers 0a170ac via bookkeeping), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+Three pre-push rounds: round 1 (5 findings) and round 2 (4 findings) were all fixed and ticked; round 3 at `568ae497` approved with 0 must-fix and 0 suggestions. The head adds only the issue-443 progress commits. No GitHub reviews or conversation comments; no Copilot review was requested. CI `build-and-test (rolling)` and `build-and-test (jazzy)` were still running when read.
+
+### Findings
+- [ ] No open findings.
+
+### False positives
+- None.
