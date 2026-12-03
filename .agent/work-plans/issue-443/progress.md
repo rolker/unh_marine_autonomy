@@ -430,3 +430,27 @@ Fix 9be20698 verified against cube_bathymetry rolling (dd36299): float32 compare
 - [ ] (suggestion) "can show only in area_meeting_standard, ..." holds for an accepted surface; when the surface is unavailable, stale, too far or misconfigured the node skips scoring and the last assessment stays latched (`coverage_assessment_node.hpp:1598-1620`); say so or scope the sentence — `marine_interfaces/msg/CoverageAssessment.msg:53-57`, `docs/interfaces.md:286` (codex)
 - [ ] (suggestion) PR body lists three comment commits for the Jazzy cherry-pick and three review rounds; 9be20698 is a fourth comment-only commit and the cold read plus this re-review are missing — PR #446 body (lead)
 - [ ] (suggestion) Pre-existing, follow-up rather than this PR: "depth below the instantaneous water surface, as S-44 defines it" may misattribute; S-44 6.1.0 3.2.1 speaks of reduced depth in a vertical reference frame (codex; S-44 text not checked locally) — `marine_interfaces/msg/SurveyStandard.msg:9-10`
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-03 12:52 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent af8afb006f2549249, resume 2 of 3)
+**Reviews-read**: none
+
+**PR**: #446 at `e0640eb`
+**Sources**: 2 (Local Review @ `c9ffca8` (covers e0640eb via bookkeeping), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+CI on GitHub head c9ffca81 was still running (both jobs pending) when read. No GitHub reviews or conversation comments; no Copilot review requested. The re-review's five suggestions were checked against cube_bathymetry rolling (dd36299): three are valid wording fixes for this PR, none must-fix.
+
+Not boxed: the stale PR #446 body (it lists three comment-only commits for the Jazzy cherry-pick and three review rounds; 9be20698 is a fourth comment-only commit and the cold read and fix round are missing) is the host's to update, not a code finding. The S-44 attribution in `marine_interfaces/msg/SurveyStandard.msg:9-10` ("depth below the instantaneous water surface, ... as S-44 defines it") is out of scope: that line is unchanged by this PR (the diff touches only lines 15-18) and concerns the depth definition, not the drying rule #443 restates. The S-44 text was not checked locally. Whether to open a follow-up issue is the owner's decision.
+
+### Findings
+- [ ] (suggestion, Local Review @ `c9ffca8`) Reflow the paragraph 9be20698 left unevenly wrapped: line 42 is 91 columns (the rest stay at or under 77) and line 60 stops at 45 after "trips" — `marine_interfaces/msg/CoverageAssessment.msg:41-64`
+- [ ] (suggestion, Local Review @ `c9ffca8`) The WARN counts cells with h_surface - elevation < -1 m (`coverage_assessor.cpp:87-89`), a threshold test, so a lower surface can only raise the count or leave it unchanged, and a higher one can only lower it or leave it unchanged. "raises the count" / "lowers it" overstate; say "can only raise (or keep) / lower (or keep)" — `marine_interfaces/msg/CoverageAssessment.msg:62`, `docs/interfaces.md:286`
+- [ ] (suggestion, Local Review @ `c9ffca8`) "it can show only in area_meeting_standard, ..." holds only for a surface the node accepts. An unavailable, stale, too-far or misconfigured surface stops scoring and leaves the last assessment latched (`coverage_assessment_node.hpp:1595-1620`, "Not scoring ... the last assessment stays published"). Scope the sentence with "for a surface the assessor accepts" — `marine_interfaces/msg/CoverageAssessment.msg:53-57`, `docs/interfaces.md:286`
+
+### False positives
+None.
