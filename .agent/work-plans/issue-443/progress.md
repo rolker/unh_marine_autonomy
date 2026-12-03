@@ -182,3 +182,16 @@ The revision takes in all three must-fix findings and the three suggestions of t
 **Decision**: proceed
 
 Directions for the implement pass, from the second Plan Review: (1) the consumer sentence must not present the above-surface WARN as the check: per the cube_bathymetry README the WARN only sees cells more than 1 m above the surface, so a smaller tide or datum error may show nowhere; say that. (2) In CoverageContribution.msg lines 21-23 and docs/interfaces.md line 314, say the union "takes the verdict from" the smallest-uncertainty source (the README's words), not "takes depth from".
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-03 12:15 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-443 at `20310bcf`
+
+- `CoverageAssessment.msg`: coverage paragraph restates the drying rule (finite elevation covers; compete on finite elevation and finite u >= 0; judged depth `max(depth, 0)`, allowance `a` above the surface, S-44 6.1.0 3.2.2; clamp before tie-break, union and per source); one consumer-consequences paragraph (area_covered/area_unique independent of the surface; assessment's area_meeting_standard can still fall when a dried source wins, per-source only rises; WARN sees only cells more than 1 m above the surface, so a smaller error may show nowhere); `area_covered` field comment.
+- `CoverageContribution.msg`: header (finite elevation, per-source clamp), "takes the verdict from", `area_covered` field comment.
+- `SurveyStandard.msg`: "its own depth" taken as 0 above the surface (allowance `a`).
+- `docs/interfaces.md`: Conventions depth bullet, new coverage bullet, union test, consumer-consequences bullet, defaults bullet, `CoverageAssessment.area_covered`/`area_meeting_standard`, `CoverageContribution.area_covered`/`area_meeting_standard`, invariants "takes the verdict from".
+- Comment-only: field lines change only in trailing comments; grep finds no old-rule statement left. `marine_interfaces` builds (`build.sh --packages-select marine_interfaces --parallel-workers 4`).
+- Code commit `20310bcf` is separate from `.agent/` record commits, for a clean jazzy cherry-pick.
