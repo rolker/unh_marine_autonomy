@@ -482,3 +482,19 @@ Trimmed `CoverageAssessment.msg`, `CoverageContribution.msg`, `SurveyStandard.ms
 - [x] Reflow the unevenly wrapped paragraph — `marine_interfaces/msg/CoverageAssessment.msg:41-64` (deferred: paragraph removed by the trim in ac01ea06)
 - [x] "raises the count" / "lowers it" overstate — `marine_interfaces/msg/CoverageAssessment.msg:62`, `docs/interfaces.md:286` (deferred: WARN text removed by the trim in ac01ea06)
 - [x] Scope "can show only in" to an accepted surface — `marine_interfaces/msg/CoverageAssessment.msg:53-57`, `docs/interfaces.md:286` (deferred: sentence removed by the trim in ac01ea06)
+
+## Local Review
+**Status**: complete
+**When**: 2026-12-03 13:38 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #446 at `8773ffe`
+**Depth**: Standard (reason: round 3 convergence check per handoff; scope the owner-directed trim ac01ea06, `git diff c9ffca81 ac01ea06`)
+**Must-fix**: 0 | **Suggestions**: 2
+
+Cross-model: skipped (round-3 convergence check, per handoff). Every remaining statement checked against cube_bathymetry rolling (dd36299): coverage on finite elevation only (`coverage_assessor.cpp:82-84`); competition needs finite u >= 0 (`:95-97`); judged depth `max(depth, 0)` per source and in the union (`:101-108`); ties to the smaller judged depth (`:105`); float32 compare (`area_registry.h:67-69`); no winner or standard not set does not meet (`:122`). Nothing the rule needs was cut: the rule's terms (h_surface, depth, NaN elevation, competition, clamp, tie-break, float32, no-competitor case, fail-closed defaults) all remain. The README pointer names an existing section (`coverage_assessment/README.md:388` "### The drying rule"). With comments stripped, the field lines of CoverageAssessment, CoverageContribution, SurveyStandard and SurveyArea are identical to origin/rolling. `marine_interfaces` builds on Rolling (colcon, 4 workers); the installed .msg matches the source. Round 2's three prose suggestions (reflow, WARN monotonicity, latched-on-skip) are moot: the owner removed that prose.
+
+### Findings
+- [ ] (suggestion) PR body is stale: "Commits" lists three comment commits (9be20698 and ac01ea06 are missing from the Jazzy cherry-pick list), "What follows for consumers" restates the consequence prose now moved to the README, and "Review" stops at the pre-push rounds — PR #446 body
+- [ ] (suggestion) Carried from round 2, pre-existing, follow-up rather than this PR: "as S-44 defines it" may misattribute the depth definition — `marine_interfaces/msg/SurveyStandard.msg:9-10`
