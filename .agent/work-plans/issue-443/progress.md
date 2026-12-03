@@ -498,3 +498,27 @@ Cross-model: skipped (round-3 convergence check, per handoff). Every remaining s
 ### Findings
 - [ ] (suggestion) PR body is stale: "Commits" lists three comment commits (9be20698 and ac01ea06 are missing from the Jazzy cherry-pick list), "What follows for consumers" restates the consequence prose now moved to the README, and "Review" stops at the pre-push rounds — PR #446 body
 - [ ] (suggestion) Carried from round 2, pre-existing, follow-up rather than this PR: "as S-44 defines it" may misattribute the depth definition — `marine_interfaces/msg/SurveyStandard.msg:9-10`
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-03 13:39 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent af8afb006f2549249, resume 3 of 3)
+**Reviews-read**: none
+
+**PR**: #446 at `1341674`
+**Sources**: 2 (Local Review @ `8773ffe` (covers 1341674 via bookkeeping), CI rollup)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+CI on GitHub head 8773ffee was still running when read (`gh pr checks`: build-and-test (jazzy) pending, build-and-test (rolling) pending). The same messages built clean locally, and CI passed at 0a170ac before the trim. No GitHub reviews or conversation comments; no Copilot review requested. The owner-directed trim (ac01ea06) removed the prose behind round 2's three suggestions; the Implementation entry ticked them and round 3 at 8773ffe approved with 0 must-fix.
+
+Round 3's two suggestions, neither boxed:
+- Stale PR body: resolved. The host updated the body, and I checked it as read now: it lists five comment-only commits for the Jazzy cherry-pick (20310bcf, 760ff6bf, 08cc44f1, 9be20698, ac01ea06), states the trimmed rule with the README pointer in place of the consequence prose, and gives the full review history (three pre-push rounds, cold read, full re-review, trim check).
+- "as S-44 defines it" at `marine_interfaces/msg/SurveyStandard.msg:9-10`: pre-existing (unchanged by this PR) and out of scope for #443. It goes into the datum design issue the host has drafted for the owner.
+
+### Findings
+None open.
+
+### False positives
+None.
