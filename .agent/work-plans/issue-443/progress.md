@@ -172,3 +172,13 @@ The revision takes in all three must-fix findings and the three suggestions of t
 
 - [ ] (Suggestion) Qualify the WARN in the consumer sentence: it sees only cells more than 1 m above the surface.
 - [ ] (Suggestion) Optionally say "takes the verdict from" in CoverageContribution.msg 21-23 and interfaces.md 314.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 12:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: revised plan's review has no must-fix; its two suggestions are wording directions for the implement pass)
+**After**: plan
+**Decision**: proceed
+
+Directions for the implement pass, from the second Plan Review: (1) the consumer sentence must not present the above-surface WARN as the check: per the cube_bathymetry README the WARN only sees cells more than 1 m above the surface, so a smaller tide or datum error may show nowhere; say that. (2) In CoverageContribution.msg lines 21-23 and docs/interfaces.md line 314, say the union "takes the verdict from" the smallest-uncertainty source (the README's words), not "takes depth from".
