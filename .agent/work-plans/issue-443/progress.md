@@ -384,3 +384,13 @@ CI on GitHub head 33a259b was re-running (both jobs pending) when read; the same
 
 ### False positives
 None.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-03 12:45 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: three valid one-clause wording fixes from the cold read; merging past open findings is the owner's alone)
+**After**: findings
+**Decision**: address
+
+Fix the three open suggestions of Integrated Review 2138ad2d: "compared in float32" (CoverageAssessment.msg:41, docs/interfaces.md:285); name the coverage_grid meets_standard layer beside area_meeting_standard and the WARN (msg:53-54, interfaces.md:286); the WARN count is summed over areas, so a cell in overlapping areas counts more than once (msg:55, interfaces.md:286). Comment-only, one commit.
