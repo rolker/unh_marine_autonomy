@@ -719,3 +719,20 @@ No pull-request reviews or comments. The local review has no open findings. The 
 - Series (Rolling, ROS_DOMAIN_ID=161, checked free, `launch_test` directly, sequential): override 20/20 pass (mean 26.4 s, max 26.6 s); failure 20/20 pass (mean 7.4 s, max 7.8 s).
 - Package: `colcon test --packages-select marine_autonomy_integration_tests --parallel-workers 1`, ROS_DOMAIN_ID=161: 27 tests, 0 errors, 0 failures.
 - Not run on Jazzy (none on this machine); CI's Jazzy job is the check there. ament_flake8 on both files: only the pre-existing I100 import-order finding.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:59 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `ff404890`
+**Base**: origin/feature/issue-433
+**Depth**: Light (reason: per handoff; 2 test files, ~130 lines, no cold read)
+**Must-fix**: 0 | **Suggestions**: 1
+**Round**: 3 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Checked: (1) Timing: override measured as launch ~1.5 s, discovery <1 s, idle ~8 s (activation goal tail + two serialized clear_tasks goals at 2.2 s each + 2 s quiet), body ~15.5 s, shutdown ~1 s; all but startup/discovery are fixed mock sleeps, so a slow runner (Jazzy CI spent ~5 s before the old 15 s wait) lands near 30-33 s, plus 2 s with the clear_tasks retry: well under 60 s. Only failing runs sum their timeouts past 60 s (pre-existing body timeouts). (2) Quiet window: clearTasks() sends both goals synchronously in one callback; mock_navigator's single-threaded spin runs goals back to back (logs: done and next accept in the same ms) with feedback heartbeats every 0.5 s (override) / 0.3 s (failure); no goal can start after 2 s quiet. (3) TopicEndpointInfo.node_name and get_{publishers,subscriptions}_info_by_topic exist in Jazzy rclpy (topic_endpoint_info.py, since Foxy); names match the launch (root namespace). (4) clear_tasks leaves tasks=[done_hover], as activation; override_task_id is None in a fresh process; one test per file. Runs: Rolling, ROS_DOMAIN_ID=172 (checked free), FASTDDS_BUILTIN_TRANSPORTS=UDPv4: failure 5/5 (7.2-7.5 s), override 5/5 (26.2-26.5 s). ament_flake8: only the pre-existing I100.
+
+### Findings
+- [ ] (suggestion) The docstring overstates the proof: when the activation goal is still running at clear_tasks (seen in override runs: activation accepted 0.5 s before clear_tasks), its feedback heartbeat satisfies the "answer" check, so mission_manager's command reader is not proven matched; the outcome is still a correct idle. Soften the wording, or note it. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py:152`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py:152`
