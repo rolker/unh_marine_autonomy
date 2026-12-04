@@ -1,3 +1,5 @@
 # rosdep keys the Rolling nightly skips: one per line, the key, then the reason.
 # rosdep install runs without -r, so a key that cannot be resolved stops the run until it is
 # listed here with its reason.
+rqt_ping_profile  exec_depend of marine_simulation; it lives in rqt_operator_tools (ui group), which the simulator role leaves out and which is not ported to Rolling (first run, 2026-12-04)
+slam_toolbox      exec_depend of nav2_bringup; not released for Rolling, and the sim does not use SLAM (first run, 2026-12-04)

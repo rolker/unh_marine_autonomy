@@ -121,8 +121,15 @@ The test_suite check sends TERM to the whole process group, then KILL after its 
 podman's store is `<cache>/containers/storage` (`--root`, overlay driver), with its runroot and
 tmpdir under `$XDG_RUNTIME_DIR/project11-nightly/<key>/`, so it never touches the owner's
 interactive store. The rootless pause process (`$XDG_RUNTIME_DIR/libpod/tmp/pause.pid`) is
-the user's, shared by every store, so run.sh leaves it alone. To remove everything:
-`podman unshare rm -rf <cache>`.
+the user's, shared by every store, so run.sh leaves it alone.
+
+To remove the cache, with no run going: unmount the store's overlay directory inside podman's
+user namespace (it stays mounted there), then remove the directory:
+
+```
+podman unshare sh -c 'umount <cache>/containers/storage/overlay; rm -rf <cache>'
+```
+
 
 ## Measured times
 
