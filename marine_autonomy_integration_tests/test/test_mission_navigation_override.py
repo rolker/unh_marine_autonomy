@@ -106,6 +106,10 @@ class TestMissionNavigationOverride(unittest.TestCase):
     def setUp(self):
         """Create test node, publisher, subscriber, and reset state."""
         self.node = rclpy.create_node('nav_override_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.cmd_pub = self.node.create_publisher(
             String, 'marine/mission_manager/command', 10)
@@ -122,10 +126,6 @@ class TestMissionNavigationOverride(unittest.TestCase):
                         'DDS discovery timed out.')
 
         self._wait_for_idle()
-
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
 
     # -- Helpers --
 

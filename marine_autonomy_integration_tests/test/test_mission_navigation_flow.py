@@ -107,6 +107,10 @@ class TestMissionNavigationFlow(unittest.TestCase):
     def setUp(self):
         """Create test node, publishers, subscribers, and reset state."""
         self.node = rclpy.create_node('nav_flow_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.cmd_pub = self.node.create_publisher(
             String, 'marine/mission_manager/command', 10)
@@ -127,10 +131,6 @@ class TestMissionNavigationFlow(unittest.TestCase):
 
         # Let the activation done_hover goal cycle complete, then reset.
         self._clear_mission()
-
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
 
     # -- Helpers --
 

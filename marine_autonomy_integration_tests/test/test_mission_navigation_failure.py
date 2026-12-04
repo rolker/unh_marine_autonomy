@@ -111,6 +111,10 @@ class TestMissionNavigationFailure(unittest.TestCase):
     def setUp(self):
         """Create test node, publisher, subscriber, and reset state."""
         self.node = rclpy.create_node('nav_failure_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.cmd_pub = self.node.create_publisher(
             String, 'marine/mission_manager/command', 10)
@@ -130,10 +134,6 @@ class TestMissionNavigationFailure(unittest.TestCase):
         # but the activation goal [done_hover] only has 1 task, so
         # fail_task_index=2 is out of range and the goal succeeds.
         self._wait_for_idle()
-
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
 
     def _wait_for_discovery(self, timeout=10.0):
         """Spin until the command publisher has at least one subscriber."""

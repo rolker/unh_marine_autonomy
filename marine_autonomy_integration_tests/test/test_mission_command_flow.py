@@ -125,6 +125,10 @@ class TestMissionCommandFlow(unittest.TestCase):
     def setUp(self):
         """Create test node with publishers and subscribers."""
         self.node = rclpy.create_node('integration_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.send_command_pub = self.node.create_publisher(
             String, 'marine/send_command', 10)
@@ -154,10 +158,6 @@ class TestMissionCommandFlow(unittest.TestCase):
             'and this test node) or the "marine/status/mission_manager" '
             'heartbeat publisher was not discovered.',
         )
-
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
 
     def _wait_for_discovery(self):
         """Spin until every link of the command chain is in the graph.
