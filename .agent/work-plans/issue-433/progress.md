@@ -278,3 +278,76 @@ All round 2 findings are closed. The plan is ready for implementation.
 **Decided-by**: owner for the CI hold ("Let's hold on CI changes for now"); host for the rest (Plan Review 9ffa24ca ready, 0 must-fix; implement PR 1 now; the zero-test guard (item 4, the ci.yml commit) is held out of PR 2 until the owner lifts the hold; log paths from 9ffa24ca)
 **After**: plan
 **Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 14:44 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**Branch**: feature/issue-433 (PR 1 only: item 1, the flake; not pushed)
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`
+**Commits**, in the plan's order:
+- `3ed5972a` Fail fast when mission_manager is not active before the launch tests
+- `708e1bd0` Request missing lifecycle transitions when the launch activation is missed
+- `7493b8db` Start the mock navigator before mission_manager in the launch tests
+- `ad1b6075` Gate the command-flow test on the whole command chain being discovered
+
+### What landed
+- New `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py`:
+  - `require_active()` polls `/mission_manager/get_state` for up to 10 s.
+  - If the node is not `active` by then, it logs `activation check: found state=<label>` and waits while a transition is in progress.
+  - Otherwise it requests only the missing transitions, configure only from `unconfigured`, then activate, each at most once.
+  - It passes only if a final `get_state` reads `active`. If not, it fails with a message naming the node and its state.
+  - `require_action_server()` is a bounded wait for an action server.
+- All five launch tests:
+  - `setUpClass` waits for `run_tasks`, then runs `require_active`, once per class. On failure it shuts rclpy down and re-raises.
+  - `mock_nav_node` now comes before `mm_node` in each launch description.
+  - Launch-driven activation (`LifecycleTransition`) is unchanged, as is the production 2 s `wait_for_server`.
+- `test_mission_command_flow.py` only: the discovery wait also requires `count_subscribers('marine/command') > 0` and `count_subscribers('marine/mission_manager/command') >= 2`.
+  - The docstring and commit say that graph counts do not prove the endpoints have matched.
+  - The four navigation tests keep their existing gate.
+- No CI files touched (owner's hold).
+
+### Checking the fallback by hand
+On domain 118, against a standalone `mission_manager` that nothing had configured, with `timeout=3`:
+- It logged `found state=unconfigured`.
+- It requested configure, then activate; both answered True.
+- The final reading was `active`.
+- A second call found `active` in 0.3 s and requested nothing.
+
+With no node present, it logged `found state=unknown` and raised AssertionError with "get_state did not answer". These were one-off script checks, not committed tests.
+
+### Measurement
+Setup:
+- Command: `colcon test --packages-select marine_autonomy_integration_tests --ctest-args -R test_mission_command_flow`, 50 counted runs per series, run one after another.
+- `ROS_DOMAIN_ID=117`. No other process held its DDS ports. Domain 118 was used only for the checks by hand, between the series.
+- After each run, the launch_test `.txt` log and the `.xunit.xml` were copied out.
+- Load was not added (no stress-ng).
+- Runtime: each run took about 5 s, not the 1-2 min estimated, so each series took about 4 min.
+
+| Series | Commit | Load avg at start / end (1, 5, 15 min) | Runs | Failed runs | Marker `found state=` | Activation seen at |
+|---|---|---|---|---|---|---|
+| before | `3ed5972a` (fail-fast only) | 1.09 1.42 1.32 / 4.59 2.60 1.78 | 50 | 0 | n/a (no fallback at this commit) | 0.5 s ×3, 0.7 s ×5, 0.8 s ×42 |
+| after | `ad1b6075` (full branch) | 4.65 3.53 2.26 / 2.38 4.04 2.89 | 50 | 0 | 0 | 0.3 s ×50 |
+
+What the counts show:
+- The flake did not reproduce in 100 local runs, with or without the changes, so they cannot show that the rate fell. At the CI rate of about 3/100, 0/50 happens about 22% of the time by chance. The local rate seen before was 1/12 and then 0/80.
+- No missed activation happened in 50 "after" runs (0 markers). Again, they cannot show that one cannot happen.
+- One real difference: with the navigator started first, activation completes at 0.3 s every time, against 0.5-0.8 s before. This fits on_activate no longer waiting for the `run_tasks` server. The race window in that step is shorter, but launch can still miss the configure `transition_event`.
+- Where this is decided: the CI rate over time, the marker count in CI logs, and the fail-fast message, which now names the state if the flake returns.
+- Not done here: a loaded or parallel series. It would need PR 2's per-test domain ids first.
+
+### Final check
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --ctest-args -LE linter` on the full branch:
+  - integration tests: 18 tests, 0 errors, 0 failures;
+  - mission_manager: 106 tests, 0 errors, 0 failures.
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the six changed files, compared with `rolling`:
+  - `ament_flake8`: the same 8 findings as `rolling`, none new (existing import order and quote style).
+  - `ament_pep257`: only D213. There are 23 now against 17 on `rolling`. The 6 new ones are this branch's new docstrings, written in the repo's existing style. The package has no linter tests.
+  - `ament_copyright`: flags the SPDX header as an unknown license, as it does for every file in the package (including `mock_navigator.py`).
+
+### For the PR
+- Mention rolker/ben_project11#35 (same family: a discovery race at bringup).
+- Check both CI jobs.
+- Say in the PR that 10 s is the wait, and that the ctest TIMEOUT should be raised if it proves short on CI.
