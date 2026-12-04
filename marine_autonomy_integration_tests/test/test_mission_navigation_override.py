@@ -20,12 +20,17 @@ import launch_testing.actions
 from launch_ros.actions import LifecycleNode, LifecycleTransition
 from lifecycle_msgs.msg import Transition
 from marine_autonomy_integration_tests import lifecycle_check
+from marine_autonomy_integration_tests import ros_domain
 
 from marine_interfaces.msg import Heartbeat
 from marine_nav_interfaces.action import RunTasks
 import pytest
 import rclpy
 from std_msgs.msg import String
+
+# Before launch_testing starts the launch service: the per-test default
+# domain, unless the caller exported ROS_DOMAIN_ID (see ros_domain.py).
+ros_domain.apply_default_domain()
 
 
 @pytest.mark.rostest
@@ -136,14 +141,34 @@ class TestMissionNavigationOverride(unittest.TestCase):
     # -- Helpers --
 
     def _wait_for_discovery(self, timeout=10.0):
-        """Spin until the command publisher has at least one subscriber."""
+        """Spin until both of this test's endpoints match mission_manager.
+
+        Both directions are checked: the command publisher has matched a
+        subscription and the heartbeat subscription has matched a
+        publisher (DDS match counts, not only the graph), and the graph
+        names mission_manager as the node on the other end of each.
+        rclpy cannot see whether mission_manager's own endpoints have
+        matched this test's yet, and nothing here proves it.
+        _wait_for_idle does not prove it either; it reaches a correct
+        idle state whether or not its first clear_tasks gets through.
+        """
         end_time = time.time() + timeout
         while time.time() < end_time:
             rclpy.spin_once(self.node, timeout_sec=0.1)
             if (self.cmd_pub.get_subscription_count() > 0
-                    and self.heartbeat_sub.get_publisher_count() > 0):
+                    and self.heartbeat_sub.get_publisher_count() > 0
+                    and self._mission_manager_is_peer()):
                 return True
         return False
+
+    def _mission_manager_is_peer(self):
+        """Check that mission_manager is on the far end of both topics."""
+        readers = self.node.get_subscriptions_info_by_topic(
+            '/marine/mission_manager/command')
+        writers = self.node.get_publishers_info_by_topic(
+            '/marine/status/mission_manager')
+        return (any(e.node_name == 'mission_manager' for e in readers)
+                and any(e.node_name == 'mission_manager' for e in writers))
 
     def _spin_until(self, predicate, timeout=20.0):
         """Spin the node until predicate returns True or timeout."""
@@ -154,24 +179,58 @@ class TestMissionNavigationOverride(unittest.TestCase):
                 return True
         return False
 
-    def _wait_for_idle(self):
-        """Wait for activation goals to complete, then clear heartbeats."""
-        got_done = self._spin_until(
-            lambda: any(
-                kv.key == 'Navigator' and kv.value == 'done'
-                for hb in self.heartbeats_rx for kv in hb.values
-            ),
-            timeout=15.0,
-        )
-        self.assertTrue(
-            got_done,
-            'Timed out waiting for Navigator=done heartbeat during '
-            'activation settle.',
-        )
-        settle_end = time.time() + 2.0
-        while time.time() < settle_end:
+    def _wait_for_idle(self, quiet=2.0, timeout=20.0):
+        """Bring mission_manager to a known idle state, then clear heartbeats.
+
+        mission_manager publishes its heartbeat only on navigator events,
+        so the activation goal's Navigator=done goes out once, possibly
+        before this test's subscription has matched. It is not waited
+        for. Instead clear_tasks resets the task list to done_hover alone,
+        the state activation leaves, and sends fresh goals, whose
+        heartbeats this test can see. If no heartbeat at all comes within
+        2 s, clear_tasks is sent once more; it is idempotent. A heartbeat
+        does not prove that clear_tasks arrived: while the activation goal
+        is still running, its feedback can come first. So it is not proof
+        that mission_manager's command subscription has matched.
+
+        Idle is a Navigator=done heartbeat followed by `quiet` seconds
+        with no heartbeat at all: clearTasks() sends two goals, and the
+        activation goal may still be running, so the first done seen may
+        not be the last. That end state is a correct idle either way: the
+        task list is done_hover alone, from clear_tasks or from activation.
+        """
+        for _ in range(2):
+            # Heartbeats from before the command prove nothing about it.
+            self.heartbeats_rx.clear()
+            self.cmd_pub.publish(String(data='clear_tasks'))
+            if self._spin_until(lambda: self.heartbeats_rx, timeout=2.0):
+                break
+        else:
+            self.fail('No heartbeat within 2 s of clear_tasks, sent twice.')
+
+        last_count = len(self.heartbeats_rx)
+        last_change = time.time()
+        end_time = last_change + timeout
+        while time.time() < end_time:
             rclpy.spin_once(self.node, timeout_sec=0.1)
-        self.heartbeats_rx.clear()
+            now = time.time()
+            if len(self.heartbeats_rx) != last_count:
+                last_count = len(self.heartbeats_rx)
+                last_change = now
+            elif (now - last_change >= quiet
+                    and self._is_done(self.heartbeats_rx[-1])):
+                self.heartbeats_rx.clear()
+                return
+        self.fail(
+            'mission_manager did not settle after clear_tasks: no '
+            f'Navigator=done heartbeat followed by {quiet} s of quiet '
+            f'within {timeout} s.')
+
+    @staticmethod
+    def _is_done(hb):
+        """Check whether a heartbeat reports Navigator=done."""
+        return any(kv.key == 'Navigator' and kv.value == 'done'
+                   for kv in hb.values)
 
     def _has_active_heartbeat_with_task(self, task_id):
         """Check if any active heartbeat has task_id as current nav task."""

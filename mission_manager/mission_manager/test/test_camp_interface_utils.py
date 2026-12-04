@@ -37,6 +37,11 @@ import sys
 import unittest
 from unittest.mock import MagicMock, patch
 
+# The rclpy logger methods both Jazzy and Rolling have (#432's list). A mock
+# logger with this spec raises AttributeError on .warn, as Rolling's logger
+# does, so a call to the removed alias fails here instead of in the field.
+_LOGGER_METHODS = ['debug', 'info', 'warning', 'error', 'fatal']
+
 # ---------------------------------------------------------------------------
 # Mock every ROS / marine module that camp_interface.py imports so that
 # the test can run without a ROS2 installation.
@@ -76,8 +81,13 @@ class TestParseLatLong(unittest.TestCase):
     def setUp(self):
         """Create a mock ROS node used by parseLatLong for logging."""
         self.node = MagicMock()
-        self.logger = MagicMock()
+        self.logger = MagicMock(spec=_LOGGER_METHODS)
         self.node.get_logger.return_value = self.logger
+
+    def test_mock_logger_rejects_warn(self):
+        """The mock logger has no .warn, as on Rolling (#432)."""
+        with self.assertRaises(AttributeError):
+            self.logger.warn('removed alias')
 
     # -- happy-path tests ---------------------------------------------------
 

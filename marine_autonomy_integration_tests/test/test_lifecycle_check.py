@@ -13,10 +13,15 @@ import threading
 import time
 
 from marine_autonomy_integration_tests import lifecycle_check
+from marine_autonomy_integration_tests import ros_domain
 import pytest
 import rclpy
 from rclpy.executors import SingleThreadedExecutor
 from rclpy.lifecycle import Node as LifecycleNode
+
+# Before rclpy.init: the per-test default domain, unless the caller
+# exported ROS_DOMAIN_ID (see ros_domain.py).
+ros_domain.apply_default_domain()
 
 
 @pytest.fixture
@@ -97,3 +102,16 @@ def test_missing_node_fails_with_its_state(ros):
     assert 'get_state did not answer' in str(excinfo.value)
     # Two waits of 0.5 s plus the bounded final read.
     assert time.monotonic() - start < 5.0
+
+
+@pytest.mark.parametrize('env, expected', [
+    ({'MAI_DEFAULT_DOMAIN_ID': '52'}, '52'),
+    ({'MAI_DEFAULT_DOMAIN_ID': '52', 'ROS_DOMAIN_ID': '163'}, '163'),
+    ({'MAI_DEFAULT_DOMAIN_ID': '52', 'ROS_DOMAIN_ID': ''}, '52'),
+    ({'ROS_DOMAIN_ID': '163'}, '163'),
+    ({}, None),
+])
+def test_apply_default_domain(env, expected):
+    """An exported ROS_DOMAIN_ID wins; the default applies only if unset."""
+    assert ros_domain.apply_default_domain(env) == expected
+    assert (env.get('ROS_DOMAIN_ID') or None) == expected

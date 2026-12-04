@@ -481,3 +481,349 @@ Checks: ament_cmake_pytest is in package.xml and found in CMake. flake8 has the 
 **Decided-by**: owner ("Merge now (Recommended)")
 **After**: merge
 **Decision**: merge
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:06 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: PR 1 merged (14da5a5c); the plan (080571b6) is unchanged since its review and names PR 2, not yet delivered. PR 2 is items 2, 3 and 5; item 4, the CI zero-test guard, stays out under the owner's hold on CI changes)
+**After**: plan
+**Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:12 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aa185b8b640201fa3, resume 2 of 3)
+
+**Branch**: feature/issue-433 at `ca867bdb` (PR 2, recreated from rolling at `14da5a5c`; not pushed)
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`, items 2, 3 and 5
+**Commits**, in the plan's order:
+- `398edfb8` Give each integration test its own fixed ROS_DOMAIN_ID
+- `4498e498` Use #432's strict logger spec in the CAMP interface tests
+- `ca867bdb` Raise cmake_minimum_required to 3.10 in two packages
+
+**Item 4, the CI zero-test guard, is not in this PR.** The owner is holding CI changes ("Let's hold on CI changes for now"). No CI files touched.
+
+### Item 2: per-test ROS_DOMAIN_ID
+- `marine_autonomy_integration_tests/CMakeLists.txt`: `ENV ROS_DOMAIN_ID=<n>` on every test, passed through to `ament_add_test`:
+  - `test_lifecycle_check` (the pytest added in PR 1): 51. This is one more than the plan's five, since that test also starts nodes.
+  - the five launch tests: 52-56.
+- **The ENV merge works:** `CTestTestfile.cmake` shows `"--env" "PYTHONDONTWRITEBYTECODE=1" "ROS_DOMAIN_ID=<n>"` for all six tests, so the `set_tests_properties` fallback was not needed.
+- **At runtime:** during a command-flow run with `ROS_DOMAIN_ID=119` in the shell, launch_test and all six launched processes carried `ROS_DOMAIN_ID=52` in `/proc/<pid>/environ`. The test passed (4/4).
+- **Why 51-56:**
+  - They are inside 1-101, so valid for both Fast DDS and Cyclone DDS, as the plan requires.
+  - They avoid 0 (the default).
+  - They avoid 60-99, the domains of ben_project11#35's harness (`dom=$((60 + n % 40))` in its plan's Appendix A). Domain 78 was in use by its series during this work.
+  - They avoid 40: that harness's Zenoh ports are 17400 + domain = 17460-17499, inside DDS domain 40's port block (17400-17649).
+  - No UDP ports were in use in the 51-56 blocks (20150-21649) when checked.
+
+### Item 3: strict logger mocks
+- Every logger mock in `mission_manager/mission_manager/test/test_camp_interface.py` is now `MagicMock(spec=_LOGGER_METHODS)`, with `_LOGGER_METHODS = ['debug', 'info', 'warning', 'error', 'fatal']` (#432's list). That covers the five `setUp` methods, plus the three `TestCampInterfaceInit` tests, which had relied on the free MagicMock that `mm.get_logger()` returns.
+- `test_camp_interface_utils.py`: the same, for its one logger mock (formerly line 79).
+- `RcutilsLogger` is not used as the spec, because rclpy is a MagicMock in `sys.modules` there.
+- Each file gets `test_mock_logger_rejects_warn` (AttributeError on `.warn`).
+- `camp_interface.py` calls only debug, error and info, so no existing test changed behaviour.
+
+### Item 5: cmake_minimum_required
+- Raised to 3.10 in `marine_autonomy_integration_tests` (was 3.5.1) and `mission_manager_interfaces` (was 3.8).
+- A clean rebuild of both under CMake 4.2.3 shows no deprecation warning. The integration-tests package had shown "Compatibility with CMake < 3.10 will be removed" earlier today.
+- Eleven other packages are still below 3.10 and are left alone; the PR should say so:
+  - at 3.5.1: helm_manager and marine_autonomy;
+  - at 3.8: marine_backscatter, marine_bathymetry_store, marine_contacts, marine_interfaces, marine_mbes_backscatter_store, marine_sidescan_mosaic, marine_survey_index, marine_tiled_raster_store and marine_vertical_datum.
+  - The plan counted eight at 3.8; there are nine.
+
+### Checks
+- Rolling, shell `ROS_DOMAIN_ID=119`; the tests use their own 51-56. Load average 4.62 at the start, with the ben#35 series running.
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --parallel-workers 1`:
+  - integration tests: all 16 test cases pass (3 lifecycle_check, 4+3+2+2+2 launch);
+  - mission_manager: 108/108 pass, including its flake8, pep257 and copyright tests (106 before, plus the 2 new tests).
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the changed files:
+  - `ament_lint_cmake` on both CMakeLists: clean.
+  - `ament_flake8` on both test files: clean.
+  - `ament_copyright`: clean.
+  - `ament_pep257` run on its own: D213 on the two files' existing module docstrings only, unchanged here; the package's own pep257 test passes.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `a82ddef7`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; PR 2 is items 2, 3 and 5, 3 code commits; no cold read per handoff)
+**Must-fix**: 0 | **Suggestions**: 1
+**Round**: 1 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner's hold.
+
+- **Domains 51-56**: they are distinct, so ctest -j inside the package cannot collide.
+  - CI runs `colcon test` over many packages in parallel. Inside this package, ctest runs one test at a time. The other packages' tests stay on domain 0, so the new domains separate this package from them.
+  - In CTestTestfile.cmake, every test gets `--env PYTHONDONTWRITEBYTECODE=1 ROS_DOMAIN_ID=<n>`, so the two variables merge.
+  - Ports for 51-56 (20150-21649) were free here.
+- **warn rejection**: every logger path in both files now rejects `warn`. In camp_interface.py all logging goes through `mission_manager.get_logger()` or `node.get_logger()`. Every CampInterface(mm) in the test now gets a logger with the spec list, and so does parseLatLong's node. The remaining plain MagicMock()s are tasks, messages, publishers and clocks, not loggers.
+- **CMake 3.10**: nothing depends on the old policies. The policies new between 3.5 and 3.10 cover visibility, try_compile, macOS RPATH, IPO and AUTOMOC. Neither package uses those (the one is Python only, the other rosidl). A clean-cache build of both packages gave no CMake warnings.
+- **Run**: on Rolling, with ROS_DOMAIN_ID=163 exported. The fixed ENV overrides it, so the launch tests actually ran on 51-56.
+  - marine_autonomy_integration_tests: 22 tests, 0 errors, 0 failures, and five launch tests "active after 0.3 s".
+  - mission_manager: 108 tests, 0 failures (106 plus the 2 new warn tests).
+  - flake8 is clean on both changed test files, as on rolling.
+
+### Findings
+- [x] (suggestion) The CMake comment says fixed domains keep "two builds on one machine" apart. They do not: two builds running the same test share its domain. The fixed ENV also overrides any ROS_DOMAIN_ID the caller exports (seen in this run), so a harness can no longer pick a private domain. Reword the comment, and state the trade-off in the PR — `marine_autonomy_integration_tests/CMakeLists.txt:17`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: approved 0/1, but the suggestion is a real regression for this workspace, where several agents run tests at once and each exports a private ROS_DOMAIN_ID: the fixed ENV overrides it, so two concurrent runs of the same test now share a domain. Address: a caller-exported ROS_DOMAIN_ID wins; the fixed per-test domain applies only when none is set; fix the comment; state the behaviour in the PR)
+**After**: publish
+**Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:17 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aa185b8b640201fa3, resume 3 of 3)
+
+**Branch**: feature/issue-433 at `defa1d9a`
+**Addressed**: Local Review (Pre-Push) at `a82ddef7` (2026-12-04 15:14 -05:00)
+**Commits**: `defa1d9a`
+
+### Actions
+- [x] An exported `ROS_DOMAIN_ID` now wins over the per-test domain, and the CMake comment is fixed — `marine_autonomy_integration_tests/CMakeLists.txt:17`.
+  - **What changed:**
+    - CMake sets `ENV MAI_DEFAULT_DOMAIN_ID=<n>` (51-56, the same values and reasons as before) in place of `ROS_DOMAIN_ID`.
+    - The new `marine_autonomy_integration_tests/ros_domain.py` has `apply_default_domain()`. It sets `ROS_DOMAIN_ID` from the default only when the caller set none; an empty value counts as unset.
+    - The five launch tests and `test_lifecycle_check.py` call it at module level.
+  - **Why module level works:** launch_testing executes the test module (`launch_test.py`, `_load_python_file_as_module`) before the runner builds the launch description and starts the launch service. So the value reaches launch_ros's own node, the test's nodes and every launched process, which inherit the environment.
+  - **No domain exported** (command-flow test):
+    - all five launched processes carried 52;
+    - `ros2 node list` on domain 52 mid-run showed every node, including `/launch_ros_<launch_test pid>` and `/integration_test_node`, which live inside the launch_test process;
+    - 4/4 passed.
+    - launch_test's own `/proc/<pid>/environ` shows no value because the domain is set in-process, so the node list is the proof for that process.
+  - **163 exported:**
+    - launch_test and all five launched processes carried 163;
+    - every node was listed on domain 163;
+    - 4/4 passed.
+  - `test_lifecycle_check.py` gains a parametrized `test_apply_default_domain` with five cases: default only, exported wins, empty counts as unset, exported only, neither.
+  - **For the PR body:** each integration test runs on its own default ROS domain (51-56) when the caller exports none, as on CI. An exported `ROS_DOMAIN_ID` always wins, so concurrent local runs stay apart by each exporting a private domain.
+
+### Checks
+- Rolling, with `ROS_DOMAIN_ID=171` exported (no ports in its block in use; load average 5.13 at the start, with the ben#35 series running).
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --parallel-workers 1`:
+  - integration tests: all 21 test cases pass (8 in test_lifecycle_check, 4+3+2+2+2 launch);
+  - mission_manager: 108/108 pass.
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the changed files:
+  - `ament_lint_cmake`: clean.
+  - `ament_flake8`: the same 8 old findings, none new.
+  - `ament_pep257`: D213 only, in the repo's docstring style. The two new ones are on `ros_domain.py`.
+  - `ament_copyright`: flags the SPDX header, as on every file in the package.
+- No CI files touched. Not pushed.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `c2862f6b`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; delta 9d44a70e..c2862f6b, one code commit defa1d9a; no cold read per handoff)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 2 | **Ship**: recommended — no must-fix findings
+
+defa1d9a addresses the round-1 suggestion: an exported ROS_DOMAIN_ID now wins over the per-test default, and the CMake comment is accurate.
+
+- **Ordering**: launch_testing's `run()` loads the test module, which makes the module-level `apply_default_domain()` call, before it builds LaunchTestRunner. The LaunchService, and the LaunchContext's copy of os.environ, are created only in `runner.run()`. So the domain reaches launch_ros's node, the test's own rclpy context and every launched process. In test_lifecycle_check.py the call runs at collection, before the `ros` fixture's `rclpy.init`.
+- **Nothing earlier**: the imports above the call (rclpy, launch_ros, lifecycle_check) create no context. launch_testing's own rclpy.init is only in launch_testing_ros's WaitForTopics, which these tests do not use.
+- **Installed**: `ament_python_install_package` installs ros_domain.py next to lifecycle_check.py (checked in install/).
+- **Unit test**: the 5 cases pass plain dicts and do not touch os.environ.
+- **Runs on Rolling**: before each run, the ports of the domain to be used were free.
+  - With ROS_DOMAIN_ID=163 exported: 27 tests, 0 failures, and five launch tests "active after 0.3 s". A UDP port sampler saw this run's traffic on domain 163 and none on 51-56.
+  - Unset: 27 tests, 0 failures. Traffic was on domains 51-56.
+- **flake8**: nothing new.
+
+### Findings
+- [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round 2 approved 0/0; publish PR 2)
+**After**: publish
+**Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 15:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #456 at `4f1d0cfe`
+**Sources**: 2 (Local Review (Pre-Push) @ `c2862f6b` (covers 4f1d0cfe via bookkeeping), 0 open findings; CI rollup run 47417780477)
+**Cross-source confirmations**: 0
+**CI**: failures-noted
+
+No pull-request reviews or comments. The local review has no open findings. The only open item is the Jazzy CI failure: `test_mission_navigation_override.py` setUp, "Timed out waiting for Navigator=done heartbeat during activation settle." Rolling passed.
+
+**Cause: a race in the tests. Not a defect in PR 2.**
+- mission_manager publishes `marine/status/mission_manager` only on navigator events (`CampInterface.navigatorFeedback` / `navigatorDone`, `camp_interface.py`). QoS is depth 10, volatile, reliable. Nothing is published on a timer. `Navigator=done` for the activation goal (the `done_hover` goal that `on_activate` → `updateNavigator` sends) goes out **once**. After that the node is silent until the next command.
+- `_wait_for_idle` (override and failure tests) waits for that one message. If the test's subscription is not matched before that message goes out, the message is lost. No later heartbeat comes, so the wait always runs out after 15 s.
+- `_wait_for_discovery` checks `heartbeat_sub.get_publisher_count() > 0`. That is the subscriber's view of the graph. It does not prove that mission_manager's writer has matched the reader, and it is checked only after the subscription exists.
+- Jazzy, run 47417780477: setUp started at 29.02. `navigator done` was logged at 30.95. The assertion fired at 47.18, so the 15 s wait began at about 32.18. Discovery finished about 1.2 s **after** the done heartbeat, which was therefore lost. The runner was busy: marine_sidescan_mosaic gtests were running in parallel.
+- Run 47415020167 (Rolling, failure test) and run 47175980779 (Rolling, failure test, before PR 1): `navigator done` was logged 2.5 s and about 17 s before the failure (38.25 vs a fail at 55.26) respectively. In 47415020167 it came **before** `activation check ... active`, so before setUp had created the subscription. Run 47414933221 (Rolling, override test) shows the same pattern.
+- PR 1 did not cause this. Run 47175980779 failed in the same way before PR 1 existed. PR 1 probably made it **more frequent**, for two reasons. 7493b8db starts the navigator first, so `wait_for_server` returns at once and the activation goal is sent, and finishes, sooner after activation. It also adds `require_action_server` + `require_active` to setUpClass, which delays the creation of the subscription. Either way the gap grows between the one-shot done and the moment the test listens. This rests on four failures in four runs, a small sample.
+- Not reproduced locally. The log timestamps settle the cause, and the ben_project11#35 series is running on this machine.
+
+**Scope**: in #433's scope. Item 1 is "intermittent integration tests", and this is the same kind of bringup discovery race that PR 1 targeted (ben_project11#35 is the same family). It affects `test_mission_navigation_override.py` and `test_mission_navigation_failure.py`. Plan Review af02527d finding 1 rules out the test driving activation itself, because launch-driven activation must stay.
+
+### Findings
+- [x] (major, CI rollup) Fix option A, recommended: do not depend on the lost one-shot. After discovery, have `_wait_for_idle` send a known command that sends a fresh goal, for example `clear_tasks`, which calls `updateNavigator` with only `done_hover`. Then wait for **that** goal's `Navigator=done`. Retry the command once if no `Navigator=active` or `done` arrives within about 2 s, which covers an unmatched writer. Apply this to both tests. Only the tests change; launch-driven activation and production code stay as they are. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py`
+- [x] (major, CI rollup) Fix option B, alternative to A: accept idle without the done message. After discovery, pass if `Navigator=done` is seen **or** a quiet window passes with no `Navigator=active` heartbeat. The window must exceed the mock's feedback interval by a margin, for example 3 × `feedback_interval`. This is simpler, but it is a weaker proof of idle: a heartbeat lost to an unmatched writer looks the same as idle. — same files (deferred: not taken: host chose A with C (Checkpoint 15:33), B is a weaker proof of idle)
+- [x] (minor, CI rollup) Fix option C, with A or B: make the discovery gate check both directions. Also require a matched event on the subscription (`SubscriptionEventCallbacks(matched=...)`, available on Jazzy and Rolling), or spin a short fixed time after the graph count. — same files, `_wait_for_discovery`
+- [x] (defer, not #433) Fix option D, in production: make the mission_manager Heartbeat periodic, or keep the last state (re-publish the last state at 1 Hz, or use TRANSIENT_LOCAL depth 1). `camp_interface.py`'s own comment says it uses a "periodic cadence" that survives the UDP bridge, yet the heartbeat stops when idle. This touches CAMP↔mission_manager, which the owner has reserved for the later review (plan line 9). Raise it there; do not fix it here. — `mission_manager/mission_manager/mission_manager/camp_interface.py` (deferred: out of #433: mission_manager heartbeat semantics wait for the owner's CAMP-mission_manager review)
+- [x] (process) Record in port-handoff.md that PR 1 (#455, 14da5a5c) merged while its last heads (be5bd612, f99abb35) were red on this failure. — `.agent/work-plans/issue-433/progress.md` (deferred: done by the host in port-handoff.md (Checkpoint 15:33))
+
+### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: in #433 item 1's scope, test-only. Address options A and C in the two affected tests (test_mission_navigation_override, test_mission_navigation_failure): after a two-way match check, drive a fresh goal and wait for its own done instead of the one-shot activation done. B is not taken (weaker proof). D stays out (mission_manager heartbeat semantics belong to the owner's CAMP-mission_manager review). The process item is done (port-handoff.md). Launch-driven activation stays (Plan Review af02527d))
+**After**: findings
+**Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:50 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**PR**: #456 at `42d8c2f8`
+**Addressed**: Integrated Review at `4f1d0cfe` (2026-12-04 15:33 -05:00), per the host's Checkpoint (2026-12-04 15:33 -05:00): options A and C only
+**Commits**: 00e106ab (C), 42d8c2f8 (A)
+
+### Actions
+- [x] A: `_wait_for_idle` no longer waits for the one-shot activation done. It sends `clear_tasks` (CampInterface.commandCallback → MissionManager.clearTasks: task list reset to `done_hover` alone, the state activation leaves, then fresh goals; idempotent), clears heartbeats first, resends once if no heartbeat answers within 2 s, and takes idle as a Navigator=done followed by 2 s with no heartbeat (clearTasks sends two goals; the activation goal may still run). Launch-driven activation unchanged. — `marine_autonomy_integration_tests/test/test_mission_navigation_{override,failure}.py` `_wait_for_idle`
+- [x] B — (deferred: not taken, host decision)
+- [x] C: `_wait_for_discovery` keeps the DDS match counts of both own endpoints (`get_subscription_count` / `get_publisher_count`, both rmw-matched counts, on Jazzy and Rolling) and now also requires the graph (`get_{subscriptions,publishers}_info_by_topic`, present since Foxy) to name `mission_manager` on the far end of both topics. rclpy cannot observe mission_manager's own endpoints' match state; the heartbeat that answers `clear_tasks` (A) proves that direction end to end. — same files, `_wait_for_discovery`
+- [x] D — (deferred: CAMP↔mission_manager review, out of #433)
+- [x] Process item — (deferred: done by the host in port-handoff.md)
+
+### Proof
+- Race shown (Rolling, ROS_DOMAIN_ID=163, scratch copies with a 5 s sleep before the heartbeat subscription is created): old override and old failure both FAILED with "Timed out waiting for Navigator=done heartbeat during activation settle." (the CI message); new override OK (27.8 s), new failure OK (10.3 s). Retry path: new failure with the first `clear_tasks` dropped: OK (12.3 s).
+- Series (Rolling, ROS_DOMAIN_ID=161, checked free, `launch_test` directly, sequential): override 20/20 pass (mean 26.4 s, max 26.6 s); failure 20/20 pass (mean 7.4 s, max 7.8 s).
+- Package: `colcon test --packages-select marine_autonomy_integration_tests --parallel-workers 1`, ROS_DOMAIN_ID=161: 27 tests, 0 errors, 0 failures.
+- Not run on Jazzy (none on this machine); CI's Jazzy job is the check there. ament_flake8 on both files: only the pre-existing I100 import-order finding.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:59 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `ff404890`
+**Base**: origin/feature/issue-433
+**Depth**: Light (reason: per handoff; 2 test files, ~130 lines, no cold read)
+**Must-fix**: 0 | **Suggestions**: 1
+**Round**: 3 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Checked: (1) Timing: override measured as launch ~1.5 s, discovery <1 s, idle ~8 s (activation goal tail + two serialized clear_tasks goals at 2.2 s each + 2 s quiet), body ~15.5 s, shutdown ~1 s; all but startup/discovery are fixed mock sleeps, so a slow runner (Jazzy CI spent ~5 s before the old 15 s wait) lands near 30-33 s, plus 2 s with the clear_tasks retry: well under 60 s. Only failing runs sum their timeouts past 60 s (pre-existing body timeouts). (2) Quiet window: clearTasks() sends both goals synchronously in one callback; mock_navigator's single-threaded spin runs goals back to back (logs: done and next accept in the same ms) with feedback heartbeats every 0.5 s (override) / 0.3 s (failure); no goal can start after 2 s quiet. (3) TopicEndpointInfo.node_name and get_{publishers,subscriptions}_info_by_topic exist in Jazzy rclpy (topic_endpoint_info.py, since Foxy); names match the launch (root namespace). (4) clear_tasks leaves tasks=[done_hover], as activation; override_task_id is None in a fresh process; one test per file. Runs: Rolling, ROS_DOMAIN_ID=172 (checked free), FASTDDS_BUILTIN_TRANSPORTS=UDPv4: failure 5/5 (7.2-7.5 s), override 5/5 (26.2-26.5 s). ament_flake8: only the pre-existing I100.
+
+### Findings
+- [x] (suggestion) The docstring overstates the proof: when the activation goal is still running at clear_tasks (seen in override runs: activation accepted 0.5 s before clear_tasks), its feedback heartbeat satisfies the "answer" check, so mission_manager's command reader is not proven matched; the outcome is still a correct idle. Soften the wording, or note it. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py:152`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py:152`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:00 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: approved 0/1; the suggestion corrects a docstring that overstates what the test proves, so address it before pushing)
+**After**: publish
+**Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 16:01 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent a5d0883e464d582c8, resume 1 of 3)
+
+**PR**: #456 at `c1c7e8e5`
+**Addressed**: Local Review (Pre-Push) at `ff404890` (2026-12-04 15:59 -05:00)
+**Commits**: c1c7e8e5
+
+### Actions
+- [x] Docstrings no longer overstate the proof. `_wait_for_discovery` says mission_manager's own match is not proven, here or by `_wait_for_idle`. `_wait_for_idle` says a heartbeat after clear_tasks may be the activation goal's feedback, so it does not prove the command subscription matched. What the test guarantees instead is a correct idle state (done_hover alone), whether or not the first clear_tasks gets through. The fail message is now "No heartbeat within 2 s of clear_tasks, sent twice." Only docstrings and that message changed. — `marine_autonomy_integration_tests/test/test_mission_navigation_{override,failure}.py` (`_wait_for_discovery` ~line 150, `_wait_for_idle`)
+
+### Checks
+- ament_flake8 on both files: only the existing I100 import-order finding. ament_pep257: only D213, the accepted style.
+- Rolling, ROS_DOMAIN_ID=165 (its port block was checked free), one `launch_test` run each: override OK (24.9 s), failure OK (5.7 s). Neither run hung, so FASTDDS_BUILTIN_TRANSPORTS was not set.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 16:01 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `7d9c07e6`
+**Base**: origin/feature/issue-433
+**Depth**: Light (reason: round 4 convergence check per handoff: wording fix c1c7e8e5 and entry 7d9c07e6 only; no cross-model reviewers, tests not rerun per handoff)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 4 | **Ship**: recommended — no must-fix findings
+
+Checked: `git diff 73d1cf94..c1c7e8e5 -- '*.py'` changes only the docstrings of `_wait_for_discovery` and `_wait_for_idle` and the `self.fail` message, identically in both files; no code line changed. The new wording matches the round 3 finding: a heartbeat after clear_tasks can be the activation goal's feedback, so it does not prove mission_manager's command subscription matched, and the end state is a correct idle (done_hover alone) either way.
+
+### Findings
+- [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:02 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round 4 approved 0/0; push the race fix)
+**After**: publish
+**Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 16:10 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+**Dispatch**: resumed (agent a880bf56a1ea6f128, resume 1 of 3)
+
+**PR**: #456 at `672157c0`
+**Sources**: 2 (Local Review (Pre-Push) @ `7d9c07e6`, covering 672157c0 through bookkeeping-only commits, approved with 0 must-fix and 0 suggestions; CI rollup, run 47424578138)
+**Cross-source confirmations**: 0
+**CI**: all-pass
+
+The pull request on GitHub has no reviews and no conversation comments.
+
+CI is green at 672157c0. Jazzy passed in 7m46s and Rolling in 6m24s. The navigation tests passed on both jobs: override in 30.0 s and 27.4 s, failure in 8.2 s and 7.4 s.
+
+This entry closes the findings of the previous Integrated Review (at 4f1d0cfe):
+- **Fixed:**
+  - A, reaching idle with a fresh goal sent by `clear_tasks`: 00e106ab and 42d8c2f8.
+  - C, checking discovery in both directions: same commits.
+  - Docstrings: c1c7e8e5.
+  - Local reviews 73d1cf94 and e99f3c1c approved these commits.
+- **Deferred by the host:**
+  - B, counting a quiet window as idle: superseded by A.
+  - D, a periodic or latched Heartbeat in mission_manager: belongs to the CAMP↔mission_manager review.
+- **Done:** the process note about #455 merging while red.
+
+No open findings.
+
+### Findings
+
+### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:16 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Merge now, --no-wait"); CI green at the last code head 672157c0, records-only head 1fae02a1 still running at merge
+**After**: merge
+**Decision**: merge
