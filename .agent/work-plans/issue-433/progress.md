@@ -544,3 +544,31 @@ Checks: ament_cmake_pytest is in package.xml and found in CMake. flake8 has the 
   - `ament_flake8` on both test files: clean.
   - `ament_copyright`: clean.
   - `ament_pep257` run on its own: D213 on the two files' existing module docstrings only, unchanged here; the package's own pep257 test passes.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `a82ddef7`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; PR 2 is items 2, 3 and 5, 3 code commits; no cold read per handoff)
+**Must-fix**: 0 | **Suggestions**: 1
+**Round**: 1 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner's hold.
+
+- **Domains 51-56**: they are distinct, so ctest -j inside the package cannot collide.
+  - CI runs `colcon test` over many packages in parallel. Inside this package, ctest runs one test at a time. The other packages' tests stay on domain 0, so the new domains separate this package from them.
+  - In CTestTestfile.cmake, every test gets `--env PYTHONDONTWRITEBYTECODE=1 ROS_DOMAIN_ID=<n>`, so the two variables merge.
+  - Ports for 51-56 (20150-21649) were free here.
+- **warn rejection**: every logger path in both files now rejects `warn`. In camp_interface.py all logging goes through `mission_manager.get_logger()` or `node.get_logger()`. Every CampInterface(mm) in the test now gets a logger with the spec list, and so does parseLatLong's node. The remaining plain MagicMock()s are tasks, messages, publishers and clocks, not loggers.
+- **CMake 3.10**: nothing depends on the old policies. The policies new between 3.5 and 3.10 cover visibility, try_compile, macOS RPATH, IPO and AUTOMOC. Neither package uses those (the one is Python only, the other rosidl). A clean-cache build of both packages gave no CMake warnings.
+- **Run**: on Rolling, with ROS_DOMAIN_ID=163 exported. The fixed ENV overrides it, so the launch tests actually ran on 51-56.
+  - marine_autonomy_integration_tests: 22 tests, 0 errors, 0 failures, and five launch tests "active after 0.3 s".
+  - mission_manager: 108 tests, 0 failures (106 plus the 2 new warn tests).
+  - flake8 is clean on both changed test files, as on rolling.
+
+### Findings
+- [ ] (suggestion) The CMake comment says fixed domains keep "two builds on one machine" apart. They do not: two builds running the same test share its domain. The fixed ENV also overrides any ROS_DOMAIN_ID the caller exports (seen in this run), so a harness can no longer pick a private domain. Reword the comment, and state the trade-off in the PR — `marine_autonomy_integration_tests/CMakeLists.txt:17`
