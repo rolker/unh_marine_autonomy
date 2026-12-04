@@ -46,7 +46,8 @@ For each distro, under a lock (`flock` on `<cache>/lock`):
 
 1. **Image.** `nightly/Containerfile`, `FROM docker.io/library/ros:<distro>-ros-base`, plus
    ros-dev-tools, ccache, and repos-manifest from agent_workspace at `RM_SHA` (in
-   `run.sh`). Tagged `p11-nightly:<distro>-<hash of the Containerfile and both build
+   `run.sh`), and the ROS package.xml schemas, mapped by the XML catalog so that
+   ament_xmllint works with no network. Tagged `p11-nightly:<distro>-<hash of the Containerfile and both build
    arguments>`, built with `--pull=newer`.
 2. **Prepare** (one container, default network, `--cpus N --memory 32g --pids-limit 8192`):
    `rosdep update`; `repos-manifest resolve --role simulator`; `vcs import` of each layer into
@@ -85,7 +86,9 @@ Under `--out DIR`:
   `junit/run1`, `junit/run2`, `build.log`, `test.log`, `sources.repos`, `timings.tsv`.
 
 stdout carries one `===== FAILED: <distro>/<pkg>/<test> =====` or
-`===== FLAKY: ... =====` line per problem.
+`===== FLAKY: ... =====` line per problem, at most 100 of each, then one
+`===== FAILED: <distro>: N more, see <distro>/summary.json =====` line. A linter reports
+each violation as a test, so a package can have hundreds.
 
 ## Exit codes
 

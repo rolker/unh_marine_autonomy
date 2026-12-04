@@ -25,6 +25,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 SCHEMA = 1
+# At most this many FAILED (and FLAKY) lines on stdout; summary.json and results.tsv have all.
+MAX_PRINTED = 100
 
 PASS, FAIL, FLAKY, SKIPPED = "pass", "fail", "flaky", "skipped"
 
@@ -341,10 +343,12 @@ def cmd_distro(args):
     with open(os.path.join(args.dir, "results.tsv"), "w") as handle:
         for (pkg, test), status in sorted(results.items()):
             handle.write(f"{pkg}\t{test}\t{status}\n")
-    for item in summary["failed"]:
-        print(f"===== FAILED: {args.distro}/{item} =====")
-    for item in summary["flaky"]:
-        print(f"===== FLAKY: {args.distro}/{item} =====")
+    for kind, items in (("FAILED", summary["failed"]), ("FLAKY", summary["flaky"])):
+        for item in items[:MAX_PRINTED]:
+            print(f"===== {kind}: {args.distro}/{item} =====")
+        if len(items) > MAX_PRINTED:
+            print(f"===== {kind}: {args.distro}: {len(items) - MAX_PRINTED} more, "
+                  f"see {args.distro}/summary.json =====")
     return code
 
 

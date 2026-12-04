@@ -243,3 +243,14 @@ def test_top_summary(tmp_path):
 def test_top_missing_distro_summary_is_error(tmp_path):
     code = summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling"])
     assert code == 4
+
+
+def test_printed_lines_are_capped(tmp_path, capsys):
+    cases = [("cpplint.xunit.xml", "a.cpplint", f"f{i}", "fail") for i in range(150)]
+    out = make_distro(tmp_path, {"a": ("0", cases, None)}, {"a": ("0", cases, None)})
+    code, summary = run_distro(out)
+    assert code == 1
+    assert len(summary["failed"]) == 150
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == summarize.MAX_PRINTED + 1
+    assert lines[-1] == "===== FAILED: rolling: 50 more, see rolling/summary.json ====="

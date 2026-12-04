@@ -21,7 +21,19 @@ RUN rm -f /etc/apt/apt.conf.d/docker-clean \
  && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache \
  && apt-get update \
  && apt-get install -y --no-install-recommends ros-dev-tools ccache git python3-venv \
+      libxml2-utils curl ca-certificates \
  && rm -rf /var/lib/apt/lists/*
+
+# The tests run with no network, and ament_xmllint validates each package.xml against the
+# schema at http://download.ros.org/schema/. The schemas are kept in the image and the
+# system XML catalog maps that URL to them.
+RUN mkdir -p /usr/share/xml/ros-schema \
+ && for f in package_format1.xsd package_format2.xsd package_format3.xsd; do \
+      curl -fsSL --retry 3 -o "/usr/share/xml/ros-schema/$f" "http://download.ros.org/schema/$f" || exit 1; \
+    done \
+ && { [ -f /etc/xml/catalog ] || xmlcatalog --noout --create /etc/xml/catalog; } \
+ && xmlcatalog --noout --add rewriteURI http://download.ros.org/schema/ \
+      file:///usr/share/xml/ros-schema/ /etc/xml/catalog
 
 RUN test -n "${RM_SHA}" \
  && python3 -m venv /opt/rm-venv \
