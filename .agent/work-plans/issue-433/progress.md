@@ -351,3 +351,30 @@ What the counts show:
 - Mention rolker/ben_project11#35 (same family: a discovery race at bringup).
 - Check both CI jobs.
 - Say in the PR that 10 s is the wait, and that the ctest TIMEOUT should be raised if it proves short on CI.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 14:47 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `72c880f0`
+**Base**: origin/rolling
+**Depth**: Standard (reason: ~300 code lines over 6 files, a new shared test helper; no governance or CI files)
+**Must-fix**: 0 | **Suggestions**: 4
+**Round**: 1 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Reviewed the code commits 3ed5972a, 708e1bd0, 7493b8db, ad1b6075. Specialists: static analysis, governance and plan drift (lead), cross-model codex (completed, 2 must-fix + 1 suggestion as written; judged below). No separate Claude adversarial subagent: the lead's own read covered the five points of the handoff.
+
+- **Fallback vs launch's late LifecycleTransition**: no conflicting request is possible. Launch only ever requests configure and activate; launch_ros waits for change_state, and a rejected late request only logs "Failed to make transition" (lifecycle_event_manager.py), it does not fail the test. Success is judged by a fresh get_state. Every wait is bounded, the failure names the node and both states, and it runs once per class in setUpClass.
+- **Reordering**: launch order only sets spawn order. The tests now usually start the navigator before mission_manager, while production (robot_core_launch.py: mission_manager include, navigator include after it, commented out on Rolling) does the opposite. Activation with no navigator present (the 2 s wait_for_server timeout) is now covered only by the mocked unit tests in test_mission_manager.py.
+- **`>= 2` gate**: the two are CampInterface's subscriber (created in on_configure, so present once require_active passed) and the test node's own. The receiver only publishes there. A lower bound, so a later extra subscriber does not break it. Stable.
+- **Measurement claims**: they do not overstate. 0/50 and 0/50 are reported as unable to show a rate change, and the 22% figure is right (0.97^50).
+- **D213**: acceptable. 6 new, in the repo's existing D212 style; the package has no linter tests. flake8 shows the same 8 findings as rolling.
+- **Run here**: colcon test on Rolling, ROS_DOMAIN_ID=143: 18 tests, 0 errors, 0 failures; all 5 classes logged "active after 0.3 s", no marker.
+
+### Findings
+- [ ] (suggestion) When get_state first answers just after the initial 10 s, `state` is None and the fallback is skipped, so a reachable node that is only slow fails without recovery. Let the fallback wait for the get_state service and decide from its first reading (codex) — `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py:175`
+- [ ] (suggestion) The worst case is about 40 s: 10 s action gate, 10 s poll, 10 s fallback and a fresh 10 s final read. Against the 60 s ctest default, a late fallback plus slow tests could be killed before the message is reported. Bound the final read within the fallback deadline, or short (codex) — `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py:181`
+- [ ] (suggestion) Register `self.node.destroy_node` with addCleanup in setUp. A failed discovery gate skips tearDown and leaks the test subscriber, which a later test would count toward `>= 2`. Pre-existing pattern; matters only in a run already failing (codex) — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:127`
+- [ ] (suggestion) Say in the PR, or in a comment by the launch description, that the tests now start the navigator first, unlike production, and that activation without a navigator is covered only by the mocked unit tests — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:91`
