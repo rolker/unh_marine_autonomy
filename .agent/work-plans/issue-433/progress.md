@@ -425,3 +425,26 @@ Reviewed the code commits 3ed5972a, 708e1bd0, 7493b8db, ad1b6075. Specialists: s
   - `ament_copyright`: flags the SPDX header, as on every file in the package.
   - `ament_xmllint` on package.xml: clean.
 - No CI files touched. Not pushed.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 14:54 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `87aacde8`
+**Base**: origin/rolling
+**Depth**: Standard (reason: whole-branch classification as round 1; this round reviewed the delta f7bb510f..87aacde8 per handoff, no cold read per handoff)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 2 | **Ship**: recommended — no must-fix findings
+
+All four suggestions from the round-1 review f7bb510f are addressed, and nothing is broken:
+- **Late get_state answer** (05f24157): the fallback now runs whatever the state, and waits for get_state in bounded steps of at most 1 s within its deadline. ddc7c635's in-process lifecycle node test covers this case, plus an unconfigured node and a missing node.
+- **Worst case** (9cd21837): the final read happens only when get_state is served, and is capped at 1 s. A failing class setup now takes about 32 s, against ctest's 60 s limit.
+- **addCleanup** (b227d753): registered right after create_node in all five tests. The removed tearDowns held only destroy_node.
+- **Start order** (e5d09da0): the comment matches robot_core_launch.py and test_mission_manager.py.
+
+Checks: ament_cmake_pytest is in package.xml and found in CMake. flake8 has the same 8 findings as rolling, none new. pep257 shows only one new D213 (the accepted style). colcon test on Rolling, ROS_DOMAIN_ID=157 (its ports were checked free): 22 tests, 0 errors, 0 failures. test_lifecycle_check passed 3/3 in 4.2 s; all five launch tests logged "active after 0.3 s", with no marker.
+
+### Findings
+- [ ] No issues found. LGTM.
