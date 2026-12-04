@@ -22,6 +22,7 @@ import pytest
 
 import rclpy
 
+from marine_autonomy_integration_tests import lifecycle_check
 from marine_interfaces.msg import Heartbeat
 from std_msgs.msg import String
 
@@ -106,8 +107,13 @@ class TestMissionCommandFlow(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Initialize ROS context."""
+        """Initialize ROS context and check the launch brought mission_manager up."""
         rclpy.init()
+        try:
+            lifecycle_check.require_active('/mission_manager')
+        except BaseException:
+            rclpy.shutdown()
+            raise
 
     @classmethod
     def tearDownClass(cls):

@@ -17,6 +17,7 @@ import launch_testing
 import launch_testing.actions
 from launch_ros.actions import LifecycleNode, LifecycleTransition
 from lifecycle_msgs.msg import Transition
+from marine_autonomy_integration_tests import lifecycle_check
 
 from marine_interfaces.msg import Heartbeat
 import pytest
@@ -81,8 +82,13 @@ class TestMissionNavigationRejection(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Initialize ROS context."""
+        """Initialize ROS context and check the launch brought mission_manager up."""
         rclpy.init()
+        try:
+            lifecycle_check.require_active('/mission_manager')
+        except BaseException:
+            rclpy.shutdown()
+            raise
 
     @classmethod
     def tearDownClass(cls):
