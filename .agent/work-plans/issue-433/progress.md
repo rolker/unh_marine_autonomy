@@ -49,3 +49,11 @@ issue: 433
 - [ ] Split: one PR for item 1, one for items 2-5, item 6 as a verification task.
 - [ ] For item 1, land the fail-fast check in setUp first, then choose the fix; cover the 2 s on_activate wait and the discovery-gate gap.
 - [ ] Record the done_hover "Goal rejected" observation on the deferred CAMP-to-mission_manager review, not in #433.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 14:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: proceed, no scope change. Delivered in parts within this issue: PR 1 item 1 (the flake: fail-fast get_state check in setUp first, then the activation/on_activate wait/discovery-gate fix), PR 2 items 2-5, item 6 a verification task recorded in progress. The done_hover "Goal rejected" observation stays with the deferred CAMP→mission_manager review, not here)
+**After**: issue-actions
+**Decision**: proceed
