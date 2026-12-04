@@ -272,6 +272,12 @@ repositories:
     version: jazzy
     layer: sensors
     groups: [field]
+  garmin_sidescan:
+    type: git
+    url: https://github.com/rolker/garmin_sidescan.git
+    version: jazzy
+    layer: sensors
+    groups: [field]
   imagenex_deltat:
     type: git
     url: https://github.com/rolker/imagenex_deltat.git
