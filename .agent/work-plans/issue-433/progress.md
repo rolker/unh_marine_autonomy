@@ -778,3 +778,11 @@ Checked: `git diff 73d1cf94..c1c7e8e5 -- '*.py'` changes only the docstrings of 
 
 ### Findings
 - [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:02 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round 4 approved 0/0; push the race fix)
+**After**: publish
+**Decision**: publish
