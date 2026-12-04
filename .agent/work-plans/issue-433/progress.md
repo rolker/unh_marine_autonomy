@@ -735,7 +735,7 @@ No pull-request reviews or comments. The local review has no open findings. The 
 Checked: (1) Timing: override measured as launch ~1.5 s, discovery <1 s, idle ~8 s (activation goal tail + two serialized clear_tasks goals at 2.2 s each + 2 s quiet), body ~15.5 s, shutdown ~1 s; all but startup/discovery are fixed mock sleeps, so a slow runner (Jazzy CI spent ~5 s before the old 15 s wait) lands near 30-33 s, plus 2 s with the clear_tasks retry: well under 60 s. Only failing runs sum their timeouts past 60 s (pre-existing body timeouts). (2) Quiet window: clearTasks() sends both goals synchronously in one callback; mock_navigator's single-threaded spin runs goals back to back (logs: done and next accept in the same ms) with feedback heartbeats every 0.5 s (override) / 0.3 s (failure); no goal can start after 2 s quiet. (3) TopicEndpointInfo.node_name and get_{publishers,subscriptions}_info_by_topic exist in Jazzy rclpy (topic_endpoint_info.py, since Foxy); names match the launch (root namespace). (4) clear_tasks leaves tasks=[done_hover], as activation; override_task_id is None in a fresh process; one test per file. Runs: Rolling, ROS_DOMAIN_ID=172 (checked free), FASTDDS_BUILTIN_TRANSPORTS=UDPv4: failure 5/5 (7.2-7.5 s), override 5/5 (26.2-26.5 s). ament_flake8: only the pre-existing I100.
 
 ### Findings
-- [ ] (suggestion) The docstring overstates the proof: when the activation goal is still running at clear_tasks (seen in override runs: activation accepted 0.5 s before clear_tasks), its feedback heartbeat satisfies the "answer" check, so mission_manager's command reader is not proven matched; the outcome is still a correct idle. Soften the wording, or note it. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py:152`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py:152`
+- [x] (suggestion) The docstring overstates the proof: when the activation goal is still running at clear_tasks (seen in override runs: activation accepted 0.5 s before clear_tasks), its feedback heartbeat satisfies the "answer" check, so mission_manager's command reader is not proven matched; the outcome is still a correct idle. Soften the wording, or note it. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py:152`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py:152`
 
 ## Checkpoint
 **Status**: complete
@@ -744,3 +744,20 @@ Checked: (1) Timing: override measured as launch ~1.5 s, discovery <1 s, idle ~8
 **Decided-by**: host (orchestrator: approved 0/1; the suggestion corrects a docstring that overstates what the test proves, so address it before pushing)
 **After**: publish
 **Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 16:01 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent a5d0883e464d582c8, resume 1 of 3)
+
+**PR**: #456 at `c1c7e8e5`
+**Addressed**: Local Review (Pre-Push) at `ff404890` (2026-12-04 15:59 -05:00)
+**Commits**: c1c7e8e5
+
+### Actions
+- [x] Docstrings no longer overstate the proof. `_wait_for_discovery` says mission_manager's own match is not proven, here or by `_wait_for_idle`. `_wait_for_idle` says a heartbeat after clear_tasks may be the activation goal's feedback, so it does not prove the command subscription matched. What the test guarantees instead is a correct idle state (done_hover alone), whether or not the first clear_tasks gets through. The fail message is now "No heartbeat within 2 s of clear_tasks, sent twice." Only docstrings and that message changed. — `marine_autonomy_integration_tests/test/test_mission_navigation_{override,failure}.py` (`_wait_for_discovery` ~line 150, `_wait_for_idle`)
+
+### Checks
+- ament_flake8 on both files: only the existing I100 import-order finding. ament_pep257: only D213, the accepted style.
+- Rolling, ROS_DOMAIN_ID=165 (its port block was checked free), one `launch_test` run each: override OK (24.9 s), failure OK (5.7 s). Neither run hung, so FASTDDS_BUILTIN_TRANSPORTS was not set.
