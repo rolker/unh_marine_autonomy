@@ -117,3 +117,11 @@ The split and the PR 2 skeleton are sound. PR 1's central change would hide a ra
 - [ ] Raise cmake_minimum_required to 3.10, not 3.8.
 - [ ] Replace the 100–200 full-package runs with a single-test `--retest-until-fail` series under load, plus the activation-missed marker count.
 - [ ] Widen the discovery gate with graph counts on `marine/command` and `marine/mission_manager/command`.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 14:25 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: revise per Plan Review af02527d, all of it: keep launch-driven activation, test waits on get_state, logs a "launch activation missed" marker and requests only missing transitions (once per class), fails if not active; measure with the affected test only (-R, --retest-until-fail) ~50 runs each way counting the marker; per-test ROS_DOMAIN_ID in CMakeLists, landed before any measurement; #432's explicit logger spec list; guard working-directory per job; cmake_minimum_required 3.10; PR 1 steps as separate commits; wider discovery gate on the two command topics. The production exposure (respawned mission_manager never reconfigured) goes to the owner, not into this issue)
+**After**: plan
+**Decision**: revise
