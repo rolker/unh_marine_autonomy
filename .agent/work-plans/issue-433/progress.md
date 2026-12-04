@@ -57,3 +57,11 @@ issue: 433
 **Decided-by**: host (orchestrator: proceed, no scope change. Delivered in parts within this issue: PR 1 item 1 (the flake: fail-fast get_state check in setUp first, then the activation/on_activate wait/discovery-gate fix), PR 2 items 2-5, item 6 a verification task recorded in progress. The done_hover "Goal rejected" observation stays with the deferred CAMP→mission_manager review, not here)
 **After**: issue-actions
 **Decision**: proceed
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-04 14:40 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `46139c5d`
+
+Two PRs: PR 1 (item 1) lands a fail-fast get_state check in setUp, then test-node-driven configure/activate, a wait for the mock navigator and a wider discovery gate, with before/after run counts (same family as ben_project11#35); PR 2 covers items 2-5, the CI zero-test guard as a separate commit needing the owner's yes. Item 6 is a verification task: launch the ben sim on Rolling with the real navigator once nav#127 allows, send one mission, confirm Navigator=active, and record the result here and on nav#127.
