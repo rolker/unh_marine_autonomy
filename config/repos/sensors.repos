@@ -15,6 +15,10 @@ repositories:
     type: git
     url: https://github.com/rolker/marine_tools.git
     version: jazzy
+  garmin_sidescan:
+    type: git
+    url: https://github.com/rolker/garmin_sidescan.git
+    version: jazzy
   imagenex_deltat:
     type: git
     url: https://github.com/rolker/imagenex_deltat.git
