@@ -147,10 +147,12 @@ class TestMissionCommandFlow(unittest.TestCase):
         discovered = self._wait_for_discovery()
         self.assertTrue(
             discovered,
-            'DDS discovery did not complete within 10 seconds: '
-            'either the "marine/send_command" subscriber (command bridge) '
-            'or the "marine/status/mission_manager" heartbeat publisher '
-            'was not discovered.',
+            'DDS discovery did not complete within 10 seconds: one of the '
+            '"marine/send_command" subscriber (command bridge sender), the '
+            '"marine/command" subscriber (command bridge receiver), the two '
+            '"marine/mission_manager/command" subscribers (mission_manager '
+            'and this test node) or the "marine/status/mission_manager" '
+            'heartbeat publisher was not discovered.',
         )
 
     def tearDown(self):
@@ -158,12 +160,22 @@ class TestMissionCommandFlow(unittest.TestCase):
         self.node.destroy_node()
 
     def _wait_for_discovery(self):
-        """Spin until publishers/subscribers are connected."""
+        """Spin until every link of the command chain is in the graph.
+
+        Checks the test node's own endpoints, then the graph counts for
+        the receiver (``marine/command``) and for mission_manager plus
+        this test node (``marine/mission_manager/command``). Graph counts
+        show that the endpoints exist, not that they have matched each
+        other, so a message can still be missed just after this returns.
+        """
         end_time = time.time() + 10.0
         while time.time() < end_time:
             rclpy.spin_once(self.node, timeout_sec=0.1)
             if (self.send_command_pub.get_subscription_count() > 0
-                    and self.heartbeat_sub.get_publisher_count() > 0):
+                    and self.heartbeat_sub.get_publisher_count() > 0
+                    and self.node.count_subscribers('marine/command') > 0
+                    and self.node.count_subscribers(
+                        'marine/mission_manager/command') >= 2):
                 return True
         return False
 
