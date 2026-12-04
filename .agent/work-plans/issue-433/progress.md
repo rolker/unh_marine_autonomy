@@ -819,3 +819,11 @@ No open findings.
 ### Findings
 
 ### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:16 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Merge now, --no-wait"); CI green at the last code head 672157c0, records-only head 1fae02a1 still running at merge
+**After**: merge
+**Decision**: merge
