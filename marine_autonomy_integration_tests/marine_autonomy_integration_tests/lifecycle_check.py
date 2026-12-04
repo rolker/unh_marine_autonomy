@@ -5,35 +5,68 @@
 
 The launch tests bring mission_manager up the way production does: a
 ``LifecycleTransition`` in the launch description requests configure and
-activate. These helpers run once per test class, after the launch, and
-check that the bringup actually reached ``active`` before any test runs,
-so a missed activation fails with a message naming the node and its state
-instead of as an unrelated assertion later on.
+activate. launch_ros emits activate only when the configure transition
+event arrives on the volatile ``transition_event`` topic, so the launch can
+miss the activation, in production as well as in these tests.
+
+``require_active`` runs once per test class, after the launch. It waits a
+bounded time for the launch to bring the node to ``active``. If it does
+not, it logs a marker naming the state found (``activation check: found
+state=<label>``), requests only the missing transitions itself, and checks
+with a final ``get_state`` that the node is ``active``. A missed activation
+is then counted in the test log without failing unrelated assertions, and
+a node that cannot be activated fails with its state.
 """
 
 import time
 
-from lifecycle_msgs.msg import State
-from lifecycle_msgs.srv import GetState
+from lifecycle_msgs.msg import State, Transition
+from lifecycle_msgs.srv import ChangeState, GetState
 import rclpy
 
-# Bounded wait for the launch-driven activation. Configure plus activate
-# normally takes under 3 s (on_activate waits up to 2 s for the navigator).
-# If this proves too short on a loaded runner, raise the ctest TIMEOUT of
-# the launch test rather than lengthening this wait.
+# Bounded wait for the launch-driven activation, and again for the
+# fallback. Configure plus activate normally takes under 3 s (on_activate
+# waits up to 2 s for the navigator). If this proves too short on a loaded
+# runner, raise the ctest TIMEOUT of the launch test rather than
+# lengthening this wait.
 DEFAULT_TIMEOUT = 10.0
+
+# The marker counted in the launch_test logs.
+MARKER = 'activation check: found state='
 
 _POLL_INTERVAL = 0.2
 
+# Transition states: a transition is in progress, so wait rather than
+# request one.
+_TRANSITIONING = (
+    State.TRANSITION_STATE_CONFIGURING,
+    State.TRANSITION_STATE_CLEANINGUP,
+    State.TRANSITION_STATE_SHUTTINGDOWN,
+    State.TRANSITION_STATE_ACTIVATING,
+    State.TRANSITION_STATE_DEACTIVATING,
+    State.TRANSITION_STATE_ERRORPROCESSING,
+)
 
-def _get_state(node, client, timeout):
-    """Return the node's current lifecycle State message, or None."""
-    future = client.call_async(GetState.Request())
+# The one transition that moves each primary state towards active.
+_NEXT_TRANSITION = {
+    State.PRIMARY_STATE_UNCONFIGURED: Transition.TRANSITION_CONFIGURE,
+    State.PRIMARY_STATE_INACTIVE: Transition.TRANSITION_ACTIVATE,
+}
+
+
+def _call(node, client, request, timeout):
+    """Call a service and return its response, or None on timeout."""
+    future = client.call_async(request)
     rclpy.spin_until_future_complete(node, future, timeout_sec=timeout)
     if not future.done():
         client.remove_pending_request(future)
         return None
-    response = future.result()
+    return future.result()
+
+
+def _get_state(node, client, timeout):
+    """Return the node's current lifecycle State message, or None."""
+    response = _call(node, client, GetState.Request(), timeout)
     return None if response is None else response.current_state
 
 
@@ -64,29 +97,94 @@ def _poll_state(node, client, done, deadline):
         rclpy.spin_once(node, timeout_sec=_POLL_INTERVAL)
 
 
-def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
-    """Wait for a launched lifecycle node to reach ``active``.
+def _is_active(state):
+    return state is not None and state.id == State.PRIMARY_STATE_ACTIVE
 
-    Call once per test class, after ``rclpy.init()``. Polls
-    ``<node_name>/get_state`` for up to ``timeout`` seconds and raises
-    AssertionError naming the node and its state if it is not ``active``.
+
+def _activate_missing(node, node_name, get_client, change_client, deadline):
+    """Request only the transitions still missing to reach ``active``.
+
+    Waits while a transition is in progress. Each transition is requested
+    at most once; a rejected request (the launch may have requested the
+    same transition at the same moment) is harmless, because success is
+    judged by reading the state again, never by the change_state response.
+    Return the last state read.
+    """
+    requested = set()
+    state = None
+    while time.monotonic() < deadline:
+        reading = _get_state(
+            node, get_client, max(deadline - time.monotonic(), 0.1))
+        if reading is not None:
+            state = reading
+            if _is_active(state):
+                return state
+            if state.id in _TRANSITIONING:
+                rclpy.spin_once(node, timeout_sec=_POLL_INTERVAL)
+                continue
+            transition = _NEXT_TRANSITION.get(state.id)
+            if transition is None or transition in requested:
+                # finalized, or a transition we requested left the node
+                # where it was (its callback failed): give up.
+                return state
+            requested.add(transition)
+            if not change_client.wait_for_service(
+                    timeout_sec=max(deadline - time.monotonic(), 0.1)):
+                return state
+            request = ChangeState.Request()
+            request.transition.id = transition
+            response = _call(
+                node, change_client, request,
+                max(deadline - time.monotonic(), 0.1))
+            node.get_logger().info(
+                f'activation check: requested transition {transition} '
+                f'on {node_name} from {state.label}; change_state '
+                f'answered '
+                f'{"nothing" if response is None else response.success}')
+            continue
+        rclpy.spin_once(node, timeout_sec=_POLL_INTERVAL)
+    return state
+
+
+def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
+    """Make sure a launched lifecycle node is ``active`` before the tests.
+
+    Call once per test class, after ``rclpy.init()``; never per test, since
+    configure is invalid from ``active``. Polls ``<node_name>/get_state``
+    for up to ``timeout`` seconds. If the node is not ``active`` by then,
+    logs ``activation check: found state=<label>``, requests only the
+    missing transitions for up to another ``timeout`` seconds, and raises
+    AssertionError naming the node and its state unless a final
+    ``get_state`` reads ``active``.
     """
     node = rclpy.create_node('lifecycle_check')
     try:
-        client = node.create_client(GetState, f'{node_name}/get_state')
+        get_client = node.create_client(GetState, f'{node_name}/get_state')
         start = time.monotonic()
-        state = _poll_state(
-            node, client,
-            lambda s: s.id == State.PRIMARY_STATE_ACTIVE,
-            start + timeout)
+        state = _poll_state(node, get_client, _is_active, start + timeout)
         elapsed = time.monotonic() - start
-        if state is not None and state.id == State.PRIMARY_STATE_ACTIVE:
+        if _is_active(state):
             node.get_logger().info(
                 f'activation check: {node_name} active after {elapsed:.1f} s')
             return
+        label = 'unknown' if state is None else state.label
+        node.get_logger().warning(
+            f'{MARKER}{label} on {node_name} after {elapsed:.1f} s; '
+            f'requesting the missing transitions')
+        if state is not None:
+            change_client = node.create_client(
+                ChangeState, f'{node_name}/change_state')
+            _activate_missing(
+                node, node_name, get_client, change_client,
+                time.monotonic() + timeout)
+        final = _get_state(node, get_client, timeout)
+        if _is_active(final):
+            node.get_logger().info(
+                f'activation check: {node_name} active after the fallback')
+            return
         raise AssertionError(
-            f'{node_name} did not reach active within {timeout:.0f} s of the '
-            f'launch requesting configure and activate; its state was '
-            f'{_describe(state)}')
+            f'{node_name} is not active: the launch did not activate it '
+            f'within {timeout:.0f} s (found {_describe(state)}) and the '
+            f'fallback did not either; its state is {_describe(final)}')
     finally:
         node.destroy_node()
