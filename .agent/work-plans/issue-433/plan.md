@@ -10,35 +10,32 @@ Six follow-ups from #419/#432 (part of #415). The issue review (ae6cc18e) and ho
 
 ## Approach
 
-**PR 1: item 1, the intermittent integration tests** (five launch tests under `marine_autonomy_integration_tests/test/`)
+**PR 1: item 1, the intermittent integration tests.** Launch-driven activation stays: `mission_manager_launch.py` uses the same `LifecycleTransition` (activate is emitted only when the configure `StateTransition` arrives on the volatile `transition_event` topic), so the race is a production race too and the tests must keep exercising it (Plan Review af02527d, finding 1). Steps 1-4 are separate commits in this order; records are their own commits.
 
-1. **Fail-fast `get_state` check in `setUp`, its own first commit.** Add a shared helper in `marine_autonomy_integration_tests/marine_autonomy_integration_tests/` (e.g. `lifecycle_check.py`) that calls `/mission_manager/get_state` and returns the state label. Each test's `setUp` calls it after discovery and fails with a message naming the node and its state ("mission_manager is 'inactive', expected 'active': activate was not requested or failed"). No behaviour change yet; this makes the next flake diagnosable and is evidence for choosing the fix.
-2. **Fix the activation.** Replace the launch-side `LifecycleTransition` driven by the volatile `transition_event` topic with the test node requesting configure then activate by `change_state` service call in `setUp`, waiting for each result (services are acknowledged, so a missed discovery shows as a timeout, not a silent skip). Remove `LifecycleTransition` from the five launch descriptions. If the owner prefers to keep launch-driven activation, the alternative is `LifecycleNode` with `autostart`-style events; the service-call route is the plan because it needs no matching of a volatile topic.
-3. **The 2 s `on_activate` wait.** `updateNavigator()` calls `navigator_client.wait_for_server(timeout_sec=2.0)` in `on_activate`, and the mock navigator is launched after the transition. In the tests, make the activate request wait until the mock navigator's `run_tasks` action server is up (`ActionClient.wait_for_server` from the test node before calling activate). Do not change `mission_manager.py`'s wait: that is the production command path and belongs to the deferred review.
-4. **Discovery-gate gap.** In `test_mission_command_flow.py` the gate checks `send_command_pub` has a subscriber (sender) and the heartbeat has a publisher, but not the sender-to-receiver-to-test-node link. Add: the `marine/mission_manager/command` subscription has a publisher (receiver is up). Apply the equivalent per-test gate where the other four tests rely on one.
-5. **Show the flake rate, before and after.** A small script in the scratchpad (not committed) runs `colcon test --packages-select marine_autonomy_integration_tests` N times and counts failures. Before: baseline on `rolling` at N=100 (issue figures were 1/12 and 0/80 locally, ~3/100 in Jazzy CI, so 100 runs is only weakly informative; use 200 if time allows). After: the same N on the fixed branch, with a run count and failure count in the PR description. A count of 0/N after is evidence, not proof; the PR says so. Also report the step-1 check's output for any failure. This is the same family as rolker/ben_project11#35 (a discovery race at bringup); link it in the PR and take its mechanism hints, but do not duplicate its measurements or fix its Nav2 bringup.
-6. Both CI jobs (Jazzy, Rolling) run these tests; check both go green on the PR.
+1. **Fail-fast check, first commit.** A shared helper in `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py`: poll `/mission_manager/get_state` for a bounded time (e.g. 20 s). If not `active`, fail with a message naming the node and its state. No other behaviour change; the next flake is then diagnosable.
+2. **Verifying fallback, second commit.** Extend the helper: when the bounded wait ends with the node not active, log the marker `launch activation missed: state=<label>`, request only the missing transitions by `change_state` (configure only if `unconfigured`, then activate), then check the node reaches `active`, and fail if it does not. Run it once per class from `setUpClass` (never configure in every `setUp`; setUp runs before each of the 13 test methods and configure from `active` is invalid). A missed activation is then counted in the logs without failing unrelated assertions.
+3. **Navigator ordering, third commit.** Put `mock_nav_node` before `mm_node` in each launch description and gate the class setup on the `run_tasks` action server being available. The production 2 s `wait_for_server` in `mission_manager.py` is untouched.
+4. **Wider discovery gate, fourth commit.** In `_wait_for_discovery` also require `count_subscribers('marine/command') > 0` (receiver up) and `count_subscribers('marine/mission_manager/command') >= 2` (mission_manager plus the test node). Graph counts do not prove matching; the PR says so. Apply in each test that has a gate.
+5. **Measurement.** Run only the affected test: `colcon test --packages-select marine_autonomy_integration_tests --ctest-args -R test_mission_command_flow --retest-until-fail 50` (or a counted loop of 50), before (on `rolling`) and after (on the branch), count the `launch activation missed` marker in each series' logs, and report run count, failures and marker count in the PR. Context to state plainly: CI rate about 3/100, local 1/12 and 0/80, so the "before" series may show nothing (at 3%, 0/50 happens about 22% of the time); the marker count is the sharper signal. Optionally add load (`stress-ng`) to raise the base rate; running copies in parallel needs the PR 2 domain change, which may move into PR 1 if the measurement needs it. Link rolker/ben_project11#35 (same family, discovery race at bringup); do not repeat its measurements. Check both CI jobs on the PR.
 
-**PR 2: items 2-5** (one commit per item)
+**PR 2: items 2-5, one commit per item, in this order.**
 
-7. **Item 2, DDS isolation.** Give each launch test its own `ROS_DOMAIN_ID` (via a small helper that picks a domain from the test name, set before `rclpy.init`, and passed to launched nodes with `additional_env`). Keep it small; no collision exists today, so the value is protection against future ones. Domains must stay within the safe range (0-101) and avoid the default 0. Drop this item if the helper grows past ~20 lines.
-8. **Item 3, strict mock loggers.** In `mission_manager/mission_manager/test/test_camp_interface.py` and `test_camp_interface_utils.py`, replace `MagicMock()` loggers with `MagicMock(spec=<rclpy RcutilsLogger>)` (`rclpy.impl.rcutils_logger.RcutilsLogger`), so a call to a removed method raises. Add one test that asserts the strict mock rejects `logger.warn`.
-9. **Item 5, cmake_minimum_required.** Raise `marine_autonomy_integration_tests/CMakeLists.txt` (3.5.1) and `mission_manager_interfaces/CMakeLists.txt` (3.8) to the version the repo's other packages use (check with grep; 3.8 or higher). Build both on Rolling to confirm the warning is gone.
-10. **Item 4, zero-test guard (workflow change, separate final commit).** Copy the "Python tests ran" step from rolker/unh_marine_simulation `.github/workflows/ci.yml` (lines ~131-160 and ~238-265): a python3 snippet that parses `build/<pkg>/pytest.xml`, counts tests minus skipped minus errors, and fails on 0. Point it at `build/mission_manager/pytest.xml`, in the Rolling job (and Jazzy if the owner wants). Kept as its own commit so it can be dropped or split off.
+6. **Item 2, DDS isolation.** A fixed `ENV ROS_DOMAIN_ID=<n>` per launch test in `CMakeLists.txt`, passed through `add_launch_test` to `ament_add_test`, five distinct values in 1-101, no Python helper (it covers the whole `launch_test` process, including launch_ros's own node that runs the `LifecycleTransition` handlers). Check that a second `ENV` merges with the macro's own `PYTHONDONTWRITEBYTECODE=1`. Lands before any load-based or parallel measurement. Rolling's `rmw_test_fixture` isolation is not used because Jazzy lacks it.
+7. **Item 3, strict mock loggers.** Use #432's explicit list: `MagicMock(spec=['debug', 'info', 'warning', 'error', 'fatal'])` for every logger mock in `mission_manager/mission_manager/test/test_camp_interface.py` (lines 105, 196, 252, 477 and the like) and `test_camp_interface_utils.py:79`. Not `RcutilsLogger`: `rclpy` is a MagicMock in `sys.modules` there. Add a test that `logger.warn` raises AttributeError.
+8. **Item 5, cmake_minimum_required.** Set 3.10 in `marine_autonomy_integration_tests/CMakeLists.txt` (3.5.1) and `mission_manager/mission_manager_interfaces/CMakeLists.txt` (3.8); CMake 4 warns below 3.10. Other packages (marine_autonomy, helm_manager at 3.5.1; eight more at 3.8) stay and the PR says so. Build both on Rolling to confirm the warning is gone.
+9. **Item 4, zero-test guard, last and separate commit (owner's yes needed).** Copy the "Python tests ran" step from rolker/unh_marine_simulation `ci.yml` (parses the pytest.xml, counts tests minus skipped minus errors, fails on a missing file or zero, `if: always()`), pointed at `mission_manager`'s `build/mission_manager/pytest.xml`. Adapt `working-directory` per job: `../ws` in the Rolling job, `../jazzy_ws` in the Jazzy job. Edits `.github/workflows/ros-base-docker.yml`.
 
-**Item 6, verification task (no code)**
-
-11. Record in progress.md, once PR 1 is merged and nav#127 gives a working real navigator on Rolling: launch the ben sim on Rolling with the real navigator and `mission_manager`, send one mission through CAMP or `marine/mission_manager/command`, and confirm the navigator accepts the goal and the heartbeat shows `Navigator=active`. Note the result (and any rejection) in progress.md and on ben_project11#35 / nav#127; no PR. Not blocking items 1-5.
+**Item 6, verification task (no code).** After PR 1 and once nav#127 gives a working real navigator on Rolling: launch the ben sim on Rolling with the real navigator and `mission_manager`, send one mission through CAMP or `marine/mission_manager/command`, confirm the navigator accepts the goal and the heartbeat shows `Navigator=active`. Record the result in progress.md and on nav#127 / ben_project11#35. No PR.
 
 ## Files to Change
 
 | File | Change |
 |------|--------|
-| `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py` | New: `get_state` check and configure/activate helper |
-| `marine_autonomy_integration_tests/test/test_mission_*.py` (5) | setUp check, service-driven activation, wait for navigator, discovery gate, domain id |
-| `marine_autonomy_integration_tests/CMakeLists.txt` | cmake_minimum_required |
-| `mission_manager_interfaces/CMakeLists.txt` | cmake_minimum_required |
-| `mission_manager/mission_manager/test/test_camp_interface*.py` | Strict logger mocks |
+| `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py` | New: bounded `get_state` wait, marker, missing-transition fallback |
+| `marine_autonomy_integration_tests/test/test_mission_*.py` (5) | setUpClass check, navigator ordering, wider discovery gate |
+| `marine_autonomy_integration_tests/CMakeLists.txt` | Per-test `ENV ROS_DOMAIN_ID`; cmake_minimum_required 3.10 |
+| `mission_manager/mission_manager_interfaces/CMakeLists.txt` | cmake_minimum_required 3.10 |
+| `mission_manager/mission_manager/test/test_camp_interface*.py` | Strict logger spec list |
 | `.github/workflows/ros-base-docker.yml` | Zero-test guard step (needs owner yes) |
 
 ## Prior Art
@@ -57,7 +54,7 @@ No change to the design picture.
 
 | Principle | Consideration |
 |---|---|
-| Test what you change | Fail-fast check lands first; the fix is judged by before/after run counts |
+| Test what you change | Fail-fast check lands first; launch activation stays under test; the missed-activation marker is counted |
 | Only what's needed | Item 2 has no current collision; kept small and droppable |
 | Small, focused changes | Two PRs plus a verification task; the CI change is its own commit |
 
@@ -72,15 +69,19 @@ No change to the design picture.
 
 | If we change... | Also update... | Included in plan? |
 |---|---|---|
-| Activation moves into the tests | All five launch tests, not only command_flow | Yes |
-| CI workflow guard | Both jobs' step lists | Yes (Rolling; Jazzy by owner choice) |
+| Launch-driven activation kept | Tests keep exercising production's path | Yes |
+| Five launch tests | All five get the setup, ordering and gate changes | Yes |
+| CI workflow guard | Rolling and Jazzy `working-directory` differ | Yes |
 | mission_manager.py `on_activate` wait | Production path, deferred CAMP review | No, out of scope |
+| Production launch shares the race | See observation below | No, for the owner |
 
 ## Open Questions
 
-- Owner yes needed for the CI workflow change (item 4): add the guard to the Rolling job only, or both jobs?
-- Does the owner accept test-node-driven configure/activate (step 2) over keeping launch-driven activation?
-- Local baseline of 100-200 colcon runs takes time and needs the Rolling layers rebuilt; run when they are back.
+- Owner: yes to the zero-test guard (item 4), and in which jobs (Rolling only, or both)?
+
+## Observation for the owner (out of scope here)
+
+The production `mission_manager_launch.py` uses the same `LifecycleTransition` handlers, so it shares the missed-activation race. Also, with `respawn=True` and one-shot (`handle_once`) launch handlers, a respawned mission_manager is never reconfigured. This is a bringup question related to the launch manager design, not the deferred CAMP command set; it is not fixed or filed here.
 
 ## Estimated Scope
 
