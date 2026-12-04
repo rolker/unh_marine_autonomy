@@ -489,3 +489,58 @@ Checks: ament_cmake_pytest is in package.xml and found in CMake. flake8 has the 
 **Decided-by**: host (orchestrator: PR 1 merged (14da5a5c); the plan (080571b6) is unchanged since its review and names PR 2, not yet delivered. PR 2 is items 2, 3 and 5; item 4, the CI zero-test guard, stays out under the owner's hold on CI changes)
 **After**: plan
 **Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:12 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aa185b8b640201fa3, resume 2 of 3)
+
+**Branch**: feature/issue-433 at `ca867bdb` (PR 2, recreated from rolling at `14da5a5c`; not pushed)
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`, items 2, 3 and 5
+**Commits**, in the plan's order:
+- `398edfb8` Give each integration test its own fixed ROS_DOMAIN_ID
+- `4498e498` Use #432's strict logger spec in the CAMP interface tests
+- `ca867bdb` Raise cmake_minimum_required to 3.10 in two packages
+
+**Item 4, the CI zero-test guard, is not in this PR.** The owner is holding CI changes ("Let's hold on CI changes for now"). No CI files touched.
+
+### Item 2: per-test ROS_DOMAIN_ID
+- `marine_autonomy_integration_tests/CMakeLists.txt`: `ENV ROS_DOMAIN_ID=<n>` on every test, passed through to `ament_add_test`:
+  - `test_lifecycle_check` (the pytest added in PR 1): 51. This is one more than the plan's five, since that test also starts nodes.
+  - the five launch tests: 52-56.
+- **The ENV merge works:** `CTestTestfile.cmake` shows `"--env" "PYTHONDONTWRITEBYTECODE=1" "ROS_DOMAIN_ID=<n>"` for all six tests, so the `set_tests_properties` fallback was not needed.
+- **At runtime:** during a command-flow run with `ROS_DOMAIN_ID=119` in the shell, launch_test and all six launched processes carried `ROS_DOMAIN_ID=52` in `/proc/<pid>/environ`. The test passed (4/4).
+- **Why 51-56:**
+  - They are inside 1-101, so valid for both Fast DDS and Cyclone DDS, as the plan requires.
+  - They avoid 0 (the default).
+  - They avoid 60-99, the domains of ben_project11#35's harness (`dom=$((60 + n % 40))` in its plan's Appendix A). Domain 78 was in use by its series during this work.
+  - They avoid 40: that harness's Zenoh ports are 17400 + domain = 17460-17499, inside DDS domain 40's port block (17400-17649).
+  - No UDP ports were in use in the 51-56 blocks (20150-21649) when checked.
+
+### Item 3: strict logger mocks
+- Every logger mock in `mission_manager/mission_manager/test/test_camp_interface.py` is now `MagicMock(spec=_LOGGER_METHODS)`, with `_LOGGER_METHODS = ['debug', 'info', 'warning', 'error', 'fatal']` (#432's list). That covers the five `setUp` methods, plus the three `TestCampInterfaceInit` tests, which had relied on the free MagicMock that `mm.get_logger()` returns.
+- `test_camp_interface_utils.py`: the same, for its one logger mock (formerly line 79).
+- `RcutilsLogger` is not used as the spec, because rclpy is a MagicMock in `sys.modules` there.
+- Each file gets `test_mock_logger_rejects_warn` (AttributeError on `.warn`).
+- `camp_interface.py` calls only debug, error and info, so no existing test changed behaviour.
+
+### Item 5: cmake_minimum_required
+- Raised to 3.10 in `marine_autonomy_integration_tests` (was 3.5.1) and `mission_manager_interfaces` (was 3.8).
+- A clean rebuild of both under CMake 4.2.3 shows no deprecation warning. The integration-tests package had shown "Compatibility with CMake < 3.10 will be removed" earlier today.
+- Eleven other packages are still below 3.10 and are left alone; the PR should say so:
+  - at 3.5.1: helm_manager and marine_autonomy;
+  - at 3.8: marine_backscatter, marine_bathymetry_store, marine_contacts, marine_interfaces, marine_mbes_backscatter_store, marine_sidescan_mosaic, marine_survey_index, marine_tiled_raster_store and marine_vertical_datum.
+  - The plan counted eight at 3.8; there are nine.
+
+### Checks
+- Rolling, shell `ROS_DOMAIN_ID=119`; the tests use their own 51-56. Load average 4.62 at the start, with the ben#35 series running.
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --parallel-workers 1`:
+  - integration tests: all 16 test cases pass (3 lifecycle_check, 4+3+2+2+2 launch);
+  - mission_manager: 108/108 pass, including its flake8, pep257 and copyright tests (106 before, plus the 2 new tests).
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the changed files:
+  - `ament_lint_cmake` on both CMakeLists: clean.
+  - `ament_flake8` on both test files: clean.
+  - `ament_copyright`: clean.
+  - `ament_pep257` run on its own: D213 on the two files' existing module docstrings only, unchanged here; the package's own pep257 test passes.
