@@ -154,3 +154,12 @@ The design is sound and well researched, and the closure matches the host's 18 r
 **Decided-by**: owner (Q1 "project11's layers only": underlay built with BUILD_TESTING=OFF, test core..ui; Q2 flaky-only night "Fail" (keep exit 3 as a failure); Q3 "Nightly, simulator set" for Jazzy; Q4 post a correction on #694). Host: revise per Plan Review 7864eaf6, all must-fix and suggestions
 **After**: plan
 **Decision**: revise
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-04 17:20 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent a5ac19564f421b951, resume 1 of 3)
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`
+
+Revision answering Plan Review 7864eaf6 (all must-fixes and suggestions) and Checkpoint ca674053 (underlay BUILD_TESTING=OFF; flaky-only exits 3 and counts as failed; Jazzy nightly on the simulator set). Cleanup: podman started under `env -u TEST_SUITE_RUN_MARK` as `& wait $!`, TERM trap `podman rm -f -t 10` by label then exit 143, `--timeout` backstop, sweep under lock; rosdep'd packages carried to the test container by `podman commit`, `rosdep update` nightly; tests serial with no ROS_DOMAIN_ID exported; `--out` required, `--deadline` defaulted, `--cache-dir` from getent; exit precedence 124 > 2 > 1 > 3 > 0; summary.json schema 1 with per-repo pins/commits and the uma sha. The host's contract answers to #694 are recorded as host decisions for the owner's veto.
