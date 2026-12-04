@@ -386,3 +386,42 @@ Reviewed the code commits 3ed5972a, 708e1bd0, 7493b8db, ad1b6075. Specialists: s
 **Decided-by**: host (orchestrator: approved 0/4; address all four now, each small: fallback still runs when get_state first answers after the wait; bound the final read so the worst case fits ctest's limit; addCleanup(destroy_node) in setUp; a comment and PR note that tests start the navigator first while production starts mission_manager first, so no-navigator activation is covered only by the unit tests)
 **After**: publish
 **Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 14:52 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aa185b8b640201fa3, resume 1 of 3)
+
+**Branch**: feature/issue-433 at `e5d09da0`
+**Addressed**: Local Review (Pre-Push) at `72c880f0` (2026-12-04 14:47 -05:00)
+**Commits**: `05f24157`, `ddc7c635`, `9cd21837`, `b227d753`, `e5d09da0`
+
+### Actions
+- [x] **Late first answer.** The fallback now always runs when the node is not active. It waits (bounded) for get_state to be served and decides from its first reading (`05f24157`) — `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py:175`.
+  - The test is its own commit (`ddc7c635`): `test/test_lifecycle_check.py`, an `ament_add_pytest_test`, adding `ament_cmake_pytest` as a test_depend.
+  - It runs a plain rclpy lifecycle node on its own executor thread, with three cases:
+    - created only after the first wait: it ends up active;
+    - unconfigured from the start: it ends up active;
+    - absent: AssertionError naming the node and "get_state did not answer".
+  - Run against the previous helper, the late-node case fails ("found unknown (get_state did not answer) and the fallback did not either"). With the fix, all three pass.
+- [x] **Bound the final read** (`9cd21837`) — `lifecycle_check.py:181`.
+  - The fallback's own last reading is used, plus one extra read bounded to 1 s, only if that reading is not active.
+  - Worst case for a failing class setup was about 40 s (10 s run_tasks gate, 10 s wait, 10 s fallback, 10 s final read). It is now about 32 s, because each wait can overrun by about 0.3 s.
+  - Measured with no nodes present on domain 119: the gate took 10.1 s and `require_active` 20.3 s, 30.4 s in all. The failure message was reported well inside ctest's 60 s.
+- [x] **Cleanup.** Each launch test's `setUp` registers `destroy_node` with `addCleanup`, replacing `tearDown`, which only destroyed the node and which unittest skips when setUp fails (`b227d753`) — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:127` and the four navigation tests.
+- [x] **Start-order note.** A comment at each of the five reordered launch descriptions (`e5d09da0`) — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:91`.
+  - **For the PR body:** the tests start the mock navigator first. Production differs: marine_autonomy's `robot_core_launch.py` starts mission_manager first and no navigator before it (its navigator include, after mission_manager, is commented out). So activation with no navigator present is covered only by the unit tests in mission_manager's `test_mission_manager.py`.
+
+### Checks
+- Rolling, `ROS_DOMAIN_ID=119` (private; the load average at the start was 4.66).
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --parallel-workers 1 --ctest-args -LE linter`:
+  - integration tests: 22 results (16 test cases plus ctest's 6), 0 errors, 0 failures;
+  - mission_manager: 106 tests, 0 errors, 0 failures.
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the changed files:
+  - `ament_flake8`: the same 8 findings as before this pass and on `rolling` (existing import order and quote style); the new test file and the helper are clean.
+  - `ament_pep257`: only D213, the repo's docstring style. The one new finding is the new test file's module docstring.
+  - `ament_copyright`: flags the SPDX header, as on every file in the package.
+  - `ament_xmllint` on package.xml: clean.
+- No CI files touched. Not pushed.
