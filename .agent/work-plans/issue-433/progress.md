@@ -214,3 +214,12 @@ The design questions are settled. Fix the measurement procedure (M1) and limit t
 **Decided-by**: host (orchestrator: revise per Plan Review c8b3de1a: M1 counted 50-run loop with per-run log copy, before on PR 1's first commit, after on the full branch; M2 wider gate only in test_mission_command_flow.py; and S1-S4 (final get_state as the success test, wait while mid-transition, neutral marker; ~10 s wait or raised TIMEOUT; set_tests_properties ENVIRONMENT fallback; say the sequential loop does not need the domain change). Second host revise in a row: a third plan checkpoint goes to the owner)
 **After**: plan
 **Decision**: revise
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-04 15:15 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Dispatch**: resumed (agent a2dbca4c18d26c974, resume 2 of 3)
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`
+
+Revised per Plan Review c8b3de1a: measurement is a counted 50-run loop of the single test with per-run log copies, before on the fail-fast commit and after on the full branch; wider discovery gate only in test_mission_command_flow.py; success is a final get_state of active, waiting if mid-transition, with a neutral state-naming marker; about 10 s wait or raised TIMEOUT; set_tests_properties fallback if the second ENV does not merge, with how to check; the sequential loop does not need the domain change, so it stays in PR 2.
