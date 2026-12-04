@@ -622,3 +622,29 @@ Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner'
   - `ament_pep257`: D213 only, in the repo's docstring style. The two new ones are on `ros_domain.py`.
   - `ament_copyright`: flags the SPDX header, as on every file in the package.
 - No CI files touched. Not pushed.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 15:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-433 at `c2862f6b`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; delta 9d44a70e..c2862f6b, one code commit defa1d9a; no cold read per handoff)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 2 | **Ship**: recommended — no must-fix findings
+
+defa1d9a addresses the round-1 suggestion: an exported ROS_DOMAIN_ID now wins over the per-test default, and the CMake comment is accurate.
+
+- **Ordering**: launch_testing's `run()` loads the test module, which makes the module-level `apply_default_domain()` call, before it builds LaunchTestRunner. The LaunchService, and the LaunchContext's copy of os.environ, are created only in `runner.run()`. So the domain reaches launch_ros's node, the test's own rclpy context and every launched process. In test_lifecycle_check.py the call runs at collection, before the `ros` fixture's `rclpy.init`.
+- **Nothing earlier**: the imports above the call (rclpy, launch_ros, lifecycle_check) create no context. launch_testing's own rclpy.init is only in launch_testing_ros's WaitForTopics, which these tests do not use.
+- **Installed**: `ament_python_install_package` installs ros_domain.py next to lifecycle_check.py (checked in install/).
+- **Unit test**: the 5 cases pass plain dicts and do not touch os.environ.
+- **Runs on Rolling**: before each run, the ports of the domain to be used were free.
+  - With ROS_DOMAIN_ID=163 exported: 27 tests, 0 failures, and five launch tests "active after 0.3 s". A UDP port sampler saw this run's traffic on domain 163 and none on 51-56.
+  - Unset: 27 tests, 0 failures. Traffic was on domains 51-56.
+- **flake8**: nothing new.
+
+### Findings
+- [ ] No issues found. LGTM.
