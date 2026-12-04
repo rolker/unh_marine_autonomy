@@ -648,3 +648,11 @@ defa1d9a addresses the round-1 suggestion: an exported ROS_DOMAIN_ID now wins ov
 
 ### Findings
 - [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:21 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round 2 approved 0/0; publish PR 2)
+**After**: publish
+**Decision**: publish
