@@ -736,3 +736,11 @@ Checked: (1) Timing: override measured as launch ~1.5 s, discovery <1 s, idle ~8
 
 ### Findings
 - [ ] (suggestion) The docstring overstates the proof: when the activation goal is still running at clear_tasks (seen in override runs: activation accepted 0.5 s before clear_tasks), its feedback heartbeat satisfies the "answer" check, so mission_manager's command reader is not proven matched; the outcome is still a correct idle. Soften the wording, or note it. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py:152`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py:152`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 16:00 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: approved 0/1; the suggestion corrects a docstring that overstates what the test proves, so address it before pushing)
+**After**: publish
+**Decision**: address
