@@ -22,7 +22,9 @@ import pytest
 
 import rclpy
 
+from marine_autonomy_integration_tests import lifecycle_check
 from marine_interfaces.msg import Heartbeat
+from marine_nav_interfaces.action import RunTasks
 from std_msgs.msg import String
 
 
@@ -86,9 +88,15 @@ def generate_test_description():
             tf_node,
             sender_node,
             receiver_node,
+            # Navigator first, so run_tasks is up before mission_manager's
+            # on_activate waits for it. Production differs:
+            # marine_autonomy's robot_core_launch.py starts mission_manager
+            # first and no navigator before it. Activation with no navigator
+            # present is covered only by the unit tests in
+            # mission_manager's test_mission_manager.py.
+            mock_nav_node,
             mm_node,
             mm_transition,
-            mock_nav_node,
             launch_testing.actions.ReadyToTest(),
         ]),
         {
@@ -106,8 +114,14 @@ class TestMissionCommandFlow(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Initialize ROS context."""
+        """Initialize ROS context and check the launch brought mission_manager up."""
         rclpy.init()
+        try:
+            lifecycle_check.require_action_server(RunTasks, 'run_tasks')
+            lifecycle_check.require_active('/mission_manager')
+        except BaseException:
+            rclpy.shutdown()
+            raise
 
     @classmethod
     def tearDownClass(cls):
@@ -117,6 +131,10 @@ class TestMissionCommandFlow(unittest.TestCase):
     def setUp(self):
         """Create test node with publishers and subscribers."""
         self.node = rclpy.create_node('integration_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.send_command_pub = self.node.create_publisher(
             String, 'marine/send_command', 10)
@@ -139,23 +157,31 @@ class TestMissionCommandFlow(unittest.TestCase):
         discovered = self._wait_for_discovery()
         self.assertTrue(
             discovered,
-            'DDS discovery did not complete within 10 seconds: '
-            'either the "marine/send_command" subscriber (command bridge) '
-            'or the "marine/status/mission_manager" heartbeat publisher '
-            'was not discovered.',
+            'DDS discovery did not complete within 10 seconds: one of the '
+            '"marine/send_command" subscriber (command bridge sender), the '
+            '"marine/command" subscriber (command bridge receiver), the two '
+            '"marine/mission_manager/command" subscribers (mission_manager '
+            'and this test node) or the "marine/status/mission_manager" '
+            'heartbeat publisher was not discovered.',
         )
 
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
-
     def _wait_for_discovery(self):
-        """Spin until publishers/subscribers are connected."""
+        """Spin until every link of the command chain is in the graph.
+
+        Checks the test node's own endpoints, then the graph counts for
+        the receiver (``marine/command``) and for mission_manager plus
+        this test node (``marine/mission_manager/command``). Graph counts
+        show that the endpoints exist, not that they have matched each
+        other, so a message can still be missed just after this returns.
+        """
         end_time = time.time() + 10.0
         while time.time() < end_time:
             rclpy.spin_once(self.node, timeout_sec=0.1)
             if (self.send_command_pub.get_subscription_count() > 0
-                    and self.heartbeat_sub.get_publisher_count() > 0):
+                    and self.heartbeat_sub.get_publisher_count() > 0
+                    and self.node.count_subscribers('marine/command') > 0
+                    and self.node.count_subscribers(
+                        'marine/mission_manager/command') >= 2):
                 return True
         return False
 

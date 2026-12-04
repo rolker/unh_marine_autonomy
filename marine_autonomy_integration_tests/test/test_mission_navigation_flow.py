@@ -21,8 +21,10 @@ import launch_testing
 import launch_testing.actions
 from launch_ros.actions import LifecycleNode, LifecycleTransition
 from lifecycle_msgs.msg import Transition
+from marine_autonomy_integration_tests import lifecycle_check
 
 from marine_interfaces.msg import Heartbeat
+from marine_nav_interfaces.action import RunTasks
 import pytest
 import rclpy
 from std_msgs.msg import String
@@ -70,9 +72,15 @@ def generate_test_description():
     return (
         launch.LaunchDescription([
             tf_node,
+            # Navigator first, so run_tasks is up before mission_manager's
+            # on_activate waits for it. Production differs:
+            # marine_autonomy's robot_core_launch.py starts mission_manager
+            # first and no navigator before it. Activation with no navigator
+            # present is covered only by the unit tests in
+            # mission_manager's test_mission_manager.py.
+            mock_nav_node,
             mm_node,
             mm_transition,
-            mock_nav_node,
             launch_testing.actions.ReadyToTest(),
         ]),
         {
@@ -88,8 +96,14 @@ class TestMissionNavigationFlow(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Initialize ROS context."""
+        """Initialize ROS context and check the launch brought mission_manager up."""
         rclpy.init()
+        try:
+            lifecycle_check.require_action_server(RunTasks, 'run_tasks')
+            lifecycle_check.require_active('/mission_manager')
+        except BaseException:
+            rclpy.shutdown()
+            raise
 
     @classmethod
     def tearDownClass(cls):
@@ -99,6 +113,10 @@ class TestMissionNavigationFlow(unittest.TestCase):
     def setUp(self):
         """Create test node, publishers, subscribers, and reset state."""
         self.node = rclpy.create_node('nav_flow_test_node')
+        # A cleanup, not tearDown: it also runs when setUp fails (a
+        # discovery gate), so a failed setUp does not leak this node's
+        # endpoints into the next test's graph counts.
+        self.addCleanup(self.node.destroy_node)
 
         self.cmd_pub = self.node.create_publisher(
             String, 'marine/mission_manager/command', 10)
@@ -119,10 +137,6 @@ class TestMissionNavigationFlow(unittest.TestCase):
 
         # Let the activation done_hover goal cycle complete, then reset.
         self._clear_mission()
-
-    def tearDown(self):
-        """Destroy test node."""
-        self.node.destroy_node()
 
     # -- Helpers --
 
