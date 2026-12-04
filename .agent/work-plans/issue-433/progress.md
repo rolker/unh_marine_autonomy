@@ -689,3 +689,11 @@ No pull-request reviews or comments. The local review has no open findings. The 
 - [ ] (process) Record in port-handoff.md that PR 1 (#455, 14da5a5c) merged while its last heads (be5bd612, f99abb35) were red on this failure. — `.agent/work-plans/issue-433/progress.md`
 
 ### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: in #433 item 1's scope, test-only. Address options A and C in the two affected tests (test_mission_navigation_override, test_mission_navigation_failure): after a two-way match check, drive a fresh goal and wait for its own done instead of the one-shot activation done. B is not taken (weaker proof). D stays out (mission_manager heartbeat semantics belong to the owner's CAMP-mission_manager review). The process item is done (port-handoff.md). Launch-driven activation stays (Plan Review af02527d))
+**After**: findings
+**Decision**: address
