@@ -134,3 +134,75 @@ The split and the PR 2 skeleton are sound. PR 1's central change would hide a ra
 **Plan**: `.agent/work-plans/issue-433/plan.md` at `68d8b55b`
 
 Revised per Plan Review af02527d. PR 1 keeps launch-driven activation: bounded get_state wait, a "launch activation missed" marker, and a once-per-class fallback requesting only missing transitions, as separate commits (fail-fast, fallback, navigator ordering, wider discovery gate on marine/command and marine/mission_manager/command); measured with the single test, about 50 runs each way, counting the marker. PR 2 uses per-test ENV ROS_DOMAIN_ID in CMakeLists, #432's logger spec list, cmake_minimum_required 3.10, and the zero-test guard with per-job working-directory (owner question kept). The respawn exposure is noted for the owner, out of scope.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-04 14:27 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: needs-work
+
+**Issue**: #433 — Follow-ups from the Rolling port of mission_manager: intermittent integration tests, test and CI gaps
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `68d8b55b`
+**Branch**: `feature/issue-433`
+
+Round 2, against Plan Review af02527d and checkpoint 962a5aa4. Two must-fix items, both small text changes; the rest are suggestions.
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Unchanged split. |
+| Issue alignment | Good | Serves: "Project goal: none written down; supports uma#396 milestone 3 (a basic mission runs end to end in the ben sim on Rolling). Design section: none." Items 3 and 5 are now correct. |
+| File targeting | Good | |
+| Consequences | Good | The production exposure, including respawn, is recorded for the owner. |
+| Principle alignment | Good | Launch activation stays under test. |
+| ADR compliance | Good | ADR-0013 only. |
+| ROS conventions | Needs work | The discovery gate's scope (M2). |
+
+### Round 1 findings
+
+1. Production path kept, with a fallback and a marker: closed (but see S1, S2).
+2. Once per class from `setUpClass`: closed.
+3. Per-test `ENV ROS_DOMAIN_ID`: closed. It does reach launch's own node. `launch_test` is one process that runs the launch service (launch_ros's internal node, which carries the `LifecycleTransition` handlers), the test cases and their node. ctest sets the environment of that process, and launched children inherit it. See S3 for the `ENV` merge.
+4. Logger spec list: closed.
+5. cmake 3.10: closed.
+6. Measurement: not closed, M1. My round 1 suggestion of `--retest-until-fail` was itself wrong for counting.
+7. Discovery gate: over-applied, M2.
+8. Navigator ordering: closed. Both sides use the action name `run_tasks`.
+9. Guard `working-directory`: closed.
+10. Commit order: closed.
+
+### Must-fix
+
+- **M1 [Measurement] The command in step 5 cannot produce a rate.**
+  - (a) `--ctest-args` takes every argument after it, so `--retest-until-fail 50` placed after it goes to ctest, not colcon. colcon's own options must come before `--ctest-args`.
+  - (b) Even when placed correctly, `--retest-until-fail N` (and ctest's `--repeat until-fail:N`) stops at the first failure. It gives "runs to first failure", not failures out of 50.
+  - (c) The marker cannot be counted "before": `rolling` has no helper, so it prints no marker.
+  - Make the counted loop the primary. Run `colcon test --packages-select marine_autonomy_integration_tests --ctest-args -R test_mission_command_flow` 50 times and copy `build/marine_autonomy_integration_tests/launch_test/test_mission_command_flow.txt` after each run (it is overwritten). Count failures with `colcon test-result` per run, and grep the copies for the marker.
+  - Take "before" on PR 1's first commit (fail-fast only). It then reports the failing state, which `rolling` cannot.
+  - Take "after" on the full branch: failures plus the marker count.
+- **M2 [Discovery gate] Step 4's "apply in each test that has a gate" would break the four navigation tests.** Neither condition can hold there:
+  - nothing subscribes to `marine/command`, because there is no command bridge;
+  - only mission_manager subscribes to `marine/mission_manager/command`, because the test node publishes on it, so the count is 1, not 2 or more.
+
+  Restrict the two new conditions to `test_mission_command_flow.py`. The navigation tests already gate the test-node-to-mission_manager link with `cmd_pub.get_subscription_count() > 0`.
+
+### Suggestions
+
+- **S1 [Fallback logic]** Judge success by a final `get_state` read of `active`, not by the `change_state` response.
+  - A delayed (not missed) `transition_event` can make launch request activate at the same moment as the fallback. One of the two requests is rejected, which is harmless.
+  - If `get_state` shows a transition still in progress (`configuring` or `activating`), wait for it to finish instead of requesting.
+  - An `inactive` state can also mean `on_activate` returned FAILURE (the 2 s navigator wait), not a missed event. Make the marker neutral, e.g. `activation fallback: state=<label> after <t>s`. Launch's own log line "Failed to make transition" tells the two cases apart.
+- **S2 [Timeout budget]** Each launch test has ctest's default 60 s TIMEOUT. A 20 s bounded wait plus the transitions plus `test_mission_command_flow`'s four tests (roughly 20–25 s when they pass) leaves little margin on a loaded runner. A fallback run could then still time out, which defeats its purpose. Use about 10 s (configure plus activate normally takes under 3 s, including on_activate's 2 s worst case), or raise `TIMEOUT` in `add_launch_test`.
+- **S3 [ENV merge]** If a second `ENV` keyword does not merge in `cmake_parse_arguments`, one of the two variables is lost silently. Fallback that avoids the question: `set_tests_properties(<target> PROPERTIES ENVIRONMENT "ROS_DOMAIN_ID=<n>")`. Do not use `APPEND_ENV`: it would turn an existing `ROS_DOMAIN_ID` into a list.
+- **S4 [Ordering]** Checkpoint 962a5aa4 says the domain change lands before any measurement. The plan keeps it in PR 2 and moves it only if load or parallel runs need it. The sequential loop in M1 does not need it, so this is consistent; say so in the plan.
+
+### Summary
+
+The design questions are settled. Fix the measurement procedure (M1) and limit the wider gate to the command-flow test (M2); then the plan is ready.
+
+### Recommended Actions
+
+- [ ] M1: rewrite step 5 as a counted 50-run loop; colcon options before `--ctest-args`; take "before" on PR 1's first commit; count the marker only "after".
+- [ ] M2: restrict the `marine/command` and `>= 2` conditions to `test_mission_command_flow.py`.
+- [ ] S1–S4 at the implementer's discretion.
