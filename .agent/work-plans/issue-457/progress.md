@@ -146,3 +146,11 @@ The design is sound and well researched, and the closure matches the host's 18 r
 - [ ] Don't export `ROS_DOMAIN_ID`; serialize test packages or give each one a domain (finding 7)
 - [ ] Ask the owner: underlay tests on or off (finding 8)
 - [ ] Add a consequence: correct #694's proposal on how far the check's process cleanup reaches
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 17:17 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner (Q1 "project11's layers only": underlay built with BUILD_TESTING=OFF, test core..ui; Q2 flaky-only night "Fail" (keep exit 3 as a failure); Q3 "Nightly, simulator set" for Jazzy; Q4 post a correction on #694). Host: revise per Plan Review 7864eaf6, all must-fix and suggestions
+**After**: plan
+**Decision**: revise
