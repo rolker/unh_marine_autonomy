@@ -163,3 +163,57 @@ The design is sound and well researched, and the closure matches the host's 18 r
 **Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`
 
 Revision answering Plan Review 7864eaf6 (all must-fixes and suggestions) and Checkpoint ca674053 (underlay BUILD_TESTING=OFF; flaky-only exits 3 and counts as failed; Jazzy nightly on the simulator set). Cleanup: podman started under `env -u TEST_SUITE_RUN_MARK` as `& wait $!`, TERM trap `podman rm -f -t 10` by label then exit 143, `--timeout` backstop, sweep under lock; rosdep'd packages carried to the test container by `podman commit`, `rosdep update` nightly; tests serial with no ROS_DOMAIN_ID exported; `--out` required, `--deadline` defaulted, `--cache-dir` from getent; exit precedence 124 > 2 > 1 > 3 > 0; summary.json schema 1 with per-repo pins/commits and the uma sha. The host's contract answers to #694 are recorded as host decisions for the owner's veto.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-04 17:22 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent ab697499d51eacbfa, resume 1 of 3)
+**Verdict**: ready
+
+**Issue**: #457 — Nightly local CI for project11: containerized Rolling and Jazzy builds, all package tests, and a ben sim smoke test
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`
+**Branch**: `feature/issue-457`
+**Serves**: Workspace Path 3, less waiting for the same care ("A project's tests run the same way; project11 is the first"). Project goals and design: none set. Principle: Simulation-First Validation (tier 2). Checked: fits.
+
+Round 2. This round reviews the revision only, against Plan Review 7864eaf6, Checkpoint ca674053 and the plan's "Host decisions" section.
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Unchanged: three PRs, PR 1 about 10 files under `nightly/`. |
+| Issue alignment | Good | All must-fixes of 7864eaf6 are addressed. Checkpoint ca674053's answers are applied: Q1, the underlay is built with `BUILD_TESTING=OFF` and tests cover core to ui; Q2, a flaky-only night exits 3, a failure; Q3, Jazzy runs nightly on the simulator set; Q4, the correction is posted on #694. |
+| File targeting | Good | `rolling.skip-packages` is seeded with `grid_map` and `grid_map_demos`. `ros-base-docker.yml` is untouched. |
+| Consequences | Good | The #694 correction is done (issuecomment-7425767086). #694's exit-code mapping is named as #694's work. |
+| Principle alignment | Good | The kill test now copies #694's TERM, KILL and reap sequence. At most N compile jobs (`-j1` with N workers). Tests run serially. |
+| ADR compliance | Good | Unchanged. |
+| ROS conventions | Good | No `ROS_DOMAIN_ID` is exported, and tests run serially. The host's decision on a domain per package, with uma keeping 51-56, is sound. |
+
+### Verification
+
+1. **Cleanup against #694's stop.** I re-ran the scratch test, because the revision changes what it tests. The store was removed afterwards, and no conmon or catatonit process was left.
+   - The test script ran with `TEST_SUITE_RUN_MARK` set and started podman as `env -u TEST_SUITE_RUN_MARK podman ... & wait $!`, with a separate `--root`, `--runroot` and `--tmpdir` and `--storage-driver overlay`.
+   - **Under `timeout --foreground -k 60 5`:** the TERM trap ran its label `rm -f -t 10`. The run ended at 5 s with no container left.
+   - **KILL first, then the reaper:** no process carried the mark. conmon survived the KILL, and it removed the container when `--timeout` (25 s) expired.
+   - The sequence is sound with both today's 10 s grace and the 60 s grace the host asked for.
+2. **`podman commit`.** The commit is sound. The prepare container has no `--rm`. rosdep installs into the container layer under `/usr`, which the commit keeps. `/ws`, ccache and the apt directories are mounts, so they stay out of the image, as intended. The test container has to mount `/ws` again from `$CACHE/work/$D`; that is implied, not stated.
+3. **The tag.** The hash covers the Containerfile, `ROS_DISTRO` and `RM_SHA`, so a new repos-manifest pin rebuilds the image. `--pull=newer` with a build every night picks up a new base image. The base image is fully qualified.
+
+### Findings (suggestions only)
+
+1. **[Consequences]** Say how `in_container.sh`, the uma archive and the manifest reach the container: a read-only bind mount, I assume. If any of them is copied into the image instead, it must be part of the tag's hash.
+2. **[Issue alignment]** The trap removes containers by label. A `podman build` or `podman commit` that is running when TERM arrives is not a labelled container, and with the mark removed the reaper will not stop it. The trap should also TERM the podman child it is waiting on (`$!`) before it runs `rm -f`.
+3. **[Issue alignment]** `--timeout` is now the whole time left before `--deadline`, with no margin. If #694 passes `BG_DEADLINE` itself, the containers can outlive the check's own end, which is KEEP (60 s) earlier. The contract should say that `--deadline` is the moment #694 will send TERM, or `run.sh` should subtract a margin. Its own exit 124 should come a margin earlier still.
+4. **[Consequences]** The correction on #694 (issuecomment-7425767086) lists codes 0, 1, 2 and 124, with "flaky counts as failed" folded into 1. The plan uses 3. Add 3 when #694's formal contract is written.
+
+### Summary
+
+All must-fixes from 7864eaf6 are resolved, and the owner's answers are applied. The cleanup design held up in a scratch test of #694's real stop sequence, with both grace periods. The commit hand-off and the tag hashing are sound. The four suggestions can be taken during implementation. The plan is ready.
+
+### Recommended Actions
+
+- [ ] State the read-only mounts for the script, the archive and the manifest, or hash anything copied into the image (suggestion 1)
+- [ ] TERM the in-flight podman child in the trap (suggestion 2)
+- [ ] Fix what `--deadline` means and the margins around it (suggestion 3)
+- [ ] Add exit code 3 to #694's contract (suggestion 4)
