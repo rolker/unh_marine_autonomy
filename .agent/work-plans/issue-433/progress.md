@@ -580,3 +580,45 @@ Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner'
 **Decided-by**: host (orchestrator: approved 0/1, but the suggestion is a real regression for this workspace, where several agents run tests at once and each exports a private ROS_DOMAIN_ID: the fixed ENV overrides it, so two concurrent runs of the same test now share a domain. Address: a caller-exported ROS_DOMAIN_ID wins; the fixed per-test domain applies only when none is set; fix the comment; state the behaviour in the PR)
 **After**: publish
 **Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:17 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent aa185b8b640201fa3, resume 3 of 3)
+
+**Branch**: feature/issue-433 at `defa1d9a`
+**Addressed**: Local Review (Pre-Push) at `a82ddef7` (2026-12-04 15:14 -05:00)
+**Commits**: `defa1d9a`
+
+### Actions
+- [x] An exported `ROS_DOMAIN_ID` now wins over the per-test domain, and the CMake comment is fixed — `marine_autonomy_integration_tests/CMakeLists.txt:17`.
+  - **What changed:**
+    - CMake sets `ENV MAI_DEFAULT_DOMAIN_ID=<n>` (51-56, the same values and reasons as before) in place of `ROS_DOMAIN_ID`.
+    - The new `marine_autonomy_integration_tests/ros_domain.py` has `apply_default_domain()`. It sets `ROS_DOMAIN_ID` from the default only when the caller set none; an empty value counts as unset.
+    - The five launch tests and `test_lifecycle_check.py` call it at module level.
+  - **Why module level works:** launch_testing executes the test module (`launch_test.py`, `_load_python_file_as_module`) before the runner builds the launch description and starts the launch service. So the value reaches launch_ros's own node, the test's nodes and every launched process, which inherit the environment.
+  - **No domain exported** (command-flow test):
+    - all five launched processes carried 52;
+    - `ros2 node list` on domain 52 mid-run showed every node, including `/launch_ros_<launch_test pid>` and `/integration_test_node`, which live inside the launch_test process;
+    - 4/4 passed.
+    - launch_test's own `/proc/<pid>/environ` shows no value because the domain is set in-process, so the node list is the proof for that process.
+  - **163 exported:**
+    - launch_test and all five launched processes carried 163;
+    - every node was listed on domain 163;
+    - 4/4 passed.
+  - `test_lifecycle_check.py` gains a parametrized `test_apply_default_domain` with five cases: default only, exported wins, empty counts as unset, exported only, neither.
+  - **For the PR body:** each integration test runs on its own default ROS domain (51-56) when the caller exports none, as on CI. An exported `ROS_DOMAIN_ID` always wins, so concurrent local runs stay apart by each exporting a private domain.
+
+### Checks
+- Rolling, with `ROS_DOMAIN_ID=171` exported (no ports in its block in use; load average 5.13 at the start, with the ben#35 series running).
+- `colcon test --packages-select marine_autonomy_integration_tests mission_manager --parallel-workers 1`:
+  - integration tests: all 21 test cases pass (8 in test_lifecycle_check, 4+3+2+2+2 launch);
+  - mission_manager: 108/108 pass.
+- Every launch test logged `/mission_manager active after 0.3 s`, and none logged the marker.
+- Linters on the changed files:
+  - `ament_lint_cmake`: clean.
+  - `ament_flake8`: the same 8 old findings, none new.
+  - `ament_pep257`: D213 only, in the repo's docstring style. The two new ones are on `ros_domain.py`.
+  - `ament_copyright`: flags the SPDX header, as on every file in the package.
+- No CI files touched. Not pushed.
