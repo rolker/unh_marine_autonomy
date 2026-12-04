@@ -206,3 +206,11 @@ The design questions are settled. Fix the measurement procedure (M1) and limit t
 - [ ] M1: rewrite step 5 as a counted 50-run loop; colcon options before `--ctest-args`; take "before" on PR 1's first commit; count the marker only "after".
 - [ ] M2: restrict the `marine/command` and `>= 2` conditions to `test_mission_command_flow.py`.
 - [ ] S1–S4 at the implementer's discretion.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 14:27 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: revise per Plan Review c8b3de1a: M1 counted 50-run loop with per-run log copy, before on PR 1's first commit, after on the full branch; M2 wider gate only in test_mission_command_flow.py; and S1-S4 (final get_state as the success test, wait while mid-transition, neutral marker; ~10 s wait or raised TIMEOUT; set_tests_properties ENVIRONMENT fallback; say the sequential loop does not need the domain change). Second host revise in a row: a third plan checkpoint goes to the owner)
+**After**: plan
+**Decision**: revise
