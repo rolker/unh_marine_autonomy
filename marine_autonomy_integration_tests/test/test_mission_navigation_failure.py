@@ -147,14 +147,33 @@ class TestMissionNavigationFailure(unittest.TestCase):
         self._wait_for_idle()
 
     def _wait_for_discovery(self, timeout=10.0):
-        """Spin until the command publisher has at least one subscriber."""
+        """Spin until both of this test's endpoints match mission_manager.
+
+        Both directions are checked: the command publisher has matched a
+        subscription and the heartbeat subscription has matched a
+        publisher (DDS match counts, not only the graph), and the graph
+        names mission_manager as the node on the other end of each.
+        rclpy cannot see whether mission_manager's own endpoints have
+        matched this test's yet; _wait_for_idle proves that end to end,
+        with a heartbeat that answers a command.
+        """
         end_time = time.time() + timeout
         while time.time() < end_time:
             rclpy.spin_once(self.node, timeout_sec=0.1)
             if (self.cmd_pub.get_subscription_count() > 0
-                    and self.heartbeat_sub.get_publisher_count() > 0):
+                    and self.heartbeat_sub.get_publisher_count() > 0
+                    and self._mission_manager_is_peer()):
                 return True
         return False
+
+    def _mission_manager_is_peer(self):
+        """Check that mission_manager is on the far end of both topics."""
+        readers = self.node.get_subscriptions_info_by_topic(
+            '/marine/mission_manager/command')
+        writers = self.node.get_publishers_info_by_topic(
+            '/marine/status/mission_manager')
+        return (any(e.node_name == 'mission_manager' for e in readers)
+                and any(e.node_name == 'mission_manager' for e in writers))
 
     def _spin_until(self, predicate, timeout=20.0):
         """Spin the node until predicate returns True or timeout."""
