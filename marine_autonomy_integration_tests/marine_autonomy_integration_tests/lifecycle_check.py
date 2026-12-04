@@ -105,15 +105,19 @@ def _is_active(state):
 def _activate_missing(node, node_name, get_client, change_client, deadline):
     """Request only the transitions still missing to reach ``active``.
 
-    Waits while a transition is in progress. Each transition is requested
+    Waits for get_state to be served (a slow node may answer only now)
+    and while a transition is in progress. Each transition is requested
     at most once; a rejected request (the launch may have requested the
     same transition at the same moment) is harmless, because success is
     judged by reading the state again, never by the change_state response.
-    Return the last state read.
+    Return the last state read, or None if get_state never answered.
     """
     requested = set()
     state = None
     while time.monotonic() < deadline:
+        if not get_client.wait_for_service(
+                timeout_sec=min(max(deadline - time.monotonic(), 0.1), 1.0)):
+            continue
         reading = _get_state(
             node, get_client, max(deadline - time.monotonic(), 0.1))
         if reading is not None:
@@ -172,12 +176,13 @@ def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
         node.get_logger().warning(
             f'{MARKER}{label} on {node_name} after {elapsed:.1f} s; '
             f'requesting the missing transitions')
-        if state is not None:
-            change_client = node.create_client(
-                ChangeState, f'{node_name}/change_state')
-            _activate_missing(
-                node, node_name, get_client, change_client,
-                time.monotonic() + timeout)
+        # Run the fallback even if get_state has not answered yet: a node
+        # that is only slow to come up may answer within this second wait.
+        change_client = node.create_client(
+            ChangeState, f'{node_name}/change_state')
+        _activate_missing(
+            node, node_name, get_client, change_client,
+            time.monotonic() + timeout)
         final = _get_state(node, get_client, timeout)
         if _is_active(final):
             node.get_logger().info(
