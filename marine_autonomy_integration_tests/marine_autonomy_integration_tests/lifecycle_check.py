@@ -23,6 +23,7 @@ import time
 from lifecycle_msgs.msg import State, Transition
 from lifecycle_msgs.srv import ChangeState, GetState
 import rclpy
+from rclpy.action import ActionClient
 
 # Bounded wait for the launch-driven activation, and again for the
 # fallback. Configure plus activate normally takes under 3 s (on_activate
@@ -186,5 +187,24 @@ def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
             f'{node_name} is not active: the launch did not activate it '
             f'within {timeout:.0f} s (found {_describe(state)}) and the '
             f'fallback did not either; its state is {_describe(final)}')
+    finally:
+        node.destroy_node()
+
+
+def require_action_server(action_type, action_name, timeout=DEFAULT_TIMEOUT):
+    """Wait for an action server to be available before the tests.
+
+    Call once per test class, after ``rclpy.init()``. Raises AssertionError
+    naming the action if no server is available within ``timeout`` seconds.
+    """
+    node = rclpy.create_node('action_server_check')
+    try:
+        client = ActionClient(node, action_type, action_name)
+        try:
+            if not client.wait_for_server(timeout_sec=timeout):
+                raise AssertionError(
+                    f'no {action_name} action server within {timeout:.0f} s')
+        finally:
+            client.destroy()
     finally:
         node.destroy_node()

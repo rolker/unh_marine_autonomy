@@ -24,6 +24,7 @@ import rclpy
 
 from marine_autonomy_integration_tests import lifecycle_check
 from marine_interfaces.msg import Heartbeat
+from marine_nav_interfaces.action import RunTasks
 from std_msgs.msg import String
 
 
@@ -87,9 +88,9 @@ def generate_test_description():
             tf_node,
             sender_node,
             receiver_node,
+            mock_nav_node,
             mm_node,
             mm_transition,
-            mock_nav_node,
             launch_testing.actions.ReadyToTest(),
         ]),
         {
@@ -110,6 +111,7 @@ class TestMissionCommandFlow(unittest.TestCase):
         """Initialize ROS context and check the launch brought mission_manager up."""
         rclpy.init()
         try:
+            lifecycle_check.require_action_server(RunTasks, 'run_tasks')
             lifecycle_check.require_active('/mission_manager')
         except BaseException:
             rclpy.shutdown()
