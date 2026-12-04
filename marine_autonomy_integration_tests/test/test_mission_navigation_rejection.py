@@ -65,6 +65,12 @@ def generate_test_description():
     return (
         launch.LaunchDescription([
             tf_node,
+            # Navigator first, so run_tasks is up before mission_manager's
+            # on_activate waits for it. Production differs:
+            # marine_autonomy's robot_core_launch.py starts mission_manager
+            # first and no navigator before it. Activation with no navigator
+            # present is covered only by the unit tests in
+            # mission_manager's test_mission_manager.py.
             mock_nav_node,
             mm_node,
             mm_transition,
