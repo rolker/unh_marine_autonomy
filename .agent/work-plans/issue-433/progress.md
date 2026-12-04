@@ -223,3 +223,50 @@ The design questions are settled. Fix the measurement procedure (M1) and limit t
 **Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`
 
 Revised per Plan Review c8b3de1a: measurement is a counted 50-run loop of the single test with per-run log copies, before on the fail-fast commit and after on the full branch; wider discovery gate only in test_mission_command_flow.py; success is a final get_state of active, waiting if mid-transition, with a neutral state-naming marker; about 10 s wait or raised TIMEOUT; set_tests_properties fallback if the second ENV does not merge, with how to check; the sequential loop does not need the domain change, so it stays in PR 2.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-04 14:28 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: ready
+
+**Issue**: #433 — Follow-ups from the Rolling port of mission_manager: intermittent integration tests, test and CI gaps
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `080571b6`
+**Branch**: `feature/issue-433`
+**Serves**: Project goal: none written down; supports uma#396 milestone 3 (a basic mission runs end to end in the ben sim on Rolling). Design section: none.
+
+Round 3, checked against Plan Review c8b3de1a. Nothing must be fixed.
+
+### Round 2 findings
+
+- **M1 (measurement): closed.**
+  - A counted loop of 50 runs, without `--retest-until-fail`.
+  - colcon's options come before `--ctest-args`.
+  - "before" runs on PR 1's first commit, "after" on the full branch.
+  - Each run's log is copied out.
+- **M2 (gate scope): closed.** The wider gate is in `test_mission_command_flow.py` only.
+- **S1 (fallback logic): closed.**
+  - The marker is neutral: `activation check: found state=<label>`.
+  - It waits while a transition is in progress.
+  - Success is a final `get_state` reading of `active`.
+  - It runs once per class from `setUpClass`.
+- **S2 (timeout): closed.** The wait is about 10 s; raise ctest's TIMEOUT rather than lengthen the wait.
+- **S3 (ENV merge): closed.** Checked with `ctest -N -V`, with `set_tests_properties ... ENVIRONMENT` as the fallback.
+- **S4 (ordering): closed.** The sequential loop does not need the domain change, so it stays in PR 2.
+
+### The launch_test log path, settled from the source
+
+`add_launch_test` (`launch_testing_ament_cmake/cmake/add_launch_test.cmake`) builds the test name from the file's path relative to the package, with `/` replaced by `_`. It passes `OUTPUT_FILE ${CMAKE_BINARY_DIR}/launch_test/<target>.txt` to `ament_add_test`, and `run_test.py` opens that file with `'wb'`, so each run overwrites it. For `test/test_mission_command_flow.py`:
+
+- Log to copy after each run: `build/marine_autonomy_integration_tests/launch_test/test_test_mission_command_flow.py.txt`
+- Result file for counting failures per run: `build/marine_autonomy_integration_tests/test_results/marine_autonomy_integration_tests/test_test_mission_command_flow.py.xunit.xml`
+
+`-R test_mission_command_flow` matches that test name. `ctest -N` in the build directory shows the name if in doubt. The `log/latest_test/` copy is not the right file: colcon makes a new directory each run, and without `console_direct+` it does not hold the test's own output.
+
+### Suggestions
+
+- In the "before" series (fail-fast only) there is no fallback and so no marker. The failure message carries the state there; the marker is counted only "after". The plan's wording allows this; just report it that way.
+
+### Summary
+
+All round 2 findings are closed. The plan is ready for implementation.
