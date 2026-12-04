@@ -63,3 +63,11 @@ issue: 457
 **Decided-by**: owner (runtime: rootless podman, installed 2026-12-04 ("podman installed"); container ownership: a project script that #694's test_suite check calls via a project setting; proposal posted on rolker/agent_workspace#694 with his go-ahead ("go ahead and comment on 694"), issuecomment-7425457632). Standing: CI changes held (ros-base-docker.yml untouched); deadpool not burdened; "start 457 now, don't wait for 35"
 **After**: issue-actions
 **Decision**: proceed
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-04 17:09 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `eb5c2c34`
+
+`nightly/run.sh <distro|all> <tier|all> --out DIR` under rootless podman: the manifest's simulator-role closure resolved and imported per distro into a scratch workspace, build on the pasta network with ccache/apt volumes and explicit podman storage, tests in a `--network none` container with LOCALHOST discovery and a private /dev/shm, a once-rerun flaky classification, junit + summary.json + results.tsv, and a trap plus `podman run --timeout` for cleanup. PR 1 is Part 1 (Rolling tier 1, with unit tests of the logic and a measured cold/warm run); Jazzy and the ben sim smoke (known-failing on ben_project11#35) follow.
