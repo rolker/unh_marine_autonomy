@@ -83,7 +83,7 @@ prepare() {
     --role "$ROLE" --distro "$DISTRO" --out "$WS/resolved" || die "repos-manifest resolve failed"
   local layer
   while read -r layer; do
-    [[ -n "$layer" ]] || continue
+    [[ -n "$layer" && "$layer" != \#* ]] || continue
     mkdir -p "src/$layer"
     # On Rolling the commit under test is the archived checkout, not the manifest's pin.
     python3 - "$WS/resolved/$layer.repos" "$WS/resolved/$layer.import.repos" "$DISTRO" <<'PY' || die "cannot read $layer.repos"
@@ -110,7 +110,10 @@ commits = {}
 for path, entry in ((yaml.safe_load(open(exported)) or {}).get("repositories") or {}).items():
     commits[path] = entry.get("version")
 repos = []
-for layer in open(os.path.join(resolved, "layers.txt")).read().split():
+for layer in open(os.path.join(resolved, "layers.txt")).read().splitlines():
+    layer = layer.strip()
+    if not layer or layer.startswith("#"):
+        continue
     data = yaml.safe_load(open(os.path.join(resolved, layer + ".repos"))) or {}
     for name, entry in (data.get("repositories") or {}).items():
         commit = commits.get(f"{layer}/{name}")

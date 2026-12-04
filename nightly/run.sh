@@ -161,18 +161,6 @@ cleanup_run() {
   fi
 }
 
-# Stops podman's pause process for this store, so that nothing of the run is left.
-stop_pause_process() {
-  local pid_file="$PODMAN_TMPDIR/pause.pid" pid
-  [[ -f "$pid_file" ]] || return 0
-  pid="$(cat "$pid_file" 2>/dev/null)"
-  if [[ "$pid" =~ ^[0-9]+$ ]] && [[ "$(cat "/proc/$pid/comm" 2>/dev/null)" == podman* || \
-        "$(cat "/proc/$pid/comm" 2>/dev/null)" == catatonit* ]]; then
-    kill "$pid" 2>/dev/null
-  fi
-  rm -f "$pid_file"
-}
-
 on_signal() {
   local sig="$1"
   trap '' TERM INT HUP
@@ -180,7 +168,6 @@ on_signal() {
   # A podman child (run, build or commit) is stopped directly, then the containers by label.
   [[ -n "$CHILD" ]] && kill -TERM "$CHILD" 2>/dev/null
   cleanup_run
-  stop_pause_process
   trap - EXIT
   exit 143
 }
@@ -188,7 +175,6 @@ on_signal() {
 on_exit() {
   [[ $DRY -eq 1 ]] && return
   cleanup_run
-  stop_pause_process
 }
 
 # ---------------------------------------------------------------------------

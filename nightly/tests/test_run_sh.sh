@@ -7,9 +7,11 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RUN="$HERE/../run.sh"
 IN_CONTAINER="$HERE/../in_container.sh"
 T="$(mktemp -d)"
-trap 'rm -rf "$T"' EXIT
-mkdir -p "$T/out" "$T/xdg"
 XDG="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+# run.sh keys its runroot and tmpdir by the cache dir; the trap test makes one for $T/cache.
+STATE_DIR="$XDG/project11-nightly/$(printf '%s' "$T/cache" | sha256sum | cut -c1-12)"
+trap 'rm -rf "$T" "$STATE_DIR"' EXIT
+mkdir -p "$T/out" "$T/xdg"
 GETENT_HOME="$(getent passwd "$(id -un)" | cut -d: -f6)"
 
 FAILS=0

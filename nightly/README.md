@@ -110,8 +110,8 @@ The test_suite check sends TERM to the whole process group, then KILL after its 
 (60 s). Every podman call runs as `env -u TEST_SUITE_RUN_MARK podman ... & wait`, so:
 
 - the TERM trap runs while podman does: it TERMs the podman child, removes this run's
-  containers by label (`podman rm -f -t 10`) and its per-run image, stops the store's pause
-  process, and exits 143, well within the grace;
+  containers by label (`podman rm -f -t 10`) and its per-run image, and exits 143, well
+  within the grace;
 - conmon, which does not carry the check's process mark, is not reaped, so each container's
   `--timeout` still holds if run.sh is killed outright. The test container also has `--rm`;
   the prepare container, which must survive to be committed, is left stopped in that case.
@@ -120,7 +120,9 @@ The test_suite check sends TERM to the whole process group, then KILL after its 
 
 podman's store is `<cache>/containers/storage` (`--root`, overlay driver), with its runroot and
 tmpdir under `$XDG_RUNTIME_DIR/project11-nightly/<key>/`, so it never touches the owner's
-interactive store. To remove everything: `podman unshare rm -rf <cache>`.
+interactive store. The rootless pause process (`$XDG_RUNTIME_DIR/libpod/tmp/pause.pid`) is
+the user's, shared by every store, so run.sh leaves it alone. To remove everything:
+`podman unshare rm -rf <cache>`.
 
 ## Measured times
 
