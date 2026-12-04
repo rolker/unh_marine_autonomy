@@ -572,3 +572,11 @@ Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner'
 
 ### Findings
 - [ ] (suggestion) The CMake comment says fixed domains keep "two builds on one machine" apart. They do not: two builds running the same test share its domain. The fixed ENV also overrides any ROS_DOMAIN_ID the caller exports (seen in this run), so a harness can no longer pick a private domain. Reword the comment, and state the trade-off in the PR — `marine_autonomy_integration_tests/CMakeLists.txt:17`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:14 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: approved 0/1, but the suggestion is a real regression for this workspace, where several agents run tests at once and each exports a private ROS_DOMAIN_ID: the fixed ENV overrides it, so two concurrent runs of the same test now share a domain. Address: a caller-exported ROS_DOMAIN_ID wins; the fixed per-test domain applies only when none is set; fix the comment; state the behaviour in the PR)
+**After**: publish
+**Decision**: address
