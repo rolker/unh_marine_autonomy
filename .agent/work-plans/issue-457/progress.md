@@ -217,3 +217,11 @@ All must-fixes from 7864eaf6 are resolved, and the owner's answers are applied. 
 - [ ] TERM the in-flight podman child in the trap (suggestion 2)
 - [ ] Fix what `--deadline` means and the margins around it (suggestion 3)
 - [ ] Add exit code 3 to #694's contract (suggestion 4)
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 17:22 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: Plan Review 98e26f48 ready; implement PR 1 (Part 1, Rolling tier 1) folding in its four suggestions: read-only bind mounts (or tag-hash what is copied); the trap also TERMs the waited podman child; --deadline means the moment #694 sends TERM, with run.sh's own 124 and container --timeout ending a margin before it; exit 3 goes in #694's formal contract (the workspace session already has it by message). Owner: "start 457 now, don't wait for 35" — the build overlaps the ben_project11#35 series; keep -j 4)
+**After**: plan
+**Decision**: proceed
