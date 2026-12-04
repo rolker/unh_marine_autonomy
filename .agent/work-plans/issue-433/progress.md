@@ -270,3 +270,11 @@ Round 3, checked against Plan Review c8b3de1a. Nothing must be fixed.
 ### Summary
 
 All round 2 findings are closed. The plan is ready for implementation.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 14:29 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner for the CI hold ("Let's hold on CI changes for now"); host for the rest (Plan Review 9ffa24ca ready, 0 must-fix; implement PR 1 now; the zero-test guard (item 4, the ci.yml commit) is held out of PR 2 until the owner lifts the hold; log paths from 9ffa24ca)
+**After**: plan
+**Decision**: proceed
