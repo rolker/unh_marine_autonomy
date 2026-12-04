@@ -10,6 +10,10 @@ Welcome to the **UNH Marine Autonomy Framework** repository. This is the home of
 The framework is a multi-domain, community-driven platform for marine robotics.
 **[Read the Vision & Strategic Pillars](./VISION.md)**
 
+The parts of the system and where each one's design lives are in
+[docs/design.md](docs/design.md); the work ahead is in
+[docs/roadmap.md](docs/roadmap.md).
+
 ## Repository Structure
 
 This repository is a collection of packages that form the core of the autonomy system.
