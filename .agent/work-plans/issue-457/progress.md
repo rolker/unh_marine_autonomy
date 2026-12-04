@@ -55,3 +55,11 @@ issue: 457
 - [ ] Verify docker access before planning: the user is not in the `docker` group on this machine (the socket is root:docker, `docker info` is permission denied) and podman is absent, so no container can run until the owner adds access or installs rootless podman.
 - [ ] Split the work into Rolling tier 1, then Jazzy, then the sim smoke tier, and measure the clean build time and full test time first, before setting #694's timeout.
 - [ ] Keep GitHub CI and `ros-base-docker.yml` untouched (owner's hold). Reuse its package lists and the pinned geodesy workaround as the reference for the closure, but take sources from the manifest.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 17:02 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner (runtime: rootless podman, installed 2026-12-04 ("podman installed"); container ownership: a project script that #694's test_suite check calls via a project setting; proposal posted on rolker/agent_workspace#694 with his go-ahead ("go ahead and comment on 694"), issuecomment-7425457632). Standing: CI changes held (ros-base-docker.yml untouched); deadpool not burdened; "start 457 now, don't wait for 35"
+**After**: issue-actions
+**Decision**: proceed
