@@ -656,3 +656,36 @@ defa1d9a addresses the round-1 suggestion: an exported ROS_DOMAIN_ID now wins ov
 **Decided-by**: host (orchestrator: round 2 approved 0/0; publish PR 2)
 **After**: publish
 **Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 15:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+
+**PR**: #456 at `4f1d0cfe`
+**Sources**: 2 (Local Review (Pre-Push) @ `c2862f6b` (covers 4f1d0cfe via bookkeeping), 0 open findings; CI rollup run 47417780477)
+**Cross-source confirmations**: 0
+**CI**: failures-noted
+
+No pull-request reviews or comments. The local review has no open findings. The only open item is the Jazzy CI failure: `test_mission_navigation_override.py` setUp, "Timed out waiting for Navigator=done heartbeat during activation settle." Rolling passed.
+
+**Cause: a race in the tests. Not a defect in PR 2.**
+- mission_manager publishes `marine/status/mission_manager` only on navigator events (`CampInterface.navigatorFeedback` / `navigatorDone`, `camp_interface.py`). QoS is depth 10, volatile, reliable. Nothing is published on a timer. `Navigator=done` for the activation goal (the `done_hover` goal that `on_activate` → `updateNavigator` sends) goes out **once**. After that the node is silent until the next command.
+- `_wait_for_idle` (override and failure tests) waits for that one message. If the test's subscription is not matched before that message goes out, the message is lost. No later heartbeat comes, so the wait always runs out after 15 s.
+- `_wait_for_discovery` checks `heartbeat_sub.get_publisher_count() > 0`. That is the subscriber's view of the graph. It does not prove that mission_manager's writer has matched the reader, and it is checked only after the subscription exists.
+- Jazzy, run 47417780477: setUp started at 29.02. `navigator done` was logged at 30.95. The assertion fired at 47.18, so the 15 s wait began at about 32.18. Discovery finished about 1.2 s **after** the done heartbeat, which was therefore lost. The runner was busy: marine_sidescan_mosaic gtests were running in parallel.
+- Run 47415020167 (Rolling, failure test) and run 47175980779 (Rolling, failure test, before PR 1): `navigator done` was logged 2.5 s and about 17 s before the failure (38.25 vs a fail at 55.26) respectively. In 47415020167 it came **before** `activation check ... active`, so before setUp had created the subscription. Run 47414933221 (Rolling, override test) shows the same pattern.
+- PR 1 did not cause this. Run 47175980779 failed in the same way before PR 1 existed. PR 1 probably made it **more frequent**, for two reasons. 7493b8db starts the navigator first, so `wait_for_server` returns at once and the activation goal is sent, and finishes, sooner after activation. It also adds `require_action_server` + `require_active` to setUpClass, which delays the creation of the subscription. Either way the gap grows between the one-shot done and the moment the test listens. This rests on four failures in four runs, a small sample.
+- Not reproduced locally. The log timestamps settle the cause, and the ben_project11#35 series is running on this machine.
+
+**Scope**: in #433's scope. Item 1 is "intermittent integration tests", and this is the same kind of bringup discovery race that PR 1 targeted (ben_project11#35 is the same family). It affects `test_mission_navigation_override.py` and `test_mission_navigation_failure.py`. Plan Review af02527d finding 1 rules out the test driving activation itself, because launch-driven activation must stay.
+
+### Findings
+- [ ] (major, CI rollup) Fix option A, recommended: do not depend on the lost one-shot. After discovery, have `_wait_for_idle` send a known command that sends a fresh goal, for example `clear_tasks`, which calls `updateNavigator` with only `done_hover`. Then wait for **that** goal's `Navigator=done`. Retry the command once if no `Navigator=active` or `done` arrives within about 2 s, which covers an unmatched writer. Apply this to both tests. Only the tests change; launch-driven activation and production code stay as they are. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py`
+- [ ] (major, CI rollup) Fix option B, alternative to A: accept idle without the done message. After discovery, pass if `Navigator=done` is seen **or** a quiet window passes with no `Navigator=active` heartbeat. The window must exceed the mock's feedback interval by a margin, for example 3 × `feedback_interval`. This is simpler, but it is a weaker proof of idle: a heartbeat lost to an unmatched writer looks the same as idle. — same files
+- [ ] (minor, CI rollup) Fix option C, with A or B: make the discovery gate check both directions. Also require a matched event on the subscription (`SubscriptionEventCallbacks(matched=...)`, available on Jazzy and Rolling), or spin a short fixed time after the graph count. — same files, `_wait_for_discovery`
+- [ ] (defer, not #433) Fix option D, in production: make the mission_manager Heartbeat periodic, or keep the last state (re-publish the last state at 1 Hz, or use TRANSIENT_LOCAL depth 1). `camp_interface.py`'s own comment says it uses a "periodic cadence" that survives the UDP bridge, yet the heartbeat stops when idle. This touches CAMP↔mission_manager, which the owner has reserved for the later review (plan line 9). Raise it there; do not fix it here. — `mission_manager/mission_manager/mission_manager/camp_interface.py`
+- [ ] (process) Record in port-handoff.md that PR 1 (#455, 14da5a5c) merged while its last heads (be5bd612, f99abb35) were red on this failure. — `.agent/work-plans/issue-433/progress.md`
+
+### False positives
