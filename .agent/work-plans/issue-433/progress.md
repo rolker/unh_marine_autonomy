@@ -571,7 +571,7 @@ Reviewed 398edfb8, 4498e498, ca867bdb. Item 4 (CI guard) is out under the owner'
   - flake8 is clean on both changed test files, as on rolling.
 
 ### Findings
-- [ ] (suggestion) The CMake comment says fixed domains keep "two builds on one machine" apart. They do not: two builds running the same test share its domain. The fixed ENV also overrides any ROS_DOMAIN_ID the caller exports (seen in this run), so a harness can no longer pick a private domain. Reword the comment, and state the trade-off in the PR — `marine_autonomy_integration_tests/CMakeLists.txt:17`
+- [x] (suggestion) The CMake comment says fixed domains keep "two builds on one machine" apart. They do not: two builds running the same test share its domain. The fixed ENV also overrides any ROS_DOMAIN_ID the caller exports (seen in this run), so a harness can no longer pick a private domain. Reword the comment, and state the trade-off in the PR — `marine_autonomy_integration_tests/CMakeLists.txt:17`
 
 ## Checkpoint
 **Status**: complete

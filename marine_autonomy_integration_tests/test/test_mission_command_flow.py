@@ -23,9 +23,14 @@ import pytest
 import rclpy
 
 from marine_autonomy_integration_tests import lifecycle_check
+from marine_autonomy_integration_tests import ros_domain
 from marine_interfaces.msg import Heartbeat
 from marine_nav_interfaces.action import RunTasks
 from std_msgs.msg import String
+
+# Before launch_testing starts the launch service: the per-test default
+# domain, unless the caller exported ROS_DOMAIN_ID (see ros_domain.py).
+ros_domain.apply_default_domain()
 
 
 @pytest.mark.rostest
