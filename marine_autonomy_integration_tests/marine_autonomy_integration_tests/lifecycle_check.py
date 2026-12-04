@@ -37,6 +37,12 @@ MARKER = 'activation check: found state='
 
 _POLL_INTERVAL = 0.2
 
+# Bound on the last get_state read after the fallback. With the 10 s
+# run_tasks gate, the 10 s wait and the 10 s fallback, a class setup that
+# fails takes at most about 32 s (each wait can overrun by about 0.3 s),
+# leaving the failure message well inside ctest's default 60 s TIMEOUT.
+_FINAL_READ_TIMEOUT = 1.0
+
 # Transition states: a transition is in progress, so wait rather than
 # request one.
 _TRANSITIONING = (
@@ -160,7 +166,8 @@ def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
     logs ``activation check: found state=<label>``, requests only the
     missing transitions for up to another ``timeout`` seconds, and raises
     AssertionError naming the node and its state unless a final
-    ``get_state`` reads ``active``.
+    ``get_state`` reads ``active``. Worst case about ``2 * timeout + 1.6``
+    seconds.
     """
     node = rclpy.create_node('lifecycle_check')
     try:
@@ -180,10 +187,15 @@ def require_active(node_name='/mission_manager', timeout=DEFAULT_TIMEOUT):
         # that is only slow to come up may answer within this second wait.
         change_client = node.create_client(
             ChangeState, f'{node_name}/change_state')
-        _activate_missing(
+        final = _activate_missing(
             node, node_name, get_client, change_client,
             time.monotonic() + timeout)
-        final = _get_state(node, get_client, timeout)
+        if not _is_active(final) and get_client.service_is_ready():
+            # One more short read, in case a transition finished at the
+            # deadline. Bounded so that the failure is reported well
+            # inside ctest's 60 s limit.
+            reading = _get_state(node, get_client, _FINAL_READ_TIMEOUT)
+            final = reading if reading is not None else final
         if _is_active(final):
             node.get_logger().info(
                 f'activation check: {node_name} active after the fallback')
