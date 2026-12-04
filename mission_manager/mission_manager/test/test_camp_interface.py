@@ -39,6 +39,11 @@ import sys
 import unittest
 from unittest.mock import MagicMock, patch
 
+# The rclpy logger methods both Jazzy and Rolling have (#432's list). A mock
+# logger with this spec raises AttributeError on .warn, as Rolling's logger
+# does, so a call to the removed alias fails here instead of in the field.
+_LOGGER_METHODS = ['debug', 'info', 'warning', 'error', 'fatal']
+
 # ---------------------------------------------------------------------------
 # Mock ROS / external modules
 # ---------------------------------------------------------------------------
@@ -70,12 +75,14 @@ class TestCampInterfaceInit(unittest.TestCase):
     def test_init_stores_mission_manager(self):
         """The constructor should store the mission_manager reference."""
         mm = MagicMock()
+        mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         ci = CampInterface(mm)
         self.assertIs(ci.mission_manager, mm)
 
     def test_init_default_state(self):
         """Subscribers and publishers should start as None."""
         mm = MagicMock()
+        mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         ci = CampInterface(mm)
         self.assertIsNone(ci.command_subscriber)
         self.assertIsNone(ci.status_publisher)
@@ -84,6 +91,7 @@ class TestCampInterfaceInit(unittest.TestCase):
     def test_on_configure_creates_task_feedback_publisher(self):
         """on_configure() creates the structured TaskFeedback publisher."""
         mm = MagicMock()
+        mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         ci = CampInterface(mm)
         with patch('mission_manager.camp_interface.nav'):
             ci.on_configure()
@@ -102,10 +110,15 @@ class TestCommandCallback(unittest.TestCase):
     def setUp(self):
         """Create a CampInterface with a mock mission manager."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         self.ci = CampInterface(self.mm)
         # Provide a mock earth transforms for geo conversions
         self.ci.earth = MagicMock()
+
+    def test_mock_logger_rejects_warn(self):
+        """The mock logger has no .warn, as on Rolling (#432)."""
+        with self.assertRaises(AttributeError):
+            self.mm.get_logger().warn('removed alias')
 
     def _msg(self, text):
         """Create a mock ROS String message with the given data."""
@@ -193,7 +206,7 @@ class TestAddTask(unittest.TestCase):
     def setUp(self):
         """Create a CampInterface with mocked mission manager."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         self.ci = CampInterface(self.mm)
         self.ci.earth = MagicMock()
 
@@ -249,7 +262,7 @@ class TestParseMission(unittest.TestCase):
     def setUp(self):
         """Create a CampInterface with mocked dependencies."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         self.ci = CampInterface(self.mm)
         self.ci.earth = MagicMock()
         # Make geoToPose return a mock PoseStamped
@@ -474,7 +487,7 @@ class TestNavigatorFeedback(unittest.TestCase):
     def setUp(self):
         """Create CampInterface with mocked mission manager and clock."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
 
         # Set up clock to return a fixed time
         mock_time = MagicMock()
@@ -538,7 +551,7 @@ class TestNavigatorDone(unittest.TestCase):
     def setUp(self):
         """Create CampInterface with mocked mission manager and clock."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
 
         mock_time = MagicMock()
         mock_time.nanoseconds = int(
@@ -602,7 +615,7 @@ class TestAlignPoses(unittest.TestCase):
     def setUp(self):
         """Create CampInterface."""
         self.mm = MagicMock()
-        self.mm.get_logger.return_value = MagicMock()
+        self.mm.get_logger.return_value = MagicMock(spec=_LOGGER_METHODS)
         self.ci = CampInterface(self.mm)
 
     def test_empty_poses(self):
