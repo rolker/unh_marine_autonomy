@@ -71,3 +71,78 @@ issue: 457
 **Plan**: `.agent/work-plans/issue-457/plan.md` at `eb5c2c34`
 
 `nightly/run.sh <distro|all> <tier|all> --out DIR` under rootless podman: the manifest's simulator-role closure resolved and imported per distro into a scratch workspace, build on the pasta network with ccache/apt volumes and explicit podman storage, tests in a `--network none` container with LOCALHOST discovery and a private /dev/shm, a once-rerun flaky classification, junit + summary.json + results.tsv, and a trap plus `podman run --timeout` for cleanup. PR 1 is Part 1 (Rolling tier 1, with unit tests of the logic and a measured cold/warm run); Jazzy and the ben sim smoke (known-failing on ben_project11#35) follow.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-04 17:12 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: needs-work
+
+**Issue**: #457 — Nightly local CI for project11: containerized Rolling and Jazzy builds, all package tests, and a ben sim smoke test
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `eb5c2c34`
+**Branch**: `feature/issue-457`
+**Serves**: Workspace: Path 3, less waiting for the same care ("A project's tests run the same way; project11 is the first"). Project: goals and design document not set (none). Principle: Simulation-First Validation (tier 2). Checked: fits; no project rule broken.
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Three parts; PR 1 (Rolling tier 1) is about 10 new files under `nightly/`. |
+| Issue alignment | Needs work | The review's actions are covered: runtime, ownership, the split, the CI hold. But two things are open. The tier 1 scope ("whole closure" includes the navigation2 tests) is not decided. And the contract with #694 does not hold in three places (findings 1, 5, 6). |
+| File targeting | Good | All new files are under `nightly/`, and `ros-base-docker.yml` is untouched. |
+| Consequences | Needs work | Nothing corrects #694's proposal, which says "the check's time limit and process cleanup reach the containers"; the plan's own test shows it does not. The skip lists also miss what the host build already excludes (finding 4). |
+| Principle alignment | Needs work | "Know whether it works": the kill test does not reproduce #694's real signal sequence (finding 1). "Never an uncounted parallel build": 4 workers × `-j2` is 8 jobs on `--cpus 4` (finding 9). |
+| ADR compliance | Good | Workspace ADRs 0003, 0009, 0011 and 0013 are handled as stated. |
+| ROS conventions | Needs work | DDS isolation is right between the container and the host, but not between parallel test packages inside the one test container (finding 7). |
+
+### Findings
+
+1. **[Principle alignment, must-fix] Cleanup against #694's real stop sequence.** Measured here with podman 5.7.0, in a scratch store, now removed.
+   - `conmon` inherits `TEST_SUITE_RUN_MARK` from the `podman run` that starts it, re-parents to PID 1, and outlives the run. The container's own processes do not carry the mark.
+   - When `conmon` is KILLed, the container stays `Up`. Nothing then enforces `--timeout` or `--rm`, because conmon is what enforces both.
+   - #694 runs `timeout --foreground -k 10`, which TERMs `run.sh` alone, not its group. bash runs a trap only after the foreground child (`podman run`) returns, so the trap does not fire. KILL follows 10 s later. #694's reaper then KILLs every marked process, conmon included, and the container is left running with no backstop until the next night's sweep.
+
+   Fix:
+   - Run every `podman run` as `cmd & wait $!`, so the trap fires on TERM.
+   - Start podman under `env -u TEST_SUITE_RUN_MARK`, so the reaper cannot kill conmon and `--timeout` stays the backstop. Say so in the #694 contract.
+   - Change step 7's kill test to imitate #694: TERM to the `run.sh` PID only, wait 10 s, KILL it, then KILL every process carrying a test mark. `podman ps` with the run's label must then come back empty, within `--timeout`.
+2. **[Issue alignment, must-fix] Dependencies are lost between the two containers.** `rosdep install` runs in the `prepare` container, which has `--rm`. The test container starts again from the image, without those apt packages, so runtime dependencies are missing at test time. Fix: `podman commit` the prepared container to a per-night image that the tests run from, or run rosdep install again in the test container (it has no network) before the network is cut. Separately, `rosdep update` is baked into an image that is reused while the recipe hash is unchanged, so its rosdep database goes stale. Run `rosdep update` nightly in `prepare`.
+3. **[File targeting, must-fix] Image tag.** The tag hashes only the Containerfile. The repos-manifest SHA, passed as a build ARG, is not in the hash, so changing it does not rebuild the image. Hash the build args too. Also use the fully qualified `docker.io/library/ros:${ROS_DISTRO}-ros-base`: `/etc/containers` here has no `unqualified-search-registries` and no `ros` short-name alias.
+4. **[Consequences, must-fix] Closure versus the host.** The checkout's manifest gives exactly the 18 repositories that `~/project11/rolling` has, and every repository with a `distros` (ported) entry is in the `simulator` role, so nothing the owner has ported is missing. But the host's 122-package build relies on two untracked, hand-made files: `underlay/src/grid_map/grid_map/COLCON_IGNORE` and `grid_map_demos/COLCON_IGNORE` (2026-11-19). Seed `rolling.skip-packages` with those two and their reason. Also compare the container's package list against the host's 122 in PR 1.
+5. **[Issue alignment, must-fix] The deadline and output under `env -i`.**
+   - #694's sandbox passes only PATH, LANG, HOME, TMPDIR, the XDG dirs and the git config. `BG_DEADLINE` and `BG_OUT` never reach `run.sh`, so "defaults from `BG_DEADLINE`" and the `$BG_OUT/project11-nightly` fallback are dead.
+   - Require `--out`, and either require `--deadline` (and put it in the #694 contract) or define a default: no deadline means `--timeout` equals a fixed maximum.
+   - Today #694 also reads 124 or 137 as a cut only when its own timer has run out. Any other non-zero exit, including `run.sh`'s own 2 and 124, becomes a "tests failed" finding. List the exit codes #694 must map, and give a precedence for `all all` with mixed results (for example 124 > 2 > 1 > 3 > 0).
+6. **[Issue alignment, suggestion] What the sit-rep can read.** #694 builds its finding summary by grepping the log for `===== FAILED: ` and `run_script_tests:`.
+   - Either print one `===== FAILED: <distro>/<pkg>/<test>` line per failure, or name `summary.json` as the source in the contract.
+   - Give `summary.json` a `schema` version, an overall `status`, and the unh_marine_autonomy sha that was archived, so #694 can match it to the sha it reports.
+7. **[ROS conventions, must-fix] DDS inside the test container.** All test packages share one network namespace and one `/dev/shm`, and `--parallel-workers 4` runs packages at once. `--network none` with LOCALHOST discovery is fine for unit and launch tests: no test or sim here needs SUBNET or multicast, and some tests set `OFF` themselves. The risk is cross-talk between packages left in domain 0, such as the navigation2 tests.
+   - Do not export `ROS_DOMAIN_ID` in the test container. uma's integration tests choose 51-56 only when it is unset, and marine_web_view and joy_to_helm set their own.
+   - Either test with `--parallel-workers 1`, or give each package its own domain. One way is `colcon test --ctest-args` per package; another is a wrapper that sets `ROS_DOMAIN_ID` from a counter.
+   - Tier 2 alone in its container needs no fixed domain.
+8. **[Issue alignment, must-fix: owner decision] Tier 1 test scope.** `colcon test` over the whole closure runs navigation2's and grid_map's own test suites, and `nav2_system_tests` is built on the host. That is upstream's CI: it is long, partly simulator-based, and likely to bury project11's own results.
+   - Recommend building the underlay layer with `-DBUILD_TESTING=OFF` and testing only the core, platforms, sensors, simulation and ui layers.
+   - Put this as an open question to the owner before PR 1. As written, the plan follows the issue's "whole closure".
+9. **[Principle alignment, suggestion] Job count.** `--parallel-workers N` with `MAKEFLAGS=-j2` gives 2N compile jobs under `--cpus N`. Either use `-j1`, or call the total 2N and document it as the bound.
+10. **[Consequences, suggestion] Podman storage.**
+   - An explicit `--root` and `--runroot` is supported for rootless overlay. Volumes follow the root, and `~/.config/containers` does not exist here, so there is no storage.conf conflict today.
+   - But libpod's `--tmpdir`, which holds the `alive` refresh marker after a reboot and the pause process, defaults to `/run/user/1000/libpod/tmp`. That is shared with the owner's interactive podman. Add `--tmpdir $XDG_RUNTIME_DIR/project11-nightly/tmp` and `--storage-driver overlay` to every call, so neither store skips its post-reboot refresh and a later storage.conf cannot cause a driver mismatch.
+   - Under `env -i`, podman still found `/run/user/1000` and the systemd cgroup manager here, and Linger is set. Still, export `XDG_RUNTIME_DIR` explicitly.
+   - In PR 1, check `/sys/fs/cgroup/memory.max` inside the container under `env -i`, to confirm the limits apply.
+11. **[Flaky rule, suggestion]** The rerun is per package, so it also reruns tests that passed in run 1. Classify only the tests that failed in run 1: pass then pass is flaky, fail then fail is failed. A test that passed in run 1 and failed in run 2 is reported as flaky, not failed. Also take each package's ctest or `colcon test-result` status, so a test that writes no junit (a crash or ctest timeout) still counts.
+12. **[Sources, OK]** On Rolling, `git archive HEAD` for uma is right: #694's copy is detached at the default branch's head, so it is the sha #694 reports, and the result is the same as the manifest's `rolling` pin without a race. The README should say that a run by hand from a worktree tests HEAD, not uncommitted changes. Jazzy taking the `jazzy` pin is right.
+
+### Summary
+
+The design is sound and well researched, and the closure matches the host's 18 repositories. The cleanup has a hole: #694's mark reaper kills conmon, and bash defers its trap while `podman run` runs in the foreground. rosdep dependencies are lost between the build and test containers. The `BG_*` contract variables never reach the script. Fix those, settle the tier 1 test scope, and the plan is ready.
+
+### Recommended Actions
+
+- [ ] Background-and-wait for podman calls; podman started without `TEST_SUITE_RUN_MARK`; a kill test that imitates #694's TERM, KILL and reap sequence (finding 1)
+- [ ] Carry the rosdep-installed packages into the test container; run `rosdep update` nightly (finding 2)
+- [ ] Hash the build args into the image tag; fully qualified base image (finding 3)
+- [ ] Seed `rolling.skip-packages` with `grid_map` and `grid_map_demos`; compare against the host's 122 packages (finding 4)
+- [ ] Require `--out`; require or default `--deadline`; list the exit codes and their precedence for #694 (finding 5)
+- [ ] Don't export `ROS_DOMAIN_ID`; serialize test packages or give each one a domain (finding 7)
+- [ ] Ask the owner: underlay tests on or off (finding 8)
+- [ ] Add a consequence: correct #694's proposal on how far the check's process cleanup reaches
