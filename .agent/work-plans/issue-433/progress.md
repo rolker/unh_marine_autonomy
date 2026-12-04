@@ -378,3 +378,11 @@ Reviewed the code commits 3ed5972a, 708e1bd0, 7493b8db, ad1b6075. Specialists: s
 - [ ] (suggestion) The worst case is about 40 s: 10 s action gate, 10 s poll, 10 s fallback and a fresh 10 s final read. Against the 60 s ctest default, a late fallback plus slow tests could be killed before the message is reported. Bound the final read within the fallback deadline, or short (codex) — `marine_autonomy_integration_tests/marine_autonomy_integration_tests/lifecycle_check.py:181`
 - [ ] (suggestion) Register `self.node.destroy_node` with addCleanup in setUp. A failed discovery gate skips tearDown and leaks the test subscriber, which a later test would count toward `>= 2`. Pre-existing pattern; matters only in a run already failing (codex) — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:127`
 - [ ] (suggestion) Say in the PR, or in a comment by the launch description, that the tests now start the navigator first, unlike production, and that activation without a navigator is covered only by the mocked unit tests — `marine_autonomy_integration_tests/test/test_mission_command_flow.py:91`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 14:48 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: approved 0/4; address all four now, each small: fallback still runs when get_state first answers after the wait; bound the final read so the worst case fits ctest's limit; addCleanup(destroy_node) in setUp; a comment and PR note that tests start the navigator first while production starts mission_manager first, so no-navigator activation is covered only by the unit tests)
+**After**: publish
+**Decision**: address
