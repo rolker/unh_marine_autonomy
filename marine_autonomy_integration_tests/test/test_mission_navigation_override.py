@@ -148,8 +148,9 @@ class TestMissionNavigationOverride(unittest.TestCase):
         publisher (DDS match counts, not only the graph), and the graph
         names mission_manager as the node on the other end of each.
         rclpy cannot see whether mission_manager's own endpoints have
-        matched this test's yet; _wait_for_idle proves that end to end,
-        with a heartbeat that answers a command.
+        matched this test's yet, and nothing here proves it.
+        _wait_for_idle does not prove it either; it reaches a correct
+        idle state whether or not its first clear_tasks gets through.
         """
         end_time = time.time() + timeout
         while time.time() < end_time:
@@ -186,15 +187,17 @@ class TestMissionNavigationOverride(unittest.TestCase):
         before this test's subscription has matched. It is not waited
         for. Instead clear_tasks resets the task list to done_hover alone,
         the state activation leaves, and sends fresh goals, whose
-        heartbeats this test can see. A heartbeat in answer also proves
-        that mission_manager's writer has matched this test's reader. If
-        none comes within 2 s, clear_tasks is sent once more; it is
-        idempotent.
+        heartbeats this test can see. If no heartbeat at all comes within
+        2 s, clear_tasks is sent once more; it is idempotent. A heartbeat
+        does not prove that clear_tasks arrived: while the activation goal
+        is still running, its feedback can come first. So it is not proof
+        that mission_manager's command subscription has matched.
 
         Idle is a Navigator=done heartbeat followed by `quiet` seconds
         with no heartbeat at all: clearTasks() sends two goals, and the
         activation goal may still be running, so the first done seen may
-        not be the last.
+        not be the last. That end state is a correct idle either way: the
+        task list is done_hover alone, from clear_tasks or from activation.
         """
         for _ in range(2):
             # Heartbeats from before the command prove nothing about it.
@@ -203,7 +206,7 @@ class TestMissionNavigationOverride(unittest.TestCase):
             if self._spin_until(lambda: self.heartbeats_rx, timeout=2.0):
                 break
         else:
-            self.fail('No heartbeat answered clear_tasks, sent twice.')
+            self.fail('No heartbeat within 2 s of clear_tasks, sent twice.')
 
         last_count = len(self.heartbeats_rx)
         last_change = time.time()
