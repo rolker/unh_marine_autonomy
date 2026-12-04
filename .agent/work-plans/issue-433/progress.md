@@ -481,3 +481,11 @@ Checks: ament_cmake_pytest is in package.xml and found in CMake. flake8 has the 
 **Decided-by**: owner ("Merge now (Recommended)")
 **After**: merge
 **Decision**: merge
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 15:06 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: PR 1 merged (14da5a5c); the plan (080571b6) is unchanged since its review and names PR 2, not yet delivered. PR 2 is items 2, 3 and 5; item 4, the CI zero-test guard, stays out under the owner's hold on CI changes)
+**After**: plan
+**Decision**: proceed
