@@ -786,3 +786,36 @@ Checked: `git diff 73d1cf94..c1c7e8e5 -- '*.py'` changes only the docstrings of 
 **Decided-by**: host (orchestrator: round 4 approved 0/0; push the race fix)
 **After**: publish
 **Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 16:10 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Reviews-read**: none
+**Dispatch**: resumed (agent a880bf56a1ea6f128, resume 1 of 3)
+
+**PR**: #456 at `672157c0`
+**Sources**: 2 (Local Review (Pre-Push) @ `7d9c07e6`, covering 672157c0 through bookkeeping-only commits, approved with 0 must-fix and 0 suggestions; CI rollup, run 47424578138)
+**Cross-source confirmations**: 0
+**CI**: all-pass
+
+The pull request on GitHub has no reviews and no conversation comments.
+
+CI is green at 672157c0. Jazzy passed in 7m46s and Rolling in 6m24s. The navigation tests passed on both jobs: override in 30.0 s and 27.4 s, failure in 8.2 s and 7.4 s.
+
+This entry closes the findings of the previous Integrated Review (at 4f1d0cfe):
+- **Fixed:**
+  - A, reaching idle with a fresh goal sent by `clear_tasks`: 00e106ab and 42d8c2f8.
+  - C, checking discovery in both directions: same commits.
+  - Docstrings: c1c7e8e5.
+  - Local reviews 73d1cf94 and e99f3c1c approved these commits.
+- **Deferred by the host:**
+  - B, counting a quiet window as idle: superseded by A.
+  - D, a periodic or latched Heartbeat in mission_manager: belongs to the CAMP↔mission_manager review.
+- **Done:** the process note about #455 merging while red.
+
+No open findings.
+
+### Findings
+
+### False positives
