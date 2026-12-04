@@ -28,3 +28,13 @@ issue: 393
 - [ ] (suggestion) Interfaces sentence sits under Decision records; ADRs 0005-0009 unlinked; Bringup names no repositories — `docs/design.md:105`
 - [ ] (suggestion) .repos files still exist beside the manifest; say which consumers read which — `docs/design.md:17`
 - [ ] (suggestion) README links neither design.md nor roadmap.md — `README.md`
+
+## Merge (report-only)
+**Status**: complete
+**When**: 2026-12-04 16:53 -05:00
+**By**: merge_pr.sh (Claude Code Agent)
+
+**PR**: #458 at `b328ee6`
+**Mode**: enforce
+**Scope**: package
+**Conditions**: latest Local Review entry is at `ae7cc9e5`, not the PR head `b328ee6` (stale review: touches `README.md`, which is not a merge-time document file)
