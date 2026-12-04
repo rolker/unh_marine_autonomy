@@ -1,0 +1,3 @@
+# rosdep keys the Rolling nightly skips: one per line, the key, then the reason.
+# rosdep install runs without -r, so a key that cannot be resolved stops the run until it is
+# listed here with its reason.

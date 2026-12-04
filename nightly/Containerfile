@@ -1,0 +1,35 @@
+# The nightly CI image for one ROS distro (see nightly/README.md).
+#
+# run.sh tags it p11-nightly:<distro>-<hash>, the hash taken over this file and both
+# build arguments, so a change to any of them builds a new image. Nothing else is copied
+# into the image: the scripts, the manifest and the sources are mounted at run time.
+ARG ROS_DISTRO=rolling
+FROM docker.io/library/ros:${ROS_DISTRO}-ros-base
+
+ARG ROS_DISTRO
+# The agent_workspace commit that repos-manifest is installed from.
+ARG RM_SHA
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    CCACHE_DIR=/ccache \
+    CCACHE_MAXSIZE=20G
+
+# The base image deletes apt's downloads after every install; the nightly keeps them in a
+# volume instead, so that rosdep's packages are not downloaded again every night.
+RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+ && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' > /etc/apt/apt.conf.d/keep-cache \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ros-dev-tools ccache git python3-venv \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN test -n "${RM_SHA}" \
+ && python3 -m venv /opt/rm-venv \
+ && /opt/rm-venv/bin/pip install --no-cache-dir \
+      "repos-manifest[vcs] @ git+https://github.com/rolker/agent_workspace.git@${RM_SHA}#subdirectory=tools/repos-manifest" \
+ && ln -s /opt/rm-venv/bin/repos-manifest /usr/local/bin/repos-manifest
+
+# The base image may or may not have run `rosdep init`; prepare runs `rosdep update` nightly.
+RUN [ -f /etc/ros/rosdep/sources.list.d/20-default.list ] || rosdep init
+
+LABEL project11.nightly.image="${ROS_DISTRO}"
