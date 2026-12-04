@@ -682,11 +682,11 @@ No pull-request reviews or comments. The local review has no open findings. The 
 **Scope**: in #433's scope. Item 1 is "intermittent integration tests", and this is the same kind of bringup discovery race that PR 1 targeted (ben_project11#35 is the same family). It affects `test_mission_navigation_override.py` and `test_mission_navigation_failure.py`. Plan Review af02527d finding 1 rules out the test driving activation itself, because launch-driven activation must stay.
 
 ### Findings
-- [ ] (major, CI rollup) Fix option A, recommended: do not depend on the lost one-shot. After discovery, have `_wait_for_idle` send a known command that sends a fresh goal, for example `clear_tasks`, which calls `updateNavigator` with only `done_hover`. Then wait for **that** goal's `Navigator=done`. Retry the command once if no `Navigator=active` or `done` arrives within about 2 s, which covers an unmatched writer. Apply this to both tests. Only the tests change; launch-driven activation and production code stay as they are. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py`
-- [ ] (major, CI rollup) Fix option B, alternative to A: accept idle without the done message. After discovery, pass if `Navigator=done` is seen **or** a quiet window passes with no `Navigator=active` heartbeat. The window must exceed the mock's feedback interval by a margin, for example 3 × `feedback_interval`. This is simpler, but it is a weaker proof of idle: a heartbeat lost to an unmatched writer looks the same as idle. — same files
-- [ ] (minor, CI rollup) Fix option C, with A or B: make the discovery gate check both directions. Also require a matched event on the subscription (`SubscriptionEventCallbacks(matched=...)`, available on Jazzy and Rolling), or spin a short fixed time after the graph count. — same files, `_wait_for_discovery`
-- [ ] (defer, not #433) Fix option D, in production: make the mission_manager Heartbeat periodic, or keep the last state (re-publish the last state at 1 Hz, or use TRANSIENT_LOCAL depth 1). `camp_interface.py`'s own comment says it uses a "periodic cadence" that survives the UDP bridge, yet the heartbeat stops when idle. This touches CAMP↔mission_manager, which the owner has reserved for the later review (plan line 9). Raise it there; do not fix it here. — `mission_manager/mission_manager/mission_manager/camp_interface.py`
-- [ ] (process) Record in port-handoff.md that PR 1 (#455, 14da5a5c) merged while its last heads (be5bd612, f99abb35) were red on this failure. — `.agent/work-plans/issue-433/progress.md`
+- [x] (major, CI rollup) Fix option A, recommended: do not depend on the lost one-shot. After discovery, have `_wait_for_idle` send a known command that sends a fresh goal, for example `clear_tasks`, which calls `updateNavigator` with only `done_hover`. Then wait for **that** goal's `Navigator=done`. Retry the command once if no `Navigator=active` or `done` arrives within about 2 s, which covers an unmatched writer. Apply this to both tests. Only the tests change; launch-driven activation and production code stay as they are. — `marine_autonomy_integration_tests/test/test_mission_navigation_override.py`, `marine_autonomy_integration_tests/test/test_mission_navigation_failure.py`
+- [x] (major, CI rollup) Fix option B, alternative to A: accept idle without the done message. After discovery, pass if `Navigator=done` is seen **or** a quiet window passes with no `Navigator=active` heartbeat. The window must exceed the mock's feedback interval by a margin, for example 3 × `feedback_interval`. This is simpler, but it is a weaker proof of idle: a heartbeat lost to an unmatched writer looks the same as idle. — same files (deferred: not taken: host chose A with C (Checkpoint 15:33), B is a weaker proof of idle)
+- [x] (minor, CI rollup) Fix option C, with A or B: make the discovery gate check both directions. Also require a matched event on the subscription (`SubscriptionEventCallbacks(matched=...)`, available on Jazzy and Rolling), or spin a short fixed time after the graph count. — same files, `_wait_for_discovery`
+- [x] (defer, not #433) Fix option D, in production: make the mission_manager Heartbeat periodic, or keep the last state (re-publish the last state at 1 Hz, or use TRANSIENT_LOCAL depth 1). `camp_interface.py`'s own comment says it uses a "periodic cadence" that survives the UDP bridge, yet the heartbeat stops when idle. This touches CAMP↔mission_manager, which the owner has reserved for the later review (plan line 9). Raise it there; do not fix it here. — `mission_manager/mission_manager/mission_manager/camp_interface.py` (deferred: out of #433: mission_manager heartbeat semantics wait for the owner's CAMP-mission_manager review)
+- [x] (process) Record in port-handoff.md that PR 1 (#455, 14da5a5c) merged while its last heads (be5bd612, f99abb35) were red on this failure. — `.agent/work-plans/issue-433/progress.md` (deferred: done by the host in port-handoff.md (Checkpoint 15:33))
 
 ### False positives
 
@@ -697,3 +697,25 @@ No pull-request reviews or comments. The local review has no open findings. The 
 **Decided-by**: host (orchestrator: in #433 item 1's scope, test-only. Address options A and C in the two affected tests (test_mission_navigation_override, test_mission_navigation_failure): after a two-way match check, drive a fresh goal and wait for its own done instead of the one-shot activation done. B is not taken (weaker proof). D stays out (mission_manager heartbeat semantics belong to the owner's CAMP-mission_manager review). The process item is done (port-handoff.md). Launch-driven activation stays (Plan Review af02527d))
 **After**: findings
 **Decision**: address
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 15:50 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+
+**PR**: #456 at `42d8c2f8`
+**Addressed**: Integrated Review at `4f1d0cfe` (2026-12-04 15:33 -05:00), per the host's Checkpoint (2026-12-04 15:33 -05:00): options A and C only
+**Commits**: 00e106ab (C), 42d8c2f8 (A)
+
+### Actions
+- [x] A: `_wait_for_idle` no longer waits for the one-shot activation done. It sends `clear_tasks` (CampInterface.commandCallback → MissionManager.clearTasks: task list reset to `done_hover` alone, the state activation leaves, then fresh goals; idempotent), clears heartbeats first, resends once if no heartbeat answers within 2 s, and takes idle as a Navigator=done followed by 2 s with no heartbeat (clearTasks sends two goals; the activation goal may still run). Launch-driven activation unchanged. — `marine_autonomy_integration_tests/test/test_mission_navigation_{override,failure}.py` `_wait_for_idle`
+- [x] B — (deferred: not taken, host decision)
+- [x] C: `_wait_for_discovery` keeps the DDS match counts of both own endpoints (`get_subscription_count` / `get_publisher_count`, both rmw-matched counts, on Jazzy and Rolling) and now also requires the graph (`get_{subscriptions,publishers}_info_by_topic`, present since Foxy) to name `mission_manager` on the far end of both topics. rclpy cannot observe mission_manager's own endpoints' match state; the heartbeat that answers `clear_tasks` (A) proves that direction end to end. — same files, `_wait_for_discovery`
+- [x] D — (deferred: CAMP↔mission_manager review, out of #433)
+- [x] Process item — (deferred: done by the host in port-handoff.md)
+
+### Proof
+- Race shown (Rolling, ROS_DOMAIN_ID=163, scratch copies with a 5 s sleep before the heartbeat subscription is created): old override and old failure both FAILED with "Timed out waiting for Navigator=done heartbeat during activation settle." (the CI message); new override OK (27.8 s), new failure OK (10.3 s). Retry path: new failure with the first `clear_tasks` dropped: OK (12.3 s).
+- Series (Rolling, ROS_DOMAIN_ID=161, checked free, `launch_test` directly, sequential): override 20/20 pass (mean 26.4 s, max 26.6 s); failure 20/20 pass (mean 7.4 s, max 7.8 s).
+- Package: `colcon test --packages-select marine_autonomy_integration_tests --parallel-workers 1`, ROS_DOMAIN_ID=161: 27 tests, 0 errors, 0 failures.
+- Not run on Jazzy (none on this machine); CI's Jazzy job is the check there. ament_flake8 on both files: only the pre-existing I100 import-order finding.
