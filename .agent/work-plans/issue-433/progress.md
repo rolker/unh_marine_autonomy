@@ -65,3 +65,55 @@ issue: 433
 **Plan**: `.agent/work-plans/issue-433/plan.md` at `46139c5d`
 
 Two PRs: PR 1 (item 1) lands a fail-fast get_state check in setUp, then test-node-driven configure/activate, a wait for the mock navigator and a wider discovery gate, with before/after run counts (same family as ben_project11#35); PR 2 covers items 2-5, the CI zero-test guard as a separate commit needing the owner's yes. Item 6 is a verification task: launch the ben sim on Rolling with the real navigator once nav#127 allows, send one mission, confirm Navigator=active, and record the result here and on nav#127.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-04 14:24 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: needs-work
+
+**Issue**: #433 — Follow-ups from the Rolling port of mission_manager: intermittent integration tests, test and CI gaps
+**Plan**: `.agent/work-plans/issue-433/plan.md` at `46139c5d`
+**Branch**: `feature/issue-433`
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Two PRs plus a verification task, as the checkpoint (0840edc8) decided. |
+| Issue alignment | Needs work | All six items covered and the issue review's actions are addressed. Serves: "Project goal: none written down; supports uma#396 milestone 3 (a basic mission runs end to end in the ben sim on Rolling). Design section: none." Items 3 and 5 as written would not do what the issue asks (findings 4, 5). |
+| File targeting | Good | Right files; the CI file is `.github/workflows/ros-base-docker.yml`. |
+| Consequences | Needs work | Missing: the production launch shares the race the test fix removes (finding 1); the domain helper interacts with launch's own node (finding 3). |
+| Principle alignment | Needs work | "Test what breaks": PR 1's fix would make the tests stop exercising production's activation path. "Look for prior art": #432's list-spec loggers and Rolling's `ament_cmake_ros` isolation were not considered. |
+| ADR compliance | Good | ADR-0013 only. |
+| ROS conventions | Needs work | Lifecycle bringup and DDS isolation, findings 1 and 3. |
+
+### Findings
+
+1. **[Principle alignment / ROS conventions] PR 1 step 2 stops testing what production does.** `mission_manager/mission_manager/launch/mission_manager_launch.py` brings the node up with the same `LifecycleTransition` (configure then activate). In launch_ros (`utilities/lifecycle_event_manager.py`), configure goes out after `wait_for_service`, but activate is emitted only when the configure `StateTransition` arrives on the volatile `transition_event` topic (depth 10). So the race in item 1 is a production race, not only a test race. `LifecycleNode(autostart=True)` expands to the same `LifecycleTransition`, so the plan's named alternative fixes nothing. Moving activation into the test node would make the tests green while hiding the race a real bringup hits. Keep the launch-driven activation. In `setUp`, poll `get_state` up to a bound. If the node is still not `active`, log a distinctive marker ("launch activation missed: state=<label>"), request only the missing transitions by `change_state`, check that it reaches `active`, and fail if it does not. The missed activation is then counted and visible in the logs without failing unrelated assertions. Separately, tell the owner about the production exposure: it is a bringup issue, not the deferred CAMP command set. Also `respawn=True` plus `handle_once` handlers means a respawned production mission_manager is never reconfigured.
+2. **[Approach] Activation must be idempotent and must not run per test.** `setUp` runs before every test method (4, 2, 3, 2 and 2 tests). Calling configure then activate on every `setUp` fails from the second test on, because configure from `active` is invalid. Do it once in `setUpClass`, or check the state first and request only the missing transitions.
+3. **[ROS conventions] Item 2's domain helper is fragile. Domain-scoped isolation is fine under `ROS_AUTOMATIC_DISCOVERY_RANGE`.** A domain id isolates under every range (SUBNET by default, or LOCALHOST), and 1–101 is safe for Fast DDS and Cyclone. The problem is the plumbing. Setting the domain "before `rclpy.init`" in the test plus `additional_env` on each launched node leaves launch_ros's own node (`get_ros_node`, which runs the `LifecycleTransition` handlers) on whatever domain the runner process had when it initialized. If finding 1 is taken, that splits launch's node from mission_manager and activation never happens. Set it once for the whole `launch_test` process instead: a fixed `ENV ROS_DOMAIN_ID=<n>` per test, passed through `add_launch_test`'s unparsed arguments to `ament_add_test`, with five fixed values in CMakeLists.txt and no Python helper. Check that a second `ENV` merges with the macro's own `PYTHONDONTWRITEBYTECODE=1`. Rolling's `ament_cmake_ros` also offers `rmw_test_fixture` isolation (`run_test_isolated.py`), but Jazzy lacks it and both jobs run these tests, so fixed ids are simpler. If a hash is used anyway, it must not be Python's salted `hash()`.
+4. **[Issue alignment] Item 3's spec source does not work and would not catch `warn`.** `mission_manager/test/conftest.py` and `test_camp_interface.py` put a `MagicMock` in `sys.modules['rclpy']`, so `rclpy.impl.rcutils_logger.RcutilsLogger` either cannot be imported or is itself a MagicMock, which accepts anything. On Jazzy the real class still has `warn` as a deprecated alias, so even a real spec would not fail there. Copy #432's form, `MagicMock(spec=['debug', 'info', 'warning', 'error', 'fatal'])`, for every logger mock in `test_camp_interface.py` (lines 105, 196, 252, 477 and the like) and `test_camp_interface_utils.py:79`. The self-test that `logger.warn` raises is fine as an extra.
+5. **[Issue alignment] Item 5's target version is wrong.** CMake 4 warns for any minimum below 3.10. `mission_manager_interfaces` is already at 3.8, which is also "the version the repo's other packages use" (10 of 14). Raising "to 3.8" changes nothing there. Use 3.10 (or `3.10...3.x`) for the two packages named. Twelve other packages are below 3.10 as well; leave them, or say so in the PR.
+6. **[Approach] The flake-rate measurement costs too much and shows too little.** The five launch tests have 13 test methods with 10–45 s timeouts. One passing `colcon test` of the package is roughly 1–2 min, so 100 runs take about 2–3 h and 200 take 4–6 h, doubled for before and after. The rates: CI about 3/100, local 1/12 and 0/80. At p=0.03, 0/100 happens 4.8% of the time by chance, so 0/100 after a fix is about 95% evidence the rate fell. Locally, the before series may also show 0/100, which proves nothing. Cheaper and sharper options:
+   - Run only the affected test: `colcon test --packages-select marine_autonomy_integration_tests --ctest-args -R test_mission_command_flow --retest-until-fail N`, or ctest's `--repeat until-fail:N`.
+   - Raise the base rate under load (`stress-ng`, or `ctest -j` running several copies at once, which needs item 2's isolation first) so the before series fails often enough to compare.
+   - Rely on finding 1's marker, which counts missed activations directly even when the test passes.
+   - About 50 runs under load each way should be enough.
+7. **[Approach] The discovery gate covers only part of the chain.** Step 4 checks the test node's own subscription. It would also be cheap to check `count_subscribers('marine/command') > 0` (receiver up) and `count_subscribers('marine/mission_manager/command') >= 2` (mission_manager plus the test node). Graph counts still do not prove matching; say so.
+8. **[Approach] Step 3 can be smaller.** If activation stays in launch, putting `mock_nav_node` before `mm_node` in each launch description and gating `setUp` on `run_tasks` is enough. The production 2 s wait stays untouched, as planned.
+9. **[Item 4] The zero-test guard is a correct copy** of unh_marine_simulation's `ci.yml` step (it parses the XML, counts tests minus skipped minus errors, fails on a missing file or a count of zero, `if: always()`). #415 cause 4 was a whole package with "NO TESTS RAN", so it catches that mode. Adapt `working-directory`: `../ws` in the Rolling job and `../jazzy_ws` in the Jazzy job.
+10. **[Commit order] Mostly good.** Make PR 1's steps 2–4 separate commits after the fail-fast commit, with records in their own commits as the scripts do. In PR 2, land the domain change before any parallel or load-based measurement that depends on it.
+
+### Summary
+
+The split and the PR 2 skeleton are sound. PR 1's central change would hide a race that production's own launch file shares, and items 3 and 5 as written would not remove the gaps they target. Revise before implementing.
+
+### Recommended Actions
+
+- [ ] Keep launch-driven activation. Add the bounded get_state wait plus a verifying fallback that logs a marker, run once per class, and tell the owner about the production exposure (including respawn).
+- [ ] Move item 2 to per-test `ENV ROS_DOMAIN_ID` in CMakeLists.txt, covering the whole launch_test process.
+- [ ] Use #432's list spec for the logger mocks, not `RcutilsLogger`.
+- [ ] Raise cmake_minimum_required to 3.10, not 3.8.
+- [ ] Replace the 100–200 full-package runs with a single-test `--retest-until-fail` series under load, plus the activation-missed marker count.
+- [ ] Widen the discovery gate with graph counts on `marine/command` and `marine/mission_manager/command`.
