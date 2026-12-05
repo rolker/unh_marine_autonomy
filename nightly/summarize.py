@@ -27,6 +27,9 @@ import xml.etree.ElementTree as ET
 SCHEMA = 1
 # At most this many FAILED (and FLAKY) lines on stdout; summary.json and results.tsv have all.
 MAX_PRINTED = 100
+# At most this many linter findings are listed in summary.json's lint block (host decision:
+# a night with thousands made the file 534 KB); results.tsv keeps every one.
+MAX_LINT_LISTED = 50
 
 PASS, FAIL, FLAKY, SKIPPED = "pass", "fail", "flaky", "skipped"
 
@@ -65,8 +68,20 @@ class Run(dict):
         self.lint = {}
 
 
-def is_linter(test_id, linters):
-    """Whether a test id (see read_junit) belongs to a linter, given the package's names."""
+def _module_name(dotted):
+    """The module's own name in a dotted path that ends at a module or at classes in it."""
+    parts = dotted.split(".")
+    while parts and parts[-1][:1].isupper():
+        parts.pop()
+    return parts[-1] if parts else ""
+
+
+def is_linter(test_id, linters, module=None):
+    """Whether a test id (see read_junit) belongs to a linter, given the package's names.
+
+    For a pytest id, ``module`` is its module's name when read_junit knows it; a testcase
+    with no classname (a collection error) has the module's dotted path as its name.
+    """
     if test_id.startswith("colcon/"):
         return False
     if test_id.startswith("ctest/"):
@@ -74,7 +89,14 @@ def is_linter(test_id, linters):
     stem, _, rest = test_id.partition("/")
     first = stem.split(".", 1)[0]
     if first == "pytest":
-        return any(part in PYTEST_LINTER_MODULES for part in rest.split("."))
+        # The id is pytest/<classname>.<name>, the classname being the module's dotted path
+        # (and a class, if any). Only the module's own name, that is its file, can mark a
+        # linter: not a test function named test_flake8 in another module, nor a directory
+        # named test_flake8/ on the path. The name is dropped, after cutting its
+        # parameters, which may contain dots, and then any classes (capitalized).
+        if module is None:
+            module = _module_name(rest.split("[", 1)[0].rpartition(".")[0])
+        return module in PYTEST_LINTER_MODULES
     return first in linters
 
 
@@ -106,8 +128,12 @@ def _merge(tests, test_id, status):
         tests[test_id] = status
 
 
-def read_junit(path):
-    """Test id -> status for one junit file. The id is <file stem>/<classname>.<name>."""
+def read_junit(path, modules=None):
+    """Test id -> status for one junit file. The id is <file stem>/<classname>.<name>.
+
+    ``modules``, if given, gets test id -> the name of the test's module: the classname's
+    module, or for a testcase with no classname (a pytest collection error), its name's.
+    """
     stem = os.path.basename(path)
     if stem.endswith(".xml"):
         stem = stem[:-4]
@@ -122,6 +148,8 @@ def read_junit(path):
         name = case.get("name", "")
         classname = case.get("classname", "")
         test_id = f"{stem}/{classname}.{name}" if classname else f"{stem}/{name}"
+        if modules is not None:
+            modules[test_id] = _module_name(classname if classname else name.split("[", 1)[0])
         _merge(tests, test_id, _case_status(case))
     return tests
 
@@ -177,9 +205,10 @@ def read_run(run_dir, requested=None):
         linters = STANDARD_LINTERS
         if "linters.txt" in files:
             linters = set(read_text(os.path.join(pkg_dir, "linters.txt")).split())
+        modules = {}
         for fname in files:
             if fname.endswith(".xml"):
-                file_tests = read_junit(os.path.join(pkg_dir, fname))
+                file_tests = read_junit(os.path.join(pkg_dir, fname), modules)
                 for test_id, status in file_tests.items():
                     _merge(tests, test_id, status)
                     if status == FAIL:
@@ -195,7 +224,7 @@ def read_run(run_dir, requested=None):
         elif requested is not None and pkg in requested:
             _merge(tests, "colcon/not-run", FAIL)
         packages[pkg] = tests
-        packages.lint[pkg] = {t for t in tests if is_linter(t, linters)}
+        packages.lint[pkg] = {t for t in tests if is_linter(t, linters, modules.get(t))}
     return packages
 
 
@@ -361,7 +390,8 @@ def distro_summary(args):
         "result": FAIL if lint_failed else PASS,
         "counts": {s: sum(1 for v in lint.values() if v == s) for s in (PASS, FAIL, FLAKY, SKIPPED)},
         "packages_failing": sorted({item.split("/", 1)[0] for item in lint_failed}),
-        "failed": lint_failed,
+        "failed": lint_failed[:MAX_LINT_LISTED],
+        "failed_truncated": max(0, len(lint_failed) - MAX_LINT_LISTED),
     }
 
     repos = []
@@ -369,6 +399,12 @@ def distro_summary(args):
     if os.path.isfile(repos_json):
         with open(repos_json) as handle:
             repos = json.load(handle)
+    # The unh_marine_autonomy commit under test: on Rolling, the archived checkout (--uma-sha);
+    # on other distros, the commit of the manifest's pin, unknown until the sources are in.
+    uma_sha = args.uma_sha if args.distro == "rolling" else None
+    for repo in repos:
+        if repo.get("name") == "unh_marine_autonomy" and repo.get("commit"):
+            uma_sha = repo["commit"]
 
     tiers = []
     for tier in TIERS:
@@ -385,7 +421,7 @@ def distro_summary(args):
         "result": result,
         "exit_code": code,
         "reason": reason,
-        "uma_sha": args.uma_sha,
+        "uma_sha": uma_sha,
         "image_id": args.image_id or read_text(os.path.join(out, "image_id")),
         "failed": failed,
         "flaky": flaky,
@@ -418,8 +454,9 @@ def cmd_distro(args):
                   f"see {args.distro}/summary.json =====")
     lint = summary["lint"]
     if lint["failed"]:
-        print(f"===== LINT (not gating): {args.distro}: {len(lint['failed'])} linter findings in "
-              f"{len(lint['packages_failing'])} packages, see {args.distro}/summary.json =====")
+        total = len(lint["failed"]) + lint["failed_truncated"]
+        print(f"===== LINT (not gating): {args.distro}: {total} linter findings in "
+              f"{len(lint['packages_failing'])} packages, see {args.distro}/results.tsv =====")
     return code
 
 

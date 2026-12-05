@@ -9,7 +9,7 @@ What this version runs:
 | | Tier 1: build and package tests | Tier 2: ben sim smoke test |
 |---|---|---|
 | Rolling | yes | skipped: #457 Part 3 |
-| Jazzy | skipped: #457 Part 2 | skipped: #457 Part 3 |
+| Jazzy | yes | skipped: #457 Part 3 |
 
 A skipped distro or tier is reported as `result: "skipped"`, never as an error.
 
@@ -51,7 +51,8 @@ For each distro, under a lock (`flock` on `<cache>/lock`):
    arguments>`, built with `--pull=newer`.
 2. **Prepare** (one container, default network, `--cpus N --memory 32g --pids-limit 8192`):
    `rosdep update`; `repos-manifest resolve --role simulator`; `vcs import` of each layer into
-   `src/<layer>/`; on Rolling, unh_marine_autonomy replaced by the archive of HEAD;
+   `src/<layer>/`; on Rolling, unh_marine_autonomy replaced by the archive of HEAD (on
+   Jazzy it is the manifest's `jazzy` pin, as are the other repositories);
    `<distro>.skip-packages` get a COLCON_IGNORE; strict `rosdep install` (no `-r`; skipped
    keys in `<distro>.skip-keys`); the underlay built with `BUILD_TESTING=OFF`, then the rest.
    The workspace is `<cache>/work/<distro>/ws`, mounted at `/ws` so that ccache hits.
@@ -73,11 +74,17 @@ ctest test that failed with no junit (a crash or a ctest timeout) counts as the 
 `colcon/rc`.
 
 Linters report but do not gate (owner: "Report, don't gate"). A linter test is a ctest test
-labelled `linter` (every ament_cmake_* linter sets it), or, for pytest results and when the
-label list is missing, one of ament's standard linters (cpplint, uncrustify, flake8, pep257,
-copyright, xmllint, lint_cmake, ...). Linter results are counted apart (`lint` in
-summary.json, `lint-<status>` in results.tsv, one `LINT (not gating)` line on stdout), never
-change the exit code, and are not rerun.
+labelled exactly `linter` (`ctest -L '^linter$'`; every ament_cmake_* linter sets it). When
+that label list is missing, and for pytest results, it is one of ament's standard linters
+(cpplint, uncrustify, flake8, pep257, copyright, xmllint, lint_cmake, ...): for pytest, by
+the module's own (file) name only, such as `test_flake8.py`, so a functional test function
+called `test_flake8`, or a test under a directory of that name, still gates; a module that
+fails to import (a collection error) is judged by its name the same way. Linter results are counted apart (`lint` in
+summary.json; `lint-<status>` in results.tsv; one `LINT (not gating)` line on stdout), never
+change the exit code, and are not rerun. The `lint` block keeps its counts and
+`packages_failing` whole but lists at most 50 failing linter tests in `failed`, with the
+number left out in `failed_truncated` (host decision: a full list made the file 534 KB);
+results.tsv has every one.
 
 ## Outputs
 
@@ -87,10 +94,11 @@ Under `--out DIR`:
   the cause, one line, with no distro names, since the caller names the distros),
   and `distros[]`, each with `name`, `result` (`pass|fail|flaky|error|deadline|skipped`),
   `failed[]`, `flaky[]`, `repos[]` (`name`, `layer`, `url`, `pin`, `commit`), `tiers[]`
-  (`name`, `gating`, `result`), `uma_sha`, `counts`, `excluded_packages`, `excluded_keys`,
-  `seconds` per stage, `packages_built` and `image_id`.
+  (`name`, `gating`, `result`), `uma_sha` (on Rolling the archived HEAD; on Jazzy the commit
+  of its `jazzy` pin), `counts`, `excluded_packages`, `excluded_keys`, `seconds` per stage, `packages_built` and `image_id`.
 - `summary.txt`: one line per distro and tier.
-- `<distro>/`: the same distro summary, `results.tsv` (`<pkg>\t<test>\t<status>`),
+- `<distro>/` (cleared when that distro starts, so a reused `--out` keeps nothing stale):
+  the same distro summary, `results.tsv` (`<pkg>\t<test>\t<status>`),
   `junit/run1`, `junit/run2`, `build.log`, `test.log`, `sources.repos`, `timings.tsv`.
 
 stdout carries one `===== FAILED: <distro>/<pkg>/<test> =====` or
@@ -170,7 +178,24 @@ runs shared it. Seconds per stage (`seconds` in summary.json):
 The tests dominate a warm night; launch_manager_proto (5 min 30 s) and cube_bathymetry
 (5 min 13 s) take a third of them.
 
-Once Jazzy (Part 2) is added, `all all` is expected to take about 1 h warm and up to
-about 1 h 45 min cold: Jazzy builds no navigation2 from source, but its tests take about as
-long as Rolling's. The default `--deadline` (now + 7200 s) and a `test_suite_timeout` of
-7200 s fit; the check's 3600 s default does not fit a cold Rolling run even now.
+Jazzy, tier 1, `--jobs 4`, 2026-12-04, after the 21:00 nightly had finished, with a
+fresh cache directory (cold), then the same one straight after (warm). Seconds:
+
+| Stage | Cold | Warm |
+|---|---|---|
+| image | 23 (base pull and build) | 0 (cached) |
+| rosdep update, sources | 15 | 13 |
+| rosdep install (navigation2 and grid_map from apt) | 299 | 249 |
+| build underlay (BUILD_TESTING=OFF) | 40 | 14 |
+| build project | 873 | 452 |
+| commit | 14 | 13 |
+| tests, run 1 (55 packages, serial; nothing to rerun) | 1135 | 1136 |
+| **whole run** | **2405** | **1883** |
+
+63 packages are built. Both runs passed: 7175 tests pass, 0 fail, 0 flaky, 72 skipped;
+lint, not gating, 3548 findings in 10 packages. ccache hit 91 % warm.
+
+The first `all all` nightly (2026-12-04, Rolling only, Jazzy still skipped) took 54 min
+and passed. With Jazzy, `all all` takes about 1 h 25 min warm (Rolling about 54 min, Jazzy
+about 31 min) and up to about 1 h 40 min cold. The default `--deadline` (now + 7200 s) and
+a `test_suite_timeout` of 7200 s fit, with less margin on a cold night.

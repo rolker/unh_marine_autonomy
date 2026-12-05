@@ -59,6 +59,23 @@ def run_distro(out, *extra):
         return code, json.load(handle)
 
 
+def test_uma_sha_on_jazzy_is_the_pins_commit(tmp_path):
+    out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
+    (out / "repos.json").write_text(json.dumps([
+        {"name": "unh_marine_autonomy", "layer": "core", "url": "u", "pin": "jazzy",
+         "commit": "d62c4bb"}]))
+    summarize.main(["distro", "--dir", str(out), "--distro", "jazzy",
+                    "--nightly-dir", str(out), "--uma-sha", "head"])
+    assert json.loads((out / "summary.json").read_text())["uma_sha"] == "d62c4bb"
+
+
+def test_uma_sha_on_jazzy_before_the_sources_is_unknown(tmp_path):
+    out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
+    summarize.main(["distro", "--dir", str(out), "--distro", "jazzy",
+                    "--nightly-dir", str(out), "--uma-sha", "head"])
+    assert json.loads((out / "summary.json").read_text())["uma_sha"] is None
+
+
 def test_pass(tmp_path, capsys):
     out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
     code, summary = run_distro(out)
@@ -240,6 +257,43 @@ def test_top_summary(tmp_path):
     assert "jazzy: skipped" in (top / "summary.txt").read_text()
 
 
+def write_distro_summary(top, name, code, result, reason=None):
+    (top / name).mkdir(parents=True)
+    (top / name / "summary.json").write_text(json.dumps({
+        "name": name, "result": result, "exit_code": code, "reason": reason,
+        "counts": {"pass": 1, "fail": 1 if code == 1 else 0}, "repos": [],
+        "tiers": [{"name": "1", "gating": True, "result": result},
+                  {"name": "2", "gating": False, "result": "skipped"}]}))
+
+
+@pytest.mark.parametrize("rolling, jazzy, expected", [
+    ((1, "fail", None), (4, "error", "apt-get update failed"), 4),
+    ((2, "error", "project build failed"), (0, "pass", None), 2),
+    ((0, "pass", None), (3, "flaky", None), 3),
+    ((124, "deadline", "the deadline was reached"), (1, "fail", None), 124),
+])
+def test_top_with_two_distros(tmp_path, rolling, jazzy, expected):
+    top = tmp_path / "out"
+    write_distro_summary(top, "rolling", *rolling)
+    write_distro_summary(top, "jazzy", *jazzy)
+    code = summarize.main(["top", "--out", str(top), "--distro", "rolling", "--distro", "jazzy"])
+    assert code == expected
+    summary = json.loads((top / "summary.json").read_text())
+    assert summary["exit_code"] == expected
+    # Both distros are kept, in order, with their own results.
+    assert [(d["name"], d["exit_code"], d["result"]) for d in summary["distros"]] == [
+        ("rolling", rolling[0], rolling[1]), ("jazzy", jazzy[0], jazzy[1])]
+    if expected == 4:
+        # The top-level reason is the failing distro's, and does not name it.
+        assert summary["reason"] == jazzy[2]
+        assert "jazzy" not in summary["reason"]
+    else:
+        assert "reason" not in summary
+    text = (top / "summary.txt").read_text()
+    assert text.startswith("rolling tier 1: ") and "\njazzy tier 1: " in text
+    assert "jazzy tier 2: skipped [non-gating]" in text
+
+
 def test_top_missing_distro_summary_is_error(tmp_path):
     code = summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling"])
     assert code == 4
@@ -301,6 +355,30 @@ def test_linters_do_not_gate(tmp_path, capsys):
     assert "LINT (not gating): rolling: 1 linter findings in 1 packages" in printed
 
 
+def test_lint_list_is_capped(tmp_path, capsys):
+    cases = [("cpplint.xunit.xml", "a.cpplint", f"x.cpp:{i}", "fail") for i in range(120)]
+    out = make_distro(tmp_path, {"a": ("1", cases, ["cpplint"])})
+    code, summary = run_distro(out)
+    assert code == 0
+    lint = summary["lint"]
+    assert len(lint["failed"]) == summarize.MAX_LINT_LISTED == 50
+    assert lint["failed_truncated"] == 70
+    assert lint["counts"]["fail"] == 120
+    assert lint["packages_failing"] == ["a"]
+    # results.tsv keeps every finding.
+    assert (out / "results.tsv").read_text().count("\tlint-fail") == 120
+    printed = capsys.readouterr().out
+    assert "LINT (not gating): rolling: 120 linter findings in 1 packages, see rolling/results.tsv" in printed
+
+
+def test_lint_list_under_the_cap_is_not_truncated(tmp_path):
+    out = make_distro(tmp_path, {
+        "a": ("1", [("cpplint.xunit.xml", "a.cpplint", "x", "fail")], ["cpplint"]),
+    })
+    _, summary = run_distro(out)
+    assert summary["lint"]["failed_truncated"] == 0
+
+
 def test_linters_from_ctest_labels(tmp_path):
     # linters.txt (ctest -L linter) is exact: a custom linter counts, a test called
     # "copyright" that is not labelled does not.
@@ -327,6 +405,57 @@ def test_pytest_linters(tmp_path):
     code, summary = run_distro(out)
     assert code == 0
     assert summary["lint"]["failed"] == ["p/pytest/test.test_flake8.test_flake8"]
+
+
+@pytest.mark.parametrize("test_id, expected", [
+    ("pytest/test.test_flake8.test_flake8", True),
+    ("pytest/test_copyright.test_copyright", True),
+    ("pytest/test.test_pep257.TestX.test_it", True),
+    # A functional test function named like a linter, in a module that is not one.
+    ("pytest/test.test_parse.test_flake8", False),
+    ("pytest/test.test_parse.TestX.test_copyright", False),
+    ("pytest/test_flake8", False),
+    # Parameters may contain dots; they are not part of the module path.
+    ("pytest/test.test_parse.test_x[test_flake8.py]", False),
+    ("pytest/test.test_xmllint.test_x[a.b]", True),
+    # Only the module's own name: not a directory on its path.
+    ("pytest/test_flake8.test_parse.test_x", False),
+    ("pytest/test_flake8.test_parse.TestX.test_x", False),
+])
+def test_pytest_linter_by_module_only(test_id, expected):
+    assert summarize.is_linter(test_id, set()) is expected
+
+
+def test_pytest_collection_error_in_a_linter_module_is_lint(tmp_path):
+    # pytest reports a module it cannot import as a testcase with no classname, named by
+    # the module's dotted path.
+    out = make_distro(tmp_path, {
+        "p": ("1", [("pytest.xml", "", "test.test_flake8", "error"),
+                    ("pytest.xml", "test.test_node", "test_x", "pass")], None),
+    })
+    code, summary = run_distro(out)
+    assert code == 0
+    assert summary["lint"]["failed"] == ["p/pytest/test.test_flake8"]
+
+
+def test_pytest_collection_error_in_a_functional_module_gates(tmp_path):
+    run = {"p": ("1", [("pytest.xml", "", "test.test_parse", "error")], None)}
+    out = make_distro(tmp_path, run, run)
+    code, summary = run_distro(out)
+    assert code == 1
+    assert summary["failed"] == ["p/pytest/test.test_parse"]
+
+
+def test_pytest_function_named_like_a_linter_gates(tmp_path):
+    out = make_distro(tmp_path, {
+        "p": ("1", [("pytest.xml", "test.test_parse", "test_flake8", "fail")], None),
+    }, {
+        "p": ("1", [("pytest.xml", "test.test_parse", "test_flake8", "fail")], None),
+    })
+    code, summary = run_distro(out)
+    assert code == 1
+    assert summary["failed"] == ["p/pytest/test.test_parse.test_flake8"]
+    assert summary["lint"]["failed"] == []
 
 
 def test_linter_failures_are_not_rerun(tmp_path, capsys):

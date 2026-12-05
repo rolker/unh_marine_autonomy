@@ -19,10 +19,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RM_SHA=dd826b68b555de7a0ae0bae72807edf56aba16e1
 KNOWN_DISTROS=(rolling jazzy)
 # Distros and tiers this version runs; the others are reported as skipped.
-SUPPORTED_DISTROS=(rolling)
+SUPPORTED_DISTROS=(rolling jazzy)
 KNOWN_TIERS=(1 2)
 SUPPORTED_TIERS=(1)
-declare -A NOT_YET=([jazzy]="not implemented yet (#457 Part 2)" [2]="not implemented yet (#457 Part 3)")
+declare -A NOT_YET=([2]="not implemented yet (#457 Part 3)")
 # The containers' --timeout ends this many seconds before --deadline, and run.sh's own
 # exit 124 comes after its cleanup, still before --deadline (the moment the check TERMs).
 DEADLINE_MARGIN=120
@@ -286,6 +286,10 @@ run_tier1() {
   DISTRO_CODE=0 DISTRO_REASON=""
   local build_log="$D_OUT/build.log" test_log="$D_OUT/test.log"
   if [[ $DRY -eq 1 ]]; then build_log=/dev/stdout test_log=/dev/stdout; fi
+  # A reused --out must not lend this run an earlier run's files (repos.json, reason.txt).
+  if [[ $DRY -eq 0 && -e "$D_OUT" ]]; then
+    rm -rf -- "$D_OUT" 2>/dev/null || pod_fg unshare rm -rf -- "$D_OUT" > /dev/null 2>&1
+  fi
   [[ $DRY -eq 1 ]] || mkdir -p "$D_OUT" || { DISTRO_CODE=4; DISTRO_REASON="cannot create the distro's output directory"; return; }
 
   if deadline_reached; then
@@ -336,7 +340,7 @@ run_tier1() {
 
   # Prepare: sources, rosdep, build. No --rm: the container is committed for the tests.
   echo "run.sh: [$d] prepare and build"
-  timed prepare_container pod run --name "p11n-$RUN_ID-prepare" "${common[@]}" \
+  timed prepare_container pod run --name "p11n-$RUN_ID-$d-prepare" "${common[@]}" \
     --timeout "$(container_timeout)" \
     -v "$work/input:/input:ro" \
     -v "p11n-ccache-$d:/ccache" -v "p11n-apt-cache-$d:/var/cache/apt" \
@@ -346,17 +350,17 @@ run_tier1() {
   if [[ $rc -ne 0 ]]; then stage_failed "$rc" "prepare and build"; return; fi
 
   timed commit pod commit --quiet --change "LABEL $RUN_LABEL" \
-    "p11n-$RUN_ID-prepare" "$run_image" >> "$build_log" 2>&1
+    "p11n-$RUN_ID-$d-prepare" "$run_image" >> "$build_log" 2>&1
   rc=$?
   if [[ $rc -ne 0 ]]; then stage_failed 4 "podman commit"; return; fi
-  pod_fg rm "p11n-$RUN_ID-prepare" > /dev/null 2>&1
+  pod_fg rm "p11n-$RUN_ID-$d-prepare" > /dev/null 2>&1
 
   if deadline_reached; then
     DISTRO_CODE=124; DISTRO_REASON="the deadline was reached before the tests"; return
   fi
   # Tests: no network, discovery on localhost, a private /dev/shm, no ROS_DOMAIN_ID.
   echo "run.sh: [$d] tests"
-  timed test_container pod run --rm --name "p11n-$RUN_ID-test" "${common[@]}" \
+  timed test_container pod run --rm --name "p11n-$RUN_ID-$d-test" "${common[@]}" \
     --timeout "$(container_timeout)" \
     --network none --shm-size 2g -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
     "$run_image" /nightly/in_container.sh test >> "$test_log" 2>&1
@@ -401,6 +405,10 @@ for d in "${DISTROS[@]}"; do
   fi
   run_tier1 "$d"
   if [[ $DRY -eq 1 ]]; then continue; fi
+  # The prepare container has no --rm (it is committed); after a failed prepare or commit
+  # it is still there. The names carry the distro, and it is removed on every path anyway.
+  pod_fg rm -f -t 10 "p11n-$RUN_ID-$d-prepare" > /dev/null 2>&1
+  pod_fg rmi -f "localhost/p11-nightly-run:$d-$RUN_ID" > /dev/null 2>&1
   finish_distro "$d"
   # The scratch workspace is not kept; files made under subuids need the user namespace.
   # Past the deadline there is no time for it: the next run removes it before it starts.

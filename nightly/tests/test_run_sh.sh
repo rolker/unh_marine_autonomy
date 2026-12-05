@@ -56,7 +56,7 @@ deadline="$(sed -n 's/.* deadline=\([0-9]*\).*/\1/p' <<< "$out")"
 check "default deadline is now + 7200" test $((deadline - before)) -ge 7199 -a $((deadline - before)) -le 7202
 check "default cache dir comes from getent, not HOME" \
   has "$out" "cache_dir=$GETENT_HOME/.cache/project11-nightly "
-check "jazzy is skipped" has "$out" "jazzy skipped"
+check "jazzy is not skipped" hasnt "$out" "jazzy skipped"
 check "tier 2 is skipped" has "$out" "tier 2 skipped"
 pods="$(grep '^+ ' <<< "$out")"
 check "podman calls are printed" test "$(wc -l <<< "$pods")" -ge 4
@@ -72,7 +72,7 @@ while read -r line; do
   check "[$sub] --storage-driver overlay" has "$line" "--storage-driver overlay "
 done <<< "$pods"
 runs="$(grep ' overlay run ' <<< "$pods")"
-check "two containers are run" test "$(wc -l <<< "$runs")" -eq 2
+check "two containers are run per distro" test "$(wc -l <<< "$runs")" -eq 4
 while read -r line; do
   check "container has the run label" has "$line" "--label project11.nightly.run=[0-9-]* "
   check "container has --init" has "$line" " --init "
@@ -89,7 +89,11 @@ check "inputs are mounted read-only" has "$prep" ":/input:ro "
 check "test runs with --network none" has "$test_line" "--network none "
 check "test runs with LOCALHOST discovery" has "$test_line" "ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST"
 check "no ROS_DOMAIN_ID is passed" hasnt "$pods" "ROS_DOMAIN_ID"
-check "test runs from the committed image" has "$test_line" "p11-nightly-run:rolling-"
+check "rolling tests run from its committed image" has "$test_line" "p11-nightly-run:rolling-"
+check "jazzy tests run from its committed image" has "$test_line" "p11-nightly-run:jazzy-"
+check "the jazzy image is built for jazzy" has "$pods" "--build-arg ROS_DISTRO=jazzy "
+check "the jazzy image has its own tag" has "$pods" " -t localhost/p11-nightly:jazzy-[0-9a-f]* "
+check "jazzy prepare has its own volumes" has "$prep" "p11n-ccache-jazzy:/ccache "
 check "the image build is bounded by the deadline margin" \
   has "$(grep ' build --pull' <<< "$pods")" "^+ timeout --foreground --kill-after=10 70[78][0-9] env -u TEST_SUITE_RUN_MARK podman "
 check "the commit labels the per-run image" has "$pods" "commit --quiet --change LABEL\\\\ project11.nightly.run="
@@ -110,6 +114,7 @@ check "builds use MAKEFLAGS=-j1" grep -q 'export MAKEFLAGS=-j1' "$IN_CONTAINER"
 check "tests run one package at a time" grep -q -- '--parallel-workers 1' "$IN_CONTAINER"
 check "the test step unsets ROS_DOMAIN_ID" grep -q 'unset ROS_DOMAIN_ID' "$IN_CONTAINER"
 check "the underlay is built with BUILD_TESTING=OFF" grep -q 'BUILD_TESTING=OFF' "$IN_CONTAINER"
+check "the linter label is matched exactly" grep -q -- "-L '^linter\\$'" "$IN_CONTAINER"
 
 # --- a held lock: exit 4, with the cause in summary.json --------------------
 mkdir -p "$T/cache2" "$T/out3"
@@ -121,7 +126,62 @@ kill "$locker" 2>/dev/null; wait "$locker" 2>/dev/null
 check "a held lock exits 4" test "$rc" -eq 4
 check "a held lock writes summary.json with the reason" \
   python3 -c "import json, sys; s = json.load(open(sys.argv[1])); assert s['exit_code'] == 4 and 'holds' in s['reason'] and '\n' not in s['reason'], s" "$T/out3/summary.json"
-check "the skipped distro is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
+check "the skipped tier is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
+
+# --- a failed Rolling prepare does not stop Jazzy (fake podman) -------------
+# The fake keeps a container's name until `rm` removes it, as podman does without --rm,
+# and refuses a name in use (exit 125). Rolling's prepare fails as a broken build does.
+mkdir -p "$T/bin4" "$T/out4" "$T/names"
+cat > "$T/bin4/podman" <<EOF
+#!/usr/bin/env bash
+echo "\$*" >> "$T/podman4.log"
+args=("\$@")
+for ((i = 0; i < \${#args[@]}; i++)); do
+  case "\${args[i]}" in
+    run)
+      name="" rm=0
+      for ((j = i + 1; j < \${#args[@]}; j++)); do
+        [[ "\${args[j]}" == --name ]] && name="\${args[j + 1]}"
+        [[ "\${args[j]}" == --rm ]] && rm=1
+      done
+      if [[ -e "$T/names/\$name" ]]; then echo "name \$name is in use" >&2; exit 125; fi
+      [[ \$rm -eq 1 ]] || touch "$T/names/\$name"
+      case "\$name" in *-rolling-prepare) exit 2 ;; esac
+      if [[ "\$name" == *-test ]]; then  # a passing package, in the distro's /out
+        for ((j = i + 1; j < \${#args[@]}; j++)); do
+          if [[ "\${args[j]}" == *:/out ]]; then
+            o="\${args[j]%:/out}"; mkdir -p "\$o/junit/run1"; printf 'a\\t0\\n' > "\$o/junit/run1/packages.tsv"
+          fi
+        done
+      fi
+      exit 0 ;;
+    rm)
+      for ((j = i + 1; j < \${#args[@]}; j++)); do rm -f "$T/names/\${args[j]}"; done
+      exit 0 ;;
+    info|ps|images|build|rmi|unshare|image|commit) exit 0 ;;
+  esac
+done
+exit 0
+EOF
+chmod +x "$T/bin4/podman"
+# Stale files of an earlier run in the same --out must not reach this run's summary.
+mkdir -p "$T/out4/jazzy" "$T/out4/rolling"
+echo '[{"name": "unh_marine_autonomy", "commit": "stale"}]' > "$T/out4/jazzy/repos.json"
+echo "stale reason" > "$T/out4/rolling/reason.txt"
+env -i PATH="$T/bin4:/usr/bin:/bin" HOME="$T/home" XDG_RUNTIME_DIR="$XDG" \
+  "$RUN" all 1 --out "$T/out4" --cache-dir "$T/cache" > "$T/fail4.log" 2>&1
+rc=$?
+check "a failed rolling prepare exits 2 (the branch's), not 4" test "$rc" -eq 2
+check "jazzy's prepare still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-prepare ' "$T/podman4.log"
+check "jazzy's tests still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-test ' "$T/podman4.log"
+check "no name was in use" bash -c "! grep -q 'is in use' '$T/fail4.log'"
+check "rolling's prepare container was removed" bash -c "! ls '$T/names' | grep -q rolling-prepare"
+check "a reused --out does not report a stale uma_sha" bash -c "! grep -q stale '$T/out4/jazzy/summary.json'"
+check "a reused --out does not report a stale reason" bash -c "! grep -q 'stale reason' '$T/out4/summary.json'"
+check "rolling is reported as error 2" python3 -c "import json, sys
+d = {x['name']: x for x in json.load(open(sys.argv[1]))['distros']}
+assert d['rolling']['result'] == 'error' and d['rolling']['exit_code'] == 2, d['rolling']
+assert d['jazzy']['result'] != 'error', d['jazzy']" "$T/out4/summary.json"
 
 # --- the TERM trap, with a fake podman --------------------------------------
 mkdir -p "$T/bin" "$T/out2"

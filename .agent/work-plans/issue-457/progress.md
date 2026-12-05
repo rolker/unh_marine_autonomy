@@ -455,3 +455,156 @@ Verified:
 **Decided-by**: owner ("Merge now, defer the 2"); the two suggestions (Python linter fallback by module name; ctest -L '^linter$') deferred to Part 2. CI pending at merge (ci_wait=never)
 **After**: findings
 **Decision**: merge
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 20:09 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Can you work on part 2?"). PR 1 (#459) merged as 4bd6eb0a; the issue stays open for Parts 2 and 3. plan.md unchanged since Plan Review 98e26f48 (plan 1f653346), and Part 2 (Jazzy tier 1) is not yet delivered.
+**After**: plan
+**Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 23:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-457 at `8cfe8bbf`
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`, Part 2 (Checkpoint f45d33f2)
+**Commits**: `1a08f491`..`8cfe8bbf` (5 commits on `feature/issue-457`, not pushed)
+
+Part 2, Jazzy tier 1, plus the two deferred PR 1 review suggestions and one host decision.
+
+- **Jazzy runs.** `run.sh` now supports `rolling jazzy`; `all` runs Jazzy instead of reporting it `skipped`. Tier 2 stays `skipped` (Part 3). `75bd94e9`
+  - Jazzy builds the simulator set from the manifest's `jazzy` pins: 16 repositories in underlay, core, platforms, sensors, simulation and ui (no site layer). navigation2 and grid_map come from apt, so there is no Jazzy `skip-packages` file.
+  - `nightly/jazzy.skip-keys`: `ben_gazebo`, `rqt_coverage`, `rqt_ping_profile`, all marine_simulation exec_depends outside the simulator role (gazebo and ui groups). Unlike Rolling, `fastrtps` resolves on Jazzy and `slam_toolbox` comes with apt's nav2_bringup. Found one at a time: rosdep names only the first unresolvable key per package.
+- **(suggestion, PR 1 review) pytest linters by module only.** `is_linter` drops the test name (after cutting its `[params]`) and matches only the module path, so a functional `test_flake8` function in `test_parse.py` gates. 9 new cases. `1a08f491`
+- **(suggestion, PR 1 review) `ctest -L '^linter$'`.** Anchored; a run_sh test checks it. `5f179a69`
+- **(host decision, 2026-12-04 evening) lint list capped.** The `lint` block lists at most 50 entries in `failed` and adds `failed_truncated`; counts and `packages_failing` stay whole, results.tsv keeps every finding. The stdout LINT line now gives the total and points to results.tsv. Jazzy's summary.json is 11 KB with 3548 lint findings. `e6a25db9`
+- **Defect found by the measured run: Jazzy's `uma_sha`.** It was the worktree's HEAD, but Jazzy tests the `jazzy` pin. summarize.py now takes the unh_marine_autonomy commit from `repos.json` (Rolling's entry there is the archived HEAD anyway); on a non-Rolling distro that fails before the sources it is `null`. Re-checked on the real warm output: `d62c4bbe`. 2 new tests. `8cfe8bbf`
+- **README:** the distro table, the Jazzy pin, the linter rules, the cap, `uma_sha`, and the Jazzy times.
+
+### Checks
+
+pytest 50 of 50, `test_run_sh.sh` 101 of 101 (the dry run now expects 4 containers for `all all`, Jazzy's image, tag, volumes and committed image).
+
+### Measured, Jazzy tier 1, `--jobs 4`
+
+Both runs started only after tonight's nightly ended (22:18; watched with `pgrep -f 'nightly/run[.]sh'`), in my own cache `~/.cache/p11-457-meas`, one after the other. Seconds:
+
+| Stage | Cold | Warm |
+|---|---|---|
+| image | 23 | 0 |
+| rosdep update + sources | 15 | 13 |
+| rosdep install | 299 | 249 |
+| build underlay | 40 | 14 |
+| build project | 873 | 452 |
+| commit | 14 | 13 |
+| tests run 1 (55 packages; no rerun) | 1135 | 1136 |
+| whole run | 2405 | 1883 |
+
+- 63 packages built. Both exit 0: 7175 pass, 0 fail, 0 flaky, 72 skipped. Lint, not gating: 3548 findings in 10 packages (manda_coverage, eight marine_nav_*, portsmouth_nh_gazebo). ccache hit 91 % warm.
+- The cold run's summary was written by summarize.py at `e6a25db9` (the cap) while its archive was `75bd94e9`; the scripts are mounted live. Nothing else differs.
+- **`all all` estimate:** about 1 h 25 min warm (tonight's Rolling 54 min + Jazzy 31 min), up to about 1 h 40 min cold. It fits 7200 s, with little margin on a cold night.
+
+A discovery run before 20:55 (its own cache, deadline 20:52) found the skip keys and built all 63 packages; the deadline cut its tests at 45 of 55 packages (exit 124, as designed, no containers left).
+
+### Cleanup
+
+Both scratch stores (`~/.cache/p11-457-disc`, `~/.cache/p11-457-meas`) and their runtime dirs are removed. `~/.cache/project11-nightly` was never touched. Nothing of this work is running. Kept: the cold and warm summaries, timings, results.tsv and logs in `/tmp/claude-1000/s/872134685308/scratchpad/p2.gSqH/results/`.
+
+### For the owner
+
+- **Time limit.** `all all` cold is close to 100 min of the 120 min limit. If Part 3's sim smoke test adds much, the 7200 s limit will need raising, or Jazzy's tests a domain per package.
+- **Lint on Jazzy** is about the same as on Rolling (3548 vs 3468), in the same packages.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 23:37 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-457 at `6ba86b8c`
+**Base**: origin/rolling
+**Depth**: Standard (reason: 8 files, +208/-26, runner logic for two distros; Part 2 commits 1a08f491..8cfe8bbf plus 6ba86b8c)
+**Must-fix**: 1 | **Suggestions**: 4
+**Round**: 1 | **Ship**: continue — round 1: 1 must-fix; first round always re-reviews after fixes
+
+Checked: pytest 50/50, test_run_sh.sh 101/101 (dry run; no build run). Cross-model: codex complete. Claude adversarial complete. Fine: the 50 cap and `failed_truncated` (counts and `packages_failing` stay whole, no off-by-one); `-L '^linter$'`; the shared deadline (Jazzy gets 124 "before this distro started"); no Rolling-only input in Jazzy (uma.tar extracted only on Rolling, `uma_sha` from the jazzy pin's commit); `jazzy.skip-keys` is justified (three marine_simulation exec_depends in the gazebo and ui groups, outside the simulator role; fastrtps and slam_toolbox resolve on Jazzy).
+
+### Findings
+- [ ] (must-fix) Both distros name the prepare container `p11n-$RUN_ID-prepare`, created without `--rm` and removed only after a successful commit. When Rolling's prepare or commit fails (a build failure, exit 2), the exited container stays, Jazzy's `podman run --name` fails with "name in use" (125), and Jazzy is reported as error 4 without building. The overall code becomes 4 instead of 2. Put `$d` in the container names (prepare and test), or `pod_fg rm -f` the prepare container on every return path. Codex and Claude adversarial found it independently. — `nightly/run.sh:339,346,351,352`
+- [ ] (suggestion) A collection error in a linter module (junit `classname=""`, `name="test.test_flake8"`) is no longer counted as a linter, so it now gates. Before this change it was lint. Keep the last component when the testcase has no classname, or decide that gating it is intended and test it. — `nightly/summarize.py:84-85`
+- [ ] (suggestion) Any component of the module path still matches, so a functional test under a directory named `test_flake8/` (`pytest/test_flake8.test_parse.test_x`) counts as lint. Match the module's own name (the last lowercase component) only. Unlikely in practice. — `nightly/summarize.py:85`
+- [ ] (suggestion) `$OUT/<distro>` is never cleared. With a reused `--out`, a distro that fails before its sources picks up the old `repos.json` (a stale Jazzy `uma_sha`) and the old `reason.txt`. Clear the distro's output directory at the start of `run_tier1`. — `nightly/run.sh:284-289`, `nightly/summarize.py:378-386`
+- [ ] (suggestion) No test of `top` with two real distros, for example Rolling 1 and Jazzy 4: the exit code is 4, both entries are kept in `distros[]`, and the top-level `reason` is Jazzy's but does not name the distro. — `nightly/tests/test_summarize.py:241`
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 23:41 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-457 at `f4bcff07`
+**Dispatch**: resumed (agent a71c2ba7989ba5e2d, resume 1 of 3)
+**Addresses**: Local Review 0bbf6f00 (1 must-fix, 4 suggestions, all done)
+**Commits**: `7381a575`..`f4bcff07` (6 commits on `feature/issue-457`, not pushed)
+
+- [x] **(must-fix) Prepare container left after a failed distro.** `7381a575`
+  - The prepare and test containers are named `p11n-<run>-<distro>-prepare` and `-test`; the committed image already carried the distro.
+  - After each distro, whatever the outcome, run.sh removes its prepare container (`rm -f -t 10`) and its per-run image.
+  - New fake-podman test: the fake keeps a name until `rm` and refuses one in use (125, as podman does). Rolling's prepare fails with 2. Checked: exit 2 (not 4), Jazzy's prepare and tests ran, no "in use", Rolling's prepare removed, Rolling reported as error 2 and Jazzy not as an error.
+- [x] **(suggestion) pytest collection error in a linter module stays lint.** `0a29b910` read_junit now records each test's module: the classname's, or for a testcase with no classname, its name's (pytest names a collection error by the module's dotted path). Two tests: `test.test_flake8` collection error is lint (exit 0); `test.test_parse` collection error gates (exit 1).
+- [x] **(suggestion) Module's own name only.** `504cd10d` The module is the last non-capitalized component (classes dropped), so `test_flake8/` as a directory no longer matches. Two more parametrized cases.
+- [x] **(suggestion) Stale files in a reused `--out`.** `7ef4396f` run_tier1 clears `$OUT/<distro>` before the distro starts, with a `podman unshare` fallback. The fake-podman test seeds a stale Jazzy `repos.json` and a stale Rolling `reason.txt`. It fails with the clearing disabled (checked) and passes with it.
+- [x] **(suggestion) `top` with two real distros.** `fe3ea839` Four pairs: Rolling 1 + Jazzy 4 → 4; Rolling 2 + Jazzy 0 → 2; 0 + 3 → 3; 124 + 1 → 124. Each checks both entries in order, the top-level reason (exit 4 only: Jazzy's, without the distro name) and summary.txt.
+- README: the linter rule and the cleared `<distro>/` directory. `f4bcff07`
+
+### Checks
+
+pytest 58 of 58, `test_run_sh.sh` 109 of 109, `bash -n` clean. No build and no real run: the fake-podman tests cover the changed paths. Nothing is running, and `~/.cache/project11-nightly` was not touched.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 23:43 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-457 at `88ce678f`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; round 2 fix check of 7381a575..f4bcff07 plus 88ce678f against 0bbf6f00's findings, no cold read)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 2 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Checked: pytest 58/58, test_run_sh.sh 109/109 (dry run plus a fake podman; no build run). All five findings of 0bbf6f00 are fixed. The container names carry the distro, and the prepare container is removed after each distro (`7381a575`); the new fake-podman test shows that a failed Rolling prepare exits 2 while Jazzy still runs. The module's own name decides now, so classes and directories on the path are dropped (`504cd10d`). A collection error is judged by its name (`0a29b910`). `$OUT/<distro>` is cleared (`7ef4396f`). `top` is tested with two distros (`fe3ea839`). No regressions: the sweeps, the TERM trap and cleanup_run select by label, which the prepare container (`common`) and the committed run image (`LABEL $RUN_LABEL`) both carry, and the `--timeout` backstop is unchanged. The cleanup after each distro removes only `p11-nightly-run:$d-$RUN_ID`, never the other distro's image or the base `p11-nightly:$d-<hash>`. The clearing is `rm -rf -- "$OUT/$d"`: `$OUT` is absolute and `$d` comes from KNOWN_DISTROS, so nothing outside `--out/<distro>` and not the top-level summary.json can be removed.
+
+### Findings
+- [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 23:42 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: Part 2 round 2 approved 0/0; publish for the owner's merge)
+**After**: publish
+**Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 23:43 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Reviews-read**: none
+
+**PR**: #460 at `11fdb1d`
+**Sources**: 2 (Local Review (Pre-Push) 0bbf6f00 round 1 at `6ba86b8`, all 5 findings fixed; Local Review 6df86a44 round 2, approved, 0 findings; CI rollup; Codex cold read ran in round 1)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+### Findings
+
+### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-05 04:04 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Merge now (Recommended)"); CI pending at merge (ci_wait=never)
+**After**: merge
+**Decision**: merge
