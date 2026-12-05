@@ -59,6 +59,23 @@ def run_distro(out, *extra):
         return code, json.load(handle)
 
 
+def test_uma_sha_on_jazzy_is_the_pins_commit(tmp_path):
+    out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
+    (out / "repos.json").write_text(json.dumps([
+        {"name": "unh_marine_autonomy", "layer": "core", "url": "u", "pin": "jazzy",
+         "commit": "d62c4bb"}]))
+    summarize.main(["distro", "--dir", str(out), "--distro", "jazzy",
+                    "--nightly-dir", str(out), "--uma-sha", "head"])
+    assert json.loads((out / "summary.json").read_text())["uma_sha"] == "d62c4bb"
+
+
+def test_uma_sha_on_jazzy_before_the_sources_is_unknown(tmp_path):
+    out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
+    summarize.main(["distro", "--dir", str(out), "--distro", "jazzy",
+                    "--nightly-dir", str(out), "--uma-sha", "head"])
+    assert json.loads((out / "summary.json").read_text())["uma_sha"] is None
+
+
 def test_pass(tmp_path, capsys):
     out = make_distro(tmp_path, {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
     code, summary = run_distro(out)

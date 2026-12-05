@@ -378,6 +378,12 @@ def distro_summary(args):
     if os.path.isfile(repos_json):
         with open(repos_json) as handle:
             repos = json.load(handle)
+    # The unh_marine_autonomy commit under test: on Rolling, the archived checkout (--uma-sha);
+    # on other distros, the commit of the manifest's pin, unknown until the sources are in.
+    uma_sha = args.uma_sha if args.distro == "rolling" else None
+    for repo in repos:
+        if repo.get("name") == "unh_marine_autonomy" and repo.get("commit"):
+            uma_sha = repo["commit"]
 
     tiers = []
     for tier in TIERS:
@@ -394,7 +400,7 @@ def distro_summary(args):
         "result": result,
         "exit_code": code,
         "reason": reason,
-        "uma_sha": args.uma_sha,
+        "uma_sha": uma_sha,
         "image_id": args.image_id or read_text(os.path.join(out, "image_id")),
         "failed": failed,
         "flaky": flaky,
