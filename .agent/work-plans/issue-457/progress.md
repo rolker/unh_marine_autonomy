@@ -447,3 +447,11 @@ Verified:
 
 ### False positives
 - (none) No PR reviews or comments exist; round 1 findings (a18c6f91, 5 of 5) are fixed and round 2 (4afca099) approved with 0 must-fix.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 20:04 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Merge now, defer the 2"); the two suggestions (Python linter fallback by module name; ctest -L '^linter$') deferred to Part 2. CI pending at merge (ci_wait=never)
+**After**: findings
+**Decision**: merge
