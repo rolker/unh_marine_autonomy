@@ -577,3 +577,11 @@ Checked: pytest 58/58, test_run_sh.sh 109/109 (dry run plus a fake podman; no bu
 
 ### Findings
 - [ ] No issues found. LGTM.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 23:42 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: Part 2 round 2 approved 0/0; publish for the owner's merge)
+**After**: publish
+**Decision**: publish
