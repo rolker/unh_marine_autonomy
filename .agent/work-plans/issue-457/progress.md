@@ -585,3 +585,18 @@ Checked: pytest 58/58, test_run_sh.sh 109/109 (dry run plus a fake podman; no bu
 **Decided-by**: host (orchestrator: Part 2 round 2 approved 0/0; publish for the owner's merge)
 **After**: publish
 **Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 23:43 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Reviews-read**: none
+
+**PR**: #460 at `11fdb1d`
+**Sources**: 2 (Local Review (Pre-Push) 0bbf6f00 round 1 at `6ba86b8`, all 5 findings fixed; Local Review 6df86a44 round 2, approved, 0 findings; CI rollup; Codex cold read ran in round 1)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+### Findings
+
+### False positives
