@@ -63,6 +63,7 @@ check "podman calls are printed" test "$(wc -l <<< "$pods")" -ge 4
 cache="$GETENT_HOME/.cache/project11-nightly"
 while read -r line; do
   [[ -n "$line" ]] || continue
+  line="$(sed 's/^+ timeout --foreground --kill-after=10 [0-9]* /+ /' <<< "$line")"
   sub="$(awk '{for (i = 1; i <= NF; i++) if ($i == "overlay") { print $(i + 1); exit }}' <<< "$line")"
   check "[$sub] without the mark" has "$line" "^+ env -u TEST_SUITE_RUN_MARK podman "
   check "[$sub] --root under the cache dir" has "$line" "--root $cache/containers/storage "
@@ -89,6 +90,8 @@ check "test runs with --network none" has "$test_line" "--network none "
 check "test runs with LOCALHOST discovery" has "$test_line" "ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST"
 check "no ROS_DOMAIN_ID is passed" hasnt "$pods" "ROS_DOMAIN_ID"
 check "test runs from the committed image" has "$test_line" "p11-nightly-run:rolling-"
+check "the image build is bounded by the deadline margin" \
+  has "$(grep ' build --pull' <<< "$pods")" "^+ timeout --foreground --kill-after=10 70[78][0-9] env -u TEST_SUITE_RUN_MARK podman "
 check "the commit labels the per-run image" has "$pods" "commit --quiet --change LABEL\\\\ project11.nightly.run="
 
 out="$(run_env "$RUN" rolling 1 --out "$T/out" --cache-dir "$T/cache" --dry-run 2>&1)"

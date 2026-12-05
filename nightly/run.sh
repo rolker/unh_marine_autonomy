@@ -146,11 +146,14 @@ CHILD=""
 # outlives run.sh does not hold the lock), in the background and waited for (so the TERM
 # trap runs while podman does).
 pod() {
+  # POD_LIMIT, when set, bounds a call that has no --timeout of its own (the image build).
+  local -a limit=()
+  [[ -n "${POD_LIMIT:-}" ]] && limit=(timeout --foreground --kill-after=10 "$POD_LIMIT")  # stays in run.sh's group
   if [[ $DRY -eq 1 ]]; then
-    printf '+'; printf ' %q' env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@"; printf '\n'
+    printf '+'; printf ' %q' "${limit[@]}" env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@"; printf '\n'
     return 0
   fi
-  env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 8>&- 9>&- &
+  "${limit[@]}" env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 8>&- 9>&- &
   CHILD=$!
   wait "$CHILD"
   local rc=$?
@@ -289,11 +292,12 @@ run_tier1() {
   local context="$CACHE/context"
   [[ $DRY -eq 1 ]] || mkdir -p "$context"
   echo "run.sh: [$d] image $image"
-  timed image pod build --pull=newer --layers --label project11.nightly.image="$d" \
+  POD_LIMIT="$(container_timeout)" timed image pod build --pull=newer --layers --label project11.nightly.image="$d" \
     --build-arg ROS_DISTRO="$d" --build-arg RM_SHA="$RM_SHA" \
     -t "$image" -f "$SCRIPT_DIR/Containerfile" "$context" >> "$build_log" 2>&1
   rc=$?
-  # A failed image build is the environment's: a base image pull or an apt mirror.
+  # A failed image build is the environment's: a base image pull or an apt mirror. One cut
+  # by its time limit ends at the deadline margin, which stage_failed reports as 124.
   if [[ $rc -ne 0 ]]; then stage_failed 4 "the image build"; return; fi
   if [[ $DRY -eq 0 ]]; then
     pod_fg image inspect --format '{{.Id}}' "$image" > "$D_OUT/image_id" 2>/dev/null
