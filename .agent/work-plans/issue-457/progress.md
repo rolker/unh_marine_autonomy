@@ -537,3 +537,26 @@ Checked: pytest 50/50, test_run_sh.sh 101/101 (dry run; no build run). Cross-mod
 - [ ] (suggestion) Any component of the module path still matches, so a functional test under a directory named `test_flake8/` (`pytest/test_flake8.test_parse.test_x`) counts as lint. Match the module's own name (the last lowercase component) only. Unlikely in practice. — `nightly/summarize.py:85`
 - [ ] (suggestion) `$OUT/<distro>` is never cleared. With a reused `--out`, a distro that fails before its sources picks up the old `repos.json` (a stale Jazzy `uma_sha`) and the old `reason.txt`. Clear the distro's output directory at the start of `run_tier1`. — `nightly/run.sh:284-289`, `nightly/summarize.py:378-386`
 - [ ] (suggestion) No test of `top` with two real distros, for example Rolling 1 and Jazzy 4: the exit code is 4, both entries are kept in `distros[]`, and the top-level `reason` is Jazzy's but does not name the distro. — `nightly/tests/test_summarize.py:241`
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 23:41 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-457 at `f4bcff07`
+**Dispatch**: resumed (agent a71c2ba7989ba5e2d, resume 1 of 3)
+**Addresses**: Local Review 0bbf6f00 (1 must-fix, 4 suggestions, all done)
+**Commits**: `7381a575`..`f4bcff07` (6 commits on `feature/issue-457`, not pushed)
+
+- [x] **(must-fix) Prepare container left after a failed distro.** `7381a575`
+  - The prepare and test containers are named `p11n-<run>-<distro>-prepare` and `-test`; the committed image already carried the distro.
+  - After each distro, whatever the outcome, run.sh removes its prepare container (`rm -f -t 10`) and its per-run image.
+  - New fake-podman test: the fake keeps a name until `rm` and refuses one in use (125, as podman does). Rolling's prepare fails with 2. Checked: exit 2 (not 4), Jazzy's prepare and tests ran, no "in use", Rolling's prepare removed, Rolling reported as error 2 and Jazzy not as an error.
+- [x] **(suggestion) pytest collection error in a linter module stays lint.** `0a29b910` read_junit now records each test's module: the classname's, or for a testcase with no classname, its name's (pytest names a collection error by the module's dotted path). Two tests: `test.test_flake8` collection error is lint (exit 0); `test.test_parse` collection error gates (exit 1).
+- [x] **(suggestion) Module's own name only.** `504cd10d` The module is the last non-capitalized component (classes dropped), so `test_flake8/` as a directory no longer matches. Two more parametrized cases.
+- [x] **(suggestion) Stale files in a reused `--out`.** `7ef4396f` run_tier1 clears `$OUT/<distro>` before the distro starts, with a `podman unshare` fallback. The fake-podman test seeds a stale Jazzy `repos.json` and a stale Rolling `reason.txt`. It fails with the clearing disabled (checked) and passes with it.
+- [x] **(suggestion) `top` with two real distros.** `fe3ea839` Four pairs: Rolling 1 + Jazzy 4 → 4; Rolling 2 + Jazzy 0 → 2; 0 + 3 → 3; 124 + 1 → 124. Each checks both entries in order, the top-level reason (exit 4 only: Jazzy's, without the distro name) and summary.txt.
+- README: the linter rule and the cleared `<distro>/` directory. `f4bcff07`
+
+### Checks
+
+pytest 58 of 58, `test_run_sh.sh` 109 of 109, `bash -n` clean. No build and no real run: the fake-podman tests cover the changed paths. Nothing is running, and `~/.cache/project11-nightly` was not touched.
