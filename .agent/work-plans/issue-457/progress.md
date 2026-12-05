@@ -600,3 +600,11 @@ Checked: pytest 58/58, test_run_sh.sh 109/109 (dry run plus a fake podman; no bu
 ### Findings
 
 ### False positives
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-05 04:04 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Merge now (Recommended)"); CI pending at merge (ci_wait=never)
+**After**: merge
+**Decision**: merge
