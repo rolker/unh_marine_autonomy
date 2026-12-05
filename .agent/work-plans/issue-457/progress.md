@@ -463,3 +463,56 @@ Verified:
 **Decided-by**: owner ("Can you work on part 2?"). PR 1 (#459) merged as 4bd6eb0a; the issue stays open for Parts 2 and 3. plan.md unchanged since Plan Review 98e26f48 (plan 1f653346), and Part 2 (Jazzy tier 1) is not yet delivered.
 **After**: plan
 **Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 23:33 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-457 at `8cfe8bbf`
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`, Part 2 (Checkpoint f45d33f2)
+**Commits**: `1a08f491`..`8cfe8bbf` (5 commits on `feature/issue-457`, not pushed)
+
+Part 2, Jazzy tier 1, plus the two deferred PR 1 review suggestions and one host decision.
+
+- **Jazzy runs.** `run.sh` now supports `rolling jazzy`; `all` runs Jazzy instead of reporting it `skipped`. Tier 2 stays `skipped` (Part 3). `75bd94e9`
+  - Jazzy builds the simulator set from the manifest's `jazzy` pins: 16 repositories in underlay, core, platforms, sensors, simulation and ui (no site layer). navigation2 and grid_map come from apt, so there is no Jazzy `skip-packages` file.
+  - `nightly/jazzy.skip-keys`: `ben_gazebo`, `rqt_coverage`, `rqt_ping_profile`, all marine_simulation exec_depends outside the simulator role (gazebo and ui groups). Unlike Rolling, `fastrtps` resolves on Jazzy and `slam_toolbox` comes with apt's nav2_bringup. Found one at a time: rosdep names only the first unresolvable key per package.
+- **(suggestion, PR 1 review) pytest linters by module only.** `is_linter` drops the test name (after cutting its `[params]`) and matches only the module path, so a functional `test_flake8` function in `test_parse.py` gates. 9 new cases. `1a08f491`
+- **(suggestion, PR 1 review) `ctest -L '^linter$'`.** Anchored; a run_sh test checks it. `5f179a69`
+- **(host decision, 2026-12-04 evening) lint list capped.** The `lint` block lists at most 50 entries in `failed` and adds `failed_truncated`; counts and `packages_failing` stay whole, results.tsv keeps every finding. The stdout LINT line now gives the total and points to results.tsv. Jazzy's summary.json is 11 KB with 3548 lint findings. `e6a25db9`
+- **Defect found by the measured run: Jazzy's `uma_sha`.** It was the worktree's HEAD, but Jazzy tests the `jazzy` pin. summarize.py now takes the unh_marine_autonomy commit from `repos.json` (Rolling's entry there is the archived HEAD anyway); on a non-Rolling distro that fails before the sources it is `null`. Re-checked on the real warm output: `d62c4bbe`. 2 new tests. `8cfe8bbf`
+- **README:** the distro table, the Jazzy pin, the linter rules, the cap, `uma_sha`, and the Jazzy times.
+
+### Checks
+
+pytest 50 of 50, `test_run_sh.sh` 101 of 101 (the dry run now expects 4 containers for `all all`, Jazzy's image, tag, volumes and committed image).
+
+### Measured, Jazzy tier 1, `--jobs 4`
+
+Both runs started only after tonight's nightly ended (22:18; watched with `pgrep -f 'nightly/run[.]sh'`), in my own cache `~/.cache/p11-457-meas`, one after the other. Seconds:
+
+| Stage | Cold | Warm |
+|---|---|---|
+| image | 23 | 0 |
+| rosdep update + sources | 15 | 13 |
+| rosdep install | 299 | 249 |
+| build underlay | 40 | 14 |
+| build project | 873 | 452 |
+| commit | 14 | 13 |
+| tests run 1 (55 packages; no rerun) | 1135 | 1136 |
+| whole run | 2405 | 1883 |
+
+- 63 packages built. Both exit 0: 7175 pass, 0 fail, 0 flaky, 72 skipped. Lint, not gating: 3548 findings in 10 packages (manda_coverage, eight marine_nav_*, portsmouth_nh_gazebo). ccache hit 91 % warm.
+- The cold run's summary was written by summarize.py at `e6a25db9` (the cap) while its archive was `75bd94e9`; the scripts are mounted live. Nothing else differs.
+- **`all all` estimate:** about 1 h 25 min warm (tonight's Rolling 54 min + Jazzy 31 min), up to about 1 h 40 min cold. It fits 7200 s, with little margin on a cold night.
+
+A discovery run before 20:55 (its own cache, deadline 20:52) found the skip keys and built all 63 packages; the deadline cut its tests at 45 of 55 packages (exit 124, as designed, no containers left).
+
+### Cleanup
+
+Both scratch stores (`~/.cache/p11-457-disc`, `~/.cache/p11-457-meas`) and their runtime dirs are removed. `~/.cache/project11-nightly` was never touched. Nothing of this work is running. Kept: the cold and warm summaries, timings, results.tsv and logs in `/tmp/claude-1000/s/872134685308/scratchpad/p2.gSqH/results/`.
+
+### For the owner
+
+- **Time limit.** `all all` cold is close to 100 min of the 120 min limit. If Part 3's sim smoke test adds much, the 7200 s limit will need raising, or Jazzy's tests a domain per package.
+- **Lint on Jazzy** is about the same as on Rolling (3548 vs 3468), in the same packages.
