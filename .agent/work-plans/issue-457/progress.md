@@ -421,3 +421,11 @@ Verified:
 - **Summaries first on deadline.** On 124 both summaries are written before the workspace is removed, and the removal is skipped; the next run removes it.
 - **Sweep.** The `--external` sweep runs under the lock, in the script's own store.
 - **Tests and scope.** Unit tests pass: 37/37 pytest and 68/68 test_run_sh. Nothing changed outside `nightly/` and the issue's plan files.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 20:02 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: host (orchestrator: round 2 approved 0 must-fix; publish PR 1 for the owner's merge before the 21:06 timer. Two suggestions deferred to Part 2: Python linter fallback by module name only; ctest -L '^linter$'. results.tsv 'lint-' statuses told to #694)
+**After**: publish
+**Decision**: publish
