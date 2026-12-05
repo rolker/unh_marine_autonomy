@@ -54,6 +54,7 @@ STANDARD_LINTERS = {
     "xmllint",
 }
 PYTEST_LINTER_MODULES = {f"test_{name}" for name in STANDARD_LINTERS}
+PSEUDO_PREFIXES = ("ctest/", "colcon/")
 
 
 class Run(dict):
@@ -218,7 +219,9 @@ def classify(run1, run2):
     Only packages with a failure in run 1 are rerun (run2 holds those, or is None when the
     rerun did not happen). In a rerun package:
     - failed in run 1, passed in the rerun: flaky;
-    - failed in run 1, failed again or missing from the rerun: fail;
+    - failed in run 1, failed again or missing from the rerun: fail; except a pseudo-test
+      (``ctest/...``, ``colcon/...``) missing from a rerun with no functional failure in the
+      package, which is flaky: the crash or timeout did not happen again;
     - passed (or skipped) in run 1, failed in the rerun: flaky;
     - only in the rerun and failed there: flaky.
     """
@@ -232,6 +235,8 @@ def classify(run1, run2):
             s2 = tests2.get(test_id) if tests2 is not None else None
             if tests2 is None:
                 status = s1
+            elif s1 == FAIL and s2 is None and test_id.startswith(PSEUDO_PREFIXES):
+                status = FAIL if _functional_failures(rerun, pkg) else FLAKY
             elif s1 == FAIL:
                 status = FLAKY if s2 == PASS else FAIL
             elif s2 == FAIL:

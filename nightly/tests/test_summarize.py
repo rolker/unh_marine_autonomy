@@ -337,3 +337,39 @@ def test_linter_failures_are_not_rerun(tmp_path, capsys):
     })
     summarize.main(["failing", str(out / "junit" / "run1")])
     assert capsys.readouterr().out.split() == ["b"]
+
+
+# --- pseudo-tests in the flaky rule ------------------------------------------
+
+
+def test_ctest_pseudo_test_then_clean_rerun_is_flaky(tmp_path):
+    # A ctest timeout in run 1 (no junit), and the package passes cleanly in the rerun.
+    out = make_distro(
+        tmp_path,
+        {"a": ("0", [("other.xunit.xml", "a.other", "f", "pass")], ["test_launch"])},
+        {"a": ("0", [("test_launch.xunit.xml", "S", "x", "pass")], None)},
+    )
+    code, summary = run_distro(out)
+    assert code == 3
+    assert summary["flaky"] == ["a/ctest/test_launch"]
+    assert summary["failed"] == []
+
+
+def test_colcon_pseudo_test_then_clean_rerun_is_flaky(tmp_path):
+    out = make_distro(tmp_path, {"a": ("1", [], None)},
+                      {"a": ("0", [("t.gtest.xml", "S", "x", "pass")], None)})
+    code, summary = run_distro(out)
+    assert code == 3
+    assert summary["flaky"] == ["a/colcon/rc"]
+
+
+def test_pseudo_test_with_failing_rerun_stays_failed(tmp_path):
+    # The rerun fails again, now with junit: the crash is real, not flaky.
+    out = make_distro(
+        tmp_path,
+        {"a": ("0", [], ["test_node"])},
+        {"a": ("1", [("test_node.gtest.xml", "S", "x", "fail")], ["test_node"])},
+    )
+    code, summary = run_distro(out)
+    assert code == 1
+    assert "a/ctest/test_node" in summary["failed"]
