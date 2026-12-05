@@ -128,6 +128,55 @@ check "a held lock writes summary.json with the reason" \
   python3 -c "import json, sys; s = json.load(open(sys.argv[1])); assert s['exit_code'] == 4 and 'holds' in s['reason'] and '\n' not in s['reason'], s" "$T/out3/summary.json"
 check "the skipped tier is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
 
+# --- a failed Rolling prepare does not stop Jazzy (fake podman) -------------
+# The fake keeps a container's name until `rm` removes it, as podman does without --rm,
+# and refuses a name in use (exit 125). Rolling's prepare fails as a broken build does.
+mkdir -p "$T/bin4" "$T/out4" "$T/names"
+cat > "$T/bin4/podman" <<EOF
+#!/usr/bin/env bash
+echo "\$*" >> "$T/podman4.log"
+args=("\$@")
+for ((i = 0; i < \${#args[@]}; i++)); do
+  case "\${args[i]}" in
+    run)
+      name="" rm=0
+      for ((j = i + 1; j < \${#args[@]}; j++)); do
+        [[ "\${args[j]}" == --name ]] && name="\${args[j + 1]}"
+        [[ "\${args[j]}" == --rm ]] && rm=1
+      done
+      if [[ -e "$T/names/\$name" ]]; then echo "name \$name is in use" >&2; exit 125; fi
+      [[ \$rm -eq 1 ]] || touch "$T/names/\$name"
+      case "\$name" in *-rolling-prepare) exit 2 ;; esac
+      if [[ "\$name" == *-test ]]; then  # a passing package, in the distro's /out
+        for ((j = i + 1; j < \${#args[@]}; j++)); do
+          if [[ "\${args[j]}" == *:/out ]]; then
+            o="\${args[j]%:/out}"; mkdir -p "\$o/junit/run1"; printf 'a\\t0\\n' > "\$o/junit/run1/packages.tsv"
+          fi
+        done
+      fi
+      exit 0 ;;
+    rm)
+      for ((j = i + 1; j < \${#args[@]}; j++)); do rm -f "$T/names/\${args[j]}"; done
+      exit 0 ;;
+    info|ps|images|build|rmi|unshare|image|commit) exit 0 ;;
+  esac
+done
+exit 0
+EOF
+chmod +x "$T/bin4/podman"
+env -i PATH="$T/bin4:/usr/bin:/bin" HOME="$T/home" XDG_RUNTIME_DIR="$XDG" \
+  "$RUN" all 1 --out "$T/out4" --cache-dir "$T/cache" > "$T/fail4.log" 2>&1
+rc=$?
+check "a failed rolling prepare exits 2 (the branch's), not 4" test "$rc" -eq 2
+check "jazzy's prepare still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-prepare ' "$T/podman4.log"
+check "jazzy's tests still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-test ' "$T/podman4.log"
+check "no name was in use" bash -c "! grep -q 'is in use' '$T/fail4.log'"
+check "rolling's prepare container was removed" bash -c "! ls '$T/names' | grep -q rolling-prepare"
+check "rolling is reported as error 2" python3 -c "import json, sys
+d = {x['name']: x for x in json.load(open(sys.argv[1]))['distros']}
+assert d['rolling']['result'] == 'error' and d['rolling']['exit_code'] == 2, d['rolling']
+assert d['jazzy']['result'] != 'error', d['jazzy']" "$T/out4/summary.json"
+
 # --- the TERM trap, with a fake podman --------------------------------------
 mkdir -p "$T/bin" "$T/out2"
 cat > "$T/bin/podman" <<EOF
