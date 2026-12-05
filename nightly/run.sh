@@ -133,6 +133,10 @@ PODMAN_TMPDIR="$XDG_RUNTIME_DIR/project11-nightly/$STATE_KEY/tmp"
 PODMAN_GLOBAL=(--root "$CACHE/containers/storage" --runroot "$RUNROOT"
   --tmpdir "$PODMAN_TMPDIR" --storage-driver overlay "${CGROUP_ARGS[@]}")
 
+# The script's own stderr, for the trap: a signal can arrive while a podman call's output
+# is redirected to a log.
+exec 8>&2
+
 RUN_ID="$(date +%Y%m%d-%H%M%S)-$$"
 RUN_LABEL="project11.nightly.run=$RUN_ID"
 CHILD=""
@@ -146,7 +150,7 @@ pod() {
     printf '+'; printf ' %q' env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@"; printf '\n'
     return 0
   fi
-  env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 9>&- &
+  env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 8>&- 9>&- &
   CHILD=$!
   wait "$CHILD"
   local rc=$?
@@ -156,7 +160,7 @@ pod() {
 # The same, in the foreground, for short queries and for the cleanup inside the trap.
 pod_fg() {
   [[ $DRY -eq 1 ]] && { pod "$@"; return 0; }
-  env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 9>&-
+  env -u TEST_SUITE_RUN_MARK podman "${PODMAN_GLOBAL[@]}" "$@" 8>&- 9>&-
 }
 
 now() { date +%s; }
@@ -178,10 +182,11 @@ cleanup_run() {
 on_signal() {
   local sig="$1"
   trap '' TERM INT HUP
-  echo "run.sh: $sig received, removing this run's containers" >&2
+  echo "run.sh: $sig received, removing this run's containers" >&8
   # A podman child (run, build or commit) is stopped directly, then the containers by label.
   [[ -n "$CHILD" ]] && kill -TERM "$CHILD" 2>/dev/null
   cleanup_run
+  echo "run.sh: stopped by $sig, exit 143" >&8
   trap - EXIT
   exit 143
 }

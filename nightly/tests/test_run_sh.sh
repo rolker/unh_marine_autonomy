@@ -150,6 +150,7 @@ check "TERM to the group exits 143" test "$rc" -eq 143
 check "the trap ran within the grace" test $(( $(date +%s) - start )) -lt 30
 check "the trap removed the run's containers by label" \
   grep -q 'rm -f -t 10 --filter label=project11.nightly.run=' "$T/podman.log"
+check "the trap says so on run.sh's own output" grep -q 'TERM received' "$T/trap.log"
 check "podman never carries the mark" bash -c "! grep -q 'mark=t457' '$T/podman.log'"
 
 echo "$PASSES passed, $FAILS failed"

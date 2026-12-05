@@ -144,4 +144,26 @@ podman unshare sh -c 'umount <cache>/containers/storage/overlay; rm -rf <cache>'
 
 ## Measured times
 
-<!-- filled from the PR 1 measurement runs -->
+Rolling, tier 1, `--jobs 4`, 2026-12-04, on the development machine while other measurement
+runs shared it. Seconds per stage (`seconds` in summary.json):
+
+| Stage | Cold (empty ccache and apt cache) | Warm (straight after) |
+|---|---|---|
+| image | 22 (base pull and build) | 18 (rebuilt: Containerfile changed) |
+| rosdep update, sources | 13 | 12 |
+| rosdep install | 387 | 291 |
+| build underlay (BUILD_TESTING=OFF) | 982 | 121 |
+| build project | 829 | 410 |
+| commit | 20 | 23 |
+| tests, run 1 (58 packages, serial) | 1284 | 1274 |
+| tests, rerun of failing packages | 68 | 69 |
+| **whole run** | **3590** | **2223** |
+
+122 packages are built, the same set as the host's Rolling build. ccache hit 99.95 % warm.
+The tests dominate a warm night; launch_manager_proto (5 min 30 s) and cube_bathymetry
+(5 min 13 s) take a third of them.
+
+Once Jazzy (Part 2) is added, `all all` is expected to take about 1 h warm and up to
+about 1 h 45 min cold: Jazzy builds no navigation2 from source, but its tests take about as
+long as Rolling's. The default `--deadline` (now + 7200 s) and a `test_suite_timeout` of
+7200 s fit; the check's 3600 s default does not fit a cold Rolling run even now.
