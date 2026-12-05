@@ -429,3 +429,21 @@ Verified:
 **Decided-by**: host (orchestrator: round 2 approved 0 must-fix; publish PR 1 for the owner's merge before the 21:06 timer. Two suggestions deferred to Part 2: Python linter fallback by module name only; ctest -L '^linter$'. results.tsv 'lint-' statuses told to #694)
 **After**: publish
 **Decision**: publish
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-04 20:03 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Reviews-read**: none
+
+**PR**: #459 at `9852d7a`
+**Sources**: 2 (Local Review (Pre-Push) @ `07dbc2b` covers head via bookkeeping, CI rollup)
+**Cross-source confirmations**: 0
+**CI**: pending
+
+### Findings
+- [ ] (suggestion, Local Review (Pre-Push) @ 07dbc2b; deferred to Part 2 by host) Python linter fallback matches any dotted part of the test id, not the module only — `nightly/summarize.py`
+- [ ] (suggestion, Local Review (Pre-Push) @ 07dbc2b; deferred to Part 2 by host) use `ctest -L '^linter$'` instead of the substring regex `linter` — `nightly/in_container.sh`
+
+### False positives
+- (none) No PR reviews or comments exist; round 1 findings (a18c6f91, 5 of 5) are fixed and round 2 (4afca099) approved with 0 must-fix.
