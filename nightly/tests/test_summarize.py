@@ -329,6 +329,34 @@ def test_pytest_linters(tmp_path):
     assert summary["lint"]["failed"] == ["p/pytest/test.test_flake8.test_flake8"]
 
 
+@pytest.mark.parametrize("test_id, expected", [
+    ("pytest/test.test_flake8.test_flake8", True),
+    ("pytest/test_copyright.test_copyright", True),
+    ("pytest/test.test_pep257.TestX.test_it", True),
+    # A functional test function named like a linter, in a module that is not one.
+    ("pytest/test.test_parse.test_flake8", False),
+    ("pytest/test.test_parse.TestX.test_copyright", False),
+    ("pytest/test_flake8", False),
+    # Parameters may contain dots; they are not part of the module path.
+    ("pytest/test.test_parse.test_x[test_flake8.py]", False),
+    ("pytest/test.test_xmllint.test_x[a.b]", True),
+])
+def test_pytest_linter_by_module_only(test_id, expected):
+    assert summarize.is_linter(test_id, set()) is expected
+
+
+def test_pytest_function_named_like_a_linter_gates(tmp_path):
+    out = make_distro(tmp_path, {
+        "p": ("1", [("pytest.xml", "test.test_parse", "test_flake8", "fail")], None),
+    }, {
+        "p": ("1", [("pytest.xml", "test.test_parse", "test_flake8", "fail")], None),
+    })
+    code, summary = run_distro(out)
+    assert code == 1
+    assert summary["failed"] == ["p/pytest/test.test_parse.test_flake8"]
+    assert summary["lint"]["failed"] == []
+
+
 def test_linter_failures_are_not_rerun(tmp_path, capsys):
     out = make_distro(tmp_path, {
         "a": ("1", [("cpplint.xunit.xml", "a.cpplint", "x", "fail")], ["cpplint"]),

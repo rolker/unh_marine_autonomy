@@ -74,7 +74,12 @@ def is_linter(test_id, linters):
     stem, _, rest = test_id.partition("/")
     first = stem.split(".", 1)[0]
     if first == "pytest":
-        return any(part in PYTEST_LINTER_MODULES for part in rest.split("."))
+        # The id is pytest/<classname>.<name>, the classname being the module's dotted path
+        # (and a class, if any). Only the module, that is the file, can mark a linter: a
+        # functional test *function* named test_flake8 in another module is not one. The
+        # name is dropped, after cutting its parameters, which may contain dots.
+        module_path = rest.split("[", 1)[0].split(".")[:-1]
+        return any(part in PYTEST_LINTER_MODULES for part in module_path)
     return first in linters
 
 
