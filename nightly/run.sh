@@ -34,8 +34,21 @@ CONTAINER_PIDS=8192
 usage() {
   sed -n '6,7p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
 }
-# Exit 4: the environment or the runner, not the branch (see README, "Exit codes").
-fail_env() { echo "run.sh: $*" >&2; exit 4; }
+# Exit 4: the environment or the runner, not the branch (see README, "Exit codes"). Once
+# --out is known, the cause also goes into its summary.json as the top-level reason.
+OUT_OK=0
+fail_env() {
+  echo "run.sh: $*" >&2
+  if [[ $OUT_OK -eq 1 && ${DRY:-0} -eq 0 ]]; then
+    local -a args=() d
+    for d in "${DISTROS[@]}"; do
+      if in_list "$d" "${SUPPORTED_DISTROS[@]}"; then args+=(--distro "$d")
+      else args+=(--skip "$d=${NOT_YET[$d]:-not supported}"); fi
+    done
+    python3 "$SCRIPT_DIR/summarize.py" top --out "$OUT" --env-error "$*" "${args[@]}" > /dev/null
+  fi
+  exit 4
+}
 
 # ---------------------------------------------------------------------------
 # Arguments
@@ -85,6 +98,7 @@ fi
 [[ -n "$OUT" ]] || { usage; fail_env "--out DIR is required"; }
 [[ -d "$OUT" && -w "$OUT" ]] || fail_env "--out $OUT is not a writable directory"
 OUT="$(cd "$OUT" && pwd)"
+OUT_OK=1
 
 # The cache comes from the passwd entry, never from HOME, which the check makes throwaway.
 if [[ -z "$CACHE" ]]; then
@@ -256,10 +270,10 @@ run_tier1() {
   DISTRO_CODE=0 DISTRO_REASON=""
   local build_log="$D_OUT/build.log" test_log="$D_OUT/test.log"
   if [[ $DRY -eq 1 ]]; then build_log=/dev/stdout test_log=/dev/stdout; fi
-  [[ $DRY -eq 1 ]] || mkdir -p "$D_OUT" || { DISTRO_CODE=4; DISTRO_REASON="cannot create $D_OUT"; return; }
+  [[ $DRY -eq 1 ]] || mkdir -p "$D_OUT" || { DISTRO_CODE=4; DISTRO_REASON="cannot create the distro's output directory"; return; }
 
   if deadline_reached; then
-    DISTRO_CODE=124; DISTRO_REASON="the deadline was reached before $d started"; return
+    DISTRO_CODE=124; DISTRO_REASON="the deadline was reached before this distro started"; return
   fi
 
   # The image: rebuilt when the Containerfile or a build argument changes.

@@ -254,3 +254,25 @@ def test_printed_lines_are_capped(tmp_path, capsys):
     lines = capsys.readouterr().out.splitlines()
     assert len(lines) == summarize.MAX_PRINTED + 1
     assert lines[-1] == "===== FAILED: rolling: 50 more, see rolling/summary.json ====="
+
+
+def test_top_env_error(tmp_path):
+    code = summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling",
+                           "--skip", "jazzy=not implemented yet",
+                           "--env-error", "another nightly run holds the lock\nsecond line"])
+    assert code == 4
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert summary["reason"] == "another nightly run holds the lock"
+    rolling = summary["distros"][0]
+    assert rolling["result"] == "error"
+    assert all(isinstance(t["result"], str) for t in rolling["tiers"])
+
+
+def test_top_reason_is_one_line_without_distro_name(tmp_path):
+    (tmp_path / "rolling").mkdir()
+    (tmp_path / "rolling" / "summary.json").write_text(json.dumps({
+        "name": "rolling", "result": "error", "exit_code": 4,
+        "reason": "rosdep update failed\nmore", "repos": [], "tiers": []}))
+    summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling"])
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert summary["reason"] == "rosdep update failed"

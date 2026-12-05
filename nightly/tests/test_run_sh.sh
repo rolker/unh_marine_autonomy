@@ -10,7 +10,8 @@ T="$(mktemp -d)"
 XDG="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 # run.sh keys its runroot and tmpdir by the cache dir; the trap test makes one for $T/cache.
 STATE_DIR="$XDG/project11-nightly/$(printf '%s' "$T/cache" | sha256sum | cut -c1-12)"
-trap 'rm -rf "$T" "$STATE_DIR"' EXIT
+STATE_DIR2="$XDG/project11-nightly/$(printf '%s' "$T/cache2" | sha256sum | cut -c1-12)"
+trap 'rm -rf "$T" "$STATE_DIR" "$STATE_DIR2"' EXIT
 mkdir -p "$T/out" "$T/xdg"
 GETENT_HOME="$(getent passwd "$(id -un)" | cut -d: -f6)"
 
@@ -106,6 +107,18 @@ check "builds use MAKEFLAGS=-j1" grep -q 'export MAKEFLAGS=-j1' "$IN_CONTAINER"
 check "tests run one package at a time" grep -q -- '--parallel-workers 1' "$IN_CONTAINER"
 check "the test step unsets ROS_DOMAIN_ID" grep -q 'unset ROS_DOMAIN_ID' "$IN_CONTAINER"
 check "the underlay is built with BUILD_TESTING=OFF" grep -q 'BUILD_TESTING=OFF' "$IN_CONTAINER"
+
+# --- a held lock: exit 4, with the cause in summary.json --------------------
+mkdir -p "$T/cache2" "$T/out3"
+flock "$T/cache2/lock" sleep 30 &
+locker=$!
+sleep 0.5
+out="$(run_env "$RUN" all all --out "$T/out3" --cache-dir "$T/cache2" 2>&1)"; rc=$?
+kill "$locker" 2>/dev/null; wait "$locker" 2>/dev/null
+check "a held lock exits 4" test "$rc" -eq 4
+check "a held lock writes summary.json with the reason" \
+  python3 -c "import json, sys; s = json.load(open(sys.argv[1])); assert s['exit_code'] == 4 and 'holds' in s['reason'] and '\n' not in s['reason'], s" "$T/out3/summary.json"
+check "the skipped distro is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
 
 # --- the TERM trap, with a fake podman --------------------------------------
 mkdir -p "$T/bin" "$T/out2"

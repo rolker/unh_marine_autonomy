@@ -352,23 +352,33 @@ def cmd_distro(args):
     return code
 
 
+def one_line(text):
+    lines = [line.strip() for line in (text or "").splitlines() if line.strip()]
+    return lines[0] if lines else ""
+
+
 def cmd_top(args):
     distros = []
     codes = []
-    reason = ""
+    reason = one_line(args.env_error)
     lines = []
     for name in args.distro:
         path = os.path.join(args.out, name, "summary.json")
-        if os.path.isfile(path):
+        if args.env_error:
+            # run.sh stopped before any distro ran: the environment, not the branch.
+            entry = {"name": name, "result": "error", "exit_code": 4, "reason": reason,
+                     "repos": [], "tiers": [dict(t, result="error" if t["gating"] else "skipped")
+                                            for t in TIERS]}
+        elif os.path.isfile(path):
             with open(path) as handle:
                 entry = json.load(handle)
         else:
             entry = {"name": name, "result": "error", "exit_code": 4,
-                     "reason": f"{name}: no summary.json was written", "repos": [], "tiers": []}
+                     "reason": "no distro summary.json was written", "repos": [], "tiers": []}
         distros.append(entry)
         codes.append(entry.get("exit_code", 4))
         if entry.get("exit_code") == 4 and not reason:
-            reason = entry.get("reason") or f"{name}: environment error"
+            reason = one_line(entry.get("reason")) or "environment error"
         for tier in entry.get("tiers", []):
             counts = entry.get("counts", {})
             detail = ""
@@ -423,6 +433,8 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--distro", action="append", default=[])
     p.add_argument("--skip", action="append", default=[], help="NAME=REASON")
+    p.add_argument("--env-error", default="",
+                   help="run.sh stopped before the distros ran (exit 4); the cause")
     p.set_defaults(func=cmd_top)
 
     args = parser.parse_args(argv)

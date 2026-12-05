@@ -76,7 +76,8 @@ ctest test that failed with no junit (a crash or a ctest timeout) counts as the 
 
 Under `--out DIR`:
 
-- `summary.json`: `schema: 1`, the overall `status` and `exit_code`, `reason` (for exit 4),
+- `summary.json`: `schema: 1`, the overall `status` and `exit_code`, `reason` (for exit 4:
+  the cause, one line, with no distro names, since the caller names the distros),
   and `distros[]`, each with `name`, `result` (`pass|fail|flaky|error|deadline|skipped`),
   `failed[]`, `flaky[]`, `repos[]` (`name`, `layer`, `url`, `pin`, `commit`), `tiers[]`
   (`name`, `gating`, `result`), `uma_sha`, `counts`, `excluded_packages`, `excluded_keys`,
@@ -108,6 +109,13 @@ A failed `vcs import` is the branch's (2) when every remote of the layer answers
 `git ls-remote`, and the environment's (4) when one does not.
 
 ## Stopping and cleanup
+
+Builds, caches and the podman store live under the cache directory, never in the checkout
+the script runs from: the caller's copy holds only the clone.
+
+The caller's time limit (`test_suite_timeout`) must be well above 2 × the grace + 50 s,
+that is more than 170 s with a 60 s grace, and in practice set from the measured times
+below.
 
 The test_suite check sends TERM to the whole process group, then KILL after its grace
 (60 s). Every podman call runs as `env -u TEST_SUITE_RUN_MARK podman ... & wait`, so:
