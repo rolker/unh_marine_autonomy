@@ -204,6 +204,14 @@ test_run() {
     [[ -f "$WS/build/$pkg/pytest.xml" ]] && cp "$WS/build/$pkg/pytest.xml" "$dest/$pkg/"
     [[ -f "$WS/build/$pkg/Testing/Temporary/LastTestsFailed.log" ]] \
       && cp "$WS/build/$pkg/Testing/Temporary/LastTestsFailed.log" "$dest/$pkg/ctest_failed.log"
+    # The linters, which report but do not gate: every ament_cmake_* linter labels its ctest
+    # test "linter". summarize.py falls back to the standard names without this file.
+    if [[ -f "$WS/build/$pkg/CTestTestfile.cmake" ]]; then
+      ctest --test-dir "$WS/build/$pkg" --show-only=json-v1 -L linter 2>/dev/null \
+        | python3 -c 'import json, sys
+for t in json.load(sys.stdin).get("tests", []):
+    print(t["name"])' > "$dest/$pkg/linters.txt" 2>/dev/null || rm -f "$dest/$pkg/linters.txt"
+    fi
   done
   # colcon's events.log: "[t] (pkg) JobEnded: {'identifier': 'pkg', 'rc': 0}".
   local events

@@ -70,7 +70,14 @@ The flaky rule, for each test of a package that was rerun: failed then passed is
 failed twice, or missing from the rerun, is **fail**; passed then failed is **flaky**. A
 ctest test that failed with no junit (a crash or a ctest timeout) counts as the failed test
 `ctest/<name>`; a package whose `colcon test` failed with no failing test counts as
-`colcon/rc=<rc>`.
+`colcon/rc`.
+
+Linters report but do not gate (owner: "Report, don't gate"). A linter test is a ctest test
+labelled `linter` (every ament_cmake_* linter sets it), or, for pytest results and when the
+label list is missing, one of ament's standard linters (cpplint, uncrustify, flake8, pep257,
+copyright, xmllint, lint_cmake, ...). Linter results are counted apart (`lint` in
+summary.json, `lint-<status>` in results.tsv, one `LINT (not gating)` line on stdout), never
+change the exit code, and are not rerun.
 
 ## Outputs
 

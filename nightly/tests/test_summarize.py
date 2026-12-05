@@ -125,8 +125,8 @@ def test_ctest_failure_without_xml(tmp_path):
     # A crash or a ctest timeout: ctest lists the test, but no junit file says it failed.
     out = make_distro(
         tmp_path,
-        {"a": ("0", [("lint.xunit.xml", "a.lint", "f", "pass")], ["test_node"])},
-        {"a": ("0", [("lint.xunit.xml", "a.lint", "f", "pass")], ["test_node"])},
+        {"a": ("0", [("other.xunit.xml", "a.other", "f", "pass")], ["test_node"])},
+        {"a": ("0", [("other.xunit.xml", "a.other", "f", "pass")], ["test_node"])},
     )
     code, summary = run_distro(out)
     assert code == 1
@@ -147,7 +147,7 @@ def test_colcon_rc_without_failing_test(tmp_path):
     out = make_distro(tmp_path, {"a": ("1", [], None)}, {"a": ("1", [], None)})
     code, summary = run_distro(out)
     assert code == 1
-    assert summary["failed"] == ["a/colcon/rc=1"]
+    assert summary["failed"] == ["a/colcon/rc"]
 
 
 def test_package_not_run(tmp_path):
@@ -246,7 +246,7 @@ def test_top_missing_distro_summary_is_error(tmp_path):
 
 
 def test_printed_lines_are_capped(tmp_path, capsys):
-    cases = [("cpplint.xunit.xml", "a.cpplint", f"f{i}", "fail") for i in range(150)]
+    cases = [("t.gtest.xml", "S", f"f{i}", "fail") for i in range(150)]
     out = make_distro(tmp_path, {"a": ("0", cases, None)}, {"a": ("0", cases, None)})
     code, summary = run_distro(out)
     assert code == 1
@@ -276,3 +276,64 @@ def test_top_reason_is_one_line_without_distro_name(tmp_path):
     summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling"])
     summary = json.loads((tmp_path / "summary.json").read_text())
     assert summary["reason"] == "rosdep update failed"
+
+
+# --- linters report, don't gate (owner) -------------------------------------
+
+
+def test_linters_do_not_gate(tmp_path, capsys):
+    out = make_distro(tmp_path, {
+        "a": ("1", [("cpplint.xunit.xml", "a.cpplint", "x.cpp:1", "fail"),
+                    ("t.gtest.xml", "S", "x", "pass")], ["cpplint"]),
+    })
+    code, summary = run_distro(out)
+    assert code == 0
+    assert summary["result"] == "pass"
+    assert summary["failed"] == []
+    assert summary["lint"]["result"] == "fail"
+    assert summary["lint"]["gating"] is False
+    assert summary["lint"]["failed"] == ["a/cpplint.xunit/a.cpplint.x.cpp:1"]
+    assert summary["lint"]["packages_failing"] == ["a"]
+    tsv = (out / "results.tsv").read_text()
+    assert "a\tcpplint.xunit/a.cpplint.x.cpp:1\tlint-fail" in tsv
+    printed = capsys.readouterr().out
+    assert "FAILED" not in printed
+    assert "LINT (not gating): rolling: 1 linter findings in 1 packages" in printed
+
+
+def test_linters_from_ctest_labels(tmp_path):
+    # linters.txt (ctest -L linter) is exact: a custom linter counts, a test called
+    # "copyright" that is not labelled does not.
+    out = make_distro(tmp_path, {
+        "a": ("1", [("mylint.xunit.xml", "a.mylint", "f", "fail"),
+                    ("copyright.xunit.xml", "a.copyright", "f", "fail")], None),
+    }, {
+        "a": ("1", [("mylint.xunit.xml", "a.mylint", "f", "fail"),
+                    ("copyright.xunit.xml", "a.copyright", "f", "fail")], None),
+    })
+    (out / "junit" / "run1" / "a" / "linters.txt").write_text("mylint\n")
+    (out / "junit" / "run2" / "a" / "linters.txt").write_text("mylint\n")
+    code, summary = run_distro(out)
+    assert code == 1
+    assert summary["failed"] == ["a/copyright.xunit/a.copyright.f"]
+    assert summary["lint"]["failed"] == ["a/mylint.xunit/a.mylint.f"]
+
+
+def test_pytest_linters(tmp_path):
+    out = make_distro(tmp_path, {
+        "p": ("1", [("pytest.xml", "test.test_flake8", "test_flake8", "fail"),
+                    ("pytest.xml", "test.test_node", "test_x", "pass")], None),
+    })
+    code, summary = run_distro(out)
+    assert code == 0
+    assert summary["lint"]["failed"] == ["p/pytest/test.test_flake8.test_flake8"]
+
+
+def test_linter_failures_are_not_rerun(tmp_path, capsys):
+    out = make_distro(tmp_path, {
+        "a": ("1", [("cpplint.xunit.xml", "a.cpplint", "x", "fail")], ["cpplint"]),
+        "b": ("1", [("t.gtest.xml", "S", "x", "fail"),
+                    ("cpplint.xunit.xml", "b.cpplint", "x", "fail")], ["t", "cpplint"]),
+    })
+    summarize.main(["failing", str(out / "junit" / "run1")])
+    assert capsys.readouterr().out.split() == ["b"]

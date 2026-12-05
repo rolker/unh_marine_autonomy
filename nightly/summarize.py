@@ -43,6 +43,40 @@ TIERS = [
 ]
 
 
+# Linter tests are reported but never gate the exit code (owner: "Report, don't gate").
+# A CMake package's linters are the ctest tests labelled ``linter`` (every ament_cmake_*
+# linter sets that label), listed by in_container.sh in linters.txt. With no linters.txt,
+# the standard ament linter names are used; for pytest results, the module names of
+# ament's linter tests (marked ``linter`` in their templates).
+STANDARD_LINTERS = {
+    "cppcheck", "cpplint", "clang_format", "clang_tidy", "copyright", "flake8",
+    "lint_cmake", "mypy", "pclint", "pep257", "pycodestyle", "pyflakes", "uncrustify",
+    "xmllint",
+}
+PYTEST_LINTER_MODULES = {f"test_{name}" for name in STANDARD_LINTERS}
+
+
+class Run(dict):
+    """Package -> {test id -> status}, with ``lint``: package -> set of linter test ids."""
+
+    def __init__(self):
+        super().__init__()
+        self.lint = {}
+
+
+def is_linter(test_id, linters):
+    """Whether a test id (see read_junit) belongs to a linter, given the package's names."""
+    if test_id.startswith("colcon/"):
+        return False
+    if test_id.startswith("ctest/"):
+        return test_id[len("ctest/"):] in linters
+    stem, _, rest = test_id.partition("/")
+    first = stem.split(".", 1)[0]
+    if first == "pytest":
+        return any(part in PYTEST_LINTER_MODULES for part in rest.split("."))
+    return first in linters
+
+
 def worst(codes):
     codes = list(codes)
     for code in PRECEDENCE:
@@ -123,11 +157,11 @@ def read_run(run_dir, requested=None):
       name (a crash, or a ctest timeout that left no junit) is the failed test
       ``ctest/<name>``;
     - a package whose colcon return code is not 0 and that has no failing test is the failed
-      test ``colcon/rc=<rc>``;
+      test ``colcon/rc``;
     - a requested package with no colcon return code at all is the failed test
       ``colcon/not-run``.
     """
-    packages = {}
+    packages = Run()
     rcs = read_packages_tsv(os.path.join(run_dir, "packages.tsv")) or {}
     names = set(rcs)
     if os.path.isdir(run_dir):
@@ -139,6 +173,9 @@ def read_run(run_dir, requested=None):
         failing_stems = set()
         pkg_dir = os.path.join(run_dir, pkg)
         files = sorted(os.listdir(pkg_dir)) if os.path.isdir(pkg_dir) else []
+        linters = STANDARD_LINTERS
+        if "linters.txt" in files:
+            linters = set(read_text(os.path.join(pkg_dir, "linters.txt")).split())
         for fname in files:
             if fname.endswith(".xml"):
                 file_tests = read_junit(os.path.join(pkg_dir, fname))
@@ -153,15 +190,22 @@ def read_run(run_dir, requested=None):
         has_failure = any(s == FAIL for s in tests.values())
         if pkg in rcs:
             if rcs[pkg] != "0" and not has_failure:
-                _merge(tests, f"colcon/rc={rcs[pkg]}", FAIL)
+                _merge(tests, "colcon/rc", FAIL)
         elif requested is not None and pkg in requested:
             _merge(tests, "colcon/not-run", FAIL)
         packages[pkg] = tests
+        packages.lint[pkg] = {t for t in tests if is_linter(t, linters)}
     return packages
 
 
+def _functional_failures(run, pkg):
+    lint = getattr(run, "lint", {}).get(pkg, set())
+    return [t for t, s in run.get(pkg, {}).items() if s == FAIL and t not in lint]
+
+
 def failing_packages(run):
-    return sorted(pkg for pkg, tests in run.items() if any(s == FAIL for s in tests.values()))
+    """Packages with a failing functional test: the ones to rerun. Linters are not rerun."""
+    return sorted(pkg for pkg in run if _functional_failures(run, pkg))
 
 
 # ---------------------------------------------------------------------------
@@ -279,6 +323,7 @@ def distro_summary(args):
     error_code = args.error_code
     reason = args.reason or read_text(os.path.join(out, "reason.txt"))
     results = {}
+    lint_ids = set()
     if result is None:
         run1_dir = os.path.join(junit, "run1")
         if read_packages_tsv(os.path.join(run1_dir, "packages.tsv")) is None:
@@ -292,13 +337,27 @@ def distro_summary(args):
             if os.path.isdir(run2_dir):
                 run2 = read_run(run2_dir, failing_packages(run1))
             results = classify(run1, run2)
-            result = test_result(results)
+            for run in (run1, run2 or Run()):
+                for pkg, ids in run.lint.items():
+                    lint_ids |= {(pkg, t) for t in ids}
+            # Only functional tests gate; linters are reported apart.
+            result = test_result({k: v for k, v in results.items() if k not in lint_ids})
     code = error_code if result == "error" else EXIT_CODES[result]
 
-    failed = [f"{pkg}/{test}" for (pkg, test), s in sorted(results.items()) if s == FAIL]
-    flaky = [f"{pkg}/{test}" for (pkg, test), s in sorted(results.items()) if s == FLAKY]
-    counts = {s: sum(1 for v in results.values() if v == s) for s in (PASS, FAIL, FLAKY, SKIPPED)}
+    functional = {k: v for k, v in sorted(results.items()) if k not in lint_ids}
+    lint = {k: v for k, v in sorted(results.items()) if k in lint_ids}
+    failed = [f"{pkg}/{test}" for (pkg, test), s in functional.items() if s == FAIL]
+    flaky = [f"{pkg}/{test}" for (pkg, test), s in functional.items() if s == FLAKY]
+    counts = {s: sum(1 for v in functional.values() if v == s) for s in (PASS, FAIL, FLAKY, SKIPPED)}
     counts["packages"] = len({pkg for pkg, _ in results})
+    lint_failed = [f"{pkg}/{test}" for (pkg, test), s in lint.items() if s in (FAIL, FLAKY)]
+    lint_summary = {
+        "gating": False,
+        "result": FAIL if lint_failed else PASS,
+        "counts": {s: sum(1 for v in lint.values() if v == s) for s in (PASS, FAIL, FLAKY, SKIPPED)},
+        "packages_failing": sorted({item.split("/", 1)[0] for item in lint_failed}),
+        "failed": lint_failed,
+    }
 
     repos = []
     repos_json = os.path.join(out, "repos.json")
@@ -326,6 +385,7 @@ def distro_summary(args):
         "failed": failed,
         "flaky": flaky,
         "counts": counts,
+        "lint": lint_summary,
         "excluded_packages": read_named_list(os.path.join(args.nightly_dir, f"{args.distro}.skip-packages")),
         "excluded_keys": read_named_list(os.path.join(args.nightly_dir, f"{args.distro}.skip-keys")),
         "seconds": read_timings(os.path.join(out, "timings.tsv")),
@@ -333,15 +393,17 @@ def distro_summary(args):
         "repos": repos,
         "tiers": tiers,
     }
-    return summary, results, code
+    return summary, results, lint_ids, code
 
 
 def cmd_distro(args):
-    summary, results, code = distro_summary(args)
+    summary, results, lint_ids, code = distro_summary(args)
     os.makedirs(args.dir, exist_ok=True)
     write_json(os.path.join(args.dir, "summary.json"), summary)
     with open(os.path.join(args.dir, "results.tsv"), "w") as handle:
         for (pkg, test), status in sorted(results.items()):
+            if (pkg, test) in lint_ids:
+                status = f"lint-{status}"
             handle.write(f"{pkg}\t{test}\t{status}\n")
     for kind, items in (("FAILED", summary["failed"]), ("FLAKY", summary["flaky"])):
         for item in items[:MAX_PRINTED]:
@@ -349,6 +411,10 @@ def cmd_distro(args):
         if len(items) > MAX_PRINTED:
             print(f"===== {kind}: {args.distro}: {len(items) - MAX_PRINTED} more, "
                   f"see {args.distro}/summary.json =====")
+    lint = summary["lint"]
+    if lint["failed"]:
+        print(f"===== LINT (not gating): {args.distro}: {len(lint['failed'])} linter findings in "
+              f"{len(lint['packages_failing'])} packages, see {args.distro}/summary.json =====")
     return code
 
 
@@ -385,6 +451,10 @@ def cmd_top(args):
             if tier["name"] == "1" and tier["result"] not in ("skipped",):
                 detail = (f" ({counts.get(PASS, 0)} pass, {counts.get(FAIL, 0)} fail, "
                           f"{counts.get(FLAKY, 0)} flaky, {counts.get(SKIPPED, 0)} skipped)")
+                lint = entry.get("lint")
+                if lint:
+                    detail += (f"; lint, not gating: {lint['counts'].get(FAIL, 0)} findings in "
+                               f"{len(lint.get('packages_failing', []))} packages")
                 if entry.get("reason"):
                     detail += f" {entry['reason']}"
             gating = "" if tier.get("gating") else " [non-gating]"
