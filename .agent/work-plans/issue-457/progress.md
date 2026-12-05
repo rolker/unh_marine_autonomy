@@ -455,3 +455,11 @@ Verified:
 **Decided-by**: owner ("Merge now, defer the 2"); the two suggestions (Python linter fallback by module name; ctest -L '^linter$') deferred to Part 2. CI pending at merge (ci_wait=never)
 **After**: findings
 **Decision**: merge
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-04 20:09 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner ("Can you work on part 2?"). PR 1 (#459) merged as 4bd6eb0a; the issue stays open for Parts 2 and 3. plan.md unchanged since Plan Review 98e26f48 (plan 1f653346), and Part 2 (Jazzy tier 1) is not yet delivered.
+**After**: plan
+**Decision**: proceed
