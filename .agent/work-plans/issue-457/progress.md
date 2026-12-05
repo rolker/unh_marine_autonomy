@@ -325,3 +325,27 @@ Results are kept in `/tmp/claude-1000/s/872134685308/scratchpad/i457.pLvn/result
 
 - **`test_suite_timeout`.** 3600 s does not fit even a cold Rolling run (3590 s plus margin). Use 7200 s once Jazzy is added: about 1 h warm, up to about 1 h 45 min cold.
 - **Lint failures.** Tonight will exit 1 on lint alone (about 3468 lint findings). The owner may want to decide whether linters gate the nightly.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 19:52 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-457 at `7109e99e`
+**Base**: origin/rolling
+**Depth**: Standard, run at Light-to-Standard per handoff (reason: 2369 added lines, new runner scripts; deadline 21:06; no cross-model or Codex cold read, under time pressure)
+**Must-fix**: 2 | **Suggestions**: 3
+**Round**: 1 | **Ship**: continue. Round 1 has 2 must-fix; both are contained to summarize.py and in_container.sh.
+
+### Findings
+- [ ] (must-fix) Owner decision, "Report, don't gate": linter tests must be reported but must not change the exit code. Today the 3483 ament_lint failures make every night exit 1. Fix: tag linter tests in the container and classify them apart in summarize.py. Report them in summary.json as their own `lint` counts, list and result, and in summary.txt. Exclude them from `test_result()` and from the rerun list (`failing`), so that only functional tests gate. How to tell them apart, most reliable first:
+  (1) For CMake packages, use the ctest label `linter`. Every ament_cmake_* linter sets `LABELS "<name>;linter"` (checked: ament_cpplint.cmake:89 on rolling). In test_run, run `ctest --show-only=json-v1 -L linter` in each `build/<pkg>` and write those names to `/out/junit/run<N>/<pkg>/linters.txt`. A junit file is a linter's when its stem before the first `.` is in that list (`cpplint.xunit.xml` gives `cpplint`). A `ctest/<name>` entry is a linter's when `<name>` is in it.
+  (2) For ament_python packages, use the pytest marker `linter`, which ament's test templates put on test_flake8, test_pep257, test_copyright and test_xmllint. It is not in pytest.xml, so collect it with `python3 -m pytest --collect-only -q -m linter` in the package source, or match the test file names those templates use as a fallback.
+  Do not use bare test-name matching for CMake packages; the labels are exact.
+- [ ] (must-fix) The flaky rule loses ctest and colcon pseudo-tests. A `ctest/<name>` (crash or ctest timeout with no junit), `colcon/rc=N` or `colcon/not-run` failure in run 1 that passes cleanly in the rerun is classified as fail, not flaky. The rerun has no such id, and "missing from the rerun" means fail. Reproduced: classify({p:{ctest/t:fail}}, {p:{t/s.c:pass}}) returns fail. These are exactly the integration-test timeouts most likely to be flaky. Fix: in classify, a pseudo-id (`ctest/`, `colcon/`) that is missing from a rerun package which has its own rc entry and no failure of that test is flaky. Add a test case. — `nightly/summarize.py:186-199`
+- [ ] (suggestion) On exit 124 the scratch workspace is removed (`podman unshare rm -rf` of a full build tree) before finish_distro and the top summary are written. If that rm eats the 120 s margin, the check's TERM lands first: exit 143 and no summary.json for a run that reached its deadline. Write both summaries before the rm, or defer the rm to the EXIT path. — `nightly/run.sh:393-399`
+- [ ] (suggestion) `podman build --pull=newer` has no time bound. A hung base-image pull or apt rebuild runs until the check's TERM (exit 143, no summary) instead of exit 124 or 4. Wrap it in `timeout "$(container_timeout)"`. — `nightly/run.sh:292`
+- [ ] (suggestion) The TERM trap's label `rm` does not cover buildah's intermediate build containers from an interrupted `podman build`. They are not shown by `podman ps`. Add `podman rm --all --external` to the start-of-run sweep (under the lock) so that the store does not leak. — `nightly/run.sh:227`
+
+Checked: everything changed is under `nightly/` plus the issue's plan files, and `.github/workflows` is untouched. The lock, cache store, env -i, deadline margins and the TERM trap need no must-fix. The exit-4 reason, schema 1, string results, `skipped` and the precedence 124>4>2>1>3>0 match the contract. Rerun scope is first-run-failing packages only, and it uses ctest LastTestsFailed. Unit tests: 30/30 pytest and 67/67 test_run_sh pass. shellcheck is not installed here.
