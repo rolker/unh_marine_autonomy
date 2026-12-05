@@ -19,10 +19,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RM_SHA=dd826b68b555de7a0ae0bae72807edf56aba16e1
 KNOWN_DISTROS=(rolling jazzy)
 # Distros and tiers this version runs; the others are reported as skipped.
-SUPPORTED_DISTROS=(rolling)
+SUPPORTED_DISTROS=(rolling jazzy)
 KNOWN_TIERS=(1 2)
 SUPPORTED_TIERS=(1)
-declare -A NOT_YET=([jazzy]="not implemented yet (#457 Part 2)" [2]="not implemented yet (#457 Part 3)")
+declare -A NOT_YET=([2]="not implemented yet (#457 Part 3)")
 # The containers' --timeout ends this many seconds before --deadline, and run.sh's own
 # exit 124 comes after its cleanup, still before --deadline (the moment the check TERMs).
 DEADLINE_MARGIN=120

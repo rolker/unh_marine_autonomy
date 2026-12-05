@@ -1,0 +1,7 @@
+# rosdep keys the Jazzy nightly skips: one per line, the key, then the reason.
+# rosdep install runs without -r, so a key that cannot be resolved stops the run until it is
+# listed here with its reason. All found by the first Jazzy runs, 2026-12-04; each is an
+# exec_depend. navigation2 (with nav2_bringup's slam_toolbox) and grid_map come from apt here.
+ben_gazebo        marine_simulation; ben_gazebo is in the gazebo group, which the simulator role leaves out
+rqt_coverage      marine_simulation; it lives in rqt_operator_tools (ui group), outside the simulator role
+rqt_ping_profile  marine_simulation; it lives in rqt_operator_tools (ui group), outside the simulator role

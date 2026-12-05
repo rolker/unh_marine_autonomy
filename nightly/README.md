@@ -9,7 +9,7 @@ What this version runs:
 | | Tier 1: build and package tests | Tier 2: ben sim smoke test |
 |---|---|---|
 | Rolling | yes | skipped: #457 Part 3 |
-| Jazzy | skipped: #457 Part 2 | skipped: #457 Part 3 |
+| Jazzy | yes | skipped: #457 Part 3 |
 
 A skipped distro or tier is reported as `result: "skipped"`, never as an error.
 
@@ -51,7 +51,8 @@ For each distro, under a lock (`flock` on `<cache>/lock`):
    arguments>`, built with `--pull=newer`.
 2. **Prepare** (one container, default network, `--cpus N --memory 32g --pids-limit 8192`):
    `rosdep update`; `repos-manifest resolve --role simulator`; `vcs import` of each layer into
-   `src/<layer>/`; on Rolling, unh_marine_autonomy replaced by the archive of HEAD;
+   `src/<layer>/`; on Rolling, unh_marine_autonomy replaced by the archive of HEAD (on
+   Jazzy it is the manifest's `jazzy` pin, as are the other repositories);
    `<distro>.skip-packages` get a COLCON_IGNORE; strict `rosdep install` (no `-r`; skipped
    keys in `<distro>.skip-keys`); the underlay built with `BUILD_TESTING=OFF`, then the rest.
    The workspace is `<cache>/work/<distro>/ws`, mounted at `/ws` so that ccache hits.
@@ -73,9 +74,11 @@ ctest test that failed with no junit (a crash or a ctest timeout) counts as the 
 `colcon/rc`.
 
 Linters report but do not gate (owner: "Report, don't gate"). A linter test is a ctest test
-labelled `linter` (every ament_cmake_* linter sets it), or, for pytest results and when the
-label list is missing, one of ament's standard linters (cpplint, uncrustify, flake8, pep257,
-copyright, xmllint, lint_cmake, ...). Linter results are counted apart (`lint` in
+labelled exactly `linter` (`ctest -L '^linter$'`; every ament_cmake_* linter sets it). When
+that label list is missing, and for pytest results, it is one of ament's standard linters
+(cpplint, uncrustify, flake8, pep257, copyright, xmllint, lint_cmake, ...): for pytest, by
+the module (file) name only, such as `test_flake8.py`, so a functional test function that
+happens to be called `test_flake8` still gates. Linter results are counted apart (`lint` in
 summary.json, `lint-<status>` in results.tsv, one `LINT (not gating)` line on stdout), never
 change the exit code, and are not rerun.
 

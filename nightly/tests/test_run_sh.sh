@@ -56,7 +56,7 @@ deadline="$(sed -n 's/.* deadline=\([0-9]*\).*/\1/p' <<< "$out")"
 check "default deadline is now + 7200" test $((deadline - before)) -ge 7199 -a $((deadline - before)) -le 7202
 check "default cache dir comes from getent, not HOME" \
   has "$out" "cache_dir=$GETENT_HOME/.cache/project11-nightly "
-check "jazzy is skipped" has "$out" "jazzy skipped"
+check "jazzy is not skipped" hasnt "$out" "jazzy skipped"
 check "tier 2 is skipped" has "$out" "tier 2 skipped"
 pods="$(grep '^+ ' <<< "$out")"
 check "podman calls are printed" test "$(wc -l <<< "$pods")" -ge 4
@@ -72,7 +72,7 @@ while read -r line; do
   check "[$sub] --storage-driver overlay" has "$line" "--storage-driver overlay "
 done <<< "$pods"
 runs="$(grep ' overlay run ' <<< "$pods")"
-check "two containers are run" test "$(wc -l <<< "$runs")" -eq 2
+check "two containers are run per distro" test "$(wc -l <<< "$runs")" -eq 4
 while read -r line; do
   check "container has the run label" has "$line" "--label project11.nightly.run=[0-9-]* "
   check "container has --init" has "$line" " --init "
@@ -89,7 +89,11 @@ check "inputs are mounted read-only" has "$prep" ":/input:ro "
 check "test runs with --network none" has "$test_line" "--network none "
 check "test runs with LOCALHOST discovery" has "$test_line" "ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST"
 check "no ROS_DOMAIN_ID is passed" hasnt "$pods" "ROS_DOMAIN_ID"
-check "test runs from the committed image" has "$test_line" "p11-nightly-run:rolling-"
+check "rolling tests run from its committed image" has "$test_line" "p11-nightly-run:rolling-"
+check "jazzy tests run from its committed image" has "$test_line" "p11-nightly-run:jazzy-"
+check "the jazzy image is built for jazzy" has "$pods" "--build-arg ROS_DISTRO=jazzy "
+check "the jazzy image has its own tag" has "$pods" " -t localhost/p11-nightly:jazzy-[0-9a-f]* "
+check "jazzy prepare has its own volumes" has "$prep" "p11n-ccache-jazzy:/ccache "
 check "the image build is bounded by the deadline margin" \
   has "$(grep ' build --pull' <<< "$pods")" "^+ timeout --foreground --kill-after=10 70[78][0-9] env -u TEST_SUITE_RUN_MARK podman "
 check "the commit labels the per-run image" has "$pods" "commit --quiet --change LABEL\\\\ project11.nightly.run="
@@ -110,6 +114,7 @@ check "builds use MAKEFLAGS=-j1" grep -q 'export MAKEFLAGS=-j1' "$IN_CONTAINER"
 check "tests run one package at a time" grep -q -- '--parallel-workers 1' "$IN_CONTAINER"
 check "the test step unsets ROS_DOMAIN_ID" grep -q 'unset ROS_DOMAIN_ID' "$IN_CONTAINER"
 check "the underlay is built with BUILD_TESTING=OFF" grep -q 'BUILD_TESTING=OFF' "$IN_CONTAINER"
+check "the linter label is matched exactly" grep -q -- "-L '^linter\\$'" "$IN_CONTAINER"
 
 # --- a held lock: exit 4, with the cause in summary.json --------------------
 mkdir -p "$T/cache2" "$T/out3"
@@ -121,7 +126,7 @@ kill "$locker" 2>/dev/null; wait "$locker" 2>/dev/null
 check "a held lock exits 4" test "$rc" -eq 4
 check "a held lock writes summary.json with the reason" \
   python3 -c "import json, sys; s = json.load(open(sys.argv[1])); assert s['exit_code'] == 4 and 'holds' in s['reason'] and '\n' not in s['reason'], s" "$T/out3/summary.json"
-check "the skipped distro is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
+check "the skipped tier is in that summary" grep -q '"skipped"' "$T/out3/summary.json"
 
 # --- the TERM trap, with a fake podman --------------------------------------
 mkdir -p "$T/bin" "$T/out2"
