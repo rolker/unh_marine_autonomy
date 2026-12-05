@@ -286,6 +286,10 @@ run_tier1() {
   DISTRO_CODE=0 DISTRO_REASON=""
   local build_log="$D_OUT/build.log" test_log="$D_OUT/test.log"
   if [[ $DRY -eq 1 ]]; then build_log=/dev/stdout test_log=/dev/stdout; fi
+  # A reused --out must not lend this run an earlier run's files (repos.json, reason.txt).
+  if [[ $DRY -eq 0 && -e "$D_OUT" ]]; then
+    rm -rf -- "$D_OUT" 2>/dev/null || pod_fg unshare rm -rf -- "$D_OUT" > /dev/null 2>&1
+  fi
   [[ $DRY -eq 1 ]] || mkdir -p "$D_OUT" || { DISTRO_CODE=4; DISTRO_REASON="cannot create the distro's output directory"; return; }
 
   if deadline_reached; then

@@ -164,6 +164,10 @@ done
 exit 0
 EOF
 chmod +x "$T/bin4/podman"
+# Stale files of an earlier run in the same --out must not reach this run's summary.
+mkdir -p "$T/out4/jazzy" "$T/out4/rolling"
+echo '[{"name": "unh_marine_autonomy", "commit": "stale"}]' > "$T/out4/jazzy/repos.json"
+echo "stale reason" > "$T/out4/rolling/reason.txt"
 env -i PATH="$T/bin4:/usr/bin:/bin" HOME="$T/home" XDG_RUNTIME_DIR="$XDG" \
   "$RUN" all 1 --out "$T/out4" --cache-dir "$T/cache" > "$T/fail4.log" 2>&1
 rc=$?
@@ -172,6 +176,8 @@ check "jazzy's prepare still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-prepare 
 check "jazzy's tests still ran" grep -q -- '--name p11n-[0-9-]*-jazzy-test ' "$T/podman4.log"
 check "no name was in use" bash -c "! grep -q 'is in use' '$T/fail4.log'"
 check "rolling's prepare container was removed" bash -c "! ls '$T/names' | grep -q rolling-prepare"
+check "a reused --out does not report a stale uma_sha" bash -c "! grep -q stale '$T/out4/jazzy/summary.json'"
+check "a reused --out does not report a stale reason" bash -c "! grep -q 'stale reason' '$T/out4/summary.json'"
 check "rolling is reported as error 2" python3 -c "import json, sys
 d = {x['name']: x for x in json.load(open(sys.argv[1]))['distros']}
 assert d['rolling']['result'] == 'error' and d['rolling']['exit_code'] == 2, d['rolling']
