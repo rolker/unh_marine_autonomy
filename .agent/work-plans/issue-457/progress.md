@@ -397,3 +397,27 @@ Checked: everything changed is under `nightly/` plus the issue's plan files, and
 ### Not yet run on real results
 
 The linter split is unit-tested but has not been run on real results. The `ctest -L linter` lists are first produced by tonight's 21:00 run. Expected: the 3468 lint findings of the earlier runs move to `lint`, and Rolling's tier-1 result is pass (no functional test failed in either measured run).
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 20:03 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-457 at `07dbc2b4`
+**Base**: origin/rolling
+**Depth**: Light, per handoff (reason: round 2, the delta since a18c6f91 only: 004200cf..05fc95bc and entry 07dbc2b4; deadline 21:06)
+**Must-fix**: 0 | **Suggestions**: 2
+**Round**: 2 | **Ship**: recommended. No must-fix is left; both from a18c6f91 are resolved.
+
+### Findings
+- [ ] (suggestion) The pytest fallback matches any dotted part of the test id, so a functional test *function* named exactly `test_flake8`, `test_copyright` or the like in a non-linter module counts as a linter. Checked: `pytest/test.test_parse.test_flake8` returns True. Match the module part of the classname only. Unlikely in practice. — `nightly/summarize.py:75-77`
+- [ ] (suggestion) `ctest -L linter` is a regex: a label containing "linter" as a substring would match. ament's label is exactly `linter`, so `-L '^linter$'` is stricter. results.tsv now carries `lint-<status>` values; tell #694 if its night-to-night comparison keys on status strings. — `nightly/in_container.sh:210`, `nightly/summarize.py:411`
+
+Verified:
+- **Linters cannot gate.** The exit code comes from functional results only. `failing_packages` uses functional failures only, so a linter alone never causes a rerun. Linter ids from both runs are excluded, including linters re-run inside a package that is rerun for a functional failure. `colcon/` ids are never linters.
+- **Pseudo-test rule.** A pseudo-test that is missing from the rerun is flaky only when the rerun package has no functional failure.
+- **timeout --foreground.** It keeps timeout in run.sh's process group: without --foreground, timeout makes its own group. So the check's group TERM reaches both timeout and podman build, and the trap's `kill $CHILD` reaches timeout, which forwards TERM. Its 124 at the margin is reported as deadline by stage_failed.
+- **Summaries first on deadline.** On 124 both summaries are written before the workspace is removed, and the removal is skipped; the next run removes it.
+- **Sweep.** The `--external` sweep runs under the lock, in the script's own store.
+- **Tests and scope.** Unit tests pass: 37/37 pytest and 68/68 test_run_sh. Nothing changed outside `nightly/` and the issue's plan files.
