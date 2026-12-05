@@ -381,6 +381,9 @@ def test_pytest_linters(tmp_path):
     # Parameters may contain dots; they are not part of the module path.
     ("pytest/test.test_parse.test_x[test_flake8.py]", False),
     ("pytest/test.test_xmllint.test_x[a.b]", True),
+    # Only the module's own name: not a directory on its path.
+    ("pytest/test_flake8.test_parse.test_x", False),
+    ("pytest/test_flake8.test_parse.TestX.test_x", False),
 ])
 def test_pytest_linter_by_module_only(test_id, expected):
     assert summarize.is_linter(test_id, set()) is expected
