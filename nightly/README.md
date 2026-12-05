@@ -79,8 +79,11 @@ that label list is missing, and for pytest results, it is one of ament's standar
 (cpplint, uncrustify, flake8, pep257, copyright, xmllint, lint_cmake, ...): for pytest, by
 the module (file) name only, such as `test_flake8.py`, so a functional test function that
 happens to be called `test_flake8` still gates. Linter results are counted apart (`lint` in
-summary.json, `lint-<status>` in results.tsv, one `LINT (not gating)` line on stdout), never
-change the exit code, and are not rerun.
+summary.json; `lint-<status>` in results.tsv; one `LINT (not gating)` line on stdout), never
+change the exit code, and are not rerun. The `lint` block keeps its counts and
+`packages_failing` whole but lists at most 50 failing linter tests in `failed`, with the
+number left out in `failed_truncated` (host decision: a full list made the file 534 KB);
+results.tsv has every one.
 
 ## Outputs
 

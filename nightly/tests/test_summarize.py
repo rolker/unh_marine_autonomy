@@ -301,6 +301,30 @@ def test_linters_do_not_gate(tmp_path, capsys):
     assert "LINT (not gating): rolling: 1 linter findings in 1 packages" in printed
 
 
+def test_lint_list_is_capped(tmp_path, capsys):
+    cases = [("cpplint.xunit.xml", "a.cpplint", f"x.cpp:{i}", "fail") for i in range(120)]
+    out = make_distro(tmp_path, {"a": ("1", cases, ["cpplint"])})
+    code, summary = run_distro(out)
+    assert code == 0
+    lint = summary["lint"]
+    assert len(lint["failed"]) == summarize.MAX_LINT_LISTED == 50
+    assert lint["failed_truncated"] == 70
+    assert lint["counts"]["fail"] == 120
+    assert lint["packages_failing"] == ["a"]
+    # results.tsv keeps every finding.
+    assert (out / "results.tsv").read_text().count("\tlint-fail") == 120
+    printed = capsys.readouterr().out
+    assert "LINT (not gating): rolling: 120 linter findings in 1 packages, see rolling/results.tsv" in printed
+
+
+def test_lint_list_under_the_cap_is_not_truncated(tmp_path):
+    out = make_distro(tmp_path, {
+        "a": ("1", [("cpplint.xunit.xml", "a.cpplint", "x", "fail")], ["cpplint"]),
+    })
+    _, summary = run_distro(out)
+    assert summary["lint"]["failed_truncated"] == 0
+
+
 def test_linters_from_ctest_labels(tmp_path):
     # linters.txt (ctest -L linter) is exact: a custom linter counts, a test called
     # "copyright" that is not labelled does not.

@@ -27,6 +27,9 @@ import xml.etree.ElementTree as ET
 SCHEMA = 1
 # At most this many FAILED (and FLAKY) lines on stdout; summary.json and results.tsv have all.
 MAX_PRINTED = 100
+# At most this many linter findings are listed in summary.json's lint block (host decision:
+# a night with thousands made the file 534 KB); results.tsv keeps every one.
+MAX_LINT_LISTED = 50
 
 PASS, FAIL, FLAKY, SKIPPED = "pass", "fail", "flaky", "skipped"
 
@@ -366,7 +369,8 @@ def distro_summary(args):
         "result": FAIL if lint_failed else PASS,
         "counts": {s: sum(1 for v in lint.values() if v == s) for s in (PASS, FAIL, FLAKY, SKIPPED)},
         "packages_failing": sorted({item.split("/", 1)[0] for item in lint_failed}),
-        "failed": lint_failed,
+        "failed": lint_failed[:MAX_LINT_LISTED],
+        "failed_truncated": max(0, len(lint_failed) - MAX_LINT_LISTED),
     }
 
     repos = []
@@ -423,8 +427,9 @@ def cmd_distro(args):
                   f"see {args.distro}/summary.json =====")
     lint = summary["lint"]
     if lint["failed"]:
-        print(f"===== LINT (not gating): {args.distro}: {len(lint['failed'])} linter findings in "
-              f"{len(lint['packages_failing'])} packages, see {args.distro}/summary.json =====")
+        total = len(lint["failed"]) + lint["failed_truncated"]
+        print(f"===== LINT (not gating): {args.distro}: {total} linter findings in "
+              f"{len(lint['packages_failing'])} packages, see {args.distro}/results.tsv =====")
     return code
 
 
