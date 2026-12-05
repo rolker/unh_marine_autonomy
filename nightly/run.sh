@@ -389,9 +389,12 @@ for d in "${DISTROS[@]}"; do
   fi
   run_tier1 "$d"
   if [[ $DRY -eq 1 ]]; then continue; fi
-  # The scratch workspace is not kept; files made under subuids need the user namespace.
-  pod_fg unshare rm -rf "$CACHE/work/$d" > /dev/null 2>&1
   finish_distro "$d"
+  # The scratch workspace is not kept; files made under subuids need the user namespace.
+  # Past the deadline there is no time for it: the next run removes it before it starts.
+  if [[ $DISTRO_CODE -ne 124 ]]; then
+    pod_fg unshare rm -rf "$CACHE/work/$d" > /dev/null 2>&1
+  fi
   top_args+=(--distro "$d")
 done
 
