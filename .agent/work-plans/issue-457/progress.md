@@ -349,3 +349,51 @@ Results are kept in `/tmp/claude-1000/s/872134685308/scratchpad/i457.pLvn/result
 - [ ] (suggestion) The TERM trap's label `rm` does not cover buildah's intermediate build containers from an interrupted `podman build`. They are not shown by `podman ps`. Add `podman rm --all --external` to the start-of-run sweep (under the lock) so that the store does not leak. — `nightly/run.sh:227`
 
 Checked: everything changed is under `nightly/` plus the issue's plan files, and `.github/workflows` is untouched. The lock, cache store, env -i, deadline margins and the TERM trap need no must-fix. The exit-4 reason, schema 1, string results, `skipped` and the precedence 124>4>2>1>3>0 match the contract. Rerun scope is first-run-failing packages only, and it uses ctest LastTestsFailed. Unit tests: 30/30 pytest and 67/67 test_run_sh pass. shellcheck is not installed here.
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 20:02 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent ab39506c1fb6ab336, resume 2 of 3)
+**Addresses**: Local Review a18c6f91 (2 must-fix, 3 suggestions, all done)
+**Commits**: `004200cf`..`05fc95bc` (6 commits on `feature/issue-457`, not pushed)
+
+- [x] **(must-fix) Linters report, don't gate** (owner). `004200cf`
+  - The test step writes each CMake package's ctest tests labelled `linter` to `linters.txt`, using `ctest --test-dir build/<pkg> --show-only=json-v1 -L linter`.
+  - pytest results, and packages without that file, fall back to ament's standard linter names (cpplint, uncrustify, flake8, pep257, copyright, xmllint, lint_cmake, …).
+  - Linter results are reported in four places:
+    - a `lint` block in summary.json (`gating: false`, `result`, `counts`, `packages_failing`, `failed`);
+    - `lint-<status>` in results.tsv;
+    - one `===== LINT (not gating): … =====` line on stdout;
+    - a lint count in summary.txt.
+  - They are excluded from the exit code, `failed[]` and the rerun list.
+  - The colcon pseudo-test is now `colcon/rc`, so its id is the same across runs.
+  - README updated.
+- [x] **(must-fix) Pseudo-tests in the flaky rule.** `7a811fc4`
+  - A `ctest/…`, `colcon/rc` or `colcon/not-run` failure in run 1 that is missing from the rerun is now flaky when the rerun package has no functional failure. It stays fail when the package has one.
+  - Three tests cover it: ctest timeout then a clean rerun (flaky), colcon rc then a clean rerun (flaky), and a crash then a real failure in the rerun (fail).
+- [x] **(suggestion) Summaries before the workspace removal.** `01b2a227`
+  - finish_distro runs before the `podman unshare rm`.
+  - On a deadline exit the workspace is not removed; the next run clears it before it starts.
+- [x] **(suggestion) The image build has a time limit.** `68ea87a9`
+  - It runs under `timeout --foreground --kill-after=10 <container timeout>`. `--foreground` keeps it in run.sh's process group, so #694's group TERM and KILL still reach it.
+  - A build that runs out of time reports 124.
+  - A dry-run test checks the bound.
+- [x] **(suggestion) Sweep buildah's containers.** `0049453b`
+  - The sweep at the start, under the lock, removes `podman ps -a --external` containers too. The store belongs to the script alone.
+- `05fc95bc`: summary.txt shows the lint count only when there are linter results, and puts a `; ` before the reason.
+
+### Checks
+
+- **Unit tests:** pytest 37 of 37, test_run_sh.sh 68 of 68. `bash -n` is clean. shellcheck is not installed.
+- **`env -i` re-check.** A fresh clone at `0049453b`, run with the system PATH, `LANG=C.UTF-8`, a sandbox HOME, TMPDIR and XDG_*, XDG_RUNTIME_DIR, the default cache dir and a 300 s `--deadline`.
+  - It started cleanly: the cached image (1 s), rosdep update and sources (13 s), then rosdep install.
+  - It exited 124 at 182 s, 118 s before the deadline.
+  - summary.json: schema 1, status `deadline`; rolling `deadline`; jazzy `skipped`.
+- **What remains.** No container is left (external ones included), no per-run image and no conmon. The workspace was removed afterwards by hand.
+- **Kept in `~/.cache/project11-nightly`:** the image `p11-nightly:rolling-d207112aff88`, the base image, and the ccache, apt-cache and apt-lists volumes.
+- Nothing is running.
+
+### Not yet run on real results
+
+The linter split is unit-tested but has not been run on real results. The `ctest -L linter` lists are first produced by tonight's 21:00 run. Expected: the 3468 lint findings of the earlier runs move to `lint`, and Rolling's tier-1 result is pass (no functional test failed in either measured run).
