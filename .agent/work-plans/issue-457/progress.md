@@ -225,3 +225,103 @@ All must-fixes from 7864eaf6 are resolved, and the owner's answers are applied. 
 **Decided-by**: host (orchestrator: Plan Review 98e26f48 ready; implement PR 1 (Part 1, Rolling tier 1) folding in its four suggestions: read-only bind mounts (or tag-hash what is copied); the trap also TERMs the waited podman child; --deadline means the moment #694 sends TERM, with run.sh's own 124 and container --timeout ending a margin before it; exit 3 goes in #694's formal contract (the workspace session already has it by message). Owner: "start 457 now, don't wait for 35" — the build overlaps the ben_project11#35 series; keep -j 4)
 **After**: plan
 **Decision**: proceed
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-04 19:53 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Plan**: `.agent/work-plans/issue-457/plan.md` at `1f653346`, with Plan Review 98e26f48's four suggestions (Checkpoint 7337d56a)
+**Commits**: `fd6e4dbc`..`9eebc6e1` (8 commits on `feature/issue-457`, not pushed)
+
+PR 1, Part 1 (Rolling tier 1): `nightly/run.sh`, `in_container.sh`, `Containerfile`, `summarize.py`, `rolling.skip-packages`, `rolling.skip-keys`, `COLCON_IGNORE`, `README.md`, and the unit tests `tests/test_summarize.py` (30 pytest cases) and `tests/test_run_sh.sh` (67 checks). All pass. `bash -n` is clean; shellcheck is not installed here. `.github/workflows` is untouched.
+
+### The contract built to (#694's draft, then rolker/agent_workspace PR 708)
+
+- **Call:** `nightly/run.sh all all --out DIR --deadline EPOCH --jobs 4`, with the getent default cache `~/.cache/project11-nightly`. `all all` works now: Jazzy and tier 2 come out as `result: "skipped"`.
+- **`--deadline`:** the moment #694 sends TERM. Containers get `--timeout` = deadline − 120 s − now. run.sh exits 124 after its cleanup, before the deadline (measured: 118 s early).
+- **Environment:** `env -i`, plus the system PATH, LANG, a sandbox HOME, TMPDIR and XDG_*, and XDG_RUNTIME_DIR. The bus address is always derived as `unix:path=$XDG_RUNTIME_DIR/bus`. Without that socket, run.sh adds `--cgroup-manager=cgroupfs`. An unusable XDG_RUNTIME_DIR or podman exits 4.
+- **Stop:** TERM goes to the process group. The trap TERMs the waited podman child, runs `podman rm -f -t 10` by run label, removes the per-run image and exits 143. Every podman call runs as `env -u TEST_SUITE_RUN_MARK podman … & wait`, so the reaper leaves conmon alone and the containers' `--timeout` still holds after a KILL. The 143 summary is not written; #694 does not read one.
+- **Exit codes:** 0 pass, 1 fail, 3 flaky only, 2 the branch, 4 the environment or runner, 124 deadline, 143 TERM. Precedence: 124 > 4 > 2 > 1 > 3 > 0.
+  - **Exit 4 cases:** lock held, podman or store broken, cache dir, bad arguments, apt or rosdep update, an unreachable git remote, image build.
+  - **Exit 2 cases:** manifest resolve, a pin to a missing ref (every remote answers `ls-remote`), an unresolvable rosdep key (`rosdep install --simulate`), colcon build.
+- **`summary.json` (schema 1):**
+  - `status`, `exit_code`;
+  - a one-line top-level `reason` for exit 4, with no distro names. It is written even when run.sh fails before any distro runs.
+  - `distros[]` with `name`, `result` (one of `pass|fail|flaky|error|deadline|skipped`), `failed[]`, `flaky[]`, `repos[]` (name, layer, url, pin, commit), `tiers[]` (name, `gating`, `result` as a string), `uma_sha`, `seconds` per stage, `counts`, `excluded_packages`, `excluded_keys`, `image_id`.
+- **README:** the timeout floor (more than 2 × grace + 50 s = 170 s). Builds and caches stay under the cache dir, never in the copy.
+
+### Departures from the plan, with reasons
+
+- **`--tmpdir` location.** It is `$XDG_RUNTIME_DIR/project11-nightly/<hash of cache dir>/tmp`, not under the cache dir. On a persistent disk, the `alive` marker would survive a reboot, so podman would skip its post-reboot refresh. That was Plan Review 7864eaf6's finding 10. The `--root` stays under the cache dir.
+- **The pause process.** The rootless pause process is the user's, shared by every store (`$XDG_RUNTIME_DIR/libpod/tmp/pause.pid`). run.sh leaves it alone, and the kill test does not count it.
+- **The prepare container after a KILL.** It has no `--rm`, because it must survive to be committed. After a KILL with no TERM first, `--timeout` stops it and it stays Exited until the next run's sweep.
+- **Suggestion 1 (inputs).** `nightly/` is bind-mounted read-only, and so is `input/`, which holds the `git archive HEAD`, the HEAD manifest and the uma sha. Nothing is copied into the image.
+- **Suggestion 2 (in-flight podman child).** The trap TERMs `$!` before the label `rm`. The trap writes to run.sh's own stderr (fd 8), not to the log of the podman call it interrupted.
+- **Suggestions 3 and 4.** Done as above: `--deadline` margins, and exit 3 in the contract and README.
+- **Stdout cap.** At most 100 FAILED and 100 FLAKY lines are printed, then one "N more" line. summary.json and results.tsv keep everything.
+
+### Defects found and fixed in the script by the real runs
+
+1. `layers.txt` starts with `#` lines, which were read as layers.
+2. **ament_xmllint downloads `package_format3.xsd`.** Under `--network none`, 15 package.xml checks failed.
+   - The image now carries the schemas.
+   - A catalog of their own (`XML_CATALOG_FILES`) maps the URL to them. A package that rosdep installs rewrites `/etc/xml/catalog`, which defeated the first fix.
+   - Checked offline in the image. The first nightly will confirm it.
+3. The trap's message landed in build.log (see suggestion 2 above).
+
+### Skip lists filled from the first run
+
+`rolling.skip-keys` lists 5 keys, each an exec_depend, found with one `rosdep resolve` pass:
+- `ben_gazebo`, `fastrtps`, `rqt_coverage` and `rqt_ping_profile`, all from marine_simulation;
+- `slam_toolbox`, from nav2_bringup.
+
+marine_simulation's package.xml exec-depends on packages outside the simulator role, and on `fastrtps`, which has no Rolling key. That is unh_marine_simulation's to fix. It is not filed here.
+
+### Measurements
+
+Measured with the scratch cache on disk, not tmpfs: /tmp is a 31 GB tmpfs, and the store reached 8.5 GB while the ben_project11#35 series was running. One build at a time, `--jobs 4`. Seconds:
+
+| Stage | Cold | Warm |
+|---|---|---|
+| image | 22 | 18 (rebuilt) |
+| rosdep update + sources | 13 | 12 |
+| rosdep install | 387 | 291 |
+| build underlay | 982 | 121 |
+| build project | 829 | 410 |
+| commit | 20 | 23 |
+| tests run 1 / rerun | 1284 / 68 | 1274 / 69 |
+| whole run | 3590 | 2223 |
+
+- **Build.** 122 packages built, the same set as the host. ccache hit 99.95 % warm.
+- **Tests: exit 1, both runs.** 8539 pass, 3483 fail, 0 flaky, 627 skipped. Every failure is a linter:
+  - cpplint 2937, copyright 172, flake8 136, uncrustify 120, pep257 101, lint_cmake 2;
+  - xmllint 15 (network, fixed since);
+  - mostly manda_coverage and the marine_nav_* packages.
+  - No functional test failed. Nothing was flaky.
+- **Slowest packages.** launch_manager_proto (5 min 30 s) and cube_bathymetry (5 min 13 s).
+- **`env -i` run.** Inside the container, the cgroup limits applied: memory.max 34359738368, cpu.max 400000 100000, pids.max 8192.
+
+The timed reruns were stopped at the owner's direction ("put the scripts and settings in place now, … let the 21:00 run take care of measuring times"). The one in progress was the `env -i` run with the scratch cache. It doubled as the kill test:
+- TERM went to its process group during the underlay build; run.sh was gone in 2 s.
+- Afterwards there were no containers, per-run images or conmon in the store.
+- The scratch store and cache (8.5 GB) were then removed.
+
+The measured times for `all all` with the default cache are left to tonight's 21:00 run.
+
+### Quick check for tonight
+
+A fresh clone of `feature/issue-457` at `9eebc6e1` was run under `env -i`, with the system PATH, `LANG=C.UTF-8`, a sandbox HOME, TMPDIR and XDG_*, XDG_RUNTIME_DIR, the default cache dir and a 13-minute `--deadline`:
+- It got past the lock, the podman store, the image build (22 s), the manifest resolve and vcs import (10 s) and rosdep (393 s), and into colcon build.
+- It exited 124 at 662 s.
+- Afterwards no container, per-run image, conmon or workspace was left.
+- `summary.json`: `schema` 1, `status` deadline; rolling `deadline`; jazzy `skipped`; tier 2 `gating: false`, `skipped`; every result a string.
+- Kept in `~/.cache/project11-nightly`: the image `p11-nightly:rolling-d207112aff88`, the base image, and the apt and ccache volumes. The ccache holds only complete underlay objects, so nothing there is partial junk.
+
+Nothing of this work is running.
+
+Results are kept in `/tmp/claude-1000/s/872134685308/scratchpad/i457.pLvn/results/`: the cold, warm and quick summaries, results.tsv, timings, the cgroup reading and the kill-test script.
+
+### For #694 and the owner
+
+- **`test_suite_timeout`.** 3600 s does not fit even a cold Rolling run (3590 s plus margin). Use 7200 s once Jazzy is added: about 1 h warm, up to about 1 h 45 min cold.
+- **Lint failures.** Tonight will exit 1 on lint alone (about 3468 lint findings). The owner may want to decide whether linters gate the nightly.
