@@ -257,6 +257,43 @@ def test_top_summary(tmp_path):
     assert "jazzy: skipped" in (top / "summary.txt").read_text()
 
 
+def write_distro_summary(top, name, code, result, reason=None):
+    (top / name).mkdir(parents=True)
+    (top / name / "summary.json").write_text(json.dumps({
+        "name": name, "result": result, "exit_code": code, "reason": reason,
+        "counts": {"pass": 1, "fail": 1 if code == 1 else 0}, "repos": [],
+        "tiers": [{"name": "1", "gating": True, "result": result},
+                  {"name": "2", "gating": False, "result": "skipped"}]}))
+
+
+@pytest.mark.parametrize("rolling, jazzy, expected", [
+    ((1, "fail", None), (4, "error", "apt-get update failed"), 4),
+    ((2, "error", "project build failed"), (0, "pass", None), 2),
+    ((0, "pass", None), (3, "flaky", None), 3),
+    ((124, "deadline", "the deadline was reached"), (1, "fail", None), 124),
+])
+def test_top_with_two_distros(tmp_path, rolling, jazzy, expected):
+    top = tmp_path / "out"
+    write_distro_summary(top, "rolling", *rolling)
+    write_distro_summary(top, "jazzy", *jazzy)
+    code = summarize.main(["top", "--out", str(top), "--distro", "rolling", "--distro", "jazzy"])
+    assert code == expected
+    summary = json.loads((top / "summary.json").read_text())
+    assert summary["exit_code"] == expected
+    # Both distros are kept, in order, with their own results.
+    assert [(d["name"], d["exit_code"], d["result"]) for d in summary["distros"]] == [
+        ("rolling", rolling[0], rolling[1]), ("jazzy", jazzy[0], jazzy[1])]
+    if expected == 4:
+        # The top-level reason is the failing distro's, and does not name it.
+        assert summary["reason"] == jazzy[2]
+        assert "jazzy" not in summary["reason"]
+    else:
+        assert "reason" not in summary
+    text = (top / "summary.txt").read_text()
+    assert text.startswith("rolling tier 1: ") and "\njazzy tier 1: " in text
+    assert "jazzy tier 2: skipped [non-gating]" in text
+
+
 def test_top_missing_distro_summary_is_error(tmp_path):
     code = summarize.main(["top", "--out", str(tmp_path), "--distro", "rolling"])
     assert code == 4
