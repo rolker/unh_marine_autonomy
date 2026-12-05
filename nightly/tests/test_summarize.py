@@ -389,6 +389,26 @@ def test_pytest_linter_by_module_only(test_id, expected):
     assert summarize.is_linter(test_id, set()) is expected
 
 
+def test_pytest_collection_error_in_a_linter_module_is_lint(tmp_path):
+    # pytest reports a module it cannot import as a testcase with no classname, named by
+    # the module's dotted path.
+    out = make_distro(tmp_path, {
+        "p": ("1", [("pytest.xml", "", "test.test_flake8", "error"),
+                    ("pytest.xml", "test.test_node", "test_x", "pass")], None),
+    })
+    code, summary = run_distro(out)
+    assert code == 0
+    assert summary["lint"]["failed"] == ["p/pytest/test.test_flake8"]
+
+
+def test_pytest_collection_error_in_a_functional_module_gates(tmp_path):
+    run = {"p": ("1", [("pytest.xml", "", "test.test_parse", "error")], None)}
+    out = make_distro(tmp_path, run, run)
+    code, summary = run_distro(out)
+    assert code == 1
+    assert summary["failed"] == ["p/pytest/test.test_parse"]
+
+
 def test_pytest_function_named_like_a_linter_gates(tmp_path):
     out = make_distro(tmp_path, {
         "p": ("1", [("pytest.xml", "test.test_parse", "test_flake8", "fail")], None),

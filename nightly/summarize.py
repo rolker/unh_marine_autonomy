@@ -68,8 +68,20 @@ class Run(dict):
         self.lint = {}
 
 
-def is_linter(test_id, linters):
-    """Whether a test id (see read_junit) belongs to a linter, given the package's names."""
+def _module_name(dotted):
+    """The module's own name in a dotted path that ends at a module or at classes in it."""
+    parts = dotted.split(".")
+    while parts and parts[-1][:1].isupper():
+        parts.pop()
+    return parts[-1] if parts else ""
+
+
+def is_linter(test_id, linters, module=None):
+    """Whether a test id (see read_junit) belongs to a linter, given the package's names.
+
+    For a pytest id, ``module`` is its module's name when read_junit knows it; a testcase
+    with no classname (a collection error) has the module's dotted path as its name.
+    """
     if test_id.startswith("colcon/"):
         return False
     if test_id.startswith("ctest/"):
@@ -82,10 +94,9 @@ def is_linter(test_id, linters):
         # linter: not a test function named test_flake8 in another module, nor a directory
         # named test_flake8/ on the path. The name is dropped, after cutting its
         # parameters, which may contain dots, and then any classes (capitalized).
-        module_path = rest.split("[", 1)[0].split(".")[:-1]
-        while module_path and module_path[-1][:1].isupper():
-            module_path.pop()
-        return bool(module_path) and module_path[-1] in PYTEST_LINTER_MODULES
+        if module is None:
+            module = _module_name(rest.split("[", 1)[0].rpartition(".")[0])
+        return module in PYTEST_LINTER_MODULES
     return first in linters
 
 
@@ -117,8 +128,12 @@ def _merge(tests, test_id, status):
         tests[test_id] = status
 
 
-def read_junit(path):
-    """Test id -> status for one junit file. The id is <file stem>/<classname>.<name>."""
+def read_junit(path, modules=None):
+    """Test id -> status for one junit file. The id is <file stem>/<classname>.<name>.
+
+    ``modules``, if given, gets test id -> the name of the test's module: the classname's
+    module, or for a testcase with no classname (a pytest collection error), its name's.
+    """
     stem = os.path.basename(path)
     if stem.endswith(".xml"):
         stem = stem[:-4]
@@ -133,6 +148,8 @@ def read_junit(path):
         name = case.get("name", "")
         classname = case.get("classname", "")
         test_id = f"{stem}/{classname}.{name}" if classname else f"{stem}/{name}"
+        if modules is not None:
+            modules[test_id] = _module_name(classname if classname else name.split("[", 1)[0])
         _merge(tests, test_id, _case_status(case))
     return tests
 
@@ -188,9 +205,10 @@ def read_run(run_dir, requested=None):
         linters = STANDARD_LINTERS
         if "linters.txt" in files:
             linters = set(read_text(os.path.join(pkg_dir, "linters.txt")).split())
+        modules = {}
         for fname in files:
             if fname.endswith(".xml"):
-                file_tests = read_junit(os.path.join(pkg_dir, fname))
+                file_tests = read_junit(os.path.join(pkg_dir, fname), modules)
                 for test_id, status in file_tests.items():
                     _merge(tests, test_id, status)
                     if status == FAIL:
@@ -206,7 +224,7 @@ def read_run(run_dir, requested=None):
         elif requested is not None and pkg in requested:
             _merge(tests, "colcon/not-run", FAIL)
         packages[pkg] = tests
-        packages.lint[pkg] = {t for t in tests if is_linter(t, linters)}
+        packages.lint[pkg] = {t for t in tests if is_linter(t, linters, modules.get(t))}
     return packages
 
 
