@@ -233,6 +233,14 @@ if [[ $DRY -eq 0 ]]; then
     # shellcheck disable=SC2086
     pod_fg rm -f -t 10 $leftovers > /dev/null
   fi
+  # An interrupted image build leaves buildah's working containers, which `ps` without
+  # --external does not show. The store is this script's alone, so all of them are leftovers.
+  leftovers="$(pod_fg ps -a -q --external 2>/dev/null)"
+  if [[ -n "$leftovers" ]]; then
+    echo "run.sh: removing build containers left by an interrupted image build"
+    # shellcheck disable=SC2086
+    pod_fg rm -f $leftovers > /dev/null 2>&1
+  fi
   leftovers="$(pod_fg images -q --filter label=project11.nightly.run 2>/dev/null)"
   if [[ -n "$leftovers" ]]; then
     echo "run.sh: removing per-run images left by earlier runs"
