@@ -516,3 +516,24 @@ Both scratch stores (`~/.cache/p11-457-disc`, `~/.cache/p11-457-meas`) and their
 
 - **Time limit.** `all all` cold is close to 100 min of the 120 min limit. If Part 3's sim smoke test adds much, the 7200 s limit will need raising, or Jazzy's tests a domain per package.
 - **Lint on Jazzy** is about the same as on Rolling (3548 vs 3468), in the same packages.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 23:37 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-457 at `6ba86b8c`
+**Base**: origin/rolling
+**Depth**: Standard (reason: 8 files, +208/-26, runner logic for two distros; Part 2 commits 1a08f491..8cfe8bbf plus 6ba86b8c)
+**Must-fix**: 1 | **Suggestions**: 4
+**Round**: 1 | **Ship**: continue — round 1: 1 must-fix; first round always re-reviews after fixes
+
+Checked: pytest 50/50, test_run_sh.sh 101/101 (dry run; no build run). Cross-model: codex complete. Claude adversarial complete. Fine: the 50 cap and `failed_truncated` (counts and `packages_failing` stay whole, no off-by-one); `-L '^linter$'`; the shared deadline (Jazzy gets 124 "before this distro started"); no Rolling-only input in Jazzy (uma.tar extracted only on Rolling, `uma_sha` from the jazzy pin's commit); `jazzy.skip-keys` is justified (three marine_simulation exec_depends in the gazebo and ui groups, outside the simulator role; fastrtps and slam_toolbox resolve on Jazzy).
+
+### Findings
+- [ ] (must-fix) Both distros name the prepare container `p11n-$RUN_ID-prepare`, created without `--rm` and removed only after a successful commit. When Rolling's prepare or commit fails (a build failure, exit 2), the exited container stays, Jazzy's `podman run --name` fails with "name in use" (125), and Jazzy is reported as error 4 without building. The overall code becomes 4 instead of 2. Put `$d` in the container names (prepare and test), or `pod_fg rm -f` the prepare container on every return path. Codex and Claude adversarial found it independently. — `nightly/run.sh:339,346,351,352`
+- [ ] (suggestion) A collection error in a linter module (junit `classname=""`, `name="test.test_flake8"`) is no longer counted as a linter, so it now gates. Before this change it was lint. Keep the last component when the testcase has no classname, or decide that gating it is intended and test it. — `nightly/summarize.py:84-85`
+- [ ] (suggestion) Any component of the module path still matches, so a functional test under a directory named `test_flake8/` (`pytest/test_flake8.test_parse.test_x`) counts as lint. Match the module's own name (the last lowercase component) only. Unlikely in practice. — `nightly/summarize.py:85`
+- [ ] (suggestion) `$OUT/<distro>` is never cleared. With a reused `--out`, a distro that fails before its sources picks up the old `repos.json` (a stale Jazzy `uma_sha`) and the old `reason.txt`. Clear the distro's output directory at the start of `run_tier1`. — `nightly/run.sh:284-289`, `nightly/summarize.py:378-386`
+- [ ] (suggestion) No test of `top` with two real distros, for example Rolling 1 and Jazzy 4: the exit code is 4, both entries are kept in `distros[]`, and the top-level `reason` is Jazzy's but does not name the distro. — `nightly/tests/test_summarize.py:241`
