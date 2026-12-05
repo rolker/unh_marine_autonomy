@@ -77,8 +77,9 @@ Linters report but do not gate (owner: "Report, don't gate"). A linter test is a
 labelled exactly `linter` (`ctest -L '^linter$'`; every ament_cmake_* linter sets it). When
 that label list is missing, and for pytest results, it is one of ament's standard linters
 (cpplint, uncrustify, flake8, pep257, copyright, xmllint, lint_cmake, ...): for pytest, by
-the module (file) name only, such as `test_flake8.py`, so a functional test function that
-happens to be called `test_flake8` still gates. Linter results are counted apart (`lint` in
+the module's own (file) name only, such as `test_flake8.py`, so a functional test function
+called `test_flake8`, or a test under a directory of that name, still gates; a module that
+fails to import (a collection error) is judged by its name the same way. Linter results are counted apart (`lint` in
 summary.json; `lint-<status>` in results.tsv; one `LINT (not gating)` line on stdout), never
 change the exit code, and are not rerun. The `lint` block keeps its counts and
 `packages_failing` whole but lists at most 50 failing linter tests in `failed`, with the
@@ -96,7 +97,8 @@ Under `--out DIR`:
   (`name`, `gating`, `result`), `uma_sha` (on Rolling the archived HEAD; on Jazzy the commit
   of its `jazzy` pin), `counts`, `excluded_packages`, `excluded_keys`, `seconds` per stage, `packages_built` and `image_id`.
 - `summary.txt`: one line per distro and tier.
-- `<distro>/`: the same distro summary, `results.tsv` (`<pkg>\t<test>\t<status>`),
+- `<distro>/` (cleared when that distro starts, so a reused `--out` keeps nothing stale):
+  the same distro summary, `results.tsv` (`<pkg>\t<test>\t<status>`),
   `junit/run1`, `junit/run2`, `build.log`, `test.log`, `sources.repos`, `timings.tsv`.
 
 stdout carries one `===== FAILED: <distro>/<pkg>/<test> =====` or
