@@ -1,0 +1,8 @@
+# rosdep keys the Rolling nightly skips: one per line, the key, then the reason.
+# rosdep install runs without -r, so a key that cannot be resolved stops the run until it is
+# listed here with its reason. All found by the first run, 2026-12-04; each is an exec_depend.
+ben_gazebo        marine_simulation; ben_gazebo is in the gazebo group, which the simulator role leaves out, and is not ported to Rolling
+fastrtps          marine_simulation; rosdep has no fastrtps key for Rolling (Fast DDS is packaged as fastdds there)
+rqt_coverage      marine_simulation; it lives in rqt_operator_tools (ui group), outside the simulator role and not ported to Rolling
+rqt_ping_profile  marine_simulation; it lives in rqt_operator_tools (ui group), outside the simulator role and not ported to Rolling
+slam_toolbox      nav2_bringup; not released for Rolling, and the sim does not use SLAM

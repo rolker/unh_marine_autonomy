@@ -1,0 +1,4 @@
+# Packages the Rolling nightly does not build: one per line, the package name, then the
+# reason. run.sh places a COLCON_IGNORE in each before rosdep and the build.
+grid_map        metapackage; the host's Rolling build ignores it by hand (untracked COLCON_IGNORE, 2026-11-19)
+grid_map_demos  demos only, not used by project11; the host's Rolling build ignores it by hand (2026-11-19)
