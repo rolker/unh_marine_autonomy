@@ -560,3 +560,20 @@ Checked: pytest 50/50, test_run_sh.sh 101/101 (dry run; no build run). Cross-mod
 ### Checks
 
 pytest 58 of 58, `test_run_sh.sh` 109 of 109, `bash -n` clean. No build and no real run: the fake-podman tests cover the changed paths. Nothing is running, and `~/.cache/project11-nightly` was not touched.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-04 23:43 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**Branch**: feature/issue-457 at `88ce678f`
+**Base**: origin/rolling
+**Depth**: Light (reason: per handoff; round 2 fix check of 7381a575..f4bcff07 plus 88ce678f against 0bbf6f00's findings, no cold read)
+**Must-fix**: 0 | **Suggestions**: 0
+**Round**: 2 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Checked: pytest 58/58, test_run_sh.sh 109/109 (dry run plus a fake podman; no build run). All five findings of 0bbf6f00 are fixed. The container names carry the distro, and the prepare container is removed after each distro (`7381a575`); the new fake-podman test shows that a failed Rolling prepare exits 2 while Jazzy still runs. The module's own name decides now, so classes and directories on the path are dropped (`504cd10d`). A collection error is judged by its name (`0a29b910`). `$OUT/<distro>` is cleared (`7ef4396f`). `top` is tested with two distros (`fe3ea839`). No regressions: the sweeps, the TERM trap and cleanup_run select by label, which the prepare container (`common`) and the committed run image (`LABEL $RUN_LABEL`) both carry, and the `--timeout` backstop is unchanged. The cleanup after each distro removes only `p11-nightly-run:$d-$RUN_ID`, never the other distro's image or the base `p11-nightly:$d-<hash>`. The clearing is `rm -rf -- "$OUT/$d"`: `$OUT` is absolute and `$d` comes from KNOWN_DISTROS, so nothing outside `--out/<distro>` and not the top-level summary.json can be removed.
+
+### Findings
+- [ ] No issues found. LGTM.
