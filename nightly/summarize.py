@@ -456,12 +456,12 @@ def cmd_top(args):
             if tier["name"] == "1" and tier["result"] not in ("skipped",):
                 detail = (f" ({counts.get(PASS, 0)} pass, {counts.get(FAIL, 0)} fail, "
                           f"{counts.get(FLAKY, 0)} flaky, {counts.get(SKIPPED, 0)} skipped)")
-                lint = entry.get("lint")
-                if lint:
+                lint = entry.get("lint") or {}
+                if sum(lint.get("counts", {}).values()):
                     detail += (f"; lint, not gating: {lint['counts'].get(FAIL, 0)} findings in "
                                f"{len(lint.get('packages_failing', []))} packages")
                 if entry.get("reason"):
-                    detail += f" {entry['reason']}"
+                    detail += f"; {entry['reason']}"
             gating = "" if tier.get("gating") else " [non-gating]"
             lines.append(f"{name} tier {tier['name']}: {tier['result']}{gating}{detail}")
     for spec in args.skip:
