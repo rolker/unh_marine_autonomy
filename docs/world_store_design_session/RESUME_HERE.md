@@ -600,3 +600,17 @@ What it gains is that each idea is stated once and the sections are coherent (ta
 end), not fewer words. Next with Roland: compare the two in the review window
 (review_viewer.py <draft> --previous docs/world_store_design.md) and decide whether to adopt it, in whole or in part;
 then his review of the rest of the design; then the parts split, the shared library, the roadmap.
+
+- 2026-12-08: Roland opened the review window on the tightened draft and closed it with no notes: "We need to
+  find a better way for me to digest something this big." New method, which worked: the draft's 14 changes one
+  per message (before and after, a few lines; keep, reject or reword), mechanical ones batched. All 14 decided
+  (review/TIGHTENED_DRAFT_DECISIONS_2026-12-08.md, db53a679) and applied to docs/world_store_design.md with his
+  four fixes (cc10b73f). Unlisted in the draft's table, shown to him: "Writing tiles" folded into "Building";
+  "Named uses" moved up after the goals. Not shown separately: "Identifying recordings and other sources" renamed
+  "Sources and the records about them" (in the change-log entry).
+
+**STOP POINT 2026-12-08.** Next with Roland, one per message: the four items the draft left open (whether the
+store "holds" the recordings; whether the build's index and the reader's index are one thing; which tiles the
+boat's list is of; that a project can span several deployments' layers). Then his review of the rest of the
+design (a one-page map of sections first, one sentence each, so he picks what to read), then the parts split,
+the shared library, the roadmap.
