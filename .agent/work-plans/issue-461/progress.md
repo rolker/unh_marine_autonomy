@@ -299,3 +299,41 @@ All four findings are in one commit. The launch fix and the test rework touch th
 rqt and camp2 are unchanged.
 
 Build/test in core_ws (`--packages-up-to marine_autonomy`, `--parallel-workers 2`): `colcon test-result` gives 177 tests, 0 errors, 0 failures, 17 skipped. test_operator_ui_launch passes 14 of 14; on the previous launch file 12 of 14 fail. The repo has no pre-commit config and no shell suites apply.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-08 08:44 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent a938fae2b350ab578, resume 1 of 3)
+**Verdict**: approved
+
+**Branch**: feature/issue-461 at `9f7e8197`
+**Base**: origin/rolling
+**Depth**: Deep (reason: whole-branch diff over 200 lines, most of it progress.md; the code alone would be Standard, which dispatches the same)
+**Must-fix**: 0 | **Suggestions**: 3
+**Round**: 2 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Specialists: static analysis (flake8 is excluded by the package; gemini's 101-character comment line at test:142 is therefore not enforced and is dropped), governance, plan drift (the OpaqueFunction is a change of mechanism inside the planned files, and it was asked for by round 1), Claude adversarial, and cross-model gemini and codex (both completed). Build `--packages-up-to marine_autonomy`: 177 tests, 0 failures, 17 skipped. test_operator_ui_launch passes 14 of 14.
+
+All four round-1 findings are fixed:
+- **Scoped GroupAction:** camp_ends_launch is read once, inside an OpaqueFunction, while the include is still in scope. The two grouped-include tests run a LaunchService with a `true` process standing in for CAMP. One checks the clean "CAMP exited" shutdown with rc 0; the other checks the respawn when the value is false.
+- **One parser:** `evaluate_condition_expression` is the only parser now. `bogus`, `on`, `off` and the empty string fail when CAMP is built.
+- **Invalid-value test:** it now checks the failure when CAMP is built.
+- **CAMP selection:** the test finds CAMP by package and the absence of a condition.
+
+Checked against the rewrite:
+- `namespace` and `robot_namespace` are still substitutions, and they resolve inside the include's scope.
+- `respawn_delay=5` is kept.
+- The action order is unchanged: the OpaqueFunction sits in camp_node's old slot.
+- camp2 and rqt are unchanged.
+- `evaluate_condition_expression` is public (`launch.conditions.__all__`). It is confirmed on Rolling; Jazzy was not checked, so deadpool should confirm it at backport.
+
+Not taken up:
+- Shutting down only on a clean close (gemini). The issue says "for any reason or exit code".
+- A spawn failure that emits no ProcessExited (codex). Rare, and the old respawn did not cover it either.
+- The includer list and camp2 / dual_camp wording (gemini). Both were settled at plan time.
+
+### Findings
+- [ ] (suggestion) The respawn test needs at least 2 starts within a fixed 1.5 s window, and could flake on a loaded runner. Shut down on the second CAMP ProcessStarted instead, and keep a longer timer as a watchdog. Raised by gemini, codex and the Claude adversarial agent. — `marine_autonomy/test/test_operator_ui_launch.py:189-195`
+- [ ] (suggestion) No test checks that the CAMP Node built by the OpaqueFunction still carries `respawn_delay=5`, `namespace` and the `robot_namespace` parameter. The stand-in drops them. Assert them on the built Node in `test_camp_exit_ends_launch_or_respawns`. — `marine_autonomy/test/test_operator_ui_launch.py:141-154`
+- [ ] (suggestion) The grouped tests run a LaunchService, which writes under `~/.ros/log`. `ament_add_pytest_test` does not set `ROS_LOG_DIR`, so a CI with an unwritable HOME could fail. Set `ROS_LOG_DIR` to a temporary directory in those tests. — `marine_autonomy/test/test_operator_ui_launch.py:158-178`
