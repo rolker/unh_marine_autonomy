@@ -29,3 +29,9 @@ All fourteen rows decided on 2026-12-08. Left from the draft: the four items it 
 resolve (whether the store "holds" the recordings; whether the build's index and the
 reader's index are one thing; which tiles the boat's list is of; that a project can span
 several deployments' layers).
+
+## The four items the draft left open
+
+| # | Item | Decision | Notes |
+|---|---|---|---|
+| O1 | Does the store hold the recordings? | No (option A) | Roland: "it's not practical to keep all the source ros bag files everywhere." "What the store holds" opens with a paragraph on what the store is built from and that it does not hold it; the correction records stay listed as held and moved with the store; "A source does not have to be where its products are" removed as repeated. Wording shown and approved before the edit. |

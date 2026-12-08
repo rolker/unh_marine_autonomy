@@ -159,9 +159,14 @@ the records kept with them.
 
 ## What the store holds
 
-- **Recordings and other material as received**: bag files, charts, datum grids, sound-speed
-  casts, forecasts and other people's surveys. Never changed.
+The store is built from recordings and other material as received: bag files, charts,
+datum grids, sound-speed casts, forecasts and other people's surveys. They are never
+changed, and the store does not hold them: they can be on another machine or a shared
+drive, and a machine can hold and use a product whose sources are elsewhere. How
+recordings are kept and moved is in the field data management design.
+
 - **Records that change how that material is read**: corrections, exclusions and tags.
+  They are written here, and they move between machines with the store.
 - **Gridded types**: depths, backscatter and sidescan.
 - **Soundings**: the corrected, positioned depth points that the depth surfaces are built
   from. The build writes them as a product (see the bathymetry design).
@@ -241,9 +246,6 @@ own. The default is `~/data/world`.
   ingests. What a recording lacks is supplied as a record kept with the corrections. What is
   recorded, and how recordings move and are archived, is in the field data management
   design, [`field_data_management_design.md`](field_data_management_design.md).
-- **A source does not have to be where its products are.** Recordings move: to a shared
-  drive at the office, or off the boat. A machine can hold and use a product whose sources
-  are elsewhere.
 - **A missing source is reported, never a failure.** A product whose sources are not present
   says it cannot be rebuilt here, and stays usable.
 - **Public sources can be fetched and kept locally**, such as charts and datum grids.
@@ -628,6 +630,14 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-08 — **the store does not hold the recordings** (Roland: "it's not practical to
+  keep all the source ros bag files everywhere"), open item 1 of the four the tightened
+  draft left. "What the store holds" opens with what the store is built from, and says the
+  store does not hold it; its list starts with the records that change how that material
+  is read, which the store does hold and moves between machines. The entry "A source does
+  not have to be where its products are" is removed from "Sources and the records about
+  them", since the opening now says it.
 
 - 2026-12-08 — **the tightened draft adopted, with Roland's fixes** (Roland, change by
   change: `world_store_design_session/review/TIGHTENED_DRAFT_DECISIONS_2026-12-08.md`).
