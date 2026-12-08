@@ -230,3 +230,13 @@ The revision is right and complete. I checked the one-node form and the test app
 
 - [ ] In the test, evaluate the respawn value with `perform_typed_substitution(ctx, value, bool)`.
 - [ ] Optional: find camp by its non-empty `get_sub_entities()` rather than `_Node__node_name`.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 08:32 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: plan
+**Decision**: proceed
+
+Owner chose "Approve, implement" on the revised plan (Plan Review ready, 67b13e31). Implementer takes up the review's note: evaluate respawn with launch.utilities.type_utils.perform_typed_substitution(ctx, value, bool); _Node__node_name may be avoided (camp is the Node with non-empty get_sub_entities(), condition None).
