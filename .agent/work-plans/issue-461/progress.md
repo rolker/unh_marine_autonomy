@@ -464,7 +464,7 @@ Codex (cold read of the final diff, title and URL only) found no must-fix issues
 **CI**: pending
 
 ### Findings
-- [ ] (suggestion, Local Review @ 5a625ae) Put CAMP's return code in the Shutdown reason so a crash is distinguishable from a window close in the log. Log wording only; the owner's any-exit-ends-the-launch decision stands — `marine_autonomy/launch/operator_ui_launch.py`
+- [x] (suggestion, Local Review @ 5a625ae) Put CAMP's return code in the Shutdown reason so a crash is distinguishable from a window close in the log. Log wording only; the owner's any-exit-ends-the-launch decision stands — `marine_autonomy/launch/operator_ui_launch.py` (deferred: owner chose Merge now, leave F1 (log wording only))
 
 ### False positives
 - (none)
