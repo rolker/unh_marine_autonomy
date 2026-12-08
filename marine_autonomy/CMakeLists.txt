@@ -78,6 +78,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_gz4d_geo_bounds ${PROJECT_NAME})
 
   ament_add_pytest_test(test_nav test/test_nav.py)
+  ament_add_pytest_test(test_operator_ui_launch test/test_operator_ui_launch.py)
 endif()
 
 ament_package()
