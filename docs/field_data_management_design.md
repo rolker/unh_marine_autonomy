@@ -75,6 +75,11 @@ Nothing below is decided.
    moved is its open question "Source tracking".
 9. **A deployment under time pressure**, such as a borrowed sonar with a return date: live
    data was deleted where it should have been archived (unh_echoboats_project11#482).
+10. **A recording's footprint record** (from the store's design, 2026-12-08): what it holds
+   (footprint and passes), its format, how conservative the footprint is, and where it is
+   written when a recording is first read. Today's `marine_survey_index` computes
+   conservative footprints from recorded navigation and identifies a bag by path, size and
+   modification time, not by its content.
 
 Material: `world_store_design_session/research/closed_issues_and_the_store_2026-12-02.md`
 and `world_store_design_session/SCENARIOS_FROM_FIXES_2026-12-02.md`.

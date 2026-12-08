@@ -165,8 +165,8 @@ changed, and the store does not hold them: they can be on another machine or a s
 drive, and a machine can hold and use a product whose sources are elsewhere. How
 recordings are kept and moved is in the field data management design.
 
-- **Records that change how that material is read**: corrections, exclusions and tags.
-  They are written here, and they move between machines with the store.
+- **Records that change how that material is read**: corrections, exclusions, tags and
+  footprints. They are written here, and they move between machines with the store.
 - **Gridded types**: depths, backscatter and sidescan.
 - **Soundings**: the corrected, positioned depth points that the depth surfaces are built
   from. The build writes them as a product (see the bathymetry design).
@@ -323,13 +323,19 @@ own. The default is `~/data/world`.
   one. The live builder reports what it dropped in the same way.
 - **A build can be stopped and resumed.** It skips a tile whose record already matches what
   the build would use.
-- **The build keeps an index from a place to the recordings and passes that cover it.** It
-  tells a build which tiles a new recording touches, it is what a pass layer is cut from,
-  and it lets an interactive explorer go from a place to the passes over it and the
-  recorded data behind each. It names recordings by their content, as everything else does.
-- **An index is derived, never the authority.** The tiles and their records are the store.
-  Anything built from them to make lookups fast can be thrown away and built again. It is
-  rebuilt on each machine, not copied between them.
+- **A recording's footprint is a record about the source.** When a recording is first read,
+  wherever it is, its footprint and its passes are written as a record about it, and that
+  record moves between machines with the store like corrections and tags. A machine without
+  the recording can still say what covered a place and where that recording is.
+- **Two lookups, each derived and rebuilt on each machine.** One goes from a place to the
+  recordings and passes that cover it: it tells a build which tiles a new recording
+  touches, it is what a pass layer is cut from, and it lets an explorer go from a place to
+  the passes over it and the recorded data behind each. It is built from the footprint
+  records, so it works where the recordings are not. The other goes from a place, type,
+  time and level to the products: it is how the reader answers a search. Both name
+  recordings by their content, as everything else does. Neither is the authority, and
+  neither is copied: the tiles, the footprint records and the other records are what the
+  store holds, and a lookup can be thrown away and built again from them.
 
 **When it has to be done**
 
@@ -630,6 +636,15 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-08 — **two lookups, and a recording's footprint as a record** (Roland), open item
+  2 of the four the tightened draft left. The build's index and the reader's search are
+  two lookups, each named by the question it answers, both derived and rebuilt on each
+  machine. Because the store does not hold the recordings (item 1), the place-to-recordings
+  lookup is built from footprint records, written when a recording is first read and moved
+  with the store like corrections and tags, so a machine without the bags can still say
+  what covered a place. "What the store holds" lists footprints among the records. The
+  footprint's format went to the field data management design's list.
 
 - 2026-12-08 — **the store does not hold the recordings** (Roland: "it's not practical to
   keep all the source ros bag files everywhere"), open item 1 of the four the tightened
