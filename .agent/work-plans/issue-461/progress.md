@@ -240,3 +240,16 @@ The revision is right and complete. I checked the one-node form and the test app
 **Decision**: proceed
 
 Owner chose "Approve, implement" on the revised plan (Plan Review ready, 67b13e31). Implementer takes up the review's note: evaluate respawn with launch.utilities.type_utils.perform_typed_substitution(ctx, value, bool); _Node__node_name may be avoided (camp is the Node with non-empty get_sub_entities(), condition None).
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-08 08:34 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Branch**: feature/issue-461 at `aee00d65`
+
+- `marine_autonomy/launch/operator_ui_launch.py`: new `camp_ends_launch` argument (default `true`), with a short comment. On `camp_node`: `respawn=NotSubstitution(camp_ends_launch)`, `respawn_delay=5` kept, `on_exit=[Shutdown(reason='CAMP exited', condition=IfCondition(camp_ends_launch))]`. rqt keeps its respawn; camp2 is unchanged.
+- New `marine_autonomy/test/test_operator_ui_launch.py` (9 cases). It builds the launch description without running it. It finds camp as the Node with non-empty `get_sub_entities()` and no condition, so no `_Node__node_name` read. Respawn is evaluated with `perform_typed_substitution(ctx, value, bool)`; `_ExecuteLocal__respawn` is read in one helper. It checks the default `true`, true/True/1/false/False/0 against the Shutdown condition and the inverse respawn, that `bogus` raises `InvalidConditionExpressionError`, and that rqt still respawns. On the old launch file, 8 of 9 fail (only the rqt case passes).
+- `marine_autonomy/CMakeLists.txt`: `ament_add_pytest_test(test_operator_ui_launch ...)` next to `test_nav`.
+- `marine_autonomy/package.xml`: `<test_depend>launch</test_depend>`, `<test_depend>launch_ros</test_depend>`.
+- Docs: no README or doc in this repo describes operator_ui_launch.py's arguments or CAMP respawn (grep), so none changed. No pre-commit config in the repo.
+- Build/test in core_ws: `--packages-select` failed on missing `marine_interfaces` (in core_ws), so I built with `--packages-up-to marine_autonomy` (2 packages). `colcon test-result`: 172 tests, 0 errors, 0 failures, 17 skipped; test_operator_ui_launch 9/9 passed.
