@@ -144,3 +144,39 @@ The plan rests on one false premise, that `on_exit` cannot be conditional. A swi
 **Decision**: revise
 
 Owner chose "Keep the switch". Revise the plan to the one-node form from the Plan Review: DeclareLaunchArgument camp_ends_launch (default true); camp_node respawn follows the argument (NotSubstitution, or respawn=True if a distro lacks substitution support), on_exit=[Shutdown(reason='CAMP exited', condition=IfCondition(camp_ends_launch))]. Also fold in the review's other findings: test without non-public attributes where possible (get_sub_entities etc.), checking both argument values without starting a launch; add the ament_add_pytest_test line and launch/launch_ros test_depends; reword the Ctrl-C note.
+
+## Plan Authored
+**Status**: complete
+**When**: 2026-12-08 08:31 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+
+**Issue**: #461
+
+Revision after the Plan Review (needs-work) and the owner's checkpoint ("Keep the switch"). This replaces the earlier plan, which dropped the argument on a wrong premise.
+
+### Change: one node, one argument
+In `marine_autonomy/launch/operator_ui_launch.py`:
+- Add `DeclareLaunchArgument('camp_ends_launch', default_value='true', description=...)`: true means closing CAMP ends the launch; false keeps the old respawn.
+- On `camp_node`: `respawn=NotSubstitution(LaunchConfiguration('camp_ends_launch'))`, keep `respawn_delay=5`, add `on_exit=[Shutdown(reason='CAMP exited', condition=IfCondition(LaunchConfiguration('camp_ends_launch')))]`. Import `Shutdown`, `DeclareLaunchArgument` from `launch.actions`, `NotSubstitution` from `launch.substitutions`, `IfCondition` from `launch.conditions`. No duplicate Node.
+- Jazzy fallback: if `respawn` does not take a substitution there, use `respawn=True`. The conditional Shutdown still stops the respawn, because the respawn delay waits on the shutdown future. Check at port time; Rolling is confirmed.
+- `rqt` keeps its respawn. `camp2_node` is unchanged.
+- Argument parsing is `IfCondition`'s: `true/True/1` and `false/False/0` work, an invalid value raises at launch. No extra parsing code.
+
+### Other findings folded in
+- Includers (grep of ~/project11/rolling): `marine_simulation/launch/sim_operator_launch.py` and `vrx_project11/launch/operator_launch.py`. None in this repo. Both get the new default (CAMP ends the launch) with no change; name them in the PR. Possible separate follow-up, not part of this change: `sim_operator_launch.py` could declare `camp_ends_launch` so it shows in `--show-args`.
+- Ctrl-C: when the launch is shutting down, CAMP's exit still fires `on_exit`, so a second Shutdown event is emitted. It is processed and does nothing (`LaunchService.__on_shutdown` only sets flags again; `_shutdown_process` returns once the shutdown future is done). Harmless; no test.
+
+### Files to change
+- `marine_autonomy/launch/operator_ui_launch.py`
+- new `marine_autonomy/test/test_operator_ui_launch.py`
+- `marine_autonomy/CMakeLists.txt`: add `ament_add_pytest_test(test_operator_ui_launch test/test_operator_ui_launch.py)` next to the `test_nav` line (not automatic).
+- `marine_autonomy/package.xml`: add `<test_depend>launch</test_depend>` and `<test_depend>launch_ros</test_depend>`.
+
+### Test approach (no launch service, no CAMP)
+Import the launch file by source path with `importlib` (the launch directory is not a package) and call `generate_launch_description()`. Use public API where possible:
+- The `DeclareLaunchArgument` named `camp_ends_launch` exists with default `true` (public `name`, `default_value`).
+- Find the CAMP node among `Node` entities. camp and camp2 share package and executable, and `node_name` raises before execution, so tell them apart by position or by the `_Node__node_name` attribute (the one non-public read; keep it in a single helper).
+- The Shutdown comes from `node.get_sub_entities()` (the on_exit list, public); assert it is a `Shutdown`/`EmitEvent` carrying a condition.
+- With a `LaunchContext` that has `camp_ends_launch` set, for `true`, `1`, `false`: `condition.evaluate(context)` is True/True/False, and the respawn substitution (`_ExecuteLocal__respawn`, evaluated via `perform_substitution`) is the inverse. A second test checks an invalid value raises.
+- The `rqt` node still respawns.
+The test must fail on the current file (no argument, no on_exit).
