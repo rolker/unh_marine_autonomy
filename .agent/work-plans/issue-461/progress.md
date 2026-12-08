@@ -468,3 +468,13 @@ Codex (cold read of the final diff, title and URL only) found no must-fix issues
 
 ### False positives
 - (none)
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 09:18 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: findings
+**Decision**: merge
+
+Owner chose "Merge now, leave F1": the cold read's suggestion (CAMP's return code in the Shutdown reason) is deferred. CI at the time: build-and-test (rolling) and (jazzy) pending on 5a625ae; ci_wait=never.
