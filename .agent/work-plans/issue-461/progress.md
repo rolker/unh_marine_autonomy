@@ -253,3 +253,27 @@ Owner chose "Approve, implement" on the revised plan (Plan Review ready, 67b13e3
 - `marine_autonomy/package.xml`: `<test_depend>launch</test_depend>`, `<test_depend>launch_ros</test_depend>`.
 - Docs: no README or doc in this repo describes operator_ui_launch.py's arguments or CAMP respawn (grep), so none changed. No pre-commit config in the repo.
 - Build/test in core_ws: `--packages-select` failed on missing `marine_interfaces` (in core_ws), so I built with `--packages-up-to marine_autonomy` (2 packages). `colcon test-result`: 172 tests, 0 errors, 0 failures, 17 skipped; test_operator_ui_launch 9/9 passed.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-08 08:38 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: changes-requested
+
+**Branch**: feature/issue-461 at `341de4b5`
+**Base**: origin/rolling
+**Depth**: Deep (reason: 392 changed lines, 255 of them this progress.md; the code alone, 137 lines in 4 files, would be Standard and dispatches the same)
+**Must-fix**: 2 | **Suggestions**: 2
+**Round**: 1 | **Ship**: continue — round 1: 2 must-fix; first round always re-reviews after fixes
+
+Specialists: static analysis (xmllint clean; flake8 is excluded by the package and its new-line hits match the file's existing style), governance, plan drift (none: the four planned files, as planned), Claude adversarial, cross-model gemini and codex (both completed). Build `--packages-up-to marine_autonomy` and `test_operator_ui_launch` 9/9 pass.
+
+Both must-fix were reproduced on Rolling launch with a `/bin/true` process standing in for CAMP (no CAMP, no sim). Default `camp_ends_launch` inside `GroupAction(scoped=True)`: the process exits, then `[ERROR] launch configuration 'camp_ends_launch' does not exist`, launch rc 1. Same file unscoped: clean "was required: shutting down", rc 0. `camp_ends_launch:=off`: respawn is enabled, then the exit handler raises `invalid condition expression`, rc 1. The ben sim is affected: `marine_simulation/launch/simulator_launch.py` includes `sim_operator_launch.py` (which includes this file) inside a scoped `GroupAction`, and `vrx_project11/launch/operator_launch.py` does the same.
+
+Not taken up: shutting down on a crash as well as on a clean close (gemini). The issue says "for any reason or exit code". camp2 behaviour, the private `_ExecuteLocal__respawn` read and the includer list were settled at plan time.
+
+### Findings
+- [ ] (must-fix) The on_exit `IfCondition(camp_ends_launch)` is evaluated when CAMP exits, after an enclosing scoped GroupAction has restored its launch configurations. In the ben sim, the default case (and the vrx operator launch) then raises SubstitutionFailure and the launch exits 1 instead of shutting down cleanly. A `camp_ends_launch:=false` given as an include argument inside a group ends the launch instead of respawning. Fix: resolve the flag once while the include's scope is active, for example in an OpaqueFunction that builds camp_node with a plain bool for respawn and for on_exit. Add a scoped-GroupAction case to the test. — `marine_autonomy/launch/operator_ui_launch.py:122-125`
+- [ ] (must-fix) Respawn and the exit condition parse the value differently: `NotSubstitution` accepts `on`/`off`, but `IfCondition` rejects them. `camp_ends_launch:=off` enables respawn, and then the exit handler raises and ends the launch. Parse once, at startup, with one parser, so that an unsupported value fails before CAMP starts. The fix above covers this. — `marine_autonomy/launch/operator_ui_launch.py:122`
+- [ ] (suggestion) The invalid-value test checks only the exit condition. After the fix it should assert that a bad value fails when the node is built or started, which is what users will see. — `marine_autonomy/test/test_operator_ui_launch.py:106-109`
+- [ ] (suggestion) `_camp_node` selects CAMP by having an on_exit, which is the property under test. Select it by `node_package == 'camp' and condition is None` instead, as the rqt test does. — `marine_autonomy/test/test_operator_ui_launch.py:62-68`
