@@ -28,9 +28,11 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.actions import Shutdown
 from launch.conditions import IfCondition
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+from launch.substitutions import NotSubstitution
 from launch.substitutions import PathJoinSubstitution
 from launch.substitutions import LaunchConfiguration
 
@@ -42,6 +44,7 @@ def generate_launch_description():
     rviz = LaunchConfiguration('rviz')
     rviz_configuration = LaunchConfiguration('rviz_configuration')
     dual_camp = LaunchConfiguration('dual_camp')
+    camp_ends_launch = LaunchConfiguration('camp_ends_launch')
 
     namespace_arg = DeclareLaunchArgument(
         "namespace", default_value="operator"
@@ -68,6 +71,16 @@ def generate_launch_description():
 
     dual_camp_arg = DeclareLaunchArgument(
         "dual_camp", default_value="false"
+    )
+
+    # Closing the main CAMP window ends the whole launch by default, so the
+    # operator does not have to Ctrl-C a CAMP that keeps coming back.
+    # camp_ends_launch:=false restores the old behaviour: CAMP respawns
+    # after 5 s and the launch keeps running.
+    camp_ends_launch_arg = DeclareLaunchArgument(
+        "camp_ends_launch", default_value="true",
+        description="true: closing CAMP ends the launch. "
+                    "false: CAMP respawns after 5 s."
     )
 
     rqt_node = Node(
@@ -106,8 +119,10 @@ def generate_launch_description():
            PathJoinSubstitution([ FindPackageShare('camp'), 'workspace/'])],
         namespace=namespace,
         parameters=[{'robot_namespace': robot_namespace}],
-        respawn=True,
+        respawn=NotSubstitution(camp_ends_launch),
         respawn_delay=5,
+        on_exit=[Shutdown(reason='CAMP exited',
+                          condition=IfCondition(camp_ends_launch))],
         emulate_tty=True
     )
 
@@ -131,6 +146,7 @@ def generate_launch_description():
         rviz_arg,
         rviz_configuration_arg,
         dual_camp_arg,
+        camp_ends_launch_arg,
         rqt_node,
         rviz_node,
         camp_node,
