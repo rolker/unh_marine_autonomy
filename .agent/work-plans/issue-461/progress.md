@@ -397,3 +397,13 @@ Not taken up (repeats, or settled earlier):
 ### Findings
 - [ ] (suggestion) The S2 asserts set namespace 'operator' and robot_namespace 'ben' in the context. Those are the launch file's own defaults, so the asserts check the wiring but cannot catch a hard-coded `namespace='operator'`. Use values that are not the defaults (or apply the declared defaults) to make the intent unambiguous. — `marine_autonomy/test/test_operator_ui_launch.py:90-91,155-156`
 - [ ] (suggestion) The issue says the launch ends whatever CAMP's exit code is, but the stand-in always exits 0. A grouped-include case with `false` as the stand-in command would cover a non-zero exit. — `marine_autonomy/test/test_operator_ui_launch.py:185`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 08:53 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: publish
+**Decision**: publish
+
+Owner's earlier answer "Fix S1-S3, then publish" covers this: S1-S3 are fixed and round 3 approved (0c45facf, ship recommended). Its two new test-only suggestions are left open for triage and the merge question.
