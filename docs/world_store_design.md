@@ -522,11 +522,11 @@ movement are handled in two ways. In both, a product's record is what tells whic
 newer or more complete, and a receiver never deletes a tile it did not get from that
 sender: a machine's own data is safe from another machine's list.
 
-- **Live delivery.** While the boat surveys, it pushes changed live view tiles to the
-  operator, and periodically sends the complete list of what it holds. The receiver asks for
-  what it lacks or holds stale.
-- **The list a boat sends is of everything its store holds**, on disk as well as in memory.
-  A receiver that removes tiles missing from a list relies on that.
+- **Live delivery.** While the boat surveys, it pushes live view tiles made from its changed
+  live tiles to the operator, and periodically sends the complete list of its live tiles, on
+  disk as well as in memory. The operator's machine asks for what its display cache lacks or
+  holds stale, and removes a view tile only when it came from that boat and is missing from
+  the boat's list. Everything else the boat holds moves by store sync.
 - **A link that has gone quiet is visible.** The operator can tell that no coverage is
   arriving, apart from the sonar having stopped, and a boat sending to no receiver reports
   it.
@@ -536,8 +536,8 @@ sender: a machine's own data is safe from another machine's list.
   to a feature does.
 - **Which layers are copied is chosen per machine.** A layer made for a trial or for one
   project goes to another machine only when someone sends it.
-- **Records about sources move with the store**: corrections, exclusions and tags are copied
-  between machines the same way tiles are.
+- **Records about sources move with the store**: corrections, exclusions, tags and footprints
+  are copied between machines the same way tiles are.
 - **Two machines can each add records.** Records are added, not edited in place, so copies
   from two machines combine without one overwriting the other. Where two records disagree
   about the same thing, both are kept and the build reports it; a person decides.
@@ -636,6 +636,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-08 — **the boat's live list is of its live tiles** (Roland), open item 3 of the
+  four the tightened draft left. "Live delivery" and "The list a boat sends" are one entry:
+  the boat pushes live view tiles made from its changed live tiles and lists all its live
+  tiles, on disk as well as in memory; the operator's display cache removes a view tile only
+  when it came from that boat and is missing from the list; everything else moves by store
+  sync. "Records about sources move with the store" adds footprints (item 2).
 
 - 2026-12-08 — **two lookups, and a recording's footprint as a record** (Roland), open item
   2 of the four the tightened draft left. The build's index and the reader's search are
