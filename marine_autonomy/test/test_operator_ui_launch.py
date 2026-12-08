@@ -28,16 +28,29 @@
 
 """Tests for operator_ui_launch.py: closing CAMP ends the launch by default.
 
-The launch description is built but never run: no launch service, no CAMP.
+CAMP is never started. Most tests build the launch description without
+running it. The grouped-include tests run a launch service with a process
+that exits at once (`true`) standing in for CAMP.
 """
 
 import importlib.util
 import os
 
 from launch import LaunchContext
+from launch import LaunchDescription
+from launch import LaunchDescriptionSource
+from launch import LaunchService
 from launch.actions import DeclareLaunchArgument
+from launch.actions import ExecuteProcess
+from launch.actions import GroupAction
+from launch.actions import IncludeLaunchDescription
+from launch.actions import OpaqueFunction
+from launch.actions import RegisterEventHandler
 from launch.actions import Shutdown
+from launch.actions import TimerAction
 from launch.conditions import InvalidConditionExpressionError
+from launch.event_handlers import OnProcessStart
+from launch.event_handlers import OnShutdown
 from launch.utilities.type_utils import perform_typed_substitution
 from launch_ros.actions import Node
 import pytest
@@ -47,23 +60,34 @@ LAUNCH_FILE = os.path.join(
     '..', 'launch', 'operator_ui_launch.py')
 
 
-def _launch_description():
+def _load_module():
     # The launch directory is not a package: load the file by path.
     spec = importlib.util.spec_from_file_location('operator_ui_launch', LAUNCH_FILE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.generate_launch_description()
+    return module
 
 
-def _nodes(ld):
-    return [e for e in ld.entities if isinstance(e, Node)]
+def _launch_description():
+    return _load_module().generate_launch_description()
 
 
-def _camp_node(ld):
-    # camp and camp2 share package and executable. camp is the one with an
-    # on_exit action and no condition (camp2 is behind dual_camp).
-    camps = [n for n in _nodes(ld)
-             if n.get_sub_entities() and n.condition is None]
+def _context(value=None):
+    context = LaunchContext()
+    if value is not None:
+        context.launch_configurations['camp_ends_launch'] = value
+    return context
+
+
+def _camp_node(ld, context):
+    # CAMP is built when the launch runs, by the description's one
+    # OpaqueFunction. camp2 shares its package and is behind dual_camp.
+    entities = [e for e in ld.entities if isinstance(e, Node)]
+    for opaque in [e for e in ld.entities if isinstance(e, OpaqueFunction)]:
+        entities += opaque.execute(context)
+    camps = [e for e in entities
+             if isinstance(e, Node) and e.node_package == 'camp'
+             and e.condition is None]
     assert len(camps) == 1
     return camps[0]
 
@@ -72,12 +96,6 @@ def _respawn(node, context):
     # No public getter for respawn; this is the one non-public read.
     return perform_typed_substitution(
         context, node._ExecuteLocal__respawn, bool)
-
-
-def _context(value):
-    context = LaunchContext()
-    context.launch_configurations['camp_ends_launch'] = value
-    return context
 
 
 def test_argument_declared_default_true():
@@ -93,25 +111,85 @@ def test_argument_declared_default_true():
     ('false', False), ('False', False), ('0', False),
 ])
 def test_camp_exit_ends_launch_or_respawns(value, ends_launch):
-    camp = _camp_node(_launch_description())
-    on_exit = camp.get_sub_entities()
-    assert len(on_exit) == 1
-    shutdown = on_exit[0]
-    assert isinstance(shutdown, Shutdown)
     context = _context(value)
-    assert shutdown.condition.evaluate(context) is ends_launch
+    camp = _camp_node(_launch_description(), context)
+    on_exit = camp.get_sub_entities()
+    if ends_launch:
+        assert len(on_exit) == 1
+        assert isinstance(on_exit[0], Shutdown)
+        assert on_exit[0].condition is None
+    else:
+        assert on_exit == []
     assert _respawn(camp, context) is (not ends_launch)
 
 
-def test_invalid_value_raises():
-    camp = _camp_node(_launch_description())
+@pytest.mark.parametrize('value', ['bogus', 'on', 'off', ''])
+def test_invalid_value_fails_before_camp_starts(value):
+    # The error comes while the launch builds CAMP, not when CAMP exits.
     with pytest.raises(InvalidConditionExpressionError):
-        camp.get_sub_entities()[0].condition.evaluate(_context('bogus'))
+        _camp_node(_launch_description(), _context(value))
 
 
 def test_rqt_still_respawns():
     ld = _launch_description()
-    rqt = [n for n in _nodes(ld)
-           if n.node_package == 'rqt_gui']
+    rqt = [n for n in ld.entities
+           if isinstance(n, Node) and n.node_package == 'rqt_gui']
     assert len(rqt) == 1
     assert _respawn(rqt[0], LaunchContext()) is True
+
+
+def _stand_in(module):
+    # Build CAMP (named camp-<n> by launch) as a process that exits at once; every other Node is real
+    # (rqt, rviz and camp2 are off by default and never start).
+    real_node = module.Node
+
+    def node(**kwargs):
+        if kwargs.get('package') != 'camp':
+            return real_node(**kwargs)
+        return ExecuteProcess(
+            cmd=['true'], name=kwargs['name'],
+            condition=kwargs.get('condition'),
+            respawn=kwargs.get('respawn', False),
+            respawn_delay=0.2,
+            on_exit=kwargs.get('on_exit'))
+    module.Node = node
+
+
+def _run_grouped(launch_arguments, stop_after):
+    # Include operator_ui_launch the way the ben sim and vrx do: inside a
+    # scoped GroupAction, so its launch configurations are dropped once the
+    # include has run.
+    module = _load_module()
+    _stand_in(module)
+    starts = []
+    reasons = []
+    ld = LaunchDescription([
+        RegisterEventHandler(OnProcessStart(
+            on_start=lambda event, context: starts.append(event.action.name))),
+        RegisterEventHandler(OnShutdown(
+            on_shutdown=lambda event, context: reasons.append(event.reason))),
+        GroupAction([IncludeLaunchDescription(
+            LaunchDescriptionSource(module.generate_launch_description()),
+            launch_arguments=launch_arguments)], scoped=True),
+        TimerAction(period=stop_after, actions=[Shutdown(reason='test timer')]),
+    ])
+    service = LaunchService()
+    service.include_launch_description(ld)
+    return service.run(), starts, reasons
+
+
+def test_grouped_include_default_ends_launch():
+    rc, starts, reasons = _run_grouped({}.items(), stop_after=10.0)
+    assert rc == 0
+    assert len(starts) == 1
+    assert starts[0].startswith('camp')
+    assert reasons[0] == 'CAMP exited'
+
+
+def test_grouped_include_false_respawns():
+    rc, starts, reasons = _run_grouped(
+        {'camp_ends_launch': 'false'}.items(), stop_after=1.5)
+    assert rc == 0
+    assert len(starts) >= 2
+    assert all(name.startswith('camp') for name in starts)
+    assert reasons[0] == 'test timer'

@@ -28,11 +28,12 @@
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.actions import OpaqueFunction
 from launch.actions import Shutdown
 from launch.conditions import IfCondition
+from launch.conditions import evaluate_condition_expression
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-from launch.substitutions import NotSubstitution
 from launch.substitutions import PathJoinSubstitution
 from launch.substitutions import LaunchConfiguration
 
@@ -44,7 +45,6 @@ def generate_launch_description():
     rviz = LaunchConfiguration('rviz')
     rviz_configuration = LaunchConfiguration('rviz_configuration')
     dual_camp = LaunchConfiguration('dual_camp')
-    camp_ends_launch = LaunchConfiguration('camp_ends_launch')
 
     namespace_arg = DeclareLaunchArgument(
         "namespace", default_value="operator"
@@ -107,24 +107,31 @@ def generate_launch_description():
         # ]
     )   
 
-    camp_node = Node(
-        package='camp',
-        executable='CCOMAutonomousMissionPlanner',
-        name='camp',
-        # Workspace directory only. CAMP no longer needs a background raster
-        # supplied at launch: it carries an OpenStreetMap backdrop, and charts
-        # are app state it persists and restores itself. The 13283 raster this
-        # used to force is obsolete.
-        arguments=[
-           PathJoinSubstitution([ FindPackageShare('camp'), 'workspace/'])],
-        namespace=namespace,
-        parameters=[{'robot_namespace': robot_namespace}],
-        respawn=NotSubstitution(camp_ends_launch),
-        respawn_delay=5,
-        on_exit=[Shutdown(reason='CAMP exited',
-                          condition=IfCondition(camp_ends_launch))],
-        emulate_tty=True
-    )
+    def camp_node(context):
+        # Read camp_ends_launch once, here, while this file's launch
+        # configurations are in scope: an includer may wrap this file in a
+        # scoped GroupAction, whose configurations are gone by the time CAMP
+        # exits. Parsed as IfCondition parses: true/false/1/0, any case;
+        # anything else fails here, before CAMP starts.
+        ends_launch = evaluate_condition_expression(
+            context, [LaunchConfiguration('camp_ends_launch')])
+        return [Node(
+            package='camp',
+            executable='CCOMAutonomousMissionPlanner',
+            name='camp',
+            # Workspace directory only. CAMP no longer needs a background
+            # raster supplied at launch: it carries an OpenStreetMap backdrop,
+            # and charts are app state it persists and restores itself. The
+            # 13283 raster this used to force is obsolete.
+            arguments=[
+               PathJoinSubstitution([ FindPackageShare('camp'), 'workspace/'])],
+            namespace=namespace,
+            parameters=[{'robot_namespace': robot_namespace}],
+            respawn=not ends_launch,
+            respawn_delay=5,
+            on_exit=[Shutdown(reason='CAMP exited')] if ends_launch else None,
+            emulate_tty=True
+        )]
 
     camp2_node = Node(
         package='camp',
@@ -149,7 +156,7 @@ def generate_launch_description():
         camp_ends_launch_arg,
         rqt_node,
         rviz_node,
-        camp_node,
+        OpaqueFunction(function=camp_node),
         camp2_node,
     ])
 
