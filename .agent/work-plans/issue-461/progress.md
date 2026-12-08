@@ -180,3 +180,53 @@ Import the launch file by source path with `importlib` (the launch directory is 
 - With a `LaunchContext` that has `camp_ends_launch` set, for `true`, `1`, `false`: `condition.evaluate(context)` is True/True/False, and the respawn substitution (`_ExecuteLocal__respawn`, evaluated via `perform_substitution`) is the inverse. A second test checks an invalid value raises.
 - The `rqt` node still respawns.
 The test must fail on the current file (no argument, no on_exit).
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-08 08:30 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: ready
+**Dispatch**: resumed (agent a38c9e6bbcd92a0fa, resume 1 of 3)
+
+**Issue**: #461 — operator_ui_launch: closing CAMP ends the launch by default (argument to keep respawn)
+**Plan**: `.agent/work-plans/issue-461/progress.md` (revised `## Plan Authored`) at `ba47b487`
+**Branch**: `feature/issue-461`
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | Four files: the launch file, a new test, and one line each in CMakeLists.txt and package.xml. |
+| Issue alignment | Good | Follows the owner's checkpoint ("Keep the switch"). The default is true, so closing CAMP ends the launch, and false restores the respawn. Serves: none (the project keeps no goals or design document). |
+| File targeting | Good | The `ament_add_pytest_test` line and the `launch`/`launch_ros` test_depends are now planned changes. |
+| Consequences | Good | Names both includers. The `--show-args` idea for sim_operator_launch is kept out of scope as a possible follow-up. |
+| Principle alignment | Good | The test must fail on the current file. Only what's needed: no duplicate Node and no parsing code of its own. |
+| ADR compliance | Good | ADR-0013 only. |
+| ROS conventions | Good | Uses the standard condition and substitution machinery. Two reads of attributes that are not public stay in the test; they are acceptable (see finding 2). |
+
+### Findings
+
+1. **[Prior findings]**: All four are taken up.
+   - Finding 1: the one-node form, with the Jazzy `respawn=True` fallback.
+   - Finding 2: the test uses public API where it can, and keeps the non-public reads in one helper.
+   - Finding 3: the CMake line and the test_depends are planned.
+   - Finding 4: the Ctrl-C note is reworded correctly.
+2. **[Test approach, verified]**: I ran the planned approach against Rolling's installed launch/launch_ros (no launch service).
+   - `get_sub_entities()[0].condition.evaluate(ctx)` gives True for `true`, `True` and `1`, and False for `false` and `0`.
+   - The respawn value, read from `_ExecuteLocal__respawn`, is the inverse in every case.
+   - `bogus` raises `InvalidConditionExpressionError`.
+   - The rqt node's `_ExecuteLocal__respawn` is the plain bool `True`.
+   - `_Node__node_name` gives `camp`.
+   One correction: evaluate the respawn value with `launch.utilities.type_utils.perform_typed_substitution(ctx, value, bool)`, not `perform_substitution`. It is a list of substitutions for camp and a plain bool for rqt, and the typed call handles both.
+3. **[Non-public reads]**: These are acceptable in a test. A rename in launch would fail loudly with AttributeError, never pass silently, and the plan keeps the reads in one helper.
+   - `_Node__node_name` can be avoided: camp is the only Node whose `get_sub_entities()` is non-empty, and camp2 has a public `condition` (IfCondition on dual_camp) where camp has None.
+   - `_ExecuteLocal__respawn` has no public getter. The only way around it is to run a launch service, which the plan rightly avoids. Keep it.
+
+### Summary
+
+The revision is right and complete. I checked the one-node form and the test approach on Rolling. The plan is ready for implementation, with the small `perform_typed_substitution` correction.
+
+### Recommended Actions
+
+- [ ] In the test, evaluate the respawn value with `perform_typed_substitution(ctx, value, bool)`.
+- [ ] Optional: find camp by its non-empty `get_sub_entities()` rather than `_Node__node_name`.
