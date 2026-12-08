@@ -347,3 +347,22 @@ Not taken up:
 **Decision**: address
 
 Owner chose "Fix S1-S3, then publish": the three test-only suggestions of the round-2 pre-push review (f270905f) are fixed in one round, re-reviewed, then published.
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-08 08:47 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent ad63203fcac353ef7, resume 2 of 3)
+
+**Branch**: feature/issue-461 at `eedd9820`
+**Addressed**: Local Review (Pre-Push) at `9f7e8197` (2026-12-08 08:44 -05:00)
+**Commits**: eedd9820
+
+Test file only (`marine_autonomy/test/test_operator_ui_launch.py`); the launch file is unchanged.
+
+### Actions
+- [x] (suggestion) Respawn case timing. An `OnProcessStart` handler now returns `Shutdown(reason='CAMP started twice')` on the stand-in's second start, and the test asserts exactly two starts and that reason. A 30 s timer stays only as a failure backstop.
+- [x] (suggestion) CAMP setup. `test_camp_exit_ends_launch_or_respawns` now asserts, for every value, that the built CAMP keeps `respawn_delay` 5, namespace `operator`, and parameters `[{'robot_namespace': 'ben'}]`. The values are evaluated with `perform_substitutions` and `launch_ros.utilities.evaluate_parameters`. The non-public reads (`_ExecuteLocal__respawn_delay`, `_Node__node_namespace`, `_Node__parameters`) sit together with `_respawn` in one block of helpers.
+- [x] (suggestion) Log directory. A module-scoped autouse fixture sets `ROS_LOG_DIR` to a `tmp_path_factory` directory. It is module-wide rather than per grouped test because building Nodes in the earlier tests already sets launch's log directory, which is fixed once per process. Checked: a full run adds nothing under `~/.ros/log`, where before it added one directory.
+
+Build/test in core_ws (`--packages-up-to marine_autonomy`, `--parallel-workers 2`): `colcon test-result` gives 177 tests, 0 errors, 0 failures, 17 skipped. test_operator_ui_launch passes 14 of 14 in about 0.5 s.
