@@ -198,6 +198,12 @@ design." Nothing below is decided. Each item says where its material is.
     publisher's last water level kept clearance high (unh_marine_autonomy#223). The store's
     "out of date" covers built products only.
 
+19. **A tile that mixes two projects' recordings** (from the store's design, 2026-12-08). A
+    deployment layer can hold recordings of two projects when a boat did two jobs in one
+    deployment. Showing only "gathered so far in this project" then needs the tile's record
+    of its recordings; how a display treats such a tile (shown whole, flagged, or rebuilt for
+    the project) is not decided.
+
 **Parked by Roland, listed so they are not lost**
 
 - Recording where a person searched and found nothing, and per-area feature detection

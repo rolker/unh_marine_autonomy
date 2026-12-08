@@ -261,7 +261,8 @@ own. The default is `~/data/world`.
   can apply to one data type only.
 - **Recordings carry tags.** Tags are free-form and optional and can be edited later. A
   project is a selection of recordings by tag, not a label fixed at recording time and not
-  a standing layer.
+  a standing layer. A project can span several deployments, so what it has gathered so far
+  is read across their layers by its tags; it needs no layer of its own.
 
 ## The store's frame
 
@@ -636,6 +637,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-08 — **a project spans several deployments' layers** (Roland), open item 4 of the
+  four the tightened draft left. "Recordings carry tags" adds that what a project has
+  gathered so far is read across its deployments' layers by its tags, with no layer of its
+  own. Not chosen: a campaign layer in the field that each night's rebuild adds to, only
+  worth revisiting if reading across layers proves too slow on the boat. How a display
+  shows a tile that mixes two projects' recordings went to the bathymetry design's list.
 
 - 2026-12-08 — **the boat's live list is of its live tiles** (Roland), open item 3 of the
   four the tightened draft left. "Live delivery" and "The list a boat sends" are one entry:
