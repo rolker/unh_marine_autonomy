@@ -366,3 +366,34 @@ Test file only (`marine_autonomy/test/test_operator_ui_launch.py`); the launch f
 - [x] (suggestion) Log directory. A module-scoped autouse fixture sets `ROS_LOG_DIR` to a `tmp_path_factory` directory. It is module-wide rather than per grouped test because building Nodes in the earlier tests already sets launch's log directory, which is fixed once per process. Checked: a full run adds nothing under `~/.ros/log`, where before it added one directory.
 
 Build/test in core_ws (`--packages-up-to marine_autonomy`, `--parallel-workers 2`): `colcon test-result` gives 177 tests, 0 errors, 0 failures, 17 skipped. test_operator_ui_launch passes 14 of 14 in about 0.5 s.
+
+## Local Review (Pre-Push)
+**Status**: complete
+**When**: 2026-12-08 08:52 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent a938fae2b350ab578, resume 2 of 3)
+**Verdict**: approved
+
+**Branch**: feature/issue-461 at `8e248bb2`
+**Base**: origin/rolling
+**Depth**: Deep (reason: whole-branch diff over 200 lines, most of it progress.md; the code alone would be Standard, which dispatches the same. The handoff did not ask for a round-3 convergence check, so all reviewers ran)
+**Must-fix**: 0 | **Suggestions**: 2
+**Round**: 3 | **Ship**: recommended — no must-fix findings; remaining suggestions can be applied or tracked
+
+Specialists: static analysis (only the test file changed; the package does not run flake8), governance, plan drift (none), a Claude adversarial agent, and gemini and codex (both completed). The build passes, and so do the tests: 177, 0 failures; test_operator_ui_launch 14 of 14 in 0.49 s.
+
+All three round-2 suggestions are fixed.
+- **S1:** the respawn case ends on CAMP's second start, with a 30 s backstop. The adversarial agent ran it 8 times in parallel under CPU load, and all runs passed.
+- **S2:** respawn_delay 5, namespace and robot_namespace are now asserted for every value.
+- **S3:** the module-scoped autouse fixture does take effect before launch caches its log dir. I ran pytest with HOME set to a read-only directory and ROS_LOG_DIR unset: 14 passed, and launch.log was written under the pytest basetemp. A single test run alone with `-k` also logs there.
+
+Not taken up (repeats, or settled earlier):
+- shutdown on a crash, the includer audit and a spawn failure (gemini, codex);
+- flake8 import order (not enforced);
+- a third respawn if the event loop stalls for more than 0.2 s (not seen under load);
+- the fixture in a shared pytest session (ament runs each test file in its own process);
+- rqt/rviz starting before an invalid value fails (that launch ends at once anyway).
+
+### Findings
+- [ ] (suggestion) The S2 asserts set namespace 'operator' and robot_namespace 'ben' in the context. Those are the launch file's own defaults, so the asserts check the wiring but cannot catch a hard-coded `namespace='operator'`. Use values that are not the defaults (or apply the declared defaults) to make the intent unambiguous. — `marine_autonomy/test/test_operator_ui_launch.py:90-91,155-156`
+- [ ] (suggestion) The issue says the launch ends whatever CAMP's exit code is, but the stand-in always exits 0. A grouped-include case with `false` as the stand-in command would cover a non-zero exit. — `marine_autonomy/test/test_operator_ui_launch.py:185`
