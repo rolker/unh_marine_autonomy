@@ -614,3 +614,12 @@ store "holds" the recordings; whether the build's index and the reader's index a
 boat's list is of; that a project can span several deployments' layers). Then his review of the rest of the
 design (a one-page map of sections first, one sentence each, so he picks what to read), then the parts split,
 the shared library, the roadmap.
+
+- 2026-12-08 (later): the four open items done, one per message, each wording shown before the edit:
+  the store does not hold the recordings (830f0657); two lookups, with a recording's footprint as a record that
+  moves with the store (7cd063a5; field data management item 10); the boat's live list is of its live tiles
+  (0e813ec5); a project spans several deployments' layers, read by tags (fe842eb0; bathymetry item 19).
+
+**STOP POINT 2026-12-08 (late).** Next: Roland's review of the rest of the design, starting from a one-page map
+(one sentence per section saying what it decides; he marks what to open). Then the parts split, the shared
+library, the roadmap.
