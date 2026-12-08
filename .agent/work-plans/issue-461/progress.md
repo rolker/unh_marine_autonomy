@@ -435,3 +435,18 @@ Owner's earlier answer "Fix S1-S3, then publish" covers this: S1-S3 are fixed an
 **Decision**: merge
 
 Owner chose "Merge, leave F1-F2": both optional test-only suggestions (non-default namespace values; non-zero-exit stand-in) are deferred. The cold read runs before the merge. CI at the time: build-and-test (rolling) and (jazzy) pending on 427d73e; ci_wait=never.
+
+## Local Review
+**Status**: complete
+**When**: 2026-12-08 09:13 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: approved
+
+**PR**: #463 at `5a625ae`
+**Depth**: Standard (reason: cold read, cross-model only: codex, per handoff)
+**Must-fix**: 0 | **Suggestions**: 1
+
+### Findings
+- [ ] (suggestion) CAMP's exit ends the launch with the same reason whatever its exit code; put the return code in the Shutdown reason (or the log) so a crash is told apart from a window close. The behaviour itself is the owner's decision (any exit ends the launch) — `marine_autonomy/launch/operator_ui_launch.py:132`
+
+Codex (cold read of the final diff, title and URL only) found no must-fix issues and confirmed camp_ends_launch is resolved before CAMP starts, so scoped includes are safe. Dropped by the lead: a test that a sibling process stops on Shutdown (that is launch's own behaviour, not this change's).
