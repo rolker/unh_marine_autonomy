@@ -420,8 +420,8 @@ Owner's earlier answer "Fix S1-S3, then publish" covers this: S1-S3 are fixed an
 **CI**: pending
 
 ### Findings
-- [ ] (suggestion, Local Review Pre-Push @ 8e248bb) S2 asserts use the launch file's default namespaces; use non-default values so a hard-coded namespace is caught — `marine_autonomy/test/test_operator_ui_launch.py`
-- [ ] (suggestion, Local Review Pre-Push @ 8e248bb) Add a grouped-include case with a non-zero-exit stand-in (`false`) — `marine_autonomy/test/test_operator_ui_launch.py`
+- [x] (suggestion, Local Review Pre-Push @ 8e248bb) S2 asserts use the launch file's default namespaces; use non-default values so a hard-coded namespace is caught — `marine_autonomy/test/test_operator_ui_launch.py` (deferred: owner chose Merge, leave F1-F2 (optional test-only))
+- [x] (suggestion, Local Review Pre-Push @ 8e248bb) Add a grouped-include case with a non-zero-exit stand-in (`false`) — `marine_autonomy/test/test_operator_ui_launch.py` (deferred: owner chose Merge, leave F1-F2 (optional test-only))
 
 ### False positives
 - (none)
