@@ -90,3 +90,47 @@ In `marine_autonomy/launch/operator_ui_launch.py`, on `camp_node`: remove `respa
 
 ### Test approach
 Call `generate_launch_description()` and find the `Node` with `name='camp'`. Assert it is not respawning (the `respawn` property is false) and that `on_exit` contains a `Shutdown` action. Assert the `rqt` node still respawns. Do not start CAMP or the launch service.
+
+## Plan Review
+**Status**: complete
+**When**: 2026-12-08 08:26 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Verdict**: needs-work
+
+**Issue**: #461 — operator_ui_launch: closing CAMP ends the launch by default (argument to keep respawn)
+**Plan**: `.agent/work-plans/issue-461/progress.md` (`## Plan Authored`) at `b0be10f0`
+**Branch**: `feature/issue-461`
+
+### Evaluation
+
+| Dimension | Verdict | Notes |
+|---|---|---|
+| Scope | Good | One launch file, one new test and its CMake line. |
+| Issue alignment | Concern | The plan drops the argument because "on_exit ... cannot be conditional". That is wrong, and a switch is trivial (finding 1). The owner should choose with the correct facts. |
+| File targeting | Needs work | `marine_autonomy/CMakeLists.txt` must be changed: add an `ament_add_pytest_test` line. It is listed only as "check". A `launch`/`launch_ros` test_depend is missing from `package.xml` (finding 3). |
+| Consequences | Good | The includers are named (sim_operator_launch.py, vrx_project11 operator_launch.py). Neither needs a change. |
+| Principle alignment | Good | The plan has a test that fails without the fix. Serves: none, because the project keeps no goals or design document. The design picture does not change. |
+| ADR compliance | Good | ADR-0013 only. |
+| ROS conventions | Needs work | The test reads Node attributes that are not public (finding 2). |
+
+### Findings
+
+1. **[Issue alignment]**: A switch is trivial. Every launch `Action` takes `condition=`, and that includes `Shutdown` (`Shutdown(**kwargs)` → `EmitEvent` → `Action.__init__(condition=...)`). The condition is evaluated when the action is visited, which is at CAMP's exit inside the OnProcessExit handler (`launch/action.py` `visit`). One Node can therefore do both:
+   `respawn=NotSubstitution(camp_ends_launch), respawn_delay=5, on_exit=[Shutdown(reason='CAMP exited', condition=IfCondition(camp_ends_launch))]`
+   plus one `DeclareLaunchArgument('camp_ends_launch', default_value='true')`. That is about three changed lines, with no duplicate Node. I checked the construction on Rolling: `NotSubstitution` imports from `launch.substitutions`, and the Shutdown carries its IfCondition. `IfCondition` also parses `True`/`1`/`false` and raises on an invalid value, which answers the issue review's point 2.
+   On Jazzy, if `respawn` does not take a substitution there, `respawn=True` with the conditional Shutdown also works: the Shutdown completes the shutdown future, and the respawn delay waits on that future (`execute_local.py` ~L604-620), so no respawn follows.
+   The owner's rule ("If being able to switch is not trivial...") therefore points to keeping the argument. Put it to the owner. Do not decide it in the plan.
+2. **[ROS conventions / test]**: `Node`/`ExecuteLocal` has no public `respawn` or `on_exit` property. They are the name-mangled `_ExecuteLocal__respawn` and `_ExecuteLocal__on_exit`. The public route to `on_exit` is `get_sub_entities()`, which returns the on_exit list. `node_name` raises `RuntimeError` before execution, so "find the Node with name='camp'" will not work through the property. camp and camp2 share package and executable, so tell them apart through `_Node__node_name` or through position. If the argument is kept, `respawn` is a substitution list: evaluate it with a `LaunchContext` that sets `camp_ends_launch`, and evaluate the Shutdown's `condition.evaluate(context)` for both values. No launch service is needed.
+3. **[File targeting]**: Registration in marine_autonomy: `ament_cmake_pytest` is already a test_depend and is found, and `test_nav.py` is registered with `ament_add_pytest_test(test_nav test/test_nav.py)`. The new test needs its own `ament_add_pytest_test(test_operator_ui_launch test/test_operator_ui_launch.py)`. It is not automatic. The package does not declare `launch` or `launch_ros`; add `<test_depend>launch_ros</test_depend>` (and `launch`). The test imports the launch file by its source path (importlib), because the launch directory is not a Python module.
+4. **[Ctrl-C]**: The claim is broadly right, but "ignored by the launch service" is imprecise. On Ctrl-C, CAMP's exit still fires the on_exit handler, so `Shutdown` emits a second Shutdown event. `LaunchService.__on_shutdown` only sets flags again, and `ExecuteLocal._shutdown_process` returns None once the shutdown future is done. So the second event is processed, and it does nothing. It is harmless, and no test is needed.
+5. **[Record]**: Minor. The Issue Review (12:00) and Plan Authored (12:30) `**When**` times are later than the Checkpoint (08:24) and the current time (~08:26 -05:00). They look like UTC labelled -05:00. Nothing to fix in the plan.
+
+### Summary
+
+The plan rests on one false premise, that `on_exit` cannot be conditional. A switch is a three-line change on one Node. The owner's own rule therefore favours keeping `camp_ends_launch`, and he should make that call. Either way, the test must read non-public attributes, and the CMake and package.xml registration must be planned explicitly.
+
+### Recommended Actions
+
+- [ ] Put finding 1 to the owner: keep `camp_ends_launch` (default true) with a conditional Shutdown and `respawn=NotSubstitution(...)`, or drop it as planned.
+- [ ] Revise the test approach: use `get_sub_entities()` or `_ExecuteLocal__on_exit`, `_ExecuteLocal__respawn`, and `_Node__node_name` (not `node_name`). Evaluate the conditions with a LaunchContext for both values if the argument is kept.
+- [ ] List the `ament_add_pytest_test` line in `marine_autonomy/CMakeLists.txt` and the `launch`/`launch_ros` test_depends in `package.xml` as planned changes.
