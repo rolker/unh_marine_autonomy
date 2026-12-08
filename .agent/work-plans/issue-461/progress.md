@@ -425,3 +425,13 @@ Owner's earlier answer "Fix S1-S3, then publish" covers this: S1-S3 are fixed an
 
 ### False positives
 - (none)
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 09:13 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: findings
+**Decision**: merge
+
+Owner chose "Merge, leave F1-F2": both optional test-only suggestions (non-default namespace values; non-zero-exit stand-in) are deferred. The cold read runs before the merge. CI at the time: build-and-test (rolling) and (jazzy) pending on 427d73e; ci_wait=never.
