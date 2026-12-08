@@ -337,3 +337,13 @@ Not taken up:
 - [ ] (suggestion) The respawn test needs at least 2 starts within a fixed 1.5 s window, and could flake on a loaded runner. Shut down on the second CAMP ProcessStarted instead, and keep a longer timer as a watchdog. Raised by gemini, codex and the Claude adversarial agent. — `marine_autonomy/test/test_operator_ui_launch.py:189-195`
 - [ ] (suggestion) No test checks that the CAMP Node built by the OpaqueFunction still carries `respawn_delay=5`, `namespace` and the `robot_namespace` parameter. The stand-in drops them. Assert them on the built Node in `test_camp_exit_ends_launch_or_respawns`. — `marine_autonomy/test/test_operator_ui_launch.py:141-154`
 - [ ] (suggestion) The grouped tests run a LaunchService, which writes under `~/.ros/log`. `ament_add_pytest_test` does not set `ROS_LOG_DIR`, so a CI with an unwritable HOME could fail. Set `ROS_LOG_DIR` to a temporary directory in those tests. — `marine_autonomy/test/test_operator_ui_launch.py:158-178`
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 08:46 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: publish
+**Decision**: address
+
+Owner chose "Fix S1-S3, then publish": the three test-only suggestions of the round-2 pre-push review (f270905f) are fixed in one round, re-reviewed, then published.
