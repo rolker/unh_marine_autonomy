@@ -134,3 +134,13 @@ The plan rests on one false premise, that `on_exit` cannot be conditional. A swi
 - [ ] Put finding 1 to the owner: keep `camp_ends_launch` (default true) with a conditional Shutdown and `respawn=NotSubstitution(...)`, or drop it as planned.
 - [ ] Revise the test approach: use `get_sub_entities()` or `_ExecuteLocal__on_exit`, `_ExecuteLocal__respawn`, and `_Node__node_name` (not `node_name`). Evaluate the conditions with a LaunchContext for both values if the argument is kept.
 - [ ] List the `ament_add_pytest_test` line in `marine_autonomy/CMakeLists.txt` and the `launch`/`launch_ros` test_depends in `package.xml` as planned changes.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 08:28 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: plan
+**Decision**: revise
+
+Owner chose "Keep the switch". Revise the plan to the one-node form from the Plan Review: DeclareLaunchArgument camp_ends_launch (default true); camp_node respawn follows the argument (NotSubstitution, or respawn=True if a distro lacks substitution support), on_exit=[Shutdown(reason='CAMP exited', condition=IfCondition(camp_ends_launch))]. Also fold in the review's other findings: test without non-public attributes where possible (get_sub_entities etc.), checking both argument values without starting a launch; add the ament_add_pytest_test line and launch/launch_ros test_depends; reword the Ctrl-C note.
