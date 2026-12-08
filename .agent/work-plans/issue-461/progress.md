@@ -277,3 +277,25 @@ Not taken up: shutting down on a crash as well as on a clean close (gemini). The
 - [x] (must-fix) Respawn and the exit condition parse the value differently: `NotSubstitution` accepts `on`/`off`, but `IfCondition` rejects them. `camp_ends_launch:=off` enables respawn, and then the exit handler raises and ends the launch. Parse once, at startup, with one parser, so that an unsupported value fails before CAMP starts. The fix above covers this. — `marine_autonomy/launch/operator_ui_launch.py:122`
 - [x] (suggestion) The invalid-value test checks only the exit condition. After the fix it should assert that a bad value fails when the node is built or started, which is what users will see. — `marine_autonomy/test/test_operator_ui_launch.py:106-109`
 - [x] (suggestion) `_camp_node` selects CAMP by having an on_exit, which is the property under test. Select it by `node_package == 'camp' and condition is None` instead, as the rqt test does. — `marine_autonomy/test/test_operator_ui_launch.py:62-68`
+
+## Implementation
+**Status**: complete
+**When**: 2026-12-08 08:40 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Dispatch**: resumed (agent ad63203fcac353ef7, resume 1 of 3)
+
+**Branch**: feature/issue-461 at `feb2d8c2`
+**Addressed**: Local Review (Pre-Push) at `341de4b5` (2026-12-08 08:38 -05:00)
+**Commits**: feb2d8c2
+
+All four findings are in one commit. The launch fix and the test rework touch the same lines, so splitting them would leave a commit whose tests fail.
+
+### Actions
+- [x] (must-fix) Flag read at CAMP exit, after a scoped GroupAction drops it. CAMP is now built by an `OpaqueFunction` that reads `camp_ends_launch` once, while the include is in scope. It passes a plain bool `respawn` and, when true, an unconditional `on_exit=[Shutdown(reason='CAMP exited')]`; when false, no on_exit. Two grouped-include tests run a `LaunchService` with `GroupAction(scoped=True)` around the include and a `true` process standing in for CAMP (CAMP is never started): the default shuts down with reason `CAMP exited`, rc 0, one start; `camp_ends_launch:=false` respawns (two or more starts) until a test timer stops it. On the previous launch file both fail with the reviewer's `launch configuration 'camp_ends_launch' does not exist`, rc 1. — `marine_autonomy/launch/operator_ui_launch.py:110-134`
+- [x] (must-fix) Two parsers. The value is now parsed once with `launch.conditions.evaluate_condition_expression`, IfCondition's own parser (true/false/1/0, any case). Anything else, `on`/`off` included, raises while CAMP is built. — `marine_autonomy/launch/operator_ui_launch.py:117`
+- [x] (suggestion) The invalid-value test now asserts `InvalidConditionExpressionError` when the OpaqueFunction builds CAMP, for `bogus`, `on`, `off` and the empty string. — `marine_autonomy/test/test_operator_ui_launch.py`
+- [x] (suggestion) The test finds CAMP by `node_package == 'camp'` and `condition is None`, among the description's Nodes and what its OpaqueFunction returns. — `marine_autonomy/test/test_operator_ui_launch.py`
+
+rqt and camp2 are unchanged.
+
+Build/test in core_ws (`--packages-up-to marine_autonomy`, `--parallel-workers 2`): `colcon test-result` gives 177 tests, 0 errors, 0 failures, 17 skipped. test_operator_ui_launch passes 14 of 14; on the previous launch file 12 of 14 fail. The repo has no pre-commit config and no shell suites apply.
