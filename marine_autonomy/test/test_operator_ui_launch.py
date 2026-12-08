@@ -52,12 +52,25 @@ from launch.conditions import InvalidConditionExpressionError
 from launch.event_handlers import OnProcessStart
 from launch.event_handlers import OnShutdown
 from launch.utilities.type_utils import perform_typed_substitution
+from launch.utilities import normalize_to_list_of_substitutions
+from launch.utilities import perform_substitutions
 from launch_ros.actions import Node
+from launch_ros.utilities import evaluate_parameters
 import pytest
 
 LAUNCH_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
     '..', 'launch', 'operator_ui_launch.py')
+
+
+@pytest.fixture(autouse=True, scope='module')
+def ros_log_dir(tmp_path_factory):
+    # Building Nodes and running a LaunchService write launch logs; keep them
+    # out of ~/.ros/log. Launch picks its log directory once per process, so
+    # this is set for the whole module, before the first test.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv('ROS_LOG_DIR', str(tmp_path_factory.mktemp('ros_log')))
+        yield
 
 
 def _load_module():
@@ -74,6 +87,8 @@ def _launch_description():
 
 def _context(value=None):
     context = LaunchContext()
+    context.launch_configurations['namespace'] = 'operator'
+    context.launch_configurations['robot_namespace'] = 'ben'
     if value is not None:
         context.launch_configurations['camp_ends_launch'] = value
     return context
@@ -92,10 +107,24 @@ def _camp_node(ld, context):
     return camps[0]
 
 
+# No public getters for these before the node runs; the non-public reads
+# are kept here.
 def _respawn(node, context):
-    # No public getter for respawn; this is the one non-public read.
     return perform_typed_substitution(
         context, node._ExecuteLocal__respawn, bool)
+
+
+def _respawn_delay(node):
+    return node._ExecuteLocal__respawn_delay
+
+
+def _namespace(node, context):
+    return perform_substitutions(
+        context, normalize_to_list_of_substitutions(node._Node__node_namespace))
+
+
+def _parameters(node, context):
+    return list(evaluate_parameters(context, node._Node__parameters))
 
 
 def test_argument_declared_default_true():
@@ -121,6 +150,10 @@ def test_camp_exit_ends_launch_or_respawns(value, ends_launch):
     else:
         assert on_exit == []
     assert _respawn(camp, context) is (not ends_launch)
+    # The rest of CAMP's setup is unchanged by the switch.
+    assert _respawn_delay(camp) == 5
+    assert _namespace(camp, context) == 'operator'
+    assert _parameters(camp, context) == [{'robot_namespace': 'ben'}]
 
 
 @pytest.mark.parametrize('value', ['bogus', 'on', 'off', ''])
@@ -139,8 +172,9 @@ def test_rqt_still_respawns():
 
 
 def _stand_in(module):
-    # Build CAMP (named camp-<n> by launch) as a process that exits at once; every other Node is real
-    # (rqt, rviz and camp2 are off by default and never start).
+    # Build CAMP (named camp-<n> by launch) as a process that exits at once.
+    # Every other Node is real (rqt, rviz and camp2 are off by default and
+    # never start).
     real_node = module.Node
 
     def node(**kwargs):
@@ -155,23 +189,30 @@ def _stand_in(module):
     module.Node = node
 
 
-def _run_grouped(launch_arguments, stop_after):
+def _run_grouped(launch_arguments):
     # Include operator_ui_launch the way the ben sim and vrx do: inside a
     # scoped GroupAction, so its launch configurations are dropped once the
-    # include has run.
+    # include has run. The launch ends on CAMP's exit, or on its second
+    # start (a respawn); the timer is only a backstop if neither happens.
     module = _load_module()
     _stand_in(module)
     starts = []
     reasons = []
+
+    def on_start(event, context):
+        starts.append(event.action.name)
+        if len(starts) == 2:
+            return [Shutdown(reason='CAMP started twice')]
+        return None
+
     ld = LaunchDescription([
-        RegisterEventHandler(OnProcessStart(
-            on_start=lambda event, context: starts.append(event.action.name))),
+        RegisterEventHandler(OnProcessStart(on_start=on_start)),
         RegisterEventHandler(OnShutdown(
             on_shutdown=lambda event, context: reasons.append(event.reason))),
         GroupAction([IncludeLaunchDescription(
             LaunchDescriptionSource(module.generate_launch_description()),
             launch_arguments=launch_arguments)], scoped=True),
-        TimerAction(period=stop_after, actions=[Shutdown(reason='test timer')]),
+        TimerAction(period=30.0, actions=[Shutdown(reason='test backstop')]),
     ])
     service = LaunchService()
     service.include_launch_description(ld)
@@ -179,7 +220,7 @@ def _run_grouped(launch_arguments, stop_after):
 
 
 def test_grouped_include_default_ends_launch():
-    rc, starts, reasons = _run_grouped({}.items(), stop_after=10.0)
+    rc, starts, reasons = _run_grouped({}.items())
     assert rc == 0
     assert len(starts) == 1
     assert starts[0].startswith('camp')
@@ -187,9 +228,8 @@ def test_grouped_include_default_ends_launch():
 
 
 def test_grouped_include_false_respawns():
-    rc, starts, reasons = _run_grouped(
-        {'camp_ends_launch': 'false'}.items(), stop_after=1.5)
+    rc, starts, reasons = _run_grouped({'camp_ends_launch': 'false'}.items())
     assert rc == 0
-    assert len(starts) >= 2
+    assert len(starts) == 2
     assert all(name.startswith('camp') for name in starts)
-    assert reasons[0] == 'test timer'
+    assert reasons[0] == 'CAMP started twice'
