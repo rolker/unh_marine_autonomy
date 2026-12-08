@@ -450,3 +450,21 @@ Owner chose "Merge, leave F1-F2": both optional test-only suggestions (non-defau
 - [ ] (suggestion) CAMP's exit ends the launch with the same reason whatever its exit code; put the return code in the Shutdown reason (or the log) so a crash is told apart from a window close. The behaviour itself is the owner's decision (any exit ends the launch) — `marine_autonomy/launch/operator_ui_launch.py:132`
 
 Codex (cold read of the final diff, title and URL only) found no must-fix issues and confirmed camp_ends_launch is resolved before CAMP starts, so scoped includes are safe. Dropped by the lead: a test that a sibling process stops on Shutdown (that is launch's own behaviour, not this change's).
+
+## Integrated Review
+**Status**: complete
+**When**: 2026-12-08 09:17 -05:00
+**By**: Claude Code Agent (claude-sonnet-5-5)
+**Dispatch**: resumed (agent afbbdfa6aa7bd58cf, resume 1 of 3)
+**Reviews-read**: none
+
+**PR**: #463 at `5a625ae`
+**Sources**: 2 (Local Review @ `5a625ae` cold read, codex only; CI rollup). The two test suggestions from the earlier Integrated Review were deferred by the owner's Checkpoint ("Merge, leave F1-F2") and are not re-listed.
+**Cross-source confirmations**: 0
+**CI**: pending
+
+### Findings
+- [ ] (suggestion, Local Review @ 5a625ae) Put CAMP's return code in the Shutdown reason so a crash is distinguishable from a window close in the log. Log wording only; the owner's any-exit-ends-the-launch decision stands — `marine_autonomy/launch/operator_ui_launch.py`
+
+### False positives
+- (none)
