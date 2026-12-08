@@ -52,3 +52,13 @@ issue: 461
 - [ ] Make the acceptance test check the generated launch description for both settings (respawn set versus a Shutdown on exit). Do not start CAMP.
 - [ ] List the other includers of `operator_ui_launch.py` across the workspace (grep the sim and the field launches) before the default flips, and name them in the PR.
 - [ ] Decide whether a CAMP exit that is itself caused by the launch shutting down (Ctrl-C) can trigger a second Shutdown. It is harmless, but confirm it.
+
+## Checkpoint
+**Status**: complete
+**When**: 2026-12-08 08:24 -05:00
+**By**: Claude Code Agent (claude-opus-5-5)
+**Decided-by**: owner
+**After**: issue-actions
+**Decision**: proceed
+
+Owner: "If being able to switch is not trivial, then just close the launch on exit. It's not worth overcomplicating this." The plan keeps the camp_ends_launch argument only if switching is trivial (a small, readable change, e.g. two Node actions under IfCondition/UnlessCondition); otherwise it drops the argument and simply makes CAMP not respawn and end the launch on exit. The review's 5 points are for the plan, scaled to that choice.
