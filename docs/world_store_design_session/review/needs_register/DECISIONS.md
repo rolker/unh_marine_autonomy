@@ -23,3 +23,13 @@ One line per decision, in the order made. The one-page design is rewritten from 
   processing turns out good enough for others to adopt, that is welcome. The store uses the parts of traditional
   processing that make sense, and builds its own only where our needs require it." The last sentence is also filed
   in R beside "established practice by default" (R-14).
+- **Safety is the client's; the store serves its clients** (P-13, R-01/R-03 context): the store does not own safety
+  rules. New rule for R, in Roland's direction: "The store gives its clients the data they need to do their jobs.
+  We look at what the uses need (safety of navigation, 3D visualization, and others) to find extra layers, or ways
+  of expressing the data, that serve more than one of them. We don't add a layer made for a single client. Each
+  client makes its own decisions, such as safety margins, from that data." Example kept under it: Lake Massabesic,
+  a charted 0-to-next-contour area read at its shoal limit made the area no-go; storing the middle value and half
+  the range lets the planner allow it with caution (2026-11-30). Dropped: "the store does not tilt its processing
+  toward caution" (covered by the last sentence; the record shows agents' proposals, not a field bug). The owed
+  safety review (world_store_register.md) goes to the nav stack and costmap work on the roadmap; the blunder gate
+  (eb#488) goes to the depth design's list.
