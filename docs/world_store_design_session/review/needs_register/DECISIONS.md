@@ -12,3 +12,8 @@ One line per decision, in the order made. The one-page design is rewritten from 
   line does that job); the research part goes to T6 in his words, the backbone "may include the incorporation of
   CCOM research", so the store leaves room for trying methods; the showcase and reference-implementation idea is
   project11's own goal, carried there, not dropped.
+- **How wide the uses go** (P-09, P-10): keep "not a general GIS" as a limit (no arbitrary coordinate systems, no
+  styling, no external spatial database), filed with the rules on adding complexity (R); drop ADR-0010 D12's clause
+  "an addition that serves no navigation, survey or operator-display use is out of scope", which the named uses
+  replace; keep the named uses as examples, not a closed list (P-08). ADR-0010 needs an amendment when ADRs are
+  handled.
