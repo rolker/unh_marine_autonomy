@@ -109,3 +109,24 @@ in a column `group`, exactly one of:
 
 The test for a row: which group would a reader look in to find it? A need about one data type
 still goes to the theme it serves; its `level` says it belongs in a sub-design.
+
+## Merging (2026-12-09)
+
+`group_<G>.md` holds each group's raw rows (split mechanically from `raw_*` by `retag_*`).
+`merged_<G>.md` is the merged form, one row per distinct need:
+
+| id | need | origin | from | level | in the design now | notes |
+
+- **id**: `<G>-01`, `<G>-02`, … in reading order.
+- **need**: plain words; Roland's own wording when he said it.
+- **origin**: every origin among the merged rows, strongest first (`roland`, `field`,
+  `roland-approved`, `agent`), e.g. `roland; field`.
+- **from**: the raw ids merged (A012, B044, …).
+- **in the design now**: `design` (world_store_design.md body), `sub-design: <name>`,
+  `queue` (side-thoughts queue), `notes only` (roadmap notes, registers, research), `dropped`
+  (say where), or `open` (an open question).
+- Rows are grouped under short topic headings inside the group, so the theme reads as a
+  structure, not a list.
+- The file ends with **For Roland**: conflicts between needs; `agent`-only needs that trace to
+  nothing he said and no field event (candidates to drop); field lessons the design does not
+  cover; needs marked dropped that a field lesson or his own words still support.
