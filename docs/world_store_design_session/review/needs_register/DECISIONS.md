@@ -33,3 +33,7 @@ One line per decision, in the order made. The one-page design is rewritten from 
   toward caution" (covered by the last sentence; the record shows agents' proposals, not a field bug). The owed
   safety review (world_store_register.md) goes to the nav stack and costmap work on the roadmap; the blunder gate
   (eb#488) goes to the depth design's list.
+- **Loose ends** (P-06, P-12): the design's opening sentence "The focus is marine robots; that does not mean it
+  cannot be used in other domains" (agent wording, no source) is dropped; the purpose line does its job. The NOAA
+  NBS testing ground stays dropped; its "go beyond … marine archaeology" half lives in the named uses, and
+  "NOAA-style uncrewed operations" is covered by the traditional-chain wording. **Group P closed.**
