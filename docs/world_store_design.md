@@ -407,8 +407,8 @@ live data.
   does not, such as raw sensor samples; when a recording is not on this machine, the tool
   says so.
 - **The operator sees three kinds of data apart** (goal 2), and each follows from a tile's
-  record and a project's tags: being gathered now is built from the live stream, in the
-  current session; gathered so far in the project is rebuilt, ours and within the project's
+  record and a project's tags: being gathered now is built from the live stream in the
+  current session; gathered so far is built, live or rebuilt, only from the project's
   recordings; reference is everything else.
 - **Store access and domain access.** Store access gives the individual layers, in no
   order. Domain access, used when a tool chooses to, combines layers for a purpose, such as
@@ -638,6 +638,13 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **the three kinds of data, earlier live sessions included** (Roland),
+  section review of "How tools read the store". "Gathered so far" is any tile built, live
+  or rebuilt, only from the project's recordings, so a live tile from an earlier session not
+  yet rebuilt no longer falls into reference. "Ours", never defined, is dropped; "only from
+  the project's recordings" does its work. A tile that mixes the project's recordings with
+  others is reference, which agrees with the item filed 2026-12-08 in the bathymetry design.
 
 - 2026-12-09 — **a tool says when a recording is not here** (Roland), section review of
   "How tools read the store". The entry on reading the recordings only for what the store
