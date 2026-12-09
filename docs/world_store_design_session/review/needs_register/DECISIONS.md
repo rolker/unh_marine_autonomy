@@ -67,3 +67,20 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   Roland's point: the store cannot know whether the world changed since a survey, only whether a product is older
   than its inputs, and when an outside source was last checked (ENCs). R-03 ("no information must not read as
   lethal") moves to the costmap work on the roadmap, with uma#398.
+- **Running on the boat** (R-10 to R-12): "On the boat, real-time navigation comes first. The store's programs must
+  leave it the memory and processor time it needs, so their memory use and message sizes have fixed limits that
+  don't grow with the size of the store. The boat can lose power at any moment: after a power loss, every tile that
+  was complete before it is still readable; after a restart, live collection carries on, and the data gathered
+  before the restart is still there. When a layer is updated while programs are using it, for example a chart update
+  during a mission, a program reading a tile gets either the old tile or the new one, not a partial file." Roland's
+  correction: the boat's computer is like a laptop or desktop; the limit is leaving room for real-time navigation.
+  The live builder's draft write (not crash-atomic, sonar_processing_chain.md stage 6) goes to the list of issues to
+  file when building starts.
+- **T1 opens with the live layer** (Roland): his first idea was that the live path only reads the stores and the
+  stores are not updated during operations. A live layer in the store is acceptable with conditions: live tiles are
+  written and read only by the live process; the other layers stay fixed during operations, with allowed exceptions
+  such as chart updates. Checked in code 2026-12-09: the live CUBE node takes topics (soundings best-effort,
+  keep-last queue, drops counted), publishes coverage tiles, a catalog and grid maps for the operator, and writes
+  draft/ only when draft_dir is set (restart and eviction reload); bathymetry_layer reads processed/, draft/ and
+  reference/ once at startup ("prior-only, static", eb#482); the CUBE node reads a prior store for its blunder gate.
+  Open beside it: how the costmap gets current-session depth (live messages or files).
