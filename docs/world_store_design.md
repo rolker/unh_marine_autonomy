@@ -412,9 +412,9 @@ live data.
   recordings; reference is everything else.
 - **Store access and domain access.** Store access gives the individual layers, in no
   order. Domain access, used when a tool chooses to, combines layers for a purpose, such as
-  the planning depths. Domain access is one common library, so every tool that uses it
-  shares one understanding of it. A tool can show both: the layers, and the combined
-  surface.
+  the planning depths. Domain access is one common library built on the shared reader, so
+  every tool that uses it shares one understanding of it. A tool can show both: the layers,
+  and the combined surface.
 - **The consumer owns the order.** The store does not rank its layers; a tool, or the domain
   access it uses, decides which layer wins.
 - **A safety decision never reads a value that can hide a shoal.** What that means for
@@ -638,6 +638,10 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **domain access is built on the shared reader** (Roland), section review of
+  "How tools read the store". "Store access and domain access" now says the domain-access
+  library is built on the shared reader, so the two are not read as one library.
 
 - 2026-12-09 — **the three kinds of data, earlier live sessions included** (Roland),
   section review of "How tools read the store". "Gathered so far" is any tile built, live
