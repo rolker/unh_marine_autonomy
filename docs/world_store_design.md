@@ -153,6 +153,8 @@ the records kept with them.
 - **Level**: one step of resolution in the tile grid.
 - **GGGS**: the Global Geographic Grid System, the tile grid the store uses.
 - **Live session**: one run of the live builder, from start to stop.
+- **Domain access**: a library, built on the shared reader, that combines layers for one use
+  with that use's rules, such as the planning depths.
 - **Planning depths**: the depths a planner reads, combined from the layers that cover a
   place. Not the Navigation Surface of hydrographic practice, which is a survey's own grid
   with uncertainty.
@@ -638,6 +640,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **"Domain access" defined in Terms** (Roland), section review of "How tools
+  read the store". The term was used in two entries there without a definition. Not chosen:
+  renaming it, since "domain" is the usual software word. "The consumer owns the order"
+  kept as written.
 
 - 2026-12-09 — **domain access is built on the shared reader** (Roland), section review of
   "How tools read the store". "Store access and domain access" now says the domain-access
