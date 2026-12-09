@@ -142,7 +142,7 @@ the records kept with them.
 
 - **Source**: anything as received, such as a recording, a chart, a datum grid, a cast or a
   forecast.
-- **Record about a source**: a correction, an exclusion or a tag.
+- **Record about a source**: a correction, an exclusion, a tag or a footprint.
 - **Type**: the kind of data, such as depth, backscatter, sidescan, soundings, a kind of
   feature, or a water measurement.
 - **Product**: anything in the store that was built: a tile, a set of soundings, a feature.
@@ -640,6 +640,9 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **Terms lists footprints among records about a source** (Roland), a gap
+  left by the 2026-12-08 change that made a recording's footprint a record about it.
 
 - 2026-12-09 — **"Domain access" defined in Terms** (Roland), section review of "How tools
   read the store". The term was used in two entries there without a definition. Not chosen:
