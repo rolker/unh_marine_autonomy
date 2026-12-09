@@ -404,7 +404,8 @@ live data.
 - **Products are found by asking the reader**, never by listing directories. A tool can
   search by type, place, time, level and what a product was built from.
 - **A tool reads the store for what the store holds**, and the recordings only for what it
-  does not, such as raw sensor samples.
+  does not, such as raw sensor samples; when a recording is not on this machine, the tool
+  says so.
 - **The operator sees three kinds of data apart** (goal 2), and each follows from a tile's
   record and a project's tags: being gathered now is built from the live stream, in the
   current session; gathered so far in the project is rebuilt, ours and within the project's
@@ -637,6 +638,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **a tool says when a recording is not here** (Roland), section review of
+  "How tools read the store". The entry on reading the recordings only for what the store
+  does not hold adds that a tool says so when the recording is not on this machine, since
+  the store does not hold the recordings. Not chosen: also saying where the recording is,
+  from its footprint record, which would get ahead of the open question on source tracking.
 
 - 2026-12-08 — **a project spans several deployments' layers** (Roland), open item 4 of the
   four the tightened draft left. "Recordings carry tags" adds that what a project has
