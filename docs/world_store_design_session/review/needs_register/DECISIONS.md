@@ -37,3 +37,20 @@ One line per decision, in the order made. The one-page design is rewritten from 
   cannot be used in other domains" (agent wording, no source) is dropped; the purpose line does its job. The NOAA
   NBS testing ground stays dropped; its "go beyond … marine archaeology" half lives in the named uses, and
   "NOAA-style uncrewed operations" is covered by the traditional-chain wording. **Group P closed.**
+
+## R, rules for every theme (2026-12-09)
+
+Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#742).
+
+- **Structure of R**, with plain topic names: 1 Misleading data (R-01 to R-06); 2 Losing data; 3 Running on the boat
+  (R-10 to R-12); 4 Reporting instead of restricting (R-13); 5 What clients need (the rule decided under P);
+  6 Reuse and restraint (R-14, R-16, R-17, the traditional-chain sentence, not a general GIS). Moved out: R-15
+  robotics standards to T3; R-18 "don't break what was already fixed" to OUT-work; R-07 end of a survey is not a
+  contour to T4.
+- **Losing data** (R-08, R-09, repo rule on eviction): "Most of the store is built from recordings, so a lost or
+  damaged tile can usually be rebuilt. A few things can't be rebuilt and need protecting: corrections, exclusions,
+  tags and footprints, which are written by people or tools and aren't kept anywhere else; tiles on a machine that
+  can't reach the recordings they came from, such as live tiles on the boat before the bags have been copied off;
+  and data a builder holds in memory that hasn't been written to disk yet. The store's tools must not delete or
+  overwrite any of these. Keeping the recordings themselves safe is handled by field data management." R-08 (raw
+  recordings and a checked second copy) moves to T5.
