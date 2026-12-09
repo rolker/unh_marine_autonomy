@@ -92,3 +92,11 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   format it doesn't understand reports that and reads nothing from it, because guessing could return wrong values."
   Origin: Roland 2026-12-01, "don't restrict what the boat can use in the field". Replaces the heading "The store
   informs and never blocks" (agent wording).
+- **Reuse and restraint** (R-14, R-16, R-17, traditional-chain sentence, not a general GIS): "Where a choice makes no
+  difference to our goals, we do it the way established hydrographic practice does, NOAA's in particular. We use the
+  parts of traditional hydrographic processing that make sense, and build our own only where our needs require it.
+  We don't add support for all of a format or standard, such as all of BAG or S-102, just to be complete; a feature
+  is added when one of our uses needs it. We don't keep anything that no person or program reads; for example, the
+  labels section was removed for that reason. The store is not a general GIS: one frame, no styling, and no external
+  spatial database." Dropped: the agent clause "where that works against a goal, the goal wins". The fourth bullet
+  is kept (Roland settled his 2026-11-24 "sleep on it"). **Group R closed.**
