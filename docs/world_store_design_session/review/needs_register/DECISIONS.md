@@ -54,3 +54,16 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   and data a builder holds in memory that hasn't been written to disk yet. The store's tools must not delete or
   overwrite any of these. Keeping the recordings themselves safe is handled by field data management." R-08 (raw
   recordings and a checked second copy) moves to T5.
+- **Misleading data** (R-01 to R-06): "A client must be able to tell what the store actually knows about a place.
+  When the reader answers a request, it keeps these cases separate from real data and from each other: places never
+  surveyed; places surveyed where nothing was found; products built from older inputs than the store now holds,
+  which need a rebuild; for sources fetched from outside, such as charts, when they were last checked against the
+  publisher; tiles that could not be read, and layers the reader does not recognise; a store that could not be
+  found at the configured location. None of these is passed on as a depth, or as an empty result. A build or
+  download that failed must not be recorded as current. Every value also carries the date it was observed, so a
+  client can judge its age itself. The store does not decide when data is too old. What a client does with each
+  case is its own decision; for example, whether unsurveyed water is an obstacle is up to the costmap."
+  Field cases added: unrecognised layer names (eb#364); failed fetch or build shown as current (uma#356, uma#389).
+  Roland's point: the store cannot know whether the world changed since a survey, only whether a product is older
+  than its inputs, and when an outside source was last checked (ENCs). R-03 ("no information must not read as
+  lethal") moves to the costmap work on the roadmap, with uma#398.
