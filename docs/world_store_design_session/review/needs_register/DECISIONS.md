@@ -17,3 +17,9 @@ One line per decision, in the order made. The one-page design is rewritten from 
   "an addition that serves no navigation, survey or operator-display use is out of scope", which the named uses
   replace; keep the named uses as examples, not a closed list (P-08). ADR-0010 needs an amendment when ADRs are
   handled.
+- **The traditional hydrographic chain** (P-11, T2-01, T2-25): no longer a not-goal; stated as: "**The traditional
+  hydrographic chain.** The store does not set out to replace it; it runs alongside, and export feeds it. The store
+  processes data automatically to judge its quality and to show what a final product would look like. If that
+  processing turns out good enough for others to adopt, that is welcome. The store uses the parts of traditional
+  processing that make sense, and builds its own only where our needs require it." The last sentence is also filed
+  in R beside "established practice by default" (R-14).
