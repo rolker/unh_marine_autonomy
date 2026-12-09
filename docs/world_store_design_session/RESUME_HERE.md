@@ -652,3 +652,9 @@ Then the parts split, the shared library, the roadmap.
 **STOP POINT 2026-12-09 (register merged, 83936316).** Next: walk the register with Roland, P then R then T1..T6,
 each theme as its topic headings first (structure), then its For Roland items one per message, in plain words.
 Sub-design-level rows go to their sub-design lists, not to him. The one-page design is rewritten from the result.
+
+**STOP POINT 2026-12-09 (evening, 5c19faac).** Groups P and R closed; every decision is in
+review/needs_register/DECISIONS.md. Plain style from now on (memory plain-technical-prose; agent_workspace#742).
+Next: T1, opening with Roland's live-layer conditions (live tiles written and read only by the live process; other
+layers fixed during operations, chart updates allowed) and the costmap's source of current-session depth; then T1's
+topic headings, conflicts and uncovered field lessons, and its agent-only keep/drop list.
