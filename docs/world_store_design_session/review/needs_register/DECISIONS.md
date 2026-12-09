@@ -8,3 +8,7 @@ One line per decision, in the order made. The one-page design is rewritten from 
   with seafloor mapping from the surface." Marine robotics first; seafloor mapping is the starting case, so camera
   data for collision avoidance, midwater targets and underwater vehicles are not shut out. Replaces his draft
   "…supporting seafloor mapping with marine robotics."
+- **CCOM research** (P-03, P-04, T6-01): the store's design drops "The aim" as the store's own purpose (the purpose
+  line does that job); the research part goes to T6 in his words, the backbone "may include the incorporation of
+  CCOM research", so the store leaves room for trying methods; the showcase and reference-implementation idea is
+  project11's own goal, carried there, not dropped.
