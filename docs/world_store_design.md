@@ -419,8 +419,6 @@ live data.
   and the combined surface.
 - **The consumer owns the order.** The store does not rank its layers; a tool, or the domain
   access it uses, decides which layer wins.
-- **A safety decision never reads a value that can hide a shoal.** What that means for
-  depths, charts and the planning depths is in the bathymetry design.
 - **A tool that keeps running sees the store change.** When a tile is written or replaced, a
   reader that holds it learns of it and can read the new one, without restarting and
   without having to move away and come back.
@@ -461,7 +459,7 @@ own design. The first of those is the bathymetry design,
   how passes combine, so one description of a type covers both. A coarse cell keeps more
   than one number where a single one would hide what a decision needs: for depth, the
   shoalest value as well as the mean. A coarse cell also says how much of it has data; the
-  reader's display of coarse cells and the safety rule both depend on that.
+  reader's display of coarse cells and a planner's choice of level both depend on that.
 - **Each tile says how much is lost by drawing it without the finer tiles beneath it**, as
   one number. A parent's is never smaller than its children's. A tool picks a level with
   one rule for every type: refine until that loss is smaller than a pixel on screen. A tile
@@ -640,6 +638,16 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **the shoal rule leaves the top level** (Roland), section review of "How
+  tools read the store". "A safety decision never reads a value that can hide a shoal" is
+  dropped here: how the planner and costmap read depths is the consumer's business, settled
+  by testing with them, as "the consumer owns the order" says. What the store owes them
+  stays in "Coarser levels" (a coarse cell keeps the shoalest value as well as the mean,
+  and its coverage), which now names a planner's choice of level instead of the safety
+  rule. The rules stay in the bathymetry design as a starting point. A coarse depth cell as
+  the middle value and half-width of its range, like a charted depth range, went to that
+  design's list as an alternative to the four bands.
 
 - 2026-12-09 — **Terms lists footprints among records about a source** (Roland), a gap
   left by the 2026-12-08 change that made a recording's footprint a record about it.

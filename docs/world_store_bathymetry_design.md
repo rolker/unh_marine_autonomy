@@ -85,6 +85,10 @@ passes combine is stated per type".*
 
 *Moved from "How tools read the store" and from "Features".*
 
+These rules are the starting point for the planner and the costmap, which are consumers
+and own how they read depths. They are settled by testing with those consumers, not fixed
+by the store's design (Roland, 2026-12-09).
+
 - **A safety decision never reads a value that can hide a shoal.** A planner may work at a
   coarse level, as a long transit needs, when it reads the shoalest value and knows how much
   of the cell has data. A mean never clears water. Where a coarse cell does not clear, the
@@ -203,6 +207,12 @@ design." Nothing below is decided. Each item says where its material is.
     deployment. Showing only "gathered so far in this project" then needs the tile's record
     of its recordings; how a display treats such a tile (shown whole, flagged, or rebuilt for
     the project) is not decided.
+20. **A coarse depth cell as the middle value and half-width of its range** (from the store's
+    design, 2026-12-09). The four bands of a coarse cell (shoalest, mean, count, σ) could be
+    replaced or joined by the middle of its shoalest and deepest with half the spread, the
+    form a charted depth range already has, so a planner reads charts and coarse survey
+    cells one way. Open: how it combines with the survey's own σ, and what the Massabesic
+    measurement (a mean hid the shoalest by more than σ in 56 % of cells) says for it.
 
 **Parked by Roland, listed so they are not lost**
 
