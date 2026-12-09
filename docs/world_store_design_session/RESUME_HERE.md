@@ -623,3 +623,17 @@ the shared library, the roadmap.
 **STOP POINT 2026-12-08 (late).** Next: Roland's review of the rest of the design, starting from a one-page map
 (one sentence per section saying what it decides; he marks what to open). Then the parts split, the shared
 library, the roadmap.
+
+- 2026-12-09: section map written (review/SECTION_MAP_2026-12-08.md, b6e03afc); Roland opened section 6, "How
+  tools read the store", one entry per message. Kept: one shared reader, products found by asking, consumer owns
+  the order, running tools see changes, bands by meaning, format version, unreadable kept apart from no data.
+  Changed: a tool says when a recording is not on this machine; the three kinds of data take earlier live
+  sessions into "gathered so far" and drop "ours"; domain access is built on the shared reader and is defined in
+  Terms; bounded reads in one sentence. Dropped to the consumers: the shoal rule (stays in the bathymetry design
+  as a starting point, settled by testing with planner and costmap; bathymetry item 20, coarse depth as a range)
+  and coarse-cell display (queued for the shared library). Terms lists footprints. Queued: the reader's
+  languages, a third lookup (source to products), coarse-cell display, the reader's read behaviour.
+
+**STOP POINT 2026-12-09.** Section 6 done. Next: Roland picks the next section from the map (suggested: 7, what
+every gridded type has; then 11, open questions, where source tracking is partly answered by the footprint).
+Then the parts split, the shared library, the roadmap.
