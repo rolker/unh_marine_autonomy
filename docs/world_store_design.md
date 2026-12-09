@@ -424,10 +424,6 @@ live data.
   without having to move away and come back.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
-- **Coarse cells.** A cell at a coarse level stands for one pixel of a view at that scale.
-  When only a coarse tile is loaded, a tool shows its value and its coverage until finer
-  data loads: children that have data take the parent's value, and children without stay
-  empty.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
   for, never by the size of the store. It reports progress, can be cancelled, can run off
   the display thread, and gives usable partial results.
@@ -638,6 +634,12 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **"Coarse cells" leaves the design** (Roland), section review of "How tools
+  read the store". How a tool shows a coarse tile until finer data loads is display
+  behaviour, the consumer's business; it went to the side-thoughts queue for the shared
+  library discussion. Showing which children have data needs more than the coverage
+  fraction "Coarser levels" promises, which ties it to the queued coverage-mask item.
 
 - 2026-12-09 — **the shoal rule leaves the top level** (Roland), section review of "How
   tools read the store". "A safety decision never reads a value that can hide a shoal" is
