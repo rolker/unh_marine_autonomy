@@ -71,3 +71,41 @@ row with these columns, in this order:
   needs to see what was dropped.
 - Start the file with a short header: source group, files read (with line counts), files
   skipped and why, row count, and a count by origin and by theme.
+
+## The agreed structure (Roland, 2026-12-09)
+
+After the raw extraction, 134 of 950 rows fitted no theme. Roland agreed to this structure
+("this seems to carve out the whole into more approachable parts"). Rows are re-sorted into it
+in a column `group`, exactly one of:
+
+- `P` purpose: what the store is for overall ("Provide a common data backbone supporting
+  seafloor mapping with marine robotics").
+- `R` rules for every theme: needs that hold across all themes and are not about one of them:
+  never mislead (missing, stale, unreadable or unsurveyed data never looks like safe water or
+  like "nothing there", and no-information is not read as lethal either); never lose data (a
+  good tile, a recording, a record); the store informs and never blocks (the person or tool
+  decides); established practice by default; no added complexity for completeness; nothing
+  kept that nothing reads.
+- `T1` during a mission (live operations): live data for the robot and operator, bandwidth,
+  timely over exact, static reference data supplied to live operations, the live layer.
+- `T2` after a mission (processing and analysis): collected once, raw export to a traditional
+  hydrographic pipeline, automatic processing to representative products soon after, exploring
+  all data together, quality assessment, reference data prepared for the next deployment.
+- `T3` sources and what is built from them: recordings and supporting formats, source identity,
+  records about sources, what recordings must carry, building, rebuilding, a product's record.
+- `T4` making the data work together: frame, tile grid and levels, bands, uncertainty in values,
+  features and vector data, reading the store, domain access.
+- `T5` several machines and the links between them: stores on several machines, links of
+  different cost and bandwidth, where a product is built, store sync, records added on two
+  machines, getting recordings off the boat (field data management, as it touches the store).
+  Live delivery stays in T1.
+- `T6` room for research: the store as a lab for CCOM methods, trials beside what is in use,
+  revisable process-derived decisions, tracking practice and deviations for papers, upstream
+  contribution.
+- `OUT-work`: how the design work is done (one item per message, plain words, design before
+  build, …). Goes to the session README, not the design.
+- `OUT-roadmap`: order of work, testing and validation plans, reading lists, first build.
+- `OUT-scope`: outside the store altogether (application hygiene, other projects).
+
+The test for a row: which group would a reader look in to find it? A need about one data type
+still goes to the theme it serves; its `level` says it belongs in a sub-design.
