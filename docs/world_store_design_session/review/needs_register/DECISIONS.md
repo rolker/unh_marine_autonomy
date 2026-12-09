@@ -84,3 +84,11 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   draft/ only when draft_dir is set (restart and eviction reload); bathymetry_layer reads processed/, draft/ and
   reference/ once at startup ("prior-only, static", eb#482); the CUBE node reads a prior store for its blunder gate.
   Open beside it: how the costmap gets current-session depth (live messages or files).
+- **Reporting instead of restricting** (R-13; tension with format refusal): "The store does not stop the boat or an
+  operator from using data. If something about a product is unusual, for example its date is unknown, it failed a
+  check during the build, or its layer is part-way through a rebuild, the product's record says so, and the person
+  or program using it decides what to do. There are two kinds of exception: rules that protect data (recordings are
+  not rewritten, and a writer must not save over a tile it could not read); and a reader that finds a store in a
+  format it doesn't understand reports that and reads nothing from it, because guessing could return wrong values."
+  Origin: Roland 2026-12-01, "don't restrict what the boat can use in the field". Replaces the heading "The store
+  informs and never blocks" (agent wording).
