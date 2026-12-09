@@ -637,3 +637,18 @@ library, the roadmap.
 **STOP POINT 2026-12-09.** Section 6 done. Next: Roland picks the next section from the map (suggested: 7, what
 every gridded type has; then 11, open questions, where source tracking is partly answered by the footprint).
 Then the parts split, the shared library, the roadmap.
+
+- 2026-12-09 (later): Roland asked where we are in the big picture ("still chewing on too large of a bite"). One-page
+  draft (review/ONE_PAGE_DRAFT_2026-12-09.md) -> his notes (review/ONE_PAGE_NOTES_2026-12-09.md): the 14 promises
+  read as a grab bag; much approved wording is "clever sounding AI style" hiding his intent; purpose line is his:
+  "Provide a common data backbone supporting seafloor mapping with marine robotics." He asked how to make sure months
+  of discussion and field attempts are covered -> NEEDS REGISTER (review/needs_register/, README has the method):
+  950 raw rows from four source groups; structure agreed by Roland: P, R (rules for every theme), T1 during a
+  mission, T2 after a mission, T3 sources and builds, T4 data working together, T5 several machines and links (new),
+  T6 room for research (new); OUT-work / OUT-roadmap / OUT-scope outside the design. Merged: P 13, R 18, T1 65,
+  T2 58, T3 176, T4 171, T5 37, T6 16 (554 needs); each merged file ends with "For Roland" (conflicts, agent-only
+  candidates to drop, field lessons not covered, dropped needs still supported).
+
+**STOP POINT 2026-12-09 (register merged, 83936316).** Next: walk the register with Roland, P then R then T1..T6,
+each theme as its topic headings first (structure), then its For Roland items one per message, in plain words.
+Sub-design-level rows go to their sub-design lists, not to him. The one-page design is rewritten from the result.
