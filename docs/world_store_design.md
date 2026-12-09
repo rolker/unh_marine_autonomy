@@ -425,8 +425,7 @@ live data.
 - **Bands by meaning.** A tool asks for a band by what it holds, such as the uncertainty of
   depth, and not by its position in the file.
 - **Reads are bounded and can be cancelled.** A read is bounded by the box and level asked
-  for, never by the size of the store. It reports progress, can be cancelled, can run off
-  the display thread, and gives usable partial results.
+  for, never by the size of the store, and can be stopped at any time.
 - **Format version.** A store declares its format version, starting with the baseline ready
   for the 2027 field season; nothing before that baseline is supported. The reader checks
   the version and refuses loudly what it cannot read.
@@ -634,6 +633,11 @@ checked against the goals on 2026-11-24 and 2026-11-30. What each became is in t
 log; rev 3's own text for each is in the roadmap notes.
 
 ## Change log
+
+- 2026-12-09 — **bounded reads, one sentence** (Roland), section review of "How tools read
+  the store". The entry keeps the promise about the store (a read costs what was asked, not
+  the store's size, and can be stopped); the reader's behaviour (progress, off the display
+  thread, usable partial results) went to the side-thoughts queue for the shared library.
 
 - 2026-12-09 — **"Coarse cells" leaves the design** (Roland), section review of "How tools
   read the store". How a tool shows a coarse tile until finer data loads is display
