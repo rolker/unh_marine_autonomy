@@ -122,3 +122,9 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   general part is rule 3). Moved out: "Reading depths safely for a decision" (T1-20 to T1-27) to the depth design's
   list, since those rules are the client's to settle by testing; the T1-21/T1-22 coarse-estimate conflict goes with
   them.
+- **Live data in a rebuild's holes** (T1-35; conflict with ADR-0010 D8): answered by the layering. Live and rebuilt
+  data are separate layers and the client sets the order; a client that puts the rebuilt layer above the live
+  layer gets rebuilt data where it exists and live data in its holes (the 2026 field rule); a client that leaves
+  the live layer out gets rebuilt data only. No cell clearing in the store. Dropped from the design's open
+  questions. Moved to the lower-level list: when a live layer can be deleted after a rebuild covers it, with T1-36
+  (how a machine knows the full data has arrived).
