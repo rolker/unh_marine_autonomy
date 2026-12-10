@@ -149,3 +149,10 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
 - **Left to the client** (T1-08 uma#296, T1-10 uma#294): nothing new at the design level. Both go to the costmap and
   planner work on the roadmap with their open issues; T1-08 (surveyed depths relaxing a charted caution) also goes
   on the depth design's list as a rule for the planning depths. Field lessons for T1 done.
+- **Agent-only needs in T1**: T1-11 (a recording names the store build in force) kept, moved to T3. T1-12 (costmap
+  plugin layer) dropped from the design, to the costmap work. T1-50 kept under "Efficient use of bandwidth" as
+  "Catching up over the link never delays what the mission needs now"; the priority order to the lower-level list.
+  T1-52 and T1-55 to the lower-level list (live delivery). T1-59 to the lower-level list (backscatter and sidescan).
+  T1-38's two-operator sentence kept; its DriX-style telemetry dropped (not the store's job). T1-63's moving window
+  with named layers to the lower-level list; the need (memory bounded by the working window) stays. T1-23 and T1-24
+  went earlier with the depth-reading rows. **Group T1 closed.**

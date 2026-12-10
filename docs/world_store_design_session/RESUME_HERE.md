@@ -171,7 +171,13 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## STOP POINT 2026-10-02 (Roland shut down mid-walk-through)
+## STOP POINT 2026-12-10. Groups P, R and T1 closed (review/needs_register/DECISIONS.md). T1: live-layer
+conditions; costmap current-session depth to the costmap work; seven topics; depth-reading rows (T1-20 to T1-27) to
+the depth design's list; T1-35 and T1-34 answered by layering; T1-19 dropped, interim chart rule to the build list;
+priors-on-boat need added (flow to T5); data-flowing need added; agent-only list applied. Next: T2 (after a
+mission, 58 needs): topic headings first, then conflicts, uncovered field lessons, agent-only list.
+
+STOP POINT 2026-10-02 (Roland shut down mid-walk-through)
 Everything is committed and pushed on the design branch (head 045ce13, draft PR 392). The design document opens with
 goals (four), what follows, "Live tiles and rebuilt tiles", open questions.
 History review done; walking its findings ONE AT A TIME with Roland (he refused a batch edit). Log with his words and
