@@ -133,3 +133,6 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   exception) make it unnecessary once built. Until writers replace tiles in one step, "regenerate charts only while
   navigation is down, checked, not assumed" goes on the list of issues to file when building starts, with the
   draft-write defect. Whether a running costmap sees the update is the costmap work (eb#482).
+- **Priors on the boat** (T1-15; eb#434, Massabesic 2026-09-02): added to "Reference data on the boat": "Before a
+  deployment, the reference data the boat will need (charts, datums, earlier surveys of the area) is on the boat."
+  How it gets there (the shore-to-boat flow, eb#491 on hold) goes to T5.
