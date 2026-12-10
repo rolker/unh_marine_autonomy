@@ -142,3 +142,5 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   and a wrong configuration can each be told apart from normal operation." To the lower-level list for live
   delivery and display: newest valid sample wins; an empty sample never punches a hole; a freshness signal on live
   tiles.
+- **Live data overwriting rebuilt data** (T1-34, uma#308): answered by the layering. The rewrite's live-layer topic
+  gets: "The live process writes only to its own layer, so continuing to survey never replaces rebuilt data."
