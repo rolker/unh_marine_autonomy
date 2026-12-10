@@ -136,3 +136,9 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
 - **Priors on the boat** (T1-15; eb#434, Massabesic 2026-09-02): added to "Reference data on the boat": "Before a
   deployment, the reference data the boat will need (charts, datums, earlier surveys of the area) is on the boat."
   How it gets there (the shore-to-boat flow, eb#491 on hold) goes to T5.
+- **Seeing that data is flowing** (T1-45 uma#177, T1-53 uma#354, T1-64 cube#113): one need added to "Keeping the
+  operator informed": "The operator can tell that data is flowing: that the sonar is producing data, the live
+  builder is using it, and the results are reaching the display. A stopped sonar, a stalled builder, a quiet link
+  and a wrong configuration can each be told apart from normal operation." To the lower-level list for live
+  delivery and display: newest valid sample wins; an empty sample never punches a hole; a freshness signal on live
+  tiles.
