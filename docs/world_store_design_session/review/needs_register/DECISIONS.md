@@ -112,3 +112,6 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   layer is read like any other layer until rebuilt tiles replace it." Settles the T1-02 / T1-33 conflict: the store
   plays a role on the boat under these conditions. Today's bathymetry_layer reading draft/ at startup fits the last
   sentence. Still open: how the costmap gets depth from the current session.
+- **Costmap and current-session depth** (T1-04, T1-05): not a design-level question (Roland: lower-level detail).
+  No wording added; the live-layer conditions are enough. Moves to the costmap work on the roadmap, with eb#482.
+  Checked 2026-12-10: bathymetry_layer has no topic input and reads the store once at startup.
