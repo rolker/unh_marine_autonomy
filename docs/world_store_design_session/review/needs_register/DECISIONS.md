@@ -144,3 +144,5 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   tiles.
 - **Live data overwriting rebuilt data** (T1-34, uma#308): answered by the layering. The rewrite's live-layer topic
   gets: "The live process writes only to its own layer, so continuing to survey never replaces rebuilt data."
+- **Operator display cache** (T1-57 camp#163, camp#191; T1-58 camp#171): nothing added to the design; T1-56 holds the
+  design-level need. Both move to the lower-level list for live delivery and display (CAMP's side).
