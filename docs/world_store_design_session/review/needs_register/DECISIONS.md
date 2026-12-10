@@ -115,3 +115,10 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
 - **Costmap and current-session depth** (T1-04, T1-05): not a design-level question (Roland: lower-level detail).
   No wording added; the live-layer conditions are enough. Moves to the costmap work on the roadmap, with eb#482.
   Checked 2026-12-10: bathymetry_layer has no topic input and reads the store once at startup.
+- **Structure of T1** ("During a mission"): 1 The live layer (T1-01, T1-02, T1-32 to T1-37, after the conditions);
+  2 Live decisions on the robot (T1-03 to T1-12); 3 Reference data on the boat (T1-13 to T1-19); 4 Being exact
+  against a useful product in a given time (T1-28 to T1-31); 5 Keeping the operator informed (T1-38 to T1-48);
+  6 Efficient use of bandwidth (T1-49 to T1-59); 7 Holding up on the boat (T1-60 to T1-65, live-specific only; the
+  general part is rule 3). Moved out: "Reading depths safely for a decision" (T1-20 to T1-27) to the depth design's
+  list, since those rules are the client's to settle by testing; the T1-21/T1-22 coarse-estimate conflict goes with
+  them.
