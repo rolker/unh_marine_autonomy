@@ -128,3 +128,8 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   the live layer out gets rebuilt data only. No cell clearing in the store. Dropped from the design's open
   questions. Moved to the lower-level list: when a live layer can be deleted after a rebuild covers it, with T1-36
   (how a machine knows the full data has arrived).
+- **Chart updates while navigating** (T1-19): dropped from the design. Rule 3 (a reader gets the old tile or the new
+  one, never a partial file) and the live-layer conditions (a chart update during operations is an allowed
+  exception) make it unnecessary once built. Until writers replace tiles in one step, "regenerate charts only while
+  navigation is down, checked, not assumed" goes on the list of issues to file when building starts, with the
+  draft-write defect. Whether a running costmap sees the update is the costmap work (eb#482).
