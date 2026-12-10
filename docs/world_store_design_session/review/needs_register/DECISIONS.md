@@ -100,3 +100,15 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   labels section was removed for that reason. The store is not a general GIS: one frame, no styling, and no external
   spatial database." Dropped: the agent clause "where that works against a goal, the goal wins". The fourth bullet
   is kept (Roland settled his 2026-11-24 "sleep on it"). **Group R closed.**
+
+## Group T1: during a mission (2026-12-10)
+
+- **The live layer** (T1-02, T1-33, T1-37; Roland's conditions of 2026-12-09): "The live layer is different from the
+  rest of the store. Its tiles are built during the mission from ROS topics, not from recordings, and the live
+  builder may drop data when its queues fill. They feed the operator's display and may feed the costmap. The store
+  holds a live layer on these conditions: only the live process writes and reads the live tiles of the current
+  session; the other layers stay fixed during operations, with allowed exceptions such as a new chart edition; and,
+  when it's practical, tiles rebuilt from the recordings replace the live tiles. Once its session has ended, a live
+  layer is read like any other layer until rebuilt tiles replace it." Settles the T1-02 / T1-33 conflict: the store
+  plays a role on the boat under these conditions. Today's bathymetry_layer reading draft/ at startup fits the last
+  sentence. Still open: how the costmap gets depth from the current session.
