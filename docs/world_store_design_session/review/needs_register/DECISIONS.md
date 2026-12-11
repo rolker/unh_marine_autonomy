@@ -1,0 +1,263 @@
+# Needs register: Roland's decisions
+
+One line per decision, in the order made. The one-page design is rewritten from these.
+
+## P, purpose (2026-12-09)
+
+- **Purpose line** (P-01, P-02, P-06, P-07, P-08): "Provide a common data backbone for marine robotics, starting
+  with seafloor mapping from the surface." Marine robotics first; seafloor mapping is the starting case, so camera
+  data for collision avoidance, midwater targets and underwater vehicles are not shut out. Replaces his draft
+  "…supporting seafloor mapping with marine robotics."
+- **CCOM research** (P-03, P-04, T6-01): the store's design drops "The aim" as the store's own purpose (the purpose
+  line does that job); the research part goes to T6 in his words, the backbone "may include the incorporation of
+  CCOM research", so the store leaves room for trying methods; the showcase and reference-implementation idea is
+  project11's own goal, carried there, not dropped.
+- **How wide the uses go** (P-09, P-10): keep "not a general GIS" as a limit (no arbitrary coordinate systems, no
+  styling, no external spatial database), filed with the rules on adding complexity (R); drop ADR-0010 D12's clause
+  "an addition that serves no navigation, survey or operator-display use is out of scope", which the named uses
+  replace; keep the named uses as examples, not a closed list (P-08). ADR-0010 needs an amendment when ADRs are
+  handled.
+- **The traditional hydrographic chain** (P-11, T2-01, T2-25): no longer a not-goal; stated as: "**The traditional
+  hydrographic chain.** The store does not set out to replace it; it runs alongside, and export feeds it. The store
+  processes data automatically to judge its quality and to show what a final product would look like. If that
+  processing turns out good enough for others to adopt, that is welcome. The store uses the parts of traditional
+  processing that make sense, and builds its own only where our needs require it." The last sentence is also filed
+  in R beside "established practice by default" (R-14).
+- **Safety is the client's; the store serves its clients** (P-13, R-01/R-03 context): the store does not own safety
+  rules. New rule for R, in Roland's direction: "The store gives its clients the data they need to do their jobs.
+  We look at what the uses need (safety of navigation, 3D visualization, and others) to find extra layers, or ways
+  of expressing the data, that serve more than one of them. We don't add a layer made for a single client. Each
+  client makes its own decisions, such as safety margins, from that data." Example kept under it: Lake Massabesic,
+  a charted 0-to-next-contour area read at its shoal limit made the area no-go; storing the middle value and half
+  the range lets the planner allow it with caution (2026-11-30). Dropped: "the store does not tilt its processing
+  toward caution" (covered by the last sentence; the record shows agents' proposals, not a field bug). The owed
+  safety review (world_store_register.md) goes to the nav stack and costmap work on the roadmap; the blunder gate
+  (eb#488) goes to the depth design's list.
+- **Loose ends** (P-06, P-12): the design's opening sentence "The focus is marine robots; that does not mean it
+  cannot be used in other domains" (agent wording, no source) is dropped; the purpose line does its job. The NOAA
+  NBS testing ground stays dropped; its "go beyond … marine archaeology" half lives in the named uses, and
+  "NOAA-style uncrewed operations" is covered by the traditional-chain wording. **Group P closed.**
+
+## R, rules for every theme (2026-12-09)
+
+Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#742).
+
+- **Structure of R**, with plain topic names: 1 Misleading data (R-01 to R-06); 2 Losing data; 3 Running on the boat
+  (R-10 to R-12); 4 Reporting instead of restricting (R-13); 5 What clients need (the rule decided under P);
+  6 Reuse and restraint (R-14, R-16, R-17, the traditional-chain sentence, not a general GIS). Moved out: R-15
+  robotics standards to T3; R-18 "don't break what was already fixed" to OUT-work; R-07 end of a survey is not a
+  contour to T4.
+- **Losing data** (R-08, R-09, repo rule on eviction): "Most of the store is built from recordings, so a lost or
+  damaged tile can usually be rebuilt. A few things can't be rebuilt and need protecting: corrections, exclusions,
+  tags and footprints, which are written by people or tools and aren't kept anywhere else; tiles on a machine that
+  can't reach the recordings they came from, such as live tiles on the boat before the bags have been copied off;
+  and data a builder holds in memory that hasn't been written to disk yet. The store's tools must not delete or
+  overwrite any of these. Keeping the recordings themselves safe is handled by field data management." R-08 (raw
+  recordings and a checked second copy) moves to T5.
+- **Misleading data** (R-01 to R-06): "A client must be able to tell what the store actually knows about a place.
+  When the reader answers a request, it keeps these cases separate from real data and from each other: places never
+  surveyed; places surveyed where nothing was found; products built from older inputs than the store now holds,
+  which need a rebuild; for sources fetched from outside, such as charts, when they were last checked against the
+  publisher; tiles that could not be read, and layers the reader does not recognise; a store that could not be
+  found at the configured location. None of these is passed on as a depth, or as an empty result. A build or
+  download that failed must not be recorded as current. Every value also carries the date it was observed, so a
+  client can judge its age itself. The store does not decide when data is too old. What a client does with each
+  case is its own decision; for example, whether unsurveyed water is an obstacle is up to the costmap."
+  Field cases added: unrecognised layer names (eb#364); failed fetch or build shown as current (uma#356, uma#389).
+  Roland's point: the store cannot know whether the world changed since a survey, only whether a product is older
+  than its inputs, and when an outside source was last checked (ENCs). R-03 ("no information must not read as
+  lethal") moves to the costmap work on the roadmap, with uma#398.
+- **Running on the boat** (R-10 to R-12): "On the boat, real-time navigation comes first. The store's programs must
+  leave it the memory and processor time it needs, so their memory use and message sizes have fixed limits that
+  don't grow with the size of the store. The boat can lose power at any moment: after a power loss, every tile that
+  was complete before it is still readable; after a restart, live collection carries on, and the data gathered
+  before the restart is still there. When a layer is updated while programs are using it, for example a chart update
+  during a mission, a program reading a tile gets either the old tile or the new one, not a partial file." Roland's
+  correction: the boat's computer is like a laptop or desktop; the limit is leaving room for real-time navigation.
+  The live builder's draft write (not crash-atomic, sonar_processing_chain.md stage 6) goes to the list of issues to
+  file when building starts.
+- **T1 opens with the live layer** (Roland): his first idea was that the live path only reads the stores and the
+  stores are not updated during operations. A live layer in the store is acceptable with conditions: live tiles are
+  written and read only by the live process; the other layers stay fixed during operations, with allowed exceptions
+  such as chart updates. Checked in code 2026-12-09: the live CUBE node takes topics (soundings best-effort,
+  keep-last queue, drops counted), publishes coverage tiles, a catalog and grid maps for the operator, and writes
+  draft/ only when draft_dir is set (restart and eviction reload); bathymetry_layer reads processed/, draft/ and
+  reference/ once at startup ("prior-only, static", eb#482); the CUBE node reads a prior store for its blunder gate.
+  Open beside it: how the costmap gets current-session depth (live messages or files).
+- **Reporting instead of restricting** (R-13; tension with format refusal): "The store does not stop the boat or an
+  operator from using data. If something about a product is unusual, for example its date is unknown, it failed a
+  check during the build, or its layer is part-way through a rebuild, the product's record says so, and the person
+  or program using it decides what to do. There are two kinds of exception: rules that protect data (recordings are
+  not rewritten, and a writer must not save over a tile it could not read); and a reader that finds a store in a
+  format it doesn't understand reports that and reads nothing from it, because guessing could return wrong values."
+  Origin: Roland 2026-12-01, "don't restrict what the boat can use in the field". Replaces the heading "The store
+  informs and never blocks" (agent wording).
+- **Reuse and restraint** (R-14, R-16, R-17, traditional-chain sentence, not a general GIS): "Where a choice makes no
+  difference to our goals, we do it the way established hydrographic practice does, NOAA's in particular. We use the
+  parts of traditional hydrographic processing that make sense, and build our own only where our needs require it.
+  We don't add support for all of a format or standard, such as all of BAG or S-102, just to be complete; a feature
+  is added when one of our uses needs it. We don't keep anything that no person or program reads; for example, the
+  labels section was removed for that reason. The store is not a general GIS: one frame, no styling, and no external
+  spatial database." Dropped: the agent clause "where that works against a goal, the goal wins". The fourth bullet
+  is kept (Roland settled his 2026-11-24 "sleep on it"). **Group R closed.**
+
+## Group T1: during a mission (2026-12-10)
+
+- **The live layer** (T1-02, T1-33, T1-37; Roland's conditions of 2026-12-09): "The live layer is different from the
+  rest of the store. Its tiles are built during the mission from ROS topics, not from recordings, and the live
+  builder may drop data when its queues fill. They feed the operator's display and may feed the costmap. The store
+  holds a live layer on these conditions: only the live process writes and reads the live tiles of the current
+  session; the other layers stay fixed during operations, with allowed exceptions such as a new chart edition; and,
+  when it's practical, tiles rebuilt from the recordings replace the live tiles. Once its session has ended, a live
+  layer is read like any other layer until rebuilt tiles replace it." Settles the T1-02 / T1-33 conflict: the store
+  plays a role on the boat under these conditions. Today's bathymetry_layer reading draft/ at startup fits the last
+  sentence. Still open: how the costmap gets depth from the current session.
+- **Costmap and current-session depth** (T1-04, T1-05): not a design-level question (Roland: lower-level detail).
+  No wording added; the live-layer conditions are enough. Moves to the costmap work on the roadmap, with eb#482.
+  Checked 2026-12-10: bathymetry_layer has no topic input and reads the store once at startup.
+- **Structure of T1** ("During a mission"): 1 The live layer (T1-01, T1-02, T1-32 to T1-37, after the conditions);
+  2 Live decisions on the robot (T1-03 to T1-12); 3 Reference data on the boat (T1-13 to T1-19); 4 Being exact
+  against a useful product in a given time (T1-28 to T1-31); 5 Keeping the operator informed (T1-38 to T1-48);
+  6 Efficient use of bandwidth (T1-49 to T1-59); 7 Holding up on the boat (T1-60 to T1-65, live-specific only; the
+  general part is rule 3). Moved out: "Reading depths safely for a decision" (T1-20 to T1-27) to the depth design's
+  list, since those rules are the client's to settle by testing; the T1-21/T1-22 coarse-estimate conflict goes with
+  them.
+- **Live data in a rebuild's holes** (T1-35; conflict with ADR-0010 D8): answered by the layering. Live and rebuilt
+  data are separate layers and the client sets the order; a client that puts the rebuilt layer above the live
+  layer gets rebuilt data where it exists and live data in its holes (the 2026 field rule); a client that leaves
+  the live layer out gets rebuilt data only. No cell clearing in the store. Dropped from the design's open
+  questions. Moved to the lower-level list: when a live layer can be deleted after a rebuild covers it, with T1-36
+  (how a machine knows the full data has arrived).
+- **Chart updates while navigating** (T1-19): dropped from the design. Rule 3 (a reader gets the old tile or the new
+  one, never a partial file) and the live-layer conditions (a chart update during operations is an allowed
+  exception) make it unnecessary once built. Until writers replace tiles in one step, "regenerate charts only while
+  navigation is down, checked, not assumed" goes on the list of issues to file when building starts, with the
+  draft-write defect. Whether a running costmap sees the update is the costmap work (eb#482).
+- **Priors on the boat** (T1-15; eb#434, Massabesic 2026-09-02): added to "Reference data on the boat": "Before a
+  deployment, the reference data the boat will need (charts, datums, earlier surveys of the area) is on the boat."
+  How it gets there (the shore-to-boat flow, eb#491 on hold) goes to T5.
+- **Seeing that data is flowing** (T1-45 uma#177, T1-53 uma#354, T1-64 cube#113): one need added to "Keeping the
+  operator informed": "The operator can tell that data is flowing: that the sonar is producing data, the live
+  builder is using it, and the results are reaching the display. A stopped sonar, a stalled builder, a quiet link
+  and a wrong configuration can each be told apart from normal operation." To the lower-level list for live
+  delivery and display: newest valid sample wins; an empty sample never punches a hole; a freshness signal on live
+  tiles.
+- **Live data overwriting rebuilt data** (T1-34, uma#308): answered by the layering. The rewrite's live-layer topic
+  gets: "The live process writes only to its own layer, so continuing to survey never replaces rebuilt data."
+- **Operator display cache** (T1-57 camp#163, camp#191; T1-58 camp#171): nothing added to the design; T1-56 holds the
+  design-level need. Both move to the lower-level list for live delivery and display (CAMP's side).
+- **Left to the client** (T1-08 uma#296, T1-10 uma#294): nothing new at the design level. Both go to the costmap and
+  planner work on the roadmap with their open issues; T1-08 (surveyed depths relaxing a charted caution) also goes
+  on the depth design's list as a rule for the planning depths. Field lessons for T1 done.
+- **Agent-only needs in T1**: T1-11 (a recording names the store build in force) kept, moved to T3. T1-12 (costmap
+  plugin layer) dropped from the design, to the costmap work. T1-50 kept under "Efficient use of bandwidth" as
+  "Catching up over the link never delays what the mission needs now"; the priority order to the lower-level list.
+  T1-52 and T1-55 to the lower-level list (live delivery). T1-59 to the lower-level list (backscatter and sidescan).
+  T1-38's two-operator sentence kept; its DriX-style telemetry dropped (not the store's job). T1-63's moving window
+  with named layers to the lower-level list; the need (memory bounded by the working window) stays. T1-23 and T1-24
+  went earlier with the depth-reading rows. **Group T1 closed.**
+
+## Group T2: after a mission (2026-12-10)
+
+- **Structure of T2** ("After a mission"): 1 Collected once: raw data for a traditional pipeline (T2-07 to T2-10);
+  2 A product for someone who doesn't know ROS (T2-11 to T2-24); 3 Processing automatically to good representative
+  products (T2-25 to T2-32); 4 Explored shortly after a mission (T2-39 to T2-49); 5 Reference data back on the boat
+  for the next deployment (T2-50, T2-51); 6 Cleaning and a person's review (T2-52 to T2-57); 7 Tuning processing
+  settings on a small area (T2-58). Moved out: T2-01 to T2-03 already settled by P (traditional chain) and rule 6,
+  which also settles the T2-01 / T2-25 conflict; T2-04 to T2-06 (BAG and S-102 export details) to the lower-level
+  export list; T2-33 to T2-38 (depth-processing details) to the depth design's list.
+- **Cleaning** (T2-52 against T2-54; R7 September verdict): "The store keeps marks on soundings, made by automatic
+  filters or by a person, and every rebuild honours them. Cleaning by hand is not a goal. A tool for it would be a
+  client of the store, for example part of the explorer, and would be built only if target search or archaeology
+  needs it." The review tool ("biggest unbuilt human-facing gap") goes to the roadmap as a possible future client.
+- **Outliers in products** (T2-27; eb#488, cube#110, cube#98): added to "Processing automatically": "Obvious
+  outliers, such as depths far below anything real, don't reach products as ordinary values. The build rejects them
+  or marks them, and the build report counts them." Gate details stay on the depth design's list (eb#488); the
+  colour ramp is the display's concern.
+- **The chain from survey to products** (T2-26, T2-50; eb#491): added to "Processing automatically": "When a
+  deployment's recordings are available, processing starts by itself and runs to finished products, with no one
+  starting scripts by hand." Where it runs goes to T5, kept open: on the boat, or ashore, and ashore may mean in the
+  cloud (Roland). How products get back to the boat also goes to T5. How the chain is built stays with field data
+  management (item 3).
+- **Build speed** (T2-28, T2-49, T2-31; cube#111): nothing added to the design, which has the time targets. "Measure a
+  full build against the targets" goes on the list for when building starts, with the 2026-10-01 figures (about
+  110,000 pings a minute per process, about 3x with four, about 42 min extrapolated for 12 M pings; 13 to 15 s for
+  a 50 m box, mostly opening bags) as the starting point. T2-31 (parallel builds need local copies; NAS too slow)
+  goes to T5.
+- **Testing exports** (T2-10, mt#58): nothing in the design. Build list: "Each export format is tested with at least
+  one real program that reads that format."
+- **Change between repeat surveys** (T2-48; uma#147, uma#221): nothing new at the design level; deployment layers
+  and per-value observation dates already let a client tell surveys apart. The change-detection workflow moves to
+  T4, still deferred; it builds on deployment layers and observation dates, not calendar days. Field lessons for
+  T2 done.
+- **Agent-only needs in T2**: T2-09 kept as an open question in the navigation data design. T2-18 (a licence a
+  program can read), T2-19 (a description a person outside the project can read) and T2-20 (an exported surface
+  keeps uncertainty and coverage, where the format allows) kept, folded into the export need (T2-17). T2-24 dropped
+  (a handed-out product is a file; withdrawing a source from the store is T3). T2-32 to the lower-level list with
+  the build report. T2-56 and T2-57 dropped. The NOAA part of T2-07 dropped from the design, kept as a note in field
+  data management. T2-04, T2-06, T2-33, T2-34 went earlier with the BAG and depth moves. **Group T2 closed.**
+
+## Group T3a: sources (2026-12-11)
+
+T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b Builds (topics 12 to 17).
+
+- **Structure of T3a**: 1 What the store is built from (T3-01 to T3-11); 2 Recordings stay as recorded (T3-12 to
+  T3-18); 3 What a recording must carry (T3-49 to T3-57); 4 Corrections and exclusions (T3-19 to T3-28, T3-74);
+  5 Tags and projects (T3-29 to T3-31); 6 Source identity and tracking (T3-32 to T3-39); 7 Support data from
+  outside (T3-40 to T3-48, T3-72, T3-101). Moved out, 58 rows at sub-design level or finer: sonar recordings and
+  soundings to the depth design's list (and the backscatter and sidescan list); navigation data to the navigation
+  data design; charts to the charts design; water measurements to a new list for a later water-measurements design.
+  T3-95, T3-97 and T3-121 go to T3b.
+- **Conflicts handled by the moves**: sound speed in the stored profile (to the water-measurements list), charts as
+  features or raster (to the charts design), clock jumps inside a bag (to the navigation data design). Whole-store
+  swap and where corrections are applied wait for T3b.
+- **Old message layouts** (B213 against "raw files are never rewritten"): fixed by decoding at build time, not by
+  writing new bags. Under "Recordings stay as recorded": "Recordings are never rewritten. Where an old recording
+  needs fixing, such as an outdated message layout or a wrong clock, the fix is applied when the build reads it."
+- **Recording formats** (B101, D166, Roland's 2026-12-09 note): under "What the store is built from": "Recordings are
+  ROS bags. Builds are written so that another recording format can be added later, and one is added when a use
+  needs it. Vendor files recorded alongside, such as the M3's .all files, are not store sources; keeping them is
+  part of field data management." The 2026-09-21 indexing of .all files (role: engineering) was the prototype
+  catalogue's leftover, not Roland's ruling; dropped. D166 dropped.
+- **Idea for T6** (Roland, 2026-12-11): a validation experiment. If a sonar's own format were supported, build the
+  same survey from it and from the bags and compare the results, to check the bags are not missing data the build
+  needs. Ties to "What a recording must carry". Also a use that would justify adding a second format.
+- **Missing and default values** (B216, B212, B061; Roland's sound-speed cases): under "What a recording must
+  carry": "A build never fills in a missing value with a guess or a default. It takes a recorded value for what it
+  is: a sonar's 1500 m/s is the speed the sonar assumed, not a measurement of the water. Where the build needs a
+  measured value, it takes it from the source that measures it, such as the water measurements. It uses a
+  recording's own value as a measurement only when the recording or the platform's description says it was
+  measured. What the build can compute without a missing value, it keeps, marked as incomplete; what it can't, it
+  leaves out. The build report counts both, with the reason." Drivers record what the sensor reports, with no
+  guessing either way. Whether a depth with an incomplete uncertainty is used goes to the depth design's list.
+- **Measured or default** (Roland: a sonar that reports the real sound speed when it knows it and a default when it
+  doesn't): added to "What a recording must carry": "A recording carries what the build needs to know to read each
+  sensor's values, including whether a value was measured or is a setting or default. Where the sensor reports
+  this with each reading, it is recorded with each reading." For undoing ranges the assumed value is enough; the
+  flag matters when a value is used as a measurement. How it is recorded (sensor-description message, driver
+  fields) goes to the recording-side list.
+- **State and origin fields** (B171 against goal 4): both dropped. State (draft, reviewed, published) is gone with
+  goal 4 and the removal of labels; origin (surveyed, imported) is covered by each tile's source records and the
+  three kinds worked out from records and tags. The rewrite replaces "Direction as of 2026-10-01". T3a conflicts done.
+- **What the recordings must hold** (B211, B212, B088, B089, B230, B213; Roland's one-page note "the bags should
+  carry all the data needed"): added to "What a recording must carry": "A recording carries everything a later
+  build needs: each sensor's data as close to the sensor as practical, with its description and per-reading
+  details, readings the sensor marked invalid kept and flagged rather than dropped, and the transforms between
+  sensors." The six lessons go to the recording-side list; the T6 format-comparison experiment checks the need.
+- **Corrections applied twice** (B079, prototype 2026-09-18): added to "Corrections and exclusions": "Where practical,
+  a correction is written as a rule that measures what to fix, rather than a fixed amount, so applying it where the
+  problem is already fixed changes nothing." The clock-offset example goes to the navigation data design's list.
+- **What a recording's identity covers** (B077, D022): added to "Source identity and tracking": "A source's identity
+  covers only the data as recorded, not files that tools regenerate, such as a bag's metadata.yaml." The exact form
+  stays open. Build list: settle the identity, and re-key cube's (cube ADR-0003 hashes metadata.yaml), before the
+  first correction record is written.
+- **Survey data that isn't sonar** (B194, magnetometer 2026-09-02): added to "What the store is built from": "Other
+  kinds of survey data, such as a magnetometer anomaly map, can be added as their own types when a use needs them,
+  under the same rules." Magnetometer goes on the roadmap as a candidate type with a field use. D240 (check lidar,
+  ROV, camera against the categories) dropped. T3a field lessons done.
+- **Agent-only needs in T3a**: T3-07 dropped earlier (D166); T3-54 kept (from T1-11). T3-14 to field data
+  management. T3-26 (correction-record format from MB-System .par) kept on the lower-level list. T3-28 kept (in-store
+  withdrawal is an exclusion and a rebuild; exported copies not tracked); withdrawal from a handed-out product
+  dropped as T2-24 was. T3-42 kept. T3-44 kept; who fetches forecasts to T5. T3-46 (take outside data from its
+  originator) kept. T3-53 and T3-55 to the recording-side list. T3-56 (whether water column is recorded) to field
+  data management as an open question per deployment. **Group T3a closed.**
