@@ -236,3 +236,6 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   this with each reading, it is recorded with each reading." For undoing ranges the assumed value is enough; the
   flag matters when a value is used as a measurement. How it is recorded (sensor-description message, driver
   fields) goes to the recording-side list.
+- **State and origin fields** (B171 against goal 4): both dropped. State (draft, reviewed, published) is gone with
+  goal 4 and the removal of labels; origin (surveyed, imported) is covered by each tile's source records and the
+  three kinds worked out from records and tags. The rewrite replaces "Direction as of 2026-10-01". T3a conflicts done.
