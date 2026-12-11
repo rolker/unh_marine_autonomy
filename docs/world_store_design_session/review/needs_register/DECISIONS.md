@@ -247,3 +247,7 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
 - **Corrections applied twice** (B079, prototype 2026-09-18): added to "Corrections and exclusions": "Where practical,
   a correction is written as a rule that measures what to fix, rather than a fixed amount, so applying it where the
   problem is already fixed changes nothing." The clock-offset example goes to the navigation data design's list.
+- **What a recording's identity covers** (B077, D022): added to "Source identity and tracking": "A source's identity
+  covers only the data as recorded, not files that tools regenerate, such as a bag's metadata.yaml." The exact form
+  stays open. Build list: settle the identity, and re-key cube's (cube ADR-0003 hashes metadata.yaml), before the
+  first correction record is written.
