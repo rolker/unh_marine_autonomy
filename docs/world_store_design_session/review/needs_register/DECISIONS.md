@@ -251,3 +251,7 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   covers only the data as recorded, not files that tools regenerate, such as a bag's metadata.yaml." The exact form
   stays open. Build list: settle the identity, and re-key cube's (cube ADR-0003 hashes metadata.yaml), before the
   first correction record is written.
+- **Survey data that isn't sonar** (B194, magnetometer 2026-09-02): added to "What the store is built from": "Other
+  kinds of survey data, such as a magnetometer anomaly map, can be added as their own types when a use needs them,
+  under the same rules." Magnetometer goes on the roadmap as a candidate type with a field use. D240 (check lidar,
+  ROV, camera against the categories) dropped. T3a field lessons done.
