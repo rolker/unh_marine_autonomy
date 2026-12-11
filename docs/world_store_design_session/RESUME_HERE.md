@@ -171,7 +171,15 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## STOP POINT 2026-12-10 (later). Groups P, R, T1 and T2 closed (review/needs_register/DECISIONS.md). T2: seven
+## STOP POINT 2026-12-11. Groups P, R, T1, T2 and T3a closed (review/needs_register/DECISIONS.md). T3 split into
+T3a Sources (done) and T3b Builds (draft topics 12 to 17 of merged_T3.md: Layers and definitions, How a build runs,
+Writing tiles, A product's record, Out of date and rebuilding, Keeping the recordings safe; plus T3-95, T3-97,
+T3-121). T3b's open conflicts from merged_T3.md "For Roland": whole-store swap (4), where corrections are applied
+(6). Field lessons for T3b: NaN voiding depth (now partly answered by the missing-values decision), region-scoped
+rebuild, cube staleness fingerprint, rebuild speed (decided in T2), depth-dependent results without re-reading,
+index granularity; dropped-but-supported: "and provably so", per-value source, rebuilds by site. Next: T3b headings.
+
+STOP POINT 2026-12-10 (later). Groups P, R, T1 and T2 closed (review/needs_register/DECISIONS.md). T2: seven
 topics; T2-01 to T2-03 settled by P and rule 6; BAG details to the export list; depth processing to the depth list;
 cleaning wording (marks kept, hand-cleaning tool a possible client); outlier and automatic-chain needs added (where
 it runs, boat or ashore or cloud, to T5); build speed and export testing to the build list; change detection to

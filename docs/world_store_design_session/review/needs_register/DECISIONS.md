@@ -255,3 +255,9 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   kinds of survey data, such as a magnetometer anomaly map, can be added as their own types when a use needs them,
   under the same rules." Magnetometer goes on the roadmap as a candidate type with a field use. D240 (check lidar,
   ROV, camera against the categories) dropped. T3a field lessons done.
+- **Agent-only needs in T3a**: T3-07 dropped earlier (D166); T3-54 kept (from T1-11). T3-14 to field data
+  management. T3-26 (correction-record format from MB-System .par) kept on the lower-level list. T3-28 kept (in-store
+  withdrawal is an exclusion and a rebuild; exported copies not tracked); withdrawal from a handed-out product
+  dropped as T2-24 was. T3-42 kept. T3-44 kept; who fetches forecasts to T5. T3-46 (take outside data from its
+  originator) kept. T3-53 and T3-55 to the recording-side list. T3-56 (whether water column is recorded) to field
+  data management as an open question per deployment. **Group T3a closed.**
