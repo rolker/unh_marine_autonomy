@@ -214,3 +214,11 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
 - **Old message layouts** (B213 against "raw files are never rewritten"): fixed by decoding at build time, not by
   writing new bags. Under "Recordings stay as recorded": "Recordings are never rewritten. Where an old recording
   needs fixing, such as an outdated message layout or a wrong clock, the fix is applied when the build reads it."
+- **Recording formats** (B101, D166, Roland's 2026-12-09 note): under "What the store is built from": "Recordings are
+  ROS bags. Builds are written so that another recording format can be added later, and one is added when a use
+  needs it. Vendor files recorded alongside, such as the M3's .all files, are not store sources; keeping them is
+  part of field data management." The 2026-09-21 indexing of .all files (role: engineering) was the prototype
+  catalogue's leftover, not Roland's ruling; dropped. D166 dropped.
+- **Idea for T6** (Roland, 2026-12-11): a validation experiment. If a sonar's own format were supported, build the
+  same survey from it and from the bags and compare the results, to check the bags are not missing data the build
+  needs. Ties to "What a recording must carry". Also a use that would justify adding a second format.
