@@ -244,3 +244,6 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   build needs: each sensor's data as close to the sensor as practical, with its description and per-reading
   details, readings the sensor marked invalid kept and flagged rather than dropped, and the transforms between
   sensors." The six lessons go to the recording-side list; the T6 format-comparison experiment checks the need.
+- **Corrections applied twice** (B079, prototype 2026-09-18): added to "Corrections and exclusions": "Where practical,
+  a correction is written as a rule that measures what to fix, rather than a fixed amount, so applying it where the
+  problem is already fixed changes nothing." The clock-offset example goes to the navigation data design's list.
