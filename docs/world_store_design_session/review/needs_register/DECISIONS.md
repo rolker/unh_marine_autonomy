@@ -184,3 +184,5 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   110,000 pings a minute per process, about 3x with four, about 42 min extrapolated for 12 M pings; 13 to 15 s for
   a 50 m box, mostly opening bags) as the starting point. T2-31 (parallel builds need local copies; NAS too slow)
   goes to T5.
+- **Testing exports** (T2-10, mt#58): nothing in the design. Build list: "Each export format is tested with at least
+  one real program that reads that format."
