@@ -208,3 +208,9 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   soundings to the depth design's list (and the backscatter and sidescan list); navigation data to the navigation
   data design; charts to the charts design; water measurements to a new list for a later water-measurements design.
   T3-95, T3-97 and T3-121 go to T3b.
+- **Conflicts handled by the moves**: sound speed in the stored profile (to the water-measurements list), charts as
+  features or raster (to the charts design), clock jumps inside a bag (to the navigation data design). Whole-store
+  swap and where corrections are applied wait for T3b.
+- **Old message layouts** (B213 against "raw files are never rewritten"): fixed by decoding at build time, not by
+  writing new bags. Under "Recordings stay as recorded": "Recordings are never rewritten. Where an old recording
+  needs fixing, such as an outdated message layout or a wrong clock, the fix is applied when the build reads it."
