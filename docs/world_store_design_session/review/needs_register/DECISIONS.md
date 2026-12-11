@@ -170,3 +170,7 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   filters or by a person, and every rebuild honours them. Cleaning by hand is not a goal. A tool for it would be a
   client of the store, for example part of the explorer, and would be built only if target search or archaeology
   needs it." The review tool ("biggest unbuilt human-facing gap") goes to the roadmap as a possible future client.
+- **Outliers in products** (T2-27; eb#488, cube#110, cube#98): added to "Processing automatically": "Obvious
+  outliers, such as depths far below anything real, don't reach products as ordinary values. The build rejects them
+  or marks them, and the build report counts them." Gate details stay on the depth design's list (eb#488); the
+  colour ramp is the display's concern.
