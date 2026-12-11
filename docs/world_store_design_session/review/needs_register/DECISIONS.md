@@ -166,3 +166,7 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   settings on a small area (T2-58). Moved out: T2-01 to T2-03 already settled by P (traditional chain) and rule 6,
   which also settles the T2-01 / T2-25 conflict; T2-04 to T2-06 (BAG and S-102 export details) to the lower-level
   export list; T2-33 to T2-38 (depth-processing details) to the depth design's list.
+- **Cleaning** (T2-52 against T2-54; R7 September verdict): "The store keeps marks on soundings, made by automatic
+  filters or by a person, and every rebuild honours them. Cleaning by hand is not a goal. A tool for it would be a
+  client of the store, for example part of the explorer, and would be built only if target search or archaeology
+  needs it." The review tool ("biggest unbuilt human-facing gap") goes to the roadmap as a possible future client.
