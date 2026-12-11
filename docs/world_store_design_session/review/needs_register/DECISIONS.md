@@ -186,3 +186,7 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   goes to T5.
 - **Testing exports** (T2-10, mt#58): nothing in the design. Build list: "Each export format is tested with at least
   one real program that reads that format."
+- **Change between repeat surveys** (T2-48; uma#147, uma#221): nothing new at the design level; deployment layers
+  and per-value observation dates already let a client tell surveys apart. The change-detection workflow moves to
+  T4, still deferred; it builds on deployment layers and observation dates, not calendar days. Field lessons for
+  T2 done.
