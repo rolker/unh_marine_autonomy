@@ -179,3 +179,8 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   starting scripts by hand." Where it runs goes to T5, kept open: on the boat, or ashore, and ashore may mean in the
   cloud (Roland). How products get back to the boat also goes to T5. How the chain is built stays with field data
   management (item 3).
+- **Build speed** (T2-28, T2-49, T2-31; cube#111): nothing added to the design, which has the time targets. "Measure a
+  full build against the targets" goes on the list for when building starts, with the 2026-10-01 figures (about
+  110,000 pings a minute per process, about 3x with four, about 42 min extrapolated for 12 M pings; 13 to 15 s for
+  a 50 m box, mostly opening bags) as the starting point. T2-31 (parallel builds need local copies; NAS too slow)
+  goes to T5.
