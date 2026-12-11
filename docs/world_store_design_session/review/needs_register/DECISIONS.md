@@ -239,3 +239,8 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
 - **State and origin fields** (B171 against goal 4): both dropped. State (draft, reviewed, published) is gone with
   goal 4 and the removal of labels; origin (surveyed, imported) is covered by each tile's source records and the
   three kinds worked out from records and tags. The rewrite replaces "Direction as of 2026-10-01". T3a conflicts done.
+- **What the recordings must hold** (B211, B212, B088, B089, B230, B213; Roland's one-page note "the bags should
+  carry all the data needed"): added to "What a recording must carry": "A recording carries everything a later
+  build needs: each sensor's data as close to the sensor as practical, with its description and per-reading
+  details, readings the sensor marked invalid kept and flagged rather than dropped, and the transforms between
+  sensors." The six lessons go to the recording-side list; the T6 format-comparison experiment checks the need.
