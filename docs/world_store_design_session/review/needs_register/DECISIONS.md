@@ -196,3 +196,15 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   (a handed-out product is a file; withdrawing a source from the store is T3). T2-32 to the lower-level list with
   the build report. T2-56 and T2-57 dropped. The NOAA part of T2-07 dropped from the design, kept as a note in field
   data management. T2-04, T2-06, T2-33, T2-34 went earlier with the BAG and depth moves. **Group T2 closed.**
+
+## Group T3a: sources (2026-12-11)
+
+T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b Builds (topics 12 to 17).
+
+- **Structure of T3a**: 1 What the store is built from (T3-01 to T3-11); 2 Recordings stay as recorded (T3-12 to
+  T3-18); 3 What a recording must carry (T3-49 to T3-57); 4 Corrections and exclusions (T3-19 to T3-28, T3-74);
+  5 Tags and projects (T3-29 to T3-31); 6 Source identity and tracking (T3-32 to T3-39); 7 Support data from
+  outside (T3-40 to T3-48, T3-72, T3-101). Moved out, 58 rows at sub-design level or finer: sonar recordings and
+  soundings to the depth design's list (and the backscatter and sidescan list); navigation data to the navigation
+  data design; charts to the charts design; water measurements to a new list for a later water-measurements design.
+  T3-95, T3-97 and T3-121 go to T3b.
