@@ -171,7 +171,13 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## STOP POINT 2026-12-10. Groups P, R and T1 closed (review/needs_register/DECISIONS.md). T1: live-layer
+## STOP POINT 2026-12-10 (later). Groups P, R, T1 and T2 closed (review/needs_register/DECISIONS.md). T2: seven
+topics; T2-01 to T2-03 settled by P and rule 6; BAG details to the export list; depth processing to the depth list;
+cleaning wording (marks kept, hand-cleaning tool a possible client); outlier and automatic-chain needs added (where
+it runs, boat or ashore or cloud, to T5); build speed and export testing to the build list; change detection to
+T4. Next: T3 (sources and builds, 176 needs): topic headings first.
+
+STOP POINT 2026-12-10. Groups P, R and T1 closed (review/needs_register/DECISIONS.md). T1: live-layer
 conditions; costmap current-session depth to the costmap work; seven topics; depth-reading rows (T1-20 to T1-27) to
 the depth design's list; T1-35 and T1-34 answered by layering; T1-19 dropped, interim chart rule to the build list;
 priors-on-boat need added (flow to T5); data-flowing need added; agent-only list applied. Next: T2 (after a

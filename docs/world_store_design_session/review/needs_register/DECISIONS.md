@@ -190,3 +190,9 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   and per-value observation dates already let a client tell surveys apart. The change-detection workflow moves to
   T4, still deferred; it builds on deployment layers and observation dates, not calendar days. Field lessons for
   T2 done.
+- **Agent-only needs in T2**: T2-09 kept as an open question in the navigation data design. T2-18 (a licence a
+  program can read), T2-19 (a description a person outside the project can read) and T2-20 (an exported surface
+  keeps uncertainty and coverage, where the format allows) kept, folded into the export need (T2-17). T2-24 dropped
+  (a handed-out product is a file; withdrawing a source from the store is T3). T2-32 to the lower-level list with
+  the build report. T2-56 and T2-57 dropped. The NOAA part of T2-07 dropped from the design, kept as a note in field
+  data management. T2-04, T2-06, T2-33, T2-34 went earlier with the BAG and depth moves. **Group T2 closed.**
