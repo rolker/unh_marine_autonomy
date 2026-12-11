@@ -156,3 +156,13 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   T1-38's two-operator sentence kept; its DriX-style telemetry dropped (not the store's job). T1-63's moving window
   with named layers to the lower-level list; the need (memory bounded by the working window) stays. T1-23 and T1-24
   went earlier with the depth-reading rows. **Group T1 closed.**
+
+## Group T2: after a mission (2026-12-10)
+
+- **Structure of T2** ("After a mission"): 1 Collected once: raw data for a traditional pipeline (T2-07 to T2-10);
+  2 A product for someone who doesn't know ROS (T2-11 to T2-24); 3 Processing automatically to good representative
+  products (T2-25 to T2-32); 4 Explored shortly after a mission (T2-39 to T2-49); 5 Reference data back on the boat
+  for the next deployment (T2-50, T2-51); 6 Cleaning and a person's review (T2-52 to T2-57); 7 Tuning processing
+  settings on a small area (T2-58). Moved out: T2-01 to T2-03 already settled by P (traditional chain) and rule 6,
+  which also settles the T2-01 / T2-25 conflict; T2-04 to T2-06 (BAG and S-102 export details) to the lower-level
+  export list; T2-33 to T2-38 (depth-processing details) to the depth design's list.
