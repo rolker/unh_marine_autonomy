@@ -174,3 +174,8 @@ Plain style from here on (memory plain-technical-prose; rolker/agent_workspace#7
   outliers, such as depths far below anything real, don't reach products as ordinary values. The build rejects them
   or marks them, and the build report counts them." Gate details stay on the depth design's list (eb#488); the
   colour ramp is the display's concern.
+- **The chain from survey to products** (T2-26, T2-50; eb#491): added to "Processing automatically": "When a
+  deployment's recordings are available, processing starts by itself and runs to finished products, with no one
+  starting scripts by hand." Where it runs goes to T5, kept open: on the boat, or ashore, and ashore may mean in the
+  cloud (Roland). How products get back to the boat also goes to T5. How the chain is built stays with field data
+  management (item 3).
