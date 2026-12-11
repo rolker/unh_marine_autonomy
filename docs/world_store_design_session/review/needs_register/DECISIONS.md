@@ -222,3 +222,17 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
 - **Idea for T6** (Roland, 2026-12-11): a validation experiment. If a sonar's own format were supported, build the
   same survey from it and from the bags and compare the results, to check the bags are not missing data the build
   needs. Ties to "What a recording must carry". Also a use that would justify adding a second format.
+- **Missing and default values** (B216, B212, B061; Roland's sound-speed cases): under "What a recording must
+  carry": "A build never fills in a missing value with a guess or a default. It takes a recorded value for what it
+  is: a sonar's 1500 m/s is the speed the sonar assumed, not a measurement of the water. Where the build needs a
+  measured value, it takes it from the source that measures it, such as the water measurements. It uses a
+  recording's own value as a measurement only when the recording or the platform's description says it was
+  measured. What the build can compute without a missing value, it keeps, marked as incomplete; what it can't, it
+  leaves out. The build report counts both, with the reason." Drivers record what the sensor reports, with no
+  guessing either way. Whether a depth with an incomplete uncertainty is used goes to the depth design's list.
+- **Measured or default** (Roland: a sonar that reports the real sound speed when it knows it and a default when it
+  doesn't): added to "What a recording must carry": "A recording carries what the build needs to know to read each
+  sensor's values, including whether a value was measured or is a setting or default. Where the sensor reports
+  this with each reading, it is recorded with each reading." For undoing ranges the assumed value is enough; the
+  flag matters when a value is used as a measurement. How it is recorded (sensor-description message, driver
+  fields) goes to the recording-side list.
