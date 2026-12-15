@@ -171,11 +171,9 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## PENDING QUESTION (asked 2026-12-11, not yet answered): T3b structure. Proposed five topics: 1 Layers and
-definitions (T3-122 to T3-132); 2 How a build runs (T3-133 to T3-139, T3-145, T3-146, plus T3-95, T3-97, T3-121);
-3 Writing tiles (T3-147 to T3-154 less T3-152); 4 A product's record (T3-155 to T3-162); 5 Out of date and
-rebuilding (T3-163 to T3-173). Moves: T3-140 to T3-144 and T3-152 to the depth and backscatter lists; T3-174 to
-T3-176 (keeping recordings safe) to T5. 49 needs left. Re-ask this first when resuming.
+## IN PROGRESS 2026-12-15: T3b (builds). Structure decided (five topics, review/needs_register/DECISIONS.md, "Group
+T3b"). Order from here: the two conflicts (whole-store swap; where corrections are applied), the field lessons the
+design does not cover, the agent-only needs. Each result is logged in DECISIONS.md as it is decided.
 
 STOP POINT 2026-12-11. Groups P, R, T1, T2 and T3a closed (review/needs_register/DECISIONS.md). T3 split into
 T3a Sources (done) and T3b Builds (draft topics 12 to 17 of merged_T3.md: Layers and definitions, How a build runs,

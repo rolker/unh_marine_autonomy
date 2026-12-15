@@ -261,3 +261,12 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   dropped as T2-24 was. T3-42 kept. T3-44 kept; who fetches forecasts to T5. T3-46 (take outside data from its
   originator) kept. T3-53 and T3-55 to the recording-side list. T3-56 (whether water column is recorded) to field
   data management as an open question per deployment. **Group T3a closed.**
+
+## Group T3b: builds (2026-12-15)
+
+- **Structure of T3b** ("Builds"), Roland: "let's keep the 5". 1 Layers and definitions (T3-122 to T3-132); 2 How a
+  build runs (T3-133 to T3-139, T3-145, T3-146, T3-95, T3-97, T3-162); 3 Writing tiles (T3-147 to T3-151, T3-153,
+  T3-154); 4 A product's record (T3-155 to T3-161); 5 Out of date and rebuilding (T3-163 to T3-173, T3-121). Moved
+  out: T3-140 to T3-144 and T3-152 to the depth and backscatter lists; T3-174 to T3-176 (keeping the recordings
+  safe) to T5. Against the version asked on 2026-12-11: T3-121 (a rebuild of one region must not drop data outside
+  it) is in topic 5, not 2; T3-162 (the same inputs give the same product on any machine) is in topic 2, not 4.
