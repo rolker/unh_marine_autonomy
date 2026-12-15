@@ -270,3 +270,13 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   out: T3-140 to T3-144 and T3-152 to the depth and backscatter lists; T3-174 to T3-176 (keeping the recordings
   safe) to T5. Against the version asked on 2026-12-11: T3-121 (a rebuild of one region must not drop data outside
   it) is in topic 5, not 2; T3-162 (the same inputs give the same product on any machine) is in topic 2, not 4.
+- **Whole-store swap** (T3-149; field B144 against Roland's 2026-10-05 "optional"): his decision stands; Roland:
+  "keep this wording". Under "Writing tiles": "A rebuild replaces a layer's tiles one at a time. It doesn't delete
+  the old tiles first, and it removes tiles that the new build no longer produces only after it has finished. If a
+  rebuild stops part-way, the layer holds a mix of old and new tiles, each one complete, and the reader reports
+  that the layer is part-way through a rebuild." The optional part, restated for a layer instead of the whole
+  store: "Someone who wants the old result kept until the new one is checked builds the new one as a separate
+  layer and removes the old layer afterwards. This needs room for both for a while, and is the user's choice."
+  Added (agent's sentence, kept; the 2026-07-01 rebuild was a change of store layout): "When a change of frame or
+  file format means old and new tiles can't be read together, the rebuild goes into a new layer." Writing each
+  tile beside the old one and renaming it stays required.
