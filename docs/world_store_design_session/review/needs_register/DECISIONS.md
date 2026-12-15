@@ -280,3 +280,27 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   Added (agent's sentence, kept; the 2026-07-01 rebuild was a change of store layout): "When a change of frame or
   file format means old and new tiles can't be read together, the rebuild goes into a new layer." Writing each
   tile beside the old one and renaming it stays required.
+- **Where corrections are applied, and stored intermediate results** (T3-145, T3-146 against T3-76 stored
+  soundings and T3-03 the store does not hold the recordings). Roland, to a first proposal that kept the
+  prototype's two-step rule out of the design: "I'm not sure. I suspect that we might need stored intermediate
+  products to make data exploration snappy." Supported by the record: soundings were stored on 2026-12-01 because
+  a box of pings took 13 to 15 s, mostly opening bags; trying a correction, and viewing or re-placing sidescan and
+  backscatter pings, still go back to the bags. Settled ("yes, that settles it") with two passages under "How a
+  build runs":
+  "The build applies corrections, position, sensor mountings and sound speed when it reads a recording. Nothing
+  corrected is written back to the recording. Soundings are a product like any other: their record names the
+  corrections and navigation data they were built with. When one of those changes, the soundings and the surfaces
+  built from them are out of date, and they are rebuilt from the recordings, or from a stored intermediate result
+  where one exists. A machine that doesn't have the recordings can't do that rebuild. It reports those products as
+  out of date and gets the rebuilt ones from a machine that has the recordings."
+  "Where reading the recordings again would be too slow for a use, such as exploring data interactively, a build
+  can store intermediate results. Soundings are the first one. An intermediate result is a product like any other:
+  its record names what it was built from, it is reported as out of date when one of those changes, and it can be
+  deleted and rebuilt from the recordings. An intermediate result stored before corrections are applied holds only
+  what was decoded from the recording. Then a changed correction, position or mounting doesn't make it out of
+  date, and the later steps can be run again from it without the recordings. Which intermediate results are stored
+  is decided for each data type, from measured times for the uses that need them."
+  Which intermediates (uncorrected pings with navigation data, decoded sidescan and backscatter pings) is not
+  chosen; the design's open question on stored observations is reworded to point here. The rule on caching
+  expensive build results (D042) is covered by "an intermediate result is a product like any other". How rebuilt
+  products reach a machine without the recordings goes to T5. T3b conflicts done.
