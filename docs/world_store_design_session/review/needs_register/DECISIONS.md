@@ -304,3 +304,11 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   chosen; the design's open question on stored observations is reworded to point here. The rule on caching
   expensive build results (D042) is covered by "an intermediate result is a product like any other". How rebuilt
   products reach a machine without the recordings goes to T5. T3b conflicts done.
+- **A rebuild of part of a layer** (T3-121, B095; uma#316 open, uma#275 closed; the 2026-08-21 comment on uma#316:
+  a Shoals-scoped chart regeneration would have deleted 16 Lewes tiles in the same layer). Roland: "keep this
+  wording". Under "Out of date and rebuilding": "A rebuild can cover part of a layer, such as one region or one
+  deployment's recordings. It then changes and removes tiles only in that part, and leaves the layer's other tiles
+  as they are. Where a tile holds data from inside and outside that part, the rule for writing tiles applies: the
+  build rebuilds the tile from all its recorded inputs, or merges into what is there." This limits the sentence
+  decided under "Whole-store swap" ("it removes tiles that the new build no longer produces") to the part the
+  rebuild covers. uma#316's own case (two S-102 products sharing a tile) is covered by the Writing tiles rule.
