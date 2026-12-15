@@ -337,3 +337,16 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   check a handful of tiles, from the recordings through to the finished tiles, without building the rest of the
   layer." Build list (agent's suggestion, kept): keep a small fixed set of recordings and the tiles expected from
   them, so the build can be tested automatically on a handful of tiles. T3b field lessons done.
+- **Three needs dropped earlier that a field event or Roland's words still support** (Roland: "accept all three
+  as placed"). None changes the design wording.
+  (1) "And provably so" in the sentence that every product can be rebuilt from the recordings (D091; dropped
+  2026-11-24 because what proves it waited for the design of a product's record). The record now names everything
+  that built a tile, so the proof is a check that can be run. The sentence stays as it is. Build list: rebuild a
+  sample of tiles from their records and compare them with the stored tiles, next to the fixed test set.
+  (2) The source behind each value: platform, sensor, campaign (B047; per-cell source built in uma#178, dropped in
+  uma#248, closed; uma#366, open, showed the store had no record of which bags were in it). A tile's record names
+  its recordings, and each stored sounding names its recording and ping, so the source of a depth cell can be
+  looked up from the soundings in it. Nothing added. Whether sidescan and backscatter need a source per value goes
+  to T4, with the other questions about bands.
+  (3) Rebuilds by "site" (D011). "Site" was never defined and nothing in the field record asks for it. Layers and
+  the rule on rebuilding part of a layer do its job. It stays dropped.
