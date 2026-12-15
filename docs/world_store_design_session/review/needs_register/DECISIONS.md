@@ -350,3 +350,17 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   to T4, with the other questions about bands.
   (3) Rebuilds by "site" (D011). "Site" was never defined and nothing in the field record asks for it. Layers and
   the rule on rebuilding part of a layer do its job. It stays dropped.
+- **Three agent-only needs placed without new design wording** (Roland: "accept all three as placed"):
+  (1) T3-135 (B202; ADR-0006 D3, ADR-0007 D1): builds read recordings directly instead of replaying them in real
+  time. Covered by "the build applies corrections ... when it reads a recording". Nothing added.
+  (2) T3-154 (D172; bathygrid's add and remove by container): the design allows removing one recording's
+  soundings, because each stored sounding names its recording and a rebuild can cover one deployment's
+  recordings. Whether a build removes them in place or rebuilds the tile from all its inputs goes to the
+  lower-level list for building.
+  (3) T3-171 (D176): the first half (a build records what it read) is the product's record. The second half (a
+  rebuild stops when an output comes out identical) saves work only if builds produce identical files from
+  identical inputs, which nothing requires yet. Build list, as an option to weigh against measured rebuild times
+  with the other per-tile tracking.
+  Agent-only rows moved out earlier are handled where they went: T3-152 on the depth list, T3-175 and T3-176 in T5.
+
+**Group T3b closed.**

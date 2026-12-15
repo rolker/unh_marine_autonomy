@@ -171,9 +171,16 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## IN PROGRESS 2026-12-15: T3b (builds). Structure decided (five topics, review/needs_register/DECISIONS.md, "Group
-T3b"). Order from here: the two conflicts (whole-store swap; where corrections are applied), the field lessons the
-design does not cover, the agent-only needs. Each result is logged in DECISIONS.md as it is decided.
+STOP POINT 2026-12-15. Groups P, R, T1, T2, T3a and T3b closed (review/needs_register/DECISIONS.md). T3b: five
+topics (Layers and definitions, How a build runs, Writing tiles, A product's record, Out of date and rebuilding);
+a rebuild replaces tiles one at a time, and keeping the old result means building a separate layer; corrections
+are applied at build, and a build can store intermediate results where reading the recordings again is too slow
+(which ones is decided per data type from measured times); a rebuild can cover part of a layer, down to a handful
+of tiles for development and testing; five field lessons, three dropped needs and three agent-only needs placed on
+the build, lower-level, depth and sidescan/backscatter lists without new design wording. Moved to T4: whether
+sidescan and backscatter need a source per value. Moved to T5: T3-174 to T3-176, and how rebuilt products reach a
+machine without the recordings. Next: T4 (making the data work together, review/needs_register/merged_T4.md):
+topic headings first, then conflicts, uncovered field lessons, dropped-but-supported needs, agent-only list.
 
 STOP POINT 2026-12-11. Groups P, R, T1, T2 and T3a closed (review/needs_register/DECISIONS.md). T3 split into
 T3a Sources (done) and T3b Builds (draft topics 12 to 17 of merged_T3.md: Layers and definitions, How a build runs,
