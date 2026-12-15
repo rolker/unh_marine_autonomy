@@ -329,3 +329,11 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   (5) Index granularity for box loads (B056, timing 2026-10-01): with soundings stored in tiles a box of points is
   read from the soundings tiles. How finely footprint records map a place to recordings for a build goes to the
   lower-level list for building. T3b field lessons done, except the question Roland added (next entry).
+- **Building a handful of tiles for development and testing** (Roland, 2026-12-15: "for development and testing,
+  being able to build just a handful of tiles would be good"). The design had tuning on a box (from stored
+  soundings), trial layers and trial builds from uncommitted code, but did not say it. Added to the passage on
+  rebuilding part of a layer ("keep the sentence and the build-list entry"): "The part can be as small as a few
+  tiles. The build then reads only the recordings whose footprints touch those tiles, so a developer can build and
+  check a handful of tiles, from the recordings through to the finished tiles, without building the rest of the
+  layer." Build list (agent's suggestion, kept): keep a small fixed set of recordings and the tiles expected from
+  them, so the build can be tested automatically on a handful of tiles. T3b field lessons done.
