@@ -33,6 +33,7 @@ unh_marine_autonomy/
 │   └── repos/                  # .repos files for all 7 workspace layers (superseded for pins, still read)
 ├── docs/
 │   ├── autonomy_modes.md       # Piloting mode state machine
+│   ├── capability_index.md     # What project11 can do, and which package does it
 │   ├── data_flows.md           # System data flow diagrams
 │   └── interfaces.md           # ROS topic/service/action reference
 ├── helm_manager/
@@ -94,6 +95,8 @@ Key architectural patterns:
 See [`docs/data_flows.md`](../docs/data_flows.md) for detailed data flow diagrams,
 [`docs/interfaces.md`](../docs/interfaces.md) for the complete topic/service reference,
 and [`docs/autonomy_modes.md`](../docs/autonomy_modes.md) for the piloting mode state machine.
+[`docs/capability_index.md`](../docs/capability_index.md) lists project11's capabilities across
+all its repositories, with the package and status of each.
 
 ## Key Files to Read First
 

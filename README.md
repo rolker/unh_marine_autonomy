@@ -19,6 +19,9 @@ This repository is a collection of packages that form the core of the autonomy s
 *   **`mission_manager`**: High-level mission execution and state machine.
 *   **`camp`** (External): The CCOM Autonomous Mission Planner (UI).
 
+For what project11 can do across all its repositories, and which package does it, see the
+[capability index](./docs/capability_index.md).
+
 ## Getting Started
 This repository is typically part of a layered workspace setup.
 
