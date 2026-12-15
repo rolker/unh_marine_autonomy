@@ -312,3 +312,20 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   build rebuilds the tile from all its recorded inputs, or merges into what is there." This limits the sentence
   decided under "Whole-store swap" ("it removes tiles that the new build no longer produces") to the part the
   rebuild covers. uma#316's own case (two S-102 products sharing a tile) is covered by the Writing tiles rule.
+- **Five field lessons placed without new design wording** (Roland: "accept all five as placed"):
+  (1) A NaN in one uncertainty term voiding the depth (B061, cube PR#68 fixed): covered by the T3a decision on
+  missing values; whether a depth with an incomplete uncertainty is used is on the depth design's list.
+  (2) cube_bathymetry's staleness fingerprint (B104, cube ADR-0003): nothing in the design, which decides out of
+  date from a product's record. Build list: start from cube's fingerprint when the check is implemented, with the
+  entry to settle a source's identity and re-key cube's.
+  (3) Rebuild speed and the parallel importer (T3-172, T3-173; A106, D012, D013): decided in T2. Added to that
+  build-list entry: measure on the operator machine and on the boat; try parallel import first (four processes ran
+  3.0 times faster than one, 2026-10-01); the measured time decides how much per-tile tracking is worth building
+  (Roland: "I don't think fingerprints would matter if full rebuilds were quick").
+  (4) Results that depend on the depth surface, re-derived without the recordings (T3-170, B181; uma#297 closed,
+  uma#306 open): covered by out of date when a layer it was built with is rebuilt for the same place, and by the
+  rule on stored intermediate results. Sidescan and backscatter list: decide from measured times whether decoded
+  pings are stored.
+  (5) Index granularity for box loads (B056, timing 2026-10-01): with soundings stored in tiles a box of points is
+  read from the soundings tiles. How finely footprint records map a place to recordings for a build goes to the
+  lower-level list for building. T3b field lessons done, except the question Roland added (next entry).
