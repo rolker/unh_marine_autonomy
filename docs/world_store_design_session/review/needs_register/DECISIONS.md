@@ -704,3 +704,13 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   and three open questions one per message (how ADRs are handled, where the field data management design lives,
   whether the chart entries in the depth design move to the charts design); (3) the roadmap rows sorted into
   done, still to do and out of date, with what gets built first as the last question.
+- **Outside the store: four rows placed** (Roland: "Accept all four as placed"). A149 (his, 2026-10-05: the stores
+  are not part of solving the flat-earth `map` frame) stays with mru_transform#48 (open); nothing stored passes
+  through that frame. B167 (viewers must not crash on shutdown and should log their own crashes; field) is
+  CAMP's own work: camp#209, camp#213 and camp#217 closed, camp#207, camp#215 and camp#216 open. D109 (the
+  costmap's rules: worst-case clearance is depth minus uncertainty, keep-out only on trusted data shallower than
+  0.4 m, a chart alone makes no keep-out; roland-approved 2026-09-16) to the costmap work on the roadmap with
+  uma#398 (open); its wished-for simulator dry run of a whole Massabesic survey to the roadmap list beside
+  simulator replay (unh_marine_simulation#85, open). D134 (CUBE settings such as capture distance;
+  roland-approved 2026-09-16) are decided in cube_bathymetry's own processing; one line on the depth design's
+  list says so. OUT-scope done.
