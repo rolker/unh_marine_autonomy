@@ -482,3 +482,20 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   Under "Reading the store" (agent's wording, kept): "A client can ask the reader for the values at one point, as
   well as for a box. The answer lists each layer that covers the point with its value there. A layer that covers
   the point but has no value there is reported with the reason, as for any other read."
+- **Five field lessons in T4b placed without new design wording** (Roland: "Accept all 5"):
+  (1) A missing tile inside a covered area is normal (T4-163, B174; the prototype's catalogue tool failed on 138
+  tiles in a large box): the design has tiles only where there is data. Build list: any tool adopted passes a test
+  on sparse tiles, next to the test on polar tiles (T4-31).
+  (2) Tools that read recordings use the same projection code as the build (T4-168, B165; mpt#56 open: the 3D view
+  fell back to the wrong attitude and reported itself healthy): display and shared reader list, one library turns
+  pings into positions for the build and for tools and reports its failures. T4-169 (agent-only: the same code for
+  live data and replay) goes with it.
+  (3) A program that copies a record carries every field (T4-170, B231; mpt#49 closed, fixed): display and shared
+  reader list.
+  (4) Vector reads limit their input and don't fetch remote data (T4-148, B166; camp#229 open, camp#236 open):
+  lower-level list for features; the rule that memory is bounded covers the principle.
+  (5) The store holds a real shoreline (T4-146; D082, D086): in the design under Features. The costmap has no
+  shoreline to read and treats every cell without depth data as an obstacle, which also blocks open water nobody
+  has surveyed; at Lake Massabesic 98.6% of the water within 20 m of the shore has no depth data. The figure is
+  kept here and nothing is added to the design. Using the shoreline in the costmap is the costmap work (uma#398).
+  T4b field lessons done.
