@@ -728,3 +728,6 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   decisions (D126; this register is that look); the 2026-12-02 review's wording points (D233, resolved); what
   the design document is for and its change log (C191, C192; they stay in the design's "About this document");
   T4-21 (check each EPSG code in PROJ before it is written; agent-only) to the build list.
+  Posted on Roland's "Post the comment as it stands" (2026-12-16):
+  https://github.com/rolker/agent_workspace/issues/370#issuecomment-7780516886 (twelve rules; rules 4, 5 in part
+  and 12 come from the sessions of 2026-12-15 and 2026-12-16; his quotes with typos corrected).
