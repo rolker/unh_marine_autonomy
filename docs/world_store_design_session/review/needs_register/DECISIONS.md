@@ -399,3 +399,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   used and which file format a tile has are working choices. They are described with the tile grid, below the top
   level." Field support for tiles at the top: camp#102 and camp#103 (both closed), loading a whole store froze
   CAMP.
+- **RTK and the vertical** (conflict 5; T4-11, A145, his words of 2026-10-02; T4-18, B031, ADR-0010 D5). Roland:
+  "This is good". His 2026-10-02 answer is the design's rule. Under "The store's frame" (first two sentences his,
+  trimmed; third the agent's, kept): "RTK is a detail of the current pipeline. The store supports what is needed
+  to bring data from different pipelines into the common frame. Each build states the uncertainty of the positions
+  and heights it was given, so data that was placed less well says so." T4-18 (the boat's runtime stays in the
+  GNSS ellipsoidal frame, no tide tables or gauge feeds in the navigation loop) leaves the store design: it is
+  about where a client gets the water level at run time, which is the client's choice under the rule decided in P.
+  It goes to the navigation data design's list as a question: where a boat without RTK gets its water level, and
+  with what uncertainty. ADR-0010 D5 needs an amendment when ADRs are handled.
