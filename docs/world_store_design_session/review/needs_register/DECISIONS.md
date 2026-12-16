@@ -408,3 +408,13 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   about where a client gets the water level at run time, which is the client's choice under the rule decided in P.
   It goes to the navigation data design's list as a question: where a boat without RTK gets its water level, and
   with what uncertainty. ADR-0010 D5 needs an amendment when ADRs are handled.
+- **Two conflicts settled without new wording** (Roland: "Both as placed").
+  Who holds the set of tiles (conflict 2; T4-35, D168, agent-only, from BlueTopo's registry, against T4-155): T4-35
+  dropped. BlueTopo keeps a registry because its tile boundaries change; here the grid is global and fixed and
+  each tile's record states its level. The design's rule stands: the tiles and their records are what the store
+  holds, and the lookups are built from them on each machine.
+  What a coarser level is built from (conflict 3; T4-49, D202, agent-only, from the Navigation Surface research,
+  against T4-48): the top-level rule stays (a coarser level is built by a rule that belongs to the type) and does
+  not say whether that rule reads the finest tiles or the level below. T4-49 goes to the depth design's list as
+  input to the open rule for a coarse cell's uncertainty (bathymetry item 1); the shoalest value and a mean with
+  counts come out the same either way.
