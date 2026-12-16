@@ -796,3 +796,17 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   export tool; the shared reader for CAMP follows. His lean toward coarser levels first holds, since the shared
   writer produces them. Not known on this machine: where the Massabesic bags and store are. **OUT groups
   done. Every group of the needs register is decided.**
+- **What "finished" means for the first build** (his rule: the design is finished before anything is built).
+  Roland: "Yes, that reading of finished works". For the Massabesic build, finished means the one-page design is
+  accepted and the lower-level questions are settled for the parts that build uses: sources and the records
+  about them, including the review of the 2026 correction candidates for the Massabesic days; how a build runs
+  (a layer's definition, a tile's record, soundings as the first stored intermediate result); the tile grid, the
+  tile file with its bands, and the coarser levels; the depth design; a type design for backscatter and one for
+  sidescan, which don't exist yet; the export list; the navigation data design for positions and heights. The
+  parts it doesn't use stay as lists until their turn: live delivery, copying between machines, several boats,
+  features, charts, the costmap, and field data management beyond having the bags at hand. Order from here:
+  (1) the one-page design, headings first, written into a draft file in the session folder one section per
+  message, and the design document replaced only on his yes; (2) the lists gathered from this log into their
+  documents; (3) the lower-level questions for Massabesic, depth first, one per message; (4) the roadmap and the
+  issues for the first build, issue text his to approve. Also to find out before any build: where the
+  Massabesic bags are, and when the port session can spare the workspace.
