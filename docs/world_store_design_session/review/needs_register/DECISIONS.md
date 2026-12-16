@@ -693,3 +693,14 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   shoreline estimated from the collision-avoidance cameras, agent-only): supported, since shorelines are features
   and a feature's record names what it was built from; on the roadmap list as a research idea with no work
   planned. **Group T6 closed.** All the T groups are closed.
+
+## The OUT groups (2026-12-16)
+
+- **How they are handled** (Roland: "Accept this way of handling the OUT groups"). 66 raw rows (OUT-scope 4,
+  OUT-work 47, OUT-roadmap 15) plus what the T groups sent them; none becomes design wording, so the files are
+  not merged row by row. The agent sorts, and Roland sees one list per group and the questions that are his.
+  Order: (1) outside the store, one batch; (2) how the design work is done: his working rules checked against
+  the session README and only the missing ones shown, vocabulary to the design's terms section with the rewrite,
+  and three open questions one per message (how ADRs are handled, where the field data management design lives,
+  whether the chart entries in the depth design move to the charts design); (3) the roadmap rows sorted into
+  done, still to do and out of date, with what gets built first as the last question.
