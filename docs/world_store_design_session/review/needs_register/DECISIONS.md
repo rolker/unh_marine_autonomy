@@ -810,3 +810,15 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   documents; (3) the lower-level questions for Massabesic, depth first, one per message; (4) the roadmap and the
   issues for the first build, issue text his to approve. Also to find out before any build: where the
   Massabesic bags are, and when the port session can spare the workspace.
+
+## The rewrite (2026-12-16)
+
+- **Levels of the rewritten design, and the top page's headings.** Roland: "Yes, and use one page as a very rough
+  guide. Don't make things more complicated just so you can hit a one page target." The log holds about a hundred
+  passages of kept wording (roughly 8,000 words by a rough count), so the one page is the top of the design.
+  Levels: (1) the top page; (2) one page for the rules and one per theme, each holding the kept wording under the
+  topic headings agreed for that group (rules for every theme; during a mission; after a mission; sources and
+  builds; making the data work together; several machines; room for research), with a terms page beside them;
+  (3) type designs and lower-level documents, each with its list. Top page headings: Purpose; How the parts fit;
+  What the store is used for; Rules for every theme; The themes; Decisions that can be revised; Where the detail
+  is. The draft is written in review/design_rewrite/, one heading per message.
