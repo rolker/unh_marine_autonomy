@@ -629,3 +629,15 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   and is in the navigation data design; credit for coverage per boat follows from each tile's record naming its
   recordings and each recording carrying its platform, and a coverage display per boat is a client's work.
   **Group T5 closed.**
+
+## Group T6: room for research (2026-12-16)
+
+- **Structure** (Roland: "Accept this structure"). 16 rows: 11 in four topics, 3 leave the group, 2 held for the
+  agent-only step. Topics: 1 The store as a lab (T6-02); 2 Decisions that can be revised (T6-03 to T6-05);
+  3 Trying a method beside the one in use (T6-06 to T6-10); 4 Keeping track of established practice (T6-13,
+  T6-14). T6-01 was settled with group P (2026-12-09): the showcase and reference implementation are project11's
+  goal, and the store "may include the incorporation of CCOM research"; with that the first conflict in
+  merged_T6.md is closed. T6-11 (alternatives to the default, such as blending, stay open as research) to the
+  depth design's list. T6-12 (sound speed learned from multibeam data: John Hughes Clarke's work, Natalie Cook's
+  thesis) to the water-measurements list. T6-15 and T6-16 (giving back outside the project) wait for the
+  agent-only step. No field rows and no dropped needs in this group.
