@@ -519,3 +519,14 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   products built from it; Roland asked to file it) to the list for building.
   To T6: T4-147 (a shoreline estimated from the collision-avoidance cameras).
   T4-169 went with T4-168; T4-141 went to OUT-roadmap with the structure.
+- **Two items from earlier groups placed** (Roland: "Accept both").
+  The end of a survey doesn't read as a depth contour (R-07, D085; at Massabesic the 2.5 m contour came out as
+  2,373 pieces tracing the line ends): covered by the design's sentence under Features (a boundary says what lies
+  beyond it: shallower water, land, or the end of the data; T4-144, Roland "Looks good"). It stays as it is and is
+  reworded with the rest of the rewrite.
+  Change between repeat surveys (T2-48, B069; uma#147 closed, uma#221 closed): a later workflow can use a layer
+  per deployment and the rule that a combined layer lets a client find which survey a value came from and when. A
+  map of change is a product built from two layers. The workflow goes on the roadmap list as deferred work;
+  nothing is added to the design.
+
+**Group T4b closed. Group T4 closed.**

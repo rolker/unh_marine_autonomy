@@ -171,13 +171,19 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## IN PROGRESS 2026-12-15: T4b (combining and reading: Layers, Features, Reading the store). T4a is closed
-(review/needs_register/DECISIONS.md, "Group T4"): tiles stay at the top with the grid and format moved down; RTK is
-a detail of the current pipeline; which survey a value came from is a need at this level, how it is stored is the
-data type's design; the empty band is the placeholder for a rule not yet agreed. T4b has no conflicts left. Order
-from here: its field lessons (T4-167 value at a point, T4-163, T4-168, T4-170, T4-148, T4-146), the dropped need
-T4-105 (named views: which statistic of a coarse level, output datum), its agent-only needs, then the items that
-arrived from earlier groups (R-07 under Features, change between repeat surveys under Layers). Then T5.
+STOP POINT 2026-12-16. Groups P, R, T1, T2, T3a, T3b and T4 (T4a, T4b) closed
+(review/needs_register/DECISIONS.md). T4: nine topics in two halves, with 56 rows moved to the depth, charts,
+sidescan and backscatter, display and shared reader, navigation data and water-measurements lists. Decided with
+wording: tiles stay at the top, stated by what they are for, with the grid and file format moved down a level; RTK
+is a detail of the current pipeline, and T4-18 (no tide data in the boat's navigation loop) left the store design;
+where a layer combines surveys of different dates a client can find which survey a value came from and when, and
+how that is stored is the data type's design; the empty band is the placeholder for a rule not yet agreed; a
+client can ask the reader for the values at one point. Everything else was placed without new wording. Sent to T5:
+whether the operator's copy learns that coarse tiles are out of date, the central-server part of T4-122, the
+two-machine part of feature versions (T4-139). Sent to T6: a shoreline from the cameras (T4-147). Next: T5
+(several machines, review/needs_register/merged_T5.md): topic headings first, then conflicts, uncovered field
+lessons, dropped-but-supported needs, agent-only list. T5 also holds what earlier groups sent it (T3-174 to
+T3-176, how rebuilt products reach a machine without the recordings, R-08, T2-31, where the automatic chain runs).
 
 STOP POINT 2026-12-15. Groups P, R, T1, T2, T3a and T3b closed (review/needs_register/DECISIONS.md). T3b: five
 topics (Layers and definitions, How a build runs, Writing tiles, A product's record, Out of date and rebuilding);
