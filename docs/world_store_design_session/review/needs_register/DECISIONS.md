@@ -656,3 +656,16 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   can course correct" (D005) by "can be revised"; no tools that convert stored products, by "the affected products
   are rebuilt". T6-05 is now stated in the store design, as it already is in the depth design and the practice
   register.
+- **The store as a lab, and trying a method** (topics 1 and 3; T6-02, T6-06, T6-08; the research part that group P
+  sent here). Roland asked for "for marine robotics" in place of "a more production setting"; then "Keep this
+  wording". The first paragraph and the start of the second are his sentences of 2026-09-21 and 2026-12-01,
+  tidied; the third is the design's text he confirmed on 2026-11-30; the rest is the agent's:
+  "Another use of the store is as a lab, where we explore how to take research done here at CCOM and put it to
+  use in our pipelines for marine robotics. A method is tried on data we already hold before a pipeline uses it."
+  "Most of the time a method comes as papers and code to look at, and we reimplement it to fit our needs. It then
+  runs inside our own build, and writes tiles and their records the same way as any other build, so the store
+  needs no interface for outside research code."
+  "A trial of a method is a new definition, so it produces a new layer beside the one in use and leaves that
+  layer unchanged. This is the same mechanism as a layer made for one project."
+  It replaces the lab half of the design's "Two stories that shaped the design". T6-07 (which steps of a build
+  can be replaced for a trial) is taken with the agent-only rows.
