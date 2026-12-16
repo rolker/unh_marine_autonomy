@@ -669,3 +669,19 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   layer unchanged. This is the same mechanism as a layer made for one project."
   It replaces the lab half of the design's "Two stories that shaped the design". T6-07 (which steps of a build
   can be replaced for a trial) is taken with the agent-only rows.
+- **Six rows in T6 placed without new design wording** (Roland asked what item 4 meant, then "Accept all six as
+  placed"). T6-07 (open: which steps of a build can be replaced for a trial): answered at this level by a trial
+  being our own code under a new definition, so any step can differ, and by a trial that starts later than the
+  recordings starting from a stored intermediate result such as soundings (T3b); which steps a build is divided
+  into goes to the lower-level list for building; a method that needs data the recordings don't hold, such as
+  water-column data for a new bottom detection, goes to the recording-side list under what a recording must
+  carry. The design's open question is closed at this level. Agent-only: T6-09 (comparing a trial layer with the
+  layer in use and with a trusted survey) is covered by the shared grid, a trusted survey being a source, and a
+  difference surface being a layer built from other layers (T5); T6-10 (adopting a method on the robot is a
+  software release) dropped; T6-14 (a practice row isn't cited until its source has been read) stays as the
+  practice register's own rule about its "Source read" column, and the design doesn't repeat it; T6-15
+  (contributing an mcap reader to Kluster) dropped, since it came from building on Kluster's schema (dropped in
+  P) and P's wording welcomes others adopting our processing; T6-16 (no lineage for uncrewed vessels' data in
+  NOAA's specification) to the practice register as a possible paper topic, marked that the specification has to
+  be read before it is cited. T6-13 (his need to track followed and deviating practice) stays as the design has
+  it, a pointer to the practice register.
