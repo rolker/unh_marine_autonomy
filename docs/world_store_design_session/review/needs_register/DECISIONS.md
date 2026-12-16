@@ -550,3 +550,33 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
 - **Conflicts handled by the moves**: two tools or one (T5-12 against T5-13) leaves with T5-13. Left: which copy a
   machine uses when two machines built the same tile (T5-09, T5-06 and T5-08 against T5-11), and one-way copying
   from the boat against corrections written on the boat (T5-19 against T5-21).
+- **Layers built from other layers, and which copy a machine uses** (the conflict of T5-09, T5-06 and T5-08
+  against T5-11; the design's open question "Tiles of the same recording built on different hosts"). The agent
+  first proposed that a boat adds its recordings to a received tile. Roland: the boat builds a new layer from the
+  received tiles and its new data, without overwriting them, and "I guess I do want base tiles to be able to stand
+  in for data that can't feasibly be present on a particular machine". He then added a use to experiment with in
+  multi-robot operations: boats exchange tiles with each other and the operator to report coverage and data
+  quality, and depths for safety of navigation; a boat holds the pre-loaded reference layer, its own layer (the
+  reference plus what it collected), the other robots' layers, and a combined layer of all the robots' data built
+  from existing layers only, with no soundings, perhaps combining values and uncertainties in a CUBE-like way.
+  Wording under topic 2 (first sentence his; the rest the agent's, built on his description; "Keep this wording"):
+  "Tiles copied from another machine can stand in for data that can't feasibly be present on this machine. A layer
+  can be built from other layers alone, with none of the recordings behind them on the machine. The build doesn't
+  overwrite the layers it reads. Each tile's record names the tiles it was built from, and through their records
+  the recordings in them. When a newer version of a source layer arrives, the layer is rebuilt."
+  "Two uses this supports. A boat holds a reference layer loaded before the deployment, and builds its own layer
+  from it and the recordings it collects. Several boats surveying one area exchange their layers with each other
+  and with the operator, to report coverage and data quality and to share depths for safe navigation. Each boat
+  can then build a combined layer of all the boats' data from those layers, without reading any soundings."
+  "Where two source layers were built on the same data, such as the same reference layer, the build counts that
+  data once. How the values and uncertainties of several layers are combined is the data type's rule."
+  "When a machine receives a copy of a tile it already holds, the two records are compared. If one tile was built
+  from everything the other was, that one is used. If each was built from something the other lacks, the two are
+  not added together, because a recording in both would be counted twice. The tile is rebuilt from both sets of
+  inputs, on a machine that holds them."
+  This settles the design's open question on tiles built on different hosts, and replaces the earlier wording of
+  T5-08 (a boat adds to a tile it received). Depth design's list: a rule for combining depth layers without
+  soundings, from their values and uncertainties, as an experiment for work with several boats; it has to handle
+  layers that share a reference. Topic 6: how boats exchange layers during a survey (T5-05). Lower-level list for
+  copying: which fields of a record take part in the comparison (code version, provisional positions; T5-10), and
+  which copy stays in use until a rebuild.
