@@ -364,3 +364,29 @@ T3 is split in two: T3a Sources (draft topics 1 to 11, T3-01 to T3-121) and T3b 
   Agent-only rows moved out earlier are handled where they went: T3-152 on the depth list, T3-175 and T3-176 in T5.
 
 **Group T3b closed.**
+
+## Group T4: making the data work together (2026-12-15)
+
+T4 is split in two after the rows that belong to one data type are moved out: T4a What is stored (topics 1 to 6)
+and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
+
+- **Structure of T4** (171 rows; 56 moved out, 4 already dropped or replaced, 111 left).
+  T4a: 1 Keeping all the data together (T4-01 to T4-10); 2 The store's frame and heights (T4-11 to T4-14, T4-16 to
+  T4-20, T4-23); 3 The tile grid and resolution (T4-29 to T4-37, T4-39, T4-40, T4-42); 4 Coarser levels (T4-43 to
+  T4-50, T4-52, T4-54, T4-68); 5 Bands, and what a value says about itself (T4-72 to T4-77, T4-80 to T4-87);
+  6 Uncertainty (T4-88 to T4-95, T4-102).
+  T4b: 7 Layers: who combines what (T4-103, T4-104, T4-107 to T4-111, T4-120, T4-122); 8 Features (T4-123, T4-134
+  to T4-140, T4-142 to T4-148); 9 Reading the store (T4-149 to T4-158, T4-160 to T4-170).
+  Moved out: to the depth design's list T4-41, T4-55, T4-57 to T4-61, T4-67, T4-69 to T4-71, T4-78, T4-79, T4-96 to
+  T4-101, T4-106, T4-118, T4-119; to the charts design's list T4-25, T4-26, T4-124 to T4-133; to the sidescan and
+  backscatter list T4-38, T4-53, T4-112 to T4-117; to the display and shared reader list T4-51, T4-62 to T4-66,
+  T4-159; to the navigation data design T4-15, T4-22, T4-24; to the water-measurements list T4-171; to OUT-work
+  T4-21; to OUT-roadmap T4-27, T4-141. Already dropped or replaced: T4-28, T4-56, T4-105, T4-121.
+  The draft heading "Reading depths for safety" is gone; what the store owes a planner (the shoalest value and the
+  coverage at coarse levels, T4-68) stays under Coarser levels.
+- **Conflicts handled by the moves**: a deeper source hiding a shallower one (conflict 6, T4-69) goes to the depth
+  design's list as a rule for the planning depths; charts built wholesale or per chart (conflict 8, T4-127 against
+  T4-124 and T4-125) goes to the charts design's list. The other six conflicts are in T4a.
+- **Arriving from earlier groups**: the end of a survey is not a contour (R-07) under Features with T4-144; change
+  between repeat surveys (T2-48, deferred) under Layers; whether sidescan and backscatter need a source per value
+  (T3b) under Bands with conflict 1.
