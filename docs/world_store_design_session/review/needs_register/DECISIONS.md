@@ -580,3 +580,10 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   layers that share a reference. Topic 6: how boats exchange layers during a survey (T5-05). Lower-level list for
   copying: which fields of a record take part in the comparison (code version, provisional positions; T5-10), and
   which copy stays in use until a rebuild.
+- **One-way copying** (T5-19, D157, agent-only, against T5-21). Roland: "The one way rule might be for the raw
+  data"; then "yes". The source (prior-art note on copying tools) was about store files, where it can't hold:
+  tiles, layers and records move both ways. T5-19 is dropped for store files. Field data management's list:
+  recordings are copied one way, from the machine that recorded them toward the archive, and the copying tool
+  doesn't change or delete them at the recording end; freeing space on the boat is a separate step that waits for
+  a checked copy (T5-27). The clock half of T5-19 is covered: copies are compared by their records. T5 conflicts
+  done.
