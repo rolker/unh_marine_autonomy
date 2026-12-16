@@ -434,3 +434,14 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   2026-09-16 verdict against per-cell source and time rasters is input to that choice; a definition that blends
   surveys has to say how a cell's date is given. Sidescan and backscatter list: the same question for backscatter,
   with the open choice between one best sample per cell and passes kept apart.
+- **A placeholder uncertainty, or an empty band** (conflict 4; T4-94, A151, D054, his words of 2026-09-25 "do
+  what's a good placeholder until that happens"; T4-95; his "ok for now" of 2026-10-02). Roland: "This is good".
+  The empty band is the placeholder he asked for. A placeholder number in a tile looks like a real one to every
+  client; a person who wants to try the pooled rule builds a trial layer beside the main one. Under "Uncertainty"
+  (the design's sentence, reworded by the agent, kept): "A band with no agreed rule is left empty, and the tile
+  says so. The build doesn't write a guessed value in it. When the rule is decided, the tiles are rebuilt." Cost:
+  a planner reading coarse levels gets no uncertainty there and has to read finer tiles or treat the value as
+  unknown. Depth design's list, with the open rule (T4-93) and his criterion (T4-92): the rule for a coarse cell's
+  uncertainty is decided before planning from coarse levels is built. Prototype evidence (2026-09-22, 2026-09-25):
+  the mean of the children understated the spread in one coarse cell in six; the pooled rule gave 0.03 m from a
+  child with no uncertainty. T4a conflicts done.
