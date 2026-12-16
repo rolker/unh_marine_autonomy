@@ -731,3 +731,17 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   Posted on Roland's "Post the comment as it stands" (2026-12-16):
   https://github.com/rolker/agent_workspace/issues/370#issuecomment-7780516886 (twelve rules; rules 4, 5 in part
   and 12 come from the sessions of 2026-12-15 and 2026-12-16; his quotes with typos corrected).
+- **How decision records (ADRs) are handled** (A204, C181, D121, B210; open since his "I'm still undecided about
+  how to handle ADRs", 2026-11-24). The agent recommended the design as the only record. Roland: "I'm leaning B,
+  to be done after the design is implemented, so that reviews have a short list to check against"; then "Yes,
+  settle it this way". Decided: (1) new records are cut after the design is implemented, for the decisions that
+  change only by a deliberate decision (how sources are identified, the frame, what the store holds, corrections
+  kept as records, what a client can rely on when it reads); each states the rule and the reason in a few lines
+  and points to the design for the rest; decisions expected to change (file formats, quality rules and the like)
+  get no record. (2) Until then the design is what reviews check against; when the rewritten design is merged,
+  each of the seven records marked "Under revision" on 2026-09-16 (uma ADR-0002, 0005, 0006, 0007, 0010, 0011,
+  0013) gets one status line saying the design replaces it and that new records follow after implementation. The
+  amendments owed to ADR-0010 (D12's clause from group P, D5 on RTK from T4) are not written, since the whole
+  record is replaced. (3) Roadmap list: cut the records after implementation; correct the status of ADR-0008 and
+  ADR-0009, which say "Proposed" for things that are built. The design's open question on decision records is
+  closed.
