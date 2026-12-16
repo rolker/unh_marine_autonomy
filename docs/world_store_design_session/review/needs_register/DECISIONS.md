@@ -751,3 +751,11 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   setup document saying how that platform meets the rules; for the echoboats that is eb#491 (open). For the items
   on its list, the rule stays in the design and the platform's choice (which machine does the processing, which
   link carries the data, disk sizes) goes to the platform's document.
+- **The chart entries in the depth design** (C246, the agent's question, charts design item 10). Roland: "Yes,
+  settle it this way". Of the two entries under "Depths from charts" in the depth design: "A place can be covered
+  by several charts at different scales" (each kept whole, the reader lists what covers a place, the planner
+  chooses) moves to the charts design, beside its first question on how charts are arranged into layers; it holds
+  for a chart's features as well as its depths. "A charted depth range is stored as its middle value and half
+  its width" stays in the depth design, which proposes the same form for coarse survey cells (its item 20), and
+  the charts design points to it. The two type designs are edited with the rewrite. OUT-work done: vocabulary
+  (C052, C053, C054, D070) goes to the design's terms section with the rewrite.
