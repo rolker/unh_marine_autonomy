@@ -13,7 +13,7 @@ in the water column and underwater vehicles.
 
 ## How the parts fit
 
-*(shown 2026-12-16, not yet kept)*
+*(kept 2026-12-16)*
 
 ```
  SOURCES                         RECORDS ABOUT SOURCES
@@ -44,3 +44,28 @@ in the water column and underwater vehicles.
   record of what it was built from. A layer can be a source for another layer's build.
 - **Clients** read layers through one shared reader. A client that needs several layers
   combined for its own use, such as a planner's depths, does that on its side.
+
+## What the store is used for
+
+*(shown 2026-12-16, not yet kept)*
+
+The store serves the robot during a mission, the operator during and between missions,
+and the people who work with the data afterwards. The uses named so far are examples, and
+the list is open:
+
+- the robot's navigation and coverage planning, including the depths its costmap reads;
+- the operator's view of charts, coverage and data quality;
+- exploring a survey shortly after a mission, with every type of data together;
+- a product exported for someone whose software doesn't read ROS data;
+- geology and bottom classification;
+- marine archaeology and target search, such as the turret search at Lake Massabesic;
+- a public view of where a boat is and what it has covered.
+
+**A lab.** Another use of the store is as a lab, where we explore how to take research done
+here at CCOM and put it to use in our pipelines for marine robotics. A method is tried on
+data we already hold before a pipeline uses it.
+
+**The traditional hydrographic chain.** The store does not set out to replace it; it runs
+alongside, and export feeds it. The store processes data automatically to judge its quality
+and to show what a final product would look like. If that processing turns out good enough
+for others to adopt, that is welcome.
