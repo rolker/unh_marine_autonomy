@@ -390,3 +390,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
 - **Arriving from earlier groups**: the end of a survey is not a contour (R-07) under Features with T4-144; change
   between repeat surveys (T2-48, deferred) under Layers; whether sidescan and backscatter need a source per value
   (T3b) under Bands with conflict 1.
+- **Tiles at the top level** (conflict 7; T4-04, A133, his question of 2026-12-09; T4-03, A132). Roland: "Keep
+  it". Tiles stay at the top, stated by what they are for; the three specific choices (the GGGS grid, a tile is
+  one file, Cloud Optimized GeoTIFF) move down a level as working choices. Wording (agent's, kept): "Gridded data
+  (depths, backscatter, sidescan) is stored in tiles on one global grid, with coarser levels. The grid is the same
+  for every gridded type, so a place has the same tile address in each. A read, a rebuild or a copy to another
+  machine handles only the tiles it needs. Features are stored as vector data beside the tiles." / "Which grid is
+  used and which file format a tile has are working choices. They are described with the tile grid, below the top
+  level." Field support for tiles at the top: camp#102 and camp#103 (both closed), loading a whole store froze
+  CAMP.
