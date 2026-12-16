@@ -596,3 +596,16 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   git lists remotes, a rebuild checks for its sources first, git-annex as a candidate tool. The event behind
   B099 is a scenario (an index that stores paths breaks when the bags move to the NAS) drawn from uma#375
   (closed), which is itself a different bug in the same index.
+- **Two field lessons and four agent-only needs in T5 placed without new design wording** (Roland: "Accept all
+  six"). Field, both from the prototype's copying test of 2026-09-21: T5-17 (a store folder isn't renamed on one
+  side; one rename became 184 deletes and 184 copies) and T5-18 (a build writes only the records that changed) to
+  the lower-level list for copying; that derived lookups aren't copied is already in the design. Agent-only: T5-35
+  (what a boat should hold) is covered for layers (chosen per machine; reference data on the boat before a
+  deployment, T1), and choosing by area and level goes to the lower-level list for copying; T5-36 (a build taken
+  to a boat on a removable disk) is covered by stores being copied as files with an existing tool; T5-37 (one
+  package per field trip, reconciled afterwards) dropped, since layers built from other layers and comparing
+  copies by their records do that job; T3-176 (bags read without ROS on the archive side) to the lower-level list
+  for building. Handled on the way: T5-10 and T5-11 with the first conflict, T5-19 with the second, T5-30 and
+  T5-32 to field data management with the structure. The dropped need T5-09 ("the more complete copy wins") is
+  settled by the decision on comparing copies. The other uncovered field lessons (T5-29, T5-31, T5-33, T5-34) went
+  to field data management with the structure.
