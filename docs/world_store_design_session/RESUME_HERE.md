@@ -171,6 +171,21 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
+STOP POINT 2026-12-16 (register done). Every group of the needs register is decided: P, R, T1 to T6 and the
+three OUT groups (review/needs_register/DECISIONS.md). OUT groups: four rows outside the store placed; his
+working rules sent to the workspace's design-discussion skill (rolker/agent_workspace#370, comment of 2026-12-16)
+and the four design-specific ones added to the session README; decision records are cut after the design is
+implemented, for the decisions that change only by a deliberate decision, and until then the design is what
+reviews check against; the field data management design stays in this repository, with each platform's setup in
+its own repository; one chart entry moves from the depth design to the charts design; the roadmap list accepted
+with four rows dropped. First thing built (Roland: "Let's start with route 3"): Massabesic end to end under the
+new design, recordings through the build with corrections to an exported file, depth first, then backscatter,
+then sidescan; the export tool is the first client. Next: rewrite the one-page design from DECISIONS.md,
+structure (its headings) first, in a draft file in this folder; edits to docs/world_store_design.md need
+Roland's own yes. Then gather the lower-level lists from the log into their documents, and settle the
+lower-level questions the Massabesic build needs. No build yet: check with the port session before any build
+under ~/project11/rolling, and find where the Massabesic bags are.
+
 STOP POINT 2026-12-16 (T groups done). Groups P, R and T1 to T6 closed (review/needs_register/DECISIONS.md).
 T6: four topics; T6-11 to the depth design's list, T6-12 to the water-measurements list. Decided with wording:
 "Decisions that can be revised" in four sentences (usable now and flexible enough for research; a few things

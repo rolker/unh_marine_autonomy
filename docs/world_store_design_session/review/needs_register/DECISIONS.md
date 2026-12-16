@@ -781,3 +781,18 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   can't decide it alone); T4-27 (a rule for products not yet converted to the store's frame, written for the
   parked implementation uma#397, open; every store is rebuilt, so nothing is carried over); D183 (confirming the
   CHRT citation, covered by the practice register's rule on reading a source; an hour on MBARI's database).
+- **What gets built first** (A136, D010; undecided since 2026-10-01, when he leaned toward the coarser levels
+  first). The agent recommended the shared reader and writer with coarser levels, proven on depth and read by
+  CAMP. Roland asked what would get him to exporting multibeam depth, backscatter and sidescan products from
+  Massabesic sooner. Checked in the code: offline builders exist for all three (cube_bathymetry's import_bag,
+  sidescan_mosaic_bag), and an exporter exists (export_geotiff in marine_tiled_raster_store, uma#370, closed;
+  one level of a depth or backscatter layer in a box to one EPSG:4326 GeoTIFF; it refuses the sidescan mosaic's
+  16-bit tiles). Three routes were put to him: (1) export what the existing store holds, no build; (2) rebuild
+  Massabesic with the current code and export, which needs an exception to "no builds until the design is
+  finished" and applies no 2026 corrections; (3) make it the first thing built under the new design. Roland:
+  "Let's start with route 3". Decided: the first thing built is one site end to end, Massabesic recordings
+  through the build with corrections, written by the shared writer with coarser levels, and out as an exported
+  file that says what it is; depth first, then backscatter, then sidescan. The first build's client is the
+  export tool; the shared reader for CAMP follows. His lean toward coarser levels first holds, since the shared
+  writer produces them. Not known on this machine: where the Massabesic bags and store are. **OUT groups
+  done. Every group of the needs register is decided.**
