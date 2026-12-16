@@ -530,3 +530,23 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   nothing is added to the design.
 
 **Group T4b closed. Group T4 closed.**
+
+## Group T5: several machines (2026-12-16)
+
+- **Structure of T5** (37 rows; 10 moved out, 27 left). Roland: "Accept this structure". 1 Stores on several
+  machines (T5-01 to T5-03); 2 Where a product is built, and which copy a machine uses (T5-06 to T5-11); 3 Copying
+  between machines (T5-12, T5-14 to T5-19, T5-35 to T5-37); 4 Records added on two machines (T5-20 to T5-22);
+  5 Sources that are not on this machine (T5-23 to T5-25); 6 Several boats in one area (T5-04, T5-05).
+  Moved out: T5-26 to T5-34 (getting recordings off the boat, checked copies, disk space, archiving) to field data
+  management's list, with T5-25 kept in topic 5 as the pointer; T5-13 (Zenoh as a possible tool; Roland: an
+  implementation detail that does not belong in the design) to the lower-level list for live delivery and copying.
+- **Arriving from earlier groups**: under topic 2, where the automatic processing chain runs (boat, ashore or
+  cloud; T2), how rebuilt products and reference data get to the boat (T1 priors, eb#491; T3b), and whether the
+  operator's copy learns that tiles are out of date (T4). Under topic 6, the central-server part of T4-122. To
+  field data management's list: the checked second copy of recordings (R-08, T3-174), integrity audits of the
+  archive (T3-175), recordings local for parallel builds (T2-31), who fetches forecasts (T3-44). T3-176 (bags read
+  without ROS on the archive side) is handled with T5's agent-only needs. The two-machine part of feature versions
+  (T4-139) is in T5-21.
+- **Conflicts handled by the moves**: two tools or one (T5-12 against T5-13) leaves with T5-13. Left: which copy a
+  machine uses when two machines built the same tile (T5-09, T5-06 and T5-08 against T5-11), and one-way copying
+  from the boat against corrections written on the boat (T5-19 against T5-21).

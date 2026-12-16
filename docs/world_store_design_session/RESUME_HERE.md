@@ -171,6 +171,12 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
+## IN PROGRESS 2026-12-16: T5 (several machines). Structure decided (six topics,
+review/needs_register/DECISIONS.md, "Group T5"). Order from here: the two conflicts (which copy a machine uses
+when two machines built the same tile; one-way copying from the boat against corrections written on the boat),
+the field lessons the design does not cover (T5-17, T5-18, T5-24), the dropped need T5-09, the agent-only needs
+(T5-11, T5-19, T5-35 to T5-37, T3-176), then the items that arrived from earlier groups.
+
 STOP POINT 2026-12-16. Groups P, R, T1, T2, T3a, T3b and T4 (T4a, T4b) closed
 (review/needs_register/DECISIONS.md). T4: nine topics in two halves, with 56 rows moved to the depth, charts,
 sidescan and backscatter, display and shared reader, navigation data and water-measurements lists. Decided with
