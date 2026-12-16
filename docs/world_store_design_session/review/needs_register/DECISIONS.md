@@ -418,3 +418,19 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   not say whether that rule reads the finest tiles or the level below. T4-49 goes to the depth design's list as
   input to the open rule for a coarse cell's uncertainty (bathymetry item 1); the shoalest value and a mean with
   counts come out the same either way.
+- **Which source each cell came from** (conflict 1; T4-81, D045, D171, agent-only; T4-82, D046, register R8 of
+  2026-09-16; the group R rule "every value also carries the date it was observed"; the depth design's "each cell
+  says which survey it came from"). Roland asked "Do we need such data?". The agent first answered no, on the
+  wrong ground that surveys of different dates sit in different layers; Roland: "The whole point of the stores is
+  to combine all the data we have for a given area", and the design says "At the office: a layer of all the data
+  for each type". The need holds in that combined layer: the reader's age allowance needs each value's date,
+  tracing a value back needs its survey, and the tile's record lists every survey in the tile without saying
+  which supplied a cell. Roland then: "I'm not sure we should settle how that metadata is saved at this level of
+  the design". Wording under "Bands, and what a value says about itself" (agent's, "Kept"): "A tile's record names
+  the recordings that built it. Where a layer combines surveys of different dates, a client can find out, for each
+  value, which survey it came from and when it was observed. How that is stored is decided in each data type's
+  design." Depth design's list: choose how a cell's survey and date are stored in the layer of all the data
+  (candidates: an index band with a list in the tile's record, BlueTopo's way; a band of source class); the
+  2026-09-16 verdict against per-cell source and time rasters is input to that choice; a definition that blends
+  surveys has to say how a cell's date is given. Sidescan and backscatter list: the same question for backscatter,
+  with the open choice between one best sample per cell and passes kept apart.
