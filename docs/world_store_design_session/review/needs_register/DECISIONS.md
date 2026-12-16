@@ -609,3 +609,23 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   T5-32 to field data management with the structure. The dropped need T5-09 ("the more complete copy wins") is
   settled by the decision on comparing copies. The other uncovered field lessons (T5-29, T5-31, T5-33, T5-34) went
   to field data management with the structure.
+- **Four items that earlier groups sent to T5, placed without new design wording** (Roland: "Accept all as
+  placed"). (1) Where the automatic processing chain runs (T2: on the boat, ashore or in the cloud): the design
+  says the same build runs in any of those places and that which machine plays which role is written in the
+  platform's setup, so it stays open as he wanted; the choice for each platform is on field data management's
+  list, with eb#491 (open), the document that maps the design's roles to the boats' machines. (2) How rebuilt
+  products and reference data get to the boat (T1, T3b): covered by stores being copied as files with an existing
+  tool, and by tiles copied from another machine standing in for data the boat doesn't hold; who starts the copy,
+  and when, is on field data management's list. (3) Whether the operator's copy learns that tiles are out of date
+  (T4): for live tiles the design's live delivery rule covers it (the operator's machine asks for what it lacks or
+  holds stale); for copied store tiles, the records are compared when a newer copy arrives. (4) A central server
+  that merges what boats and operators send (the T5 part of T4-122, agent-only): one of the design's roles, and
+  the server in the case of 2026-12-16 (layers built from other layers); nothing added.
+- **Several boats in one area** (topic 6; T5-04, T5-05). T5-04 stands as his need: not built today, and the
+  design must not rule it out. Where his questions in T5-05 stand after this group: whether one boat sees
+  another's data during a survey is answered by exchanging layers, and the path between boats is on the
+  lower-level list for live delivery and copying; tiles of one place built on different machines are decided
+  (comparing copies by their records); a `map` frame anchored differently on each boat doesn't touch stored data,
+  and is in the navigation data design; credit for coverage per boat follows from each tile's record naming its
+  recordings and each recording carrying its platform, and a coverage display per boat is a client's work.
+  **Group T5 closed.**

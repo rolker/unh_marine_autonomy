@@ -171,11 +171,20 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## IN PROGRESS 2026-12-16: T5 (several machines). Structure decided (six topics,
-review/needs_register/DECISIONS.md, "Group T5"). Order from here: the two conflicts (which copy a machine uses
-when two machines built the same tile; one-way copying from the boat against corrections written on the boat),
-the field lessons the design does not cover (T5-17, T5-18, T5-24), the dropped need T5-09, the agent-only needs
-(T5-11, T5-19, T5-35 to T5-37, T3-176), then the items that arrived from earlier groups.
+STOP POINT 2026-12-16 (later). Groups P, R, T1, T2, T3a, T3b, T4 and T5 closed
+(review/needs_register/DECISIONS.md). T5: six topics, with T5-26 to T5-34 moved to field data management's list
+and T5-13 to the lower-level list for live delivery and copying. Decided with wording: tiles copied from another
+machine can stand in for data that can't feasibly be present on this machine, and a layer can be built from other
+layers alone (a boat's own layer on a reference layer; several boats exchanging layers and each building a
+combined layer); data shared by two source layers is counted once; two copies of a tile are compared by their
+records, and where each has something the other lacks the tile is rebuilt on a machine that holds both sets of
+inputs; a product's record names its sources by content and holds no paths, and how a machine knows where a source
+is belongs to field data management. One-way copying is a rule for recordings (field data management), dropped for
+store files. Everything else was placed without new wording. Next: T6 (room for research,
+review/needs_register/merged_T6.md, 16 rows): topic headings first, then the two conflicts, the agent-only list,
+and what earlier groups sent it (the format-comparison experiment of 2026-12-11, T4-147 a shoreline from the
+cameras). After T6: the OUT groups (group_OUT-work.md, group_OUT-roadmap.md, group_OUT-scope.md), then the
+one-page design is rewritten from DECISIONS.md.
 
 STOP POINT 2026-12-16. Groups P, R, T1, T2, T3a, T3b and T4 (T4a, T4b) closed
 (review/needs_register/DECISIONS.md). T4: nine topics in two halves, with 56 rows moved to the depth, charts,
