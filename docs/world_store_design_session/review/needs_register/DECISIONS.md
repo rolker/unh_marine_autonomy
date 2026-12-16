@@ -641,3 +641,18 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   depth design's list. T6-12 (sound speed learned from multibeam data: John Hughes Clarke's work, Natalie Cook's
   thesis) to the water-measurements list. T6-15 and T6-16 (giving back outside the project) wait for the
   agent-only step. No field rows and no dropped needs in this group.
+- **Decisions that can be revised** (topic 2; T6-03, T6-04, T6-05; the second conflict in merged_T6.md). Roland
+  asked whether the first proposal (three paragraphs) could be simplified and still say what is meant; then "Keep
+  this wording". Agent's wording, using his phrases "usable", "flexible enough to support research" and "as we
+  implement and test": "How the data should be processed is still being worked out by experiment. The store has to
+  be usable now and flexible enough to support that research. So a few things change only by a deliberate
+  decision: how sources are identified, the frame, what the store holds, corrections kept as records, and what a
+  client can rely on when it reads. Everything else, such as file formats, quality rules and how coarser levels
+  are computed, can be revised as we implement and test it, and when it changes the affected products are
+  rebuilt." It replaces the design's "Governing principle" section with its labels "structural" and
+  "process-derived", the line "The invariant. Every product in the store can be built again from the recordings"
+  (group R's wording on losing data says most of the store can be rebuilt and names what can't), and the
+  principle "A changed process means a rebuild, never a migration". Left out as covered: "flexible enough that we
+  can course correct" (D005) by "can be revised"; no tools that convert stored products, by "the affected products
+  are rebuilt". T6-05 is now stated in the store design, as it already is in the depth design and the practice
+  register.
