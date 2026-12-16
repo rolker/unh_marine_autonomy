@@ -499,3 +499,10 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   has surveyed; at Lake Massabesic 98.6% of the water within 20 m of the shore has no depth data. The figure is
   kept here and nothing is added to the design. Using the shoreline in the costmap is the costmap work (uma#398).
   T4b field lessons done.
+- **Named views stay dropped** (T4-105; B169, D034; decided in conversation 2026-09-21, replaced by domain
+  access). Roland: "Accept". The two parts that were not carried over are answered by rules in the design: which
+  statistic of a coarse cell (the shoalest value and the mean are separate bands, and a client asks for a band by
+  what it holds), and the output datum (stored heights are ellipsoidal, conversion to a chart datum happens where
+  a person reads a value, and every interface names its vertical reference). "Versioned" is covered by a product
+  recording the commit that built it. Nothing added at the top level. Depth design's list: the planning depths
+  state which band of a coarse cell they read and which vertical reference they return.
