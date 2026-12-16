@@ -714,3 +714,17 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   simulator replay (unh_marine_simulation#85, open). D134 (CUBE settings such as capture distance;
   roland-approved 2026-09-16) are decided in cube_bathymetry's own processing; one line on the depth design's
   list says so. OUT-scope done.
+- **His working rules** (OUT-work, about 35 rows). The agent proposed adding thirteen rules to the session README.
+  Roland asked what the session README is, then: "I want those rules to make it to the workspace's design related
+  skills". Checked: the design-discussion skill (trial version, rolker/agent_workspace#370, open) already holds
+  one item per turn, how a resumed session opens, when a detail is parked, sorting by level, and plain names;
+  plain prose is in the workspace's writing guide (agent_workspace#742, closed); a note of 2026-12-09 on #370
+  already reported structure before wording, sub-designs, recording where a statement came from and checking
+  claims against the code. Decided: the rules that apply to any design go to agent_workspace#370 as a comment
+  framed as lessons from a design that got very large (his framing), shown to him before it is posted; the four
+  rules specific to this design go in the session README (done: sonar data's own design, a type's pipeline in
+  the type's design, CCOM and NOAA as where terms are looked up, design before build). Not carried as rules: the
+  picture and user-story walks (done 2026-11-30 and 2026-12-01); a fresh look at the deployment months'
+  decisions (D126; this register is that look); the 2026-12-02 review's wording points (D233, resolved); what
+  the design document is for and its change log (C191, C192; they stay in the design's "About this document");
+  T4-21 (check each EPSG code in PROJ before it is written; agent-only) to the build list.

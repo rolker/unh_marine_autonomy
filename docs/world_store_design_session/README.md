@@ -58,3 +58,19 @@ time, never a batch edit of the document; for every issue cited, say whether it 
 started or open; open a resumed session with one line on the task, then progress on the
 plan, then the detail; park what does not block, and say why; plain words, not coined
 terms.
+
+Rules specific to this design (collected by the needs register, group OUT-work, 2026-12-16).
+The rules that apply to any design were sent to the workspace's design-discussion skill
+(rolker/agent_workspace#370).
+
+- Sonar data has its own design, parallel to the store's. The store's type designs say how
+  the store handles that design's ideas. (Roland, 2026-12-02: "About sonar data in general,
+  that itself is it's own important topic that should be parallel to the stores design.")
+- A type's processing pipeline is written in that type's design, once its parts are known.
+  (Roland, 2026-11-30: "I fear the pipeline might be hard to define if we don't yet know
+  what all the parts of if will be since some of this is still research.")
+- CCOM and NOAA usage is where a term is looked up before the design defines or reuses it.
+  (Roland, 2026-12-02: "Look up how the term Navigation Surface is used in context of CCOM
+  and NOAA reasearch and procedures." The combined depths were then named planning depths.)
+- The design is finished before anything is built: no store builds or imports until then.
+  (Roland, 2026-11-24.)
