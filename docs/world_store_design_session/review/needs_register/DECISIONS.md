@@ -506,3 +506,16 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   a person reads a value, and every interface names its vertical reference). "Versioned" is covered by a product
   recording the commit that built it. Nothing added at the top level. Depth design's list: the planning depths
   state which band of a coarse cell they read and which vertical reference they return.
+- **Ten agent-only needs in T4b placed without new design wording** (Roland: "Accept").
+  Covered by the design as it stands: T4-107 (a definition ranks the sources inside a layer, the client decides
+  between layers); T4-108 (the name "planning depths"); T4-109 (where navigable water ends depends on the boat's
+  draft and the water level, so the client works it out; the group P rule); T4-122 (asking for one platform's or
+  sensor's data: recordings carry platform and tags, and the reader searches products by what they were built
+  from; the central-server part goes to T5); T4-166 (layout and record format change only by a deliberate
+  decision; the design's split between structural and provisional choices).
+  To lower-level lists: T4-136 (features need no coarser levels) to the list for features; T4-143 (a feature's
+  least depth checked against the grid) to the depth design's list; T4-151 (the shared reader serves C++ and
+  Python; Roland asked to file it) to the display and shared reader list; T4-156 (a lookup from a recording to the
+  products built from it; Roland asked to file it) to the list for building.
+  To T6: T4-147 (a shoreline estimated from the collision-avoidance cameras).
+  T4-169 went with T4-168; T4-141 went to OUT-roadmap with the structure.
