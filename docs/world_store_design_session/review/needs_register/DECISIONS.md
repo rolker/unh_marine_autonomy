@@ -463,3 +463,17 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   building.
   Dropped needs in T4a that are still supported: T4-94 and T4-82 were handled as conflicts 4 and 1; nothing
   supports T4-28 or T4-56. T4a field lessons done.
+- **Nine agent-only needs in T4a placed without new design wording** (Roland: "All good").
+  Covered by wording already decided: T4-75 (a record lists only the fields its file holds; each band declares
+  itself in the tile); T4-84 ("why is this cell this depth?"; the rule on which survey a value came from, and the
+  stored soundings); T4-102 (unknown uncertainty left empty though BAG writes zero; the empty-band rule, with the
+  difference from BAG on the export list); T4-23 (REP 156 is a proposal) leaves the design body and is kept as a
+  note in the navigation data design.
+  To the lower-level list for the tile grid and format, with the grid and file-format choices moved down a level:
+  T4-33 (partial reads), T4-34 (a machine-readable grid definition, OGC TileMatrixSet), T4-42 (cell size
+  north-south and east-west), T4-76 (band names consistent across types).
+  Dropped as a top-level need: T4-83 (survey coverage as a flag separate from depth coverage); the reader answers
+  what covers a place for each data type, and the related use stays on the depth design's list (item 15).
+  Agent-only rows moved out earlier are handled where they went.
+
+**Group T4a closed.**

@@ -171,11 +171,13 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
-## IN PROGRESS 2026-12-15: T4 (making the data work together). Structure decided: T4a What is stored (topics 1
-to 6), T4b Combining and reading (topics 7 to 9); review/needs_register/DECISIONS.md, "Group T4". Order from here,
-for T4a: its six conflicts (tiles at the top, RTK and the vertical, who holds the set of tiles, what a coarser
-level is built from, which source each cell came from, placeholder or empty), then the field lessons the design
-does not cover, dropped-but-supported needs, agent-only needs. Then the same for T4b.
+## IN PROGRESS 2026-12-15: T4b (combining and reading: Layers, Features, Reading the store). T4a is closed
+(review/needs_register/DECISIONS.md, "Group T4"): tiles stay at the top with the grid and format moved down; RTK is
+a detail of the current pipeline; which survey a value came from is a need at this level, how it is stored is the
+data type's design; the empty band is the placeholder for a rule not yet agreed. T4b has no conflicts left. Order
+from here: its field lessons (T4-167 value at a point, T4-163, T4-168, T4-170, T4-148, T4-146), the dropped need
+T4-105 (named views: which statistic of a coarse level, output datum), its agent-only needs, then the items that
+arrived from earlier groups (R-07 under Features, change between repeat surveys under Layers). Then T5.
 
 STOP POINT 2026-12-15. Groups P, R, T1, T2, T3a and T3b closed (review/needs_register/DECISIONS.md). T3b: five
 topics (Layers and definitions, How a build runs, Writing tiles, A product's record, Out of date and rebuilding);
