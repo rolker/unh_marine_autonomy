@@ -445,3 +445,21 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   uncertainty is decided before planning from coarse levels is built. Prototype evidence (2026-09-22, 2026-09-25):
   the mean of the children understated the spread in one coarse cell in six; the pooled rule gave 0.03 m from a
   child with no uncertainty. T4a conflicts done.
+- **Five field lessons in T4a placed without new design wording** (Roland: "Yes"):
+  (1) Values a program made up are marked in the product (T4-85, T4-86; B214, B215; imagenex_deltat#2 open,
+  cube#145 open): covered by the T3a rule on missing and default values. Depth design's list: a product says
+  whether its uncertainty came from the vendor's model or ours.
+  (2) Time as ROS integer nanoseconds (T4-77, B195; uma#178 closed): lower-level list for the tile format.
+  (3) A value says whether it is a water depth or an ellipsoidal height (T4-19, B122; uma#388 open): in tiles,
+  covered by each band declaring the quantity it holds; the fault was in a function's arguments. Display and
+  shared reader list, with uma#388.
+  (4) "Known to be land" differs from "no data" and from a depth (T4-87; B129, C241; s57#21, uma#216, uma#220
+  closed): the design holds land as features (a coastline is a boundary that says land lies beyond it); the charts
+  design's item 11 has the rule for chart rasters. Nothing added at the top level.
+  (5) Coarser levels built from finer ones (T4-45, D062; T4-47, B147; uma#389 open, eb#490 open, uma#331 closed):
+  staleness is covered by out of date from a product's record, since a coarse tile's record names the tiles it was
+  built from; whether the operator's copy learns of it goes to T5. The rule that a derived coarse tile doesn't
+  replace measured data at the same level, with the live and processed cases, goes to the lower-level list for
+  building.
+  Dropped needs in T4a that are still supported: T4-94 and T4-82 were handled as conflicts 4 and 1; nothing
+  supports T4-28 or T4-56. T4a field lessons done.
