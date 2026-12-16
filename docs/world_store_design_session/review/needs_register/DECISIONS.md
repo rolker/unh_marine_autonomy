@@ -745,3 +745,9 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   record is replaced. (3) Roadmap list: cut the records after implementation; correct the status of ADR-0008 and
   ADR-0009, which say "Proposed" for things that are built. The design's open question on decision records is
   closed.
+- **Where the field data management design lives** (C267, the agent's question in the document itself). Roland:
+  "Yes, settle it this way". The design stays in this repository (docs/field_data_management_design.md), since
+  its rules apply to every platform and the store design points to it. Each platform's repository holds its own
+  setup document saying how that platform meets the rules; for the echoboats that is eb#491 (open). For the items
+  on its list, the rule stays in the design and the platform's choice (which machine does the processing, which
+  link carries the data, disk sizes) goes to the platform's document.
