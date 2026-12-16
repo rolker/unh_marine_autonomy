@@ -759,3 +759,25 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   its width" stays in the depth design, which proposes the same form for coarse survey cells (its item 20), and
   the charts design points to it. The two type designs are edited with the rewrite. OUT-work done: vocabulary
   (C052, C053, C054, D070) goes to the design's terms section with the rewrite.
+- **The roadmap list** (OUT-roadmap's 15 rows and what the register sent it). Roland: "Accept this list, including
+  the four rows to drop". Nothing in it is scheduled; it is input for the roadmap once the design is rewritten.
+  Order of work: the design is finished before anything is built; the shared reader and writer are designed
+  before any builder for one type is written (D016; uma#389 and uma#390, both open, wait on it); every store is
+  rebuilt from the recordings once the pipeline changes are done, and not before (B229); what gets built first
+  (A136, D010) is the next question. Testing: simulator replay as a test method for the live goals (A179, D015,
+  B200; unh_marine_simulation#85, open); a simulator dry run of a whole Massabesic survey (D109); the
+  format-comparison experiment. Work for the store's clients: the costmap and planner work with the owed safety
+  review and the costmap rules (uma#398, open); the contact manager planned with its own store, to be reconciled
+  with the world store (D080, T4-141; uma#157, uma#167, plan uma#169, all open). Deferred or ideas with no work
+  planned: change between repeat surveys (T2-48); a tool for reviewing and cleaning soundings as a possible
+  future client; magnetometer data as a candidate type; a shoreline from the cameras (T4-147); checking our CUBE
+  against NOAA's bathycube (D178, agent-only; cube_bathymetry's). After implementation: cut the decision records;
+  correct the status of ADR-0008 and ADR-0009. Reading before a decision, to the depth design's list: Smith's
+  2003 thesis on the Navigation Surface, Natalie Cook's thesis, Calder and Mayer's CUBE paper (C233, already
+  named there); Wyllie's 2017 paper on NOAA's quality score (D120, agent-only). Done: Sound Speed Manager studied
+  2026-11-30 (D074). Dropped as out of date: C197 (the change of direction of 2026-10-01; the register's
+  decisions replace it, and the shared reader is in the design); D057 (the owed re-run of the coarse-cell
+  uncertainty measurement; the depth list holds the rule's decision, and the research found the measurement
+  can't decide it alone); T4-27 (a rule for products not yet converted to the store's frame, written for the
+  parked implementation uma#397, open; every store is rebuilt, so nothing is carried over); D183 (confirming the
+  CHRT citation, covered by the practice register's rule on reading a source; an hour on MBARI's database).
