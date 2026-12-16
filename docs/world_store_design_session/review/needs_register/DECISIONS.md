@@ -587,3 +587,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   doesn't change or delete them at the recording end; freeing space on the boat is a separate step that waits for
   a checked copy (T5-27). The clock half of T5-19 is covered: copies are compared by their records. T5 conflicts
   done.
+- **Finding a source that isn't on this machine** (T5-24; C189, B099, D097; the design's open question "Source
+  tracking"; his idea of 2026-10-05 as the queue recorded it). Roland: "Keep this wording". Under topic 5 (agent's
+  wording, kept): "A product's record names its sources by their content and holds no file paths, so moving
+  recordings to another disk or machine doesn't break it. A machine can say where a source that it doesn't hold
+  can be found. How it knows that is decided in field data management." The design's open question is closed at
+  this level. Field data management's list (item 8), as the starting point: locations listed per machine the way
+  git lists remotes, a rebuild checks for its sources first, git-annex as a candidate tool. The event behind
+  B099 is a scenario (an index that stores paths breaks when the bags move to the NAS) drawn from uma#375
+  (closed), which is itself a different bug in the same index.
