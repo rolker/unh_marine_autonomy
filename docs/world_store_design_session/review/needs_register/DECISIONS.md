@@ -822,3 +822,9 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   (3) type designs and lower-level documents, each with its list. Top page headings: Purpose; How the parts fit;
   What the store is used for; Rules for every theme; The themes; Decisions that can be revised; Where the detail
   is. The draft is written in review/design_rewrite/, one heading per message.
+- **Top page draft, first review in the window** (review/design_rewrite/top_page.md; Roland asked to comment
+  with the review tool "for now"). Kept in chat before the window: Purpose; How the parts fit. Notes file
+  top_page.md.notes.md, 2026-12-16 13:59, decision "none (notes only)", one note, on the diagram: "Either we
+  create a cleaner diagram or drop this". The diagram was redrawn as one line of flow with three inputs to the
+  build (sources, records about sources, a layer's definition) and the branch for a layer used as a source. No
+  decision is recorded on the other sections, so none of them counts as kept from this round.

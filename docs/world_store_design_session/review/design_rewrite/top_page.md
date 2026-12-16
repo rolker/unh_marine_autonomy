@@ -13,22 +13,13 @@ in the water column and underwater vehicles.
 
 ## How the parts fit
 
-*(kept 2026-12-16)*
+*(text kept 2026-12-16; diagram redrawn after the review note of 2026-12-16)*
 
 ```
- SOURCES                         RECORDS ABOUT SOURCES
- recordings, charts, datum       corrections, exclusions,
- grids, casts, as received       tags, footprints
-           \                       /
-            v                     v
-       BUILD, following a layer's DEFINITION
-                     |
-                     v
-       LAYER: tiles, soundings, features or profiles,
-              each with its own record  ----> can be a source
-                     |                        for another layer
-                     v
-       READER  -->  CLIENTS
+ Sources ───────────────┐
+ Records about sources ─┼─► Build ─► Layer ─► Reader ─► Clients
+ A layer's definition ──┘              │
+                                       └─► a source for another layer's build
 ```
 
 - **Sources** are recordings and other material as received: bag files, charts, datum
