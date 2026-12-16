@@ -171,6 +171,20 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
+STOP POINT 2026-12-16 (T groups done). Groups P, R and T1 to T6 closed (review/needs_register/DECISIONS.md).
+T6: four topics; T6-11 to the depth design's list, T6-12 to the water-measurements list. Decided with wording:
+"Decisions that can be revised" in four sentences (usable now and flexible enough for research; a few things
+change only by a deliberate decision; everything else can be revised as we implement and test it, and the
+affected products are rebuilt), which replaces the "Governing principle" section, its "invariant" line and the
+principle on migration; the store as a lab, in his words with "for marine robotics", with methods reimplemented
+inside our own build and a trial being a new definition. Placed without wording: T6-07 (steps of a build that a
+trial can replace) to the lower-level list for building and the recording-side list; T6-10 and T6-15 dropped;
+T6-14 stays the practice register's own rule; T6-16 to the practice register as a possible paper topic; the
+format-comparison experiment and the shoreline from cameras to the roadmap list. Next: the OUT groups
+(review/needs_register/group_OUT-work.md, group_OUT-roadmap.md, group_OUT-scope.md; they also hold what the T
+groups sent them), structure first; then the one-page design is rewritten from DECISIONS.md (edits to
+docs/world_store_design.md need Roland's own yes).
+
 STOP POINT 2026-12-16 (later). Groups P, R, T1, T2, T3a, T3b, T4 and T5 closed
 (review/needs_register/DECISIONS.md). T5: six topics, with T5-26 to T5-34 moved to field data management's list
 and T5-13 to the lower-level list for live delivery and copying. Decided with wording: tiles copied from another

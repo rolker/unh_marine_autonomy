@@ -685,3 +685,11 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   NOAA's specification) to the practice register as a possible paper topic, marked that the specification has to
   be read before it is cited. T6-13 (his need to track followed and deviating practice) stays as the design has
   it, a pointer to the practice register.
+- **Two items that earlier groups sent to T6, placed without new design wording** (Roland: "Accept both as
+  placed"). His format-comparison experiment of 2026-12-11 (build one survey from a sonar's own files and from
+  the bags, and compare): supported by builds being written so another recording format can be added (T3a) and
+  by the two builds being two layers on the same grid; it goes on the roadmap list, marked as the check on "a
+  recording carries everything a later build needs" and as a use that would justify a second format. T4-147 (a
+  shoreline estimated from the collision-avoidance cameras, agent-only): supported, since shorelines are features
+  and a feature's record names what it was built from; on the roadmap list as a research idea with no work
+  planned. **Group T6 closed.** All the T groups are closed.
