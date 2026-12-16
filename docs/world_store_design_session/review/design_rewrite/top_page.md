@@ -69,3 +69,99 @@ data we already hold before a pipeline uses it.
 alongside, and export feeds it. The store processes data automatically to judge its quality
 and to show what a final product would look like. If that processing turns out good enough
 for others to adopt, that is welcome.
+
+## Rules for every theme
+
+*(first shown in the review window, 2026-12-16)*
+
+Six rules hold in every theme. Each is given in full on the rules page.
+
+1. **Misleading data.** A client must be able to tell what the store actually knows about a
+   place. The reader keeps these cases apart from real data and from each other: places
+   never surveyed, places surveyed where nothing was found, products older than their
+   inputs, tiles that could not be read, and a store that could not be found.
+2. **Losing data.** Most of the store can be rebuilt from recordings. A few things can't:
+   records written by people or tools, tiles on a machine that can't reach their
+   recordings, and data a builder hasn't written to disk yet. The store's tools must not
+   delete or overwrite these.
+3. **Running on the boat.** On the boat, real-time navigation comes first. The store's
+   programs keep fixed limits on memory and message size, and after a power loss every tile
+   that was complete is still readable.
+4. **Reporting instead of restricting.** The store does not stop the boat or an operator
+   from using data. If something about a product is unusual, its record says so, and the
+   person or program using it decides what to do.
+5. **What clients need.** The store gives its clients the data they need to do their jobs.
+   Each client makes its own decisions, such as safety margins, from that data. We don't
+   add a layer made for a single client.
+6. **Reuse and restraint.** Where a choice makes no difference to our goals, we do it the
+   way established hydrographic practice does, NOAA's in particular. A feature is added
+   when one of our uses needs it. The store is not a general GIS.
+
+## The themes
+
+*(first shown in the review window, 2026-12-16)*
+
+Each theme has its own page with the detail.
+
+**During a mission.** While the boat collects data, a live layer holds what the current
+session has gathered. Only the live process writes it, and the other layers stay fixed
+during operations. The reference data the boat needs is on the boat before the deployment.
+The robot decides from these layers. The operator sees coverage and can tell that data is
+flowing, over a link with limited bandwidth. A product that is useful in time is weighed
+against an exact one that arrives later.
+
+**After a mission.** The data is collected once, in a form a traditional hydrographic
+pipeline can also take in. When a deployment's recordings are available, processing starts
+by itself and runs to finished products. The data can then be explored shortly after the
+mission, and reference data is ready for the next deployment. A product can be exported for
+someone who doesn't know ROS. The store keeps marks on soundings, made by automatic filters
+or by a person, and every rebuild honours them. Cleaning by hand is not a goal.
+
+**Sources and builds.** The store is built from recordings, which are ROS bags, and from
+support data from outside, such as charts and datum grids. Recordings stay as recorded.
+What is done to them is kept as corrections, exclusions and tags, and applied at build. A
+source is identified by its content. Each layer has a definition, and each product has a
+record of what it was built from. A product is out of date when its sources have changed or
+newer ones exist. A rebuild can cover a whole layer or a handful of tiles.
+
+**Making the data work together.** The store combines all the data we have for an area.
+Everything is in one frame, with heights above the ellipsoid. Gridded data is stored in
+tiles on one global grid with coarser levels, so a place has the same tile address in every
+type. Each band says what it holds, values carry their uncertainty, and a band with no
+agreed rule is left empty. Features are stored as vector data beside the tiles. Clients
+read through one shared reader, for a box or for a single point.
+
+**Several machines.** Stores live on the boat, on the operator's machine and ashore, some
+linked by limited bandwidth. The same build runs on any of them. Stores are copied as files
+with an existing tool. Tiles copied from another machine can stand in for data that can't
+feasibly be present on this machine, and a layer can be built from other layers alone. Two
+copies of a tile are compared by their records. The design leaves room for several boats
+working in one area.
+
+**Room for research.** A trial of a method is a new definition, so it produces a new layer
+beside the one in use and leaves that layer unchanged. Where the design follows established
+practice, and where it deviates, is tracked in the practice register.
+
+## Decisions that can be revised
+
+*(kept 2026-12-16, as wording; first seen in place here)*
+
+How the data should be processed is still being worked out by experiment. The store has to
+be usable now and flexible enough to support that research. So a few things change only by
+a deliberate decision: how sources are identified, the frame, what the store holds,
+corrections kept as records, and what a client can rely on when it reads. Everything else,
+such as file formats, quality rules and how coarser levels are computed, can be revised as
+we implement and test it, and when it changes the affected products are rebuilt.
+
+## Where the detail is
+
+*(first shown in the review window, 2026-12-16)*
+
+- The rules page, and one page per theme: during a mission, after a mission, sources and
+  builds, making the data work together, several machines, room for research.
+- Terms.
+- Type designs: depth, charts, navigation data, backscatter, sidescan, water measurements.
+- Lower-level documents: building, the tile grid and format, copying, live delivery, the
+  display and shared reader, features, export.
+- Field data management, which is a design of its own beside this one.
+- The practice register, the roadmap, and the record of the design discussion.
