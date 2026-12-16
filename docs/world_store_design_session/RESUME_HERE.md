@@ -171,6 +171,23 @@ e. Shared-library discussion with the parked branch as input; then the explorer 
   the goals), local commit on the design branch, NOT pushed. Next proposed: the pipeline section (bags to tiles,
   where corrections and filters apply, the three export forms), then check the older sections against the goals.
 
+STOP POINT 2026-12-16 (afternoon; Roland shut down the machine he was working from, mid-review). The rewrite
+has started: review/design_rewrite/ (README.md, top_page.md). Levels agreed: a top page; one page for the rules
+and one per theme; type designs and lower-level documents with their lists. "One page" is a very rough guide
+(Roland: "Don't make things more complicated just so you can hit a one page target"). Top page draft is
+complete, about 1,500 words. Kept in chat: Purpose; How the parts fit (text). Roland then asked to comment with
+the review tool (the workspace's .agent/scripts/review_viewer.py, run in the background on the draft; notes land
+in top_page.md.notes.md beside it). His first round was cut short: one note, on the diagram ("Either we create a
+cleaner diagram or drop this"), decision "none". The diagram was redrawn; he has not seen the new one. Not yet
+reviewed by him: What the store is used for; Rules for every theme; The themes; Decisions that can be revised
+(the wording is kept, its place is new); Where the detail is. Next: reopen the review window on
+review/design_rewrite/top_page.md when he is back (if no window can open, show the draft with line numbers in
+chat and take his comments by line range), work through his notes one per message, then write the rules page
+and the theme pages from DECISIONS.md the same way. After that: gather the lower-level lists from the log into
+their documents; settle the lower-level questions the Massabesic build needs, depth first; the roadmap and the
+first build's issues. First build decided: Massabesic end to end to an exported file ("route 3"). The design
+document docs/world_store_design.md is still untouched and is replaced only on his yes.
+
 STOP POINT 2026-12-16 (register done). Every group of the needs register is decided: P, R, T1 to T6 and the
 three OUT groups (review/needs_register/DECISIONS.md). OUT groups: four rows outside the store placed; his
 working rules sent to the workspace's design-discussion skill (rolker/agent_workspace#370, comment of 2026-12-16)

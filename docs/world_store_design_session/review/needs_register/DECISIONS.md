@@ -828,3 +828,6 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   create a cleaner diagram or drop this". The diagram was redrawn as one line of flow with three inputs to the
   build (sources, records about sources, a layer's definition) and the branch for a layer used as a source. No
   decision is recorded on the other sections, so none of them counts as kept from this round.
+  Roland, right after: "I need to shutdown the remote machine i'm working from so the review is not complete."
+  So the review stopped part-way: the one note is all he had written, and the sections below the diagram may be
+  unread. The redrawn diagram has not been shown to him.
