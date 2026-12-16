@@ -477,3 +477,8 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   Agent-only rows moved out earlier are handled where they went.
 
 **Group T4a closed.**
+- **The value at a point** (T4b; T4-167, B162; camp#180 closed, mpt#47 closed: CAMP's cursor readout left out the
+  depth when only stores were open, and each tool wrote its own point lookup). Roland: "I think this is good".
+  Under "Reading the store" (agent's wording, kept): "A client can ask the reader for the values at one point, as
+  well as for a box. The answer lists each layer that covers the point with its value there. A layer that covers
+  the point but has no value there is reported with the reason, as for any other read."
