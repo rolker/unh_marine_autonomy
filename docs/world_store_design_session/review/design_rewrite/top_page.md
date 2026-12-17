@@ -13,7 +13,7 @@ in the water column and underwater vehicles.
 
 ## How the parts fit
 
-*(text kept 2026-12-16; diagram redrawn after the review note of 2026-12-16)*
+*(text kept 2026-12-16; redrawn diagram kept 2026-12-17)*
 
 ```
  Sources ───────────────┐

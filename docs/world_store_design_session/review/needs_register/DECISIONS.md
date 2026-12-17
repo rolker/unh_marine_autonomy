@@ -831,3 +831,7 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   Roland, right after: "I need to shutdown the remote machine i'm working from so the review is not complete."
   So the review stopped part-way: the one note is all he had written, and the sections below the diagram may be
   unread. The redrawn diagram has not been shown to him.
+- **The redrawn diagram** (2026-12-17, shown in chat with the status of the rewrite). Roland: "Keep the
+  diagram". How the parts fit is now kept in full, text and diagram. Still to review on the top page: What the
+  store is used for; Rules for every theme; The themes; the place of Decisions that can be revised; Where the
+  detail is.
