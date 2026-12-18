@@ -844,3 +844,7 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   object search"; "other uses of sonars and related sensors" is added from his sentence (proposed by the agent;
   he did not object to it). The section as a whole is not yet marked kept: the public view line, which no
   register row traces to him, is the next question.
+- **What the store is used for: kept** (2026-12-17). Roland: "keep the public view line". The line had no
+  register row tracing it to him; it now has his yes. With it the section is kept as it reads in the draft: the
+  list of seven uses, "A lab" and "The traditional hydrographic chain". Next on the top page: Rules for every
+  theme.

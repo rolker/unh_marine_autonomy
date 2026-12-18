@@ -38,7 +38,7 @@ in the water column and underwater vehicles.
 
 ## What the store is used for
 
-*(shown 2026-12-16, not yet kept)*
+*(kept 2026-12-17, with the list of uses reworded)*
 
 The store serves the robot during a mission, the operator during and between missions,
 and the people who work with the data afterwards. The uses named so far are examples, and
