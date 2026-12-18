@@ -970,3 +970,5 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   able to do is written with "can"; "does" is used for what the store's programs always do.
 - **"Several machines", third paragraph kept as reworded** (2026-12-18). Roland: "yes". Next: his verdict on the
   theme's first two paragraphs.
+- **"Several machines" kept in full** (2026-12-18). Roland, on the first two paragraphs: "keep both paragraphs".
+  Next: "Room for research".
