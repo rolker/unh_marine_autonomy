@@ -835,3 +835,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   diagram". How the parts fit is now kept in full, text and diagram. Still to review on the top page: What the
   store is used for; Rules for every theme; The themes; the place of Decisions that can be revised; Where the
   detail is.
+- **What the store is used for: the list of uses** (2026-12-17, in chat). Roland: "I'm not sure the geology and
+  classification line belongs, maybe object search instead of turret search?"; then, on the proposed lines,
+  "remove the turret mention". Checked first: the geology and bottom classification line is agent wording (P-09;
+  his words of 2026-09-21 were "go beyond to support alternative uses of sonars and related sensors including
+  marine archaeology"). Changed in the draft: the geology and bottom classification line is removed; "marine
+  archaeology and target search, such as the turret search at Lake Massabesic" becomes "marine archaeology and
+  object search"; "other uses of sonars and related sensors" is added from his sentence (proposed by the agent;
+  he did not object to it). The section as a whole is not yet marked kept: the public view line, which no
+  register row traces to him, is the next question.

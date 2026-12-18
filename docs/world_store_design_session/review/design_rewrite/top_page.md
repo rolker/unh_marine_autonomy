@@ -48,8 +48,8 @@ the list is open:
 - the operator's view of charts, coverage and data quality;
 - exploring a survey shortly after a mission, with every type of data together;
 - a product exported for someone whose software doesn't read ROS data;
-- geology and bottom classification;
-- marine archaeology and target search, such as the turret search at Lake Massabesic;
+- marine archaeology and object search;
+- other uses of sonars and related sensors;
 - a public view of where a boat is and what it has covered.
 
 **A lab.** Another use of the store is as a lab, where we explore how to take research done
