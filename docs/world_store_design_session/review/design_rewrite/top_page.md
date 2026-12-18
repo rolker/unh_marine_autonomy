@@ -158,7 +158,7 @@ lets a developer build and check a few tiles without building the rest of the la
 rebuild replaces a layer's tiles one at a time and doesn't delete the old tiles first, so
 if it stops part-way, every tile in the layer is still a complete tile, old or new.
 
-**Making the data work together.** *(first three paragraphs kept 2026-12-18)* The store keeps
+**Making the data work together.** *(kept 2026-12-18, in four steps)* The store keeps
 all the data we have for an area together, so that data of different types and from
 different surveys can be used together. Everything in the store is in one common reference
 frame, with heights given above the ellipsoid, and data from different pipelines is brought
@@ -179,13 +179,14 @@ is left empty and the tile records that; the build doesn't write a guessed value
 layer combines surveys of different dates, a client can find out which survey each value
 came from and when it was observed.
 
-*(combining and reading: shown 2026-12-18, not yet kept)* Features, such as a shoreline
-or the objects on a chart, are stored as vector data beside the tiles. Layers are kept
-separate in the store. A layer's definition ranks the sources inside that layer, and a
-client that needs several layers combined, such as a planner's depths, decides the order
-between layers itself. All clients read through one shared reader. A client can ask for a
-box or for the values at a single point, and the answer lists each layer that covers the
-place with its value there, or with the reason if it has no value there.
+Layers hold vector data as well as gridded data. Features, such as a shoreline, contacts or
+the objects on a chart, are stored as vector data, and the features made by one definition
+form a layer in the same way that tiles do, with the same kind of record of what built
+them. The store keeps layers separate. A layer's definition ranks the sources inside that
+layer, and a client that needs several layers combined, such as a planner's depths, decides
+the order between layers itself. All clients read through one shared reader. A client can
+ask for a box or for the values at a single point, and the answer lists each layer that
+covers the place with its value there, or with the reason if it has no value there.
 
 **Several machines.** Stores live on the boat, on the operator's machine and ashore, some
 linked by limited bandwidth. The same build runs on any of them. Stores are copied as files

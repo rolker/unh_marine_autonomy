@@ -930,3 +930,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   the reason given for coarser levels is the agent's); a tile's bands, values stored with their uncertainty, an
   empty band where no rule is agreed, and which survey each value came from. Roland: "keep both paragraphs".
   Next: the paragraph on combining and reading.
+- **"Making the data work together", combining and reading kept** (2026-12-18). Roland asked: "Are layers for
+  rasters only or can they group vector data as well?" Answer from the record: layers hold vector data too (How
+  the parts fit, kept 2026-12-16: "A layer is everything one definition made: tiles ..., soundings, features, or
+  water profiles"; T4-134). A layer has one type, since its definition states the type, so a layer is a set of
+  tiles or a set of features; how charts are arranged into layers is open in the charts design. The paragraph had
+  put features "beside the tiles" and then spoken of layers as something else; its first two sentences were
+  rewritten to say that layers hold vector data and that the features made by one definition form a layer with
+  the same kind of record. Shown again in full; Roland: "yes". The theme's four paragraphs are kept. Next:
+  "Several machines".
