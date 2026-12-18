@@ -105,12 +105,17 @@ builder drops data when its queues fill. Tiles rebuilt from the recordings have 
 and come later. The planner and the operator's display work from either kind and can tell
 which one they are reading.
 
-**After a mission.** The data is collected once, in a form a traditional hydrographic
-pipeline can also take in. When a deployment's recordings are available, processing starts
-by itself and runs to finished products. The data can then be explored shortly after the
-mission, and reference data is ready for the next deployment. A product can be exported for
-someone who doesn't know ROS. The store keeps marks on soundings, made by automatic filters
-or by a person, and every rebuild honours them. Cleaning by hand is not a goal.
+**After a mission.** *(kept 2026-12-17)* The data is collected once, as ROS bags. The
+recordings can be exported to raw hydrographic formats such as GSF and XTF, so a
+traditional pipeline can take the data in without it being recorded a second time by survey
+software. When a deployment's recordings are available, processing starts by itself, with
+no one starting scripts by hand. It runs to representative products, good enough to judge
+the data's quality and to show its gaps. The data can be explored shortly after the
+mission, and reference data built from it is ready to go back on the boat for the next
+deployment. Before a method is applied everywhere, its settings are tried on a small area
+with the same build code. A product can be exported for someone who doesn't know ROS. The
+store keeps marks on soundings, made by automatic filters or by a person, and every rebuild
+honours them. Cleaning by hand is not a goal.
 
 **Sources and builds.** The store is built from recordings, which are ROS bags, and from
 support data from outside, such as charts and datum grids. Recordings stay as recorded.

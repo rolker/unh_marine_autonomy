@@ -860,3 +860,13 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   rebuilt tiles have every ping and come later, and the planner and the display work from either and can tell
   which. "The robot decides from these layers" was removed as covered. Roland, on the rewritten paragraph: "yes".
   Next: "After a mission".
+- **"After a mission" kept** (2026-12-17). The agent corrected two things in its own summary before showing it:
+  "finished products" became "representative products, good enough to judge the data's quality and to show its
+  gaps" (T2-25), and a sentence was added for topic 7, tuning settings on a small area (T2-58). Roland, on the
+  first sentence ("collected once, in a form a traditional hydrographic pipeline can also take in"): "That first
+  sentence doesn't make sense. The data is collected in ROS bag files which is not a format a traditional hydro
+  pipeline can handle." The shortening had dropped the export step of T2-07. Replaced by: "The data is collected
+  once, as ROS bags. The recordings can be exported to raw hydrographic formats such as GSF and XTF, so a
+  traditional pipeline can take the data in without it being recorded a second time by survey software." Roland:
+  "yes". The agent reads that as keeping the paragraph, since the first sentence was his only objection to it, and
+  told him so. Next: "Sources and builds".
