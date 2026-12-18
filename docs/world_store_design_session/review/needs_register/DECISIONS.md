@@ -950,3 +950,9 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   several boats") may need to move up if the proposal goes ahead; the depth design's list already has the rule
   for combining depth layers without soundings as an experiment for several boats. He has not yet given a verdict
   on any of the three paragraphs.
+- **"Several machines", third paragraph kept, without the timing** (2026-12-18). Roland, on the rewritten third
+  paragraph: "yes, but don't add timing details that will become stale in a design doc". The clause "one of the
+  proposals for next season" is removed; the paragraph opens "The design covers several boats working together in
+  one area." The season's plans stay in this log and go to the roadmap. For the rest of the rewrite: the design
+  pages carry no dates, seasons or plans that will go out of date. Next: his verdict on the theme's first two
+  paragraphs.

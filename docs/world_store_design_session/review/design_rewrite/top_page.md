@@ -188,8 +188,8 @@ the order between layers itself. All clients read through one shared reader. A c
 ask for a box or for the values at a single point, and the answer lists each layer that
 covers the place with its value there, or with the reason if it has no value there.
 
-**Several machines.** *(shown 2026-12-18, not yet kept; third paragraph rewritten after
-Roland's note on next season)* There is more than one store. A boat, the operator's machine
+**Several machines.** *(third paragraph kept 2026-12-18; the first two shown, not yet
+kept)* There is more than one store. A boat, the operator's machine
 and a machine ashore each hold their own, and some of them are connected only by a link
 with limited bandwidth. The same build code runs on any of them, and which machine does
 which job is written in each platform's setup. Stores are copied between machines as
@@ -205,8 +205,7 @@ recordings it collects. When a machine receives a copy of a tile it already hold
 compares the two records. If one tile was built from everything the other was, that one is
 used; otherwise the tile is rebuilt from both sets of inputs, on a machine that holds them.
 
-Running several boats together in one area is one of the proposals for next season, so the
-design covers it. The boats exchange their layers with each other and with the operator, to
+The design covers several boats working together in one area. The boats exchange their layers with each other and with the operator, to
 report coverage and data quality and to share depths for safe navigation. Each boat can
 then build a combined layer of all the boats' data from those layers, without needing the
 other boats' recordings.
