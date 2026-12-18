@@ -870,3 +870,9 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   traditional pipeline can take the data in without it being recorded a second time by survey software." Roland:
   "yes". The agent reads that as keeping the paragraph, since the first sentence was his only objection to it, and
   told him so. Next: "Sources and builds".
+- **Correction: "After a mission" is not kept** (2026-12-17). The agent's reading in the entry above was wrong.
+  Roland: "The only objection being the first sentence was of the previous paragraph was because I stopped there
+  after encountering that first issue. I didn't evaluate the rest yet." Kept: the two sentences that replace the
+  first one. Not yet evaluated by him: everything after them. The mark in the draft is corrected. The proposed
+  "Sources and builds" paragraph was shown in the same message and waits until "After a mission" is done. For
+  later rounds: a yes to the fix for one objection covers that fix only.
