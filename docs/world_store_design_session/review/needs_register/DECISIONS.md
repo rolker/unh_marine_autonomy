@@ -908,3 +908,8 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   include (his note 8) and no guessed or default values (2026-12-11); recordings not changed, corrections written
   once and applied at build, editable tags, a source identified by its content (T3-19, T3-20, T3-29, T3-32).
   Roland: "Looks good". Next: the builds part, in the draft marked not yet kept.
+- **"Sources and builds", builds part kept** (2026-12-18). Two paragraphs: a layer's definition, a product's
+  record, any product can be built again, out of date told from the record (T3-123, T3-155, T3-163, T3-166);
+  stored intermediate results with soundings first, a rebuild of a whole layer or a handful of tiles, tiles
+  replaced one at a time (2026-12-15). Roland: "Looks good". The theme's paragraph is kept in full. Next: "Making
+  the data work together".

@@ -123,7 +123,7 @@ such as a GeoTIFF. The store keeps the flags that automatic filters or a person 
 soundings, and a rebuild applies them again. We don't plan for cleaning data by hand to be
 part of the normal workflow.
 
-**Sources and builds.** *(sources part kept 2026-12-18)* The store is built from source
+**Sources and builds.** *(kept 2026-12-18, in two parts)* The store is built from source
 data. For us that is ROS bags for the data we collect, and native formats for supporting
 data such as ENCs and datum grids. We try to stay agnostic to the source data format, but
 not at the expense of complicating ROS bag support. The store doesn't hold the recordings
@@ -143,7 +143,7 @@ source by its content and not by its file name or date, so that two copies on di
 machines count as the same source, and a bag that has been rewritten counts as a different
 one.
 
-*(builds part shown 2026-12-18, not yet kept)* Each layer has a definition that says what
+Each layer has a definition that says what
 type of data it holds, which sources it takes, and which rule and settings turn those
 sources into data. Each product has a record of exactly what built it: the recordings, the
 corrections and exclusions, other material such as datum grids, and the version of the
