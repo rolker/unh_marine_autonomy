@@ -123,12 +123,40 @@ such as a GeoTIFF. The store keeps the flags that automatic filters or a person 
 soundings, and a rebuild applies them again. We don't plan for cleaning data by hand to be
 part of the normal workflow.
 
-**Sources and builds.** The store is built from recordings, which are ROS bags, and from
-support data from outside, such as charts and datum grids. Recordings stay as recorded.
-What is done to them is kept as corrections, exclusions and tags, and applied at build. A
-source is identified by its content. Each layer has a definition, and each product has a
-record of what it was built from. A product is out of date when its sources have changed or
-newer ones exist. A rebuild can cover a whole layer or a handful of tiles.
+**Sources and builds.** *(sources part kept 2026-12-18)* The store is built from source
+data. For us that is ROS bags for the data we collect, and native formats for supporting
+data such as ENCs and datum grids. We try to stay agnostic to the source data format, but
+not at the expense of complicating ROS bag support. The store doesn't hold the recordings
+themselves, because it isn't practical to keep all the source bags everywhere; they can be
+on another machine or a shared drive.
+
+The bags should include all the data needed to process them, such as datum information,
+sonar settings and other relevant metadata, so that in post processing a user doesn't need
+to specify anything more to produce the store's products. Where a value is missing from a
+recording, the build doesn't fill it in with a guess or a default.
+
+We don't change a recording after it is made. When something in a recording needs fixing,
+such as a sensor clock offset or a wrong mount offset, we write the fix down once as a
+correction, and the build applies it each time it reads that recording. Recordings can also
+carry tags that can be edited later, such as the project they belong to. We identify a
+source by its content and not by its file name or date, so that two copies on different
+machines count as the same source, and a bag that has been rewritten counts as a different
+one.
+
+*(builds part shown 2026-12-18, not yet kept)* Each layer has a definition that says what
+type of data it holds, which sources it takes, and which rule and settings turn those
+sources into data. Each product has a record of exactly what built it: the recordings, the
+corrections and exclusions, other material such as datum grids, and the version of the
+code. With the recordings and these records, any product can be built again. We also use
+the record to tell when a product is out of date, which is when newer or changed sources
+exist than the ones it was built from, for example a new recording or a changed correction.
+
+Reading the recordings again can be too slow for some uses, such as exploring data
+interactively, so a build can also store intermediate results. Soundings are the first of
+these. A rebuild can cover a whole layer, or a part as small as a handful of tiles, which
+lets a developer build and check a few tiles without building the rest of the layer. A
+rebuild replaces a layer's tiles one at a time and doesn't delete the old tiles first, so
+if it stops part-way, every tile in the layer is still a complete tile, old or new.
 
 **Making the data work together.** The store combines all the data we have for an area.
 Everything is in one frame, with heights above the ellipsoid. Gridded data is stored in

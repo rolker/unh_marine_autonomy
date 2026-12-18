@@ -901,3 +901,10 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   sentence, and the rest. The theme page takes the new versions of the two passages from 2026-12-10 (automatic
   processing; cleaning by hand). Next: "Sources and builds", rewritten in the same plain style before it is shown
   again, and taken in two parts (sources, then builds).
+- **"Sources and builds", sources part kept** (2026-12-18). The first version shown (2026-12-17) was a row of
+  short rules and was not answered. Rewritten in full sentences, three short paragraphs: what the store is built
+  from (his note 6 of 2026-12-09: ROS bags, native formats for supporting data, agnostic to the source format but
+  not at the expense of ROS bag support; the store doesn't hold the recordings, T3-03); what the bags should
+  include (his note 8) and no guessed or default values (2026-12-11); recordings not changed, corrections written
+  once and applied at build, editable tags, a source identified by its content (T3-19, T3-20, T3-29, T3-32).
+  Roland: "Looks good". Next: the builds part, in the draft marked not yet kept.
