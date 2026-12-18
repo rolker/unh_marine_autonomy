@@ -188,8 +188,8 @@ the order between layers itself. All clients read through one shared reader. A c
 ask for a box or for the values at a single point, and the answer lists each layer that
 covers the place with its value there, or with the reason if it has no value there.
 
-**Several machines.** *(shown 2026-12-18, not yet kept; third paragraph reworded to
-state abilities)* There is more than one store. A boat, the operator's machine
+**Several machines.** *(third paragraph kept 2026-12-18; the first two shown, not yet
+kept)* There is more than one store. A boat, the operator's machine
 and a machine ashore each hold their own, and some of them are connected only by a link
 with limited bandwidth. The same build code runs on any of them, and which machine does
 which job is written in each platform's setup. Stores are copied between machines as

@@ -968,3 +968,5 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   build its own layer"). Not decided by him: whether boats will exchange directly or the operator gathers. The
   third paragraph is back to not yet kept. For the rest of the rewrite: what a boat, a machine or an operator is
   able to do is written with "can"; "does" is used for what the store's programs always do.
+- **"Several machines", third paragraph kept as reworded** (2026-12-18). Roland: "yes". Next: his verdict on the
+  theme's first two paragraphs.
