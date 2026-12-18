@@ -848,3 +848,6 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   register row tracing it to him; it now has his yes. With it the section is kept as it reads in the draft: the
   list of seven uses, "A lab" and "The traditional hydrographic chain". Next on the top page: Rules for every
   theme.
+- **Rules for every theme, the short versions: kept** (2026-12-17, shown in chat with a list of what each
+  shortening left for the rules page only). Roland: "keep the six short versions". The full texts of 2026-12-09
+  go on the rules page unchanged. Next on the top page: The themes.

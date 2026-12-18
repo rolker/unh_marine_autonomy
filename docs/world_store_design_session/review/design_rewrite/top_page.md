@@ -63,7 +63,7 @@ for others to adopt, that is welcome.
 
 ## Rules for every theme
 
-*(first shown in the review window, 2026-12-16)*
+*(kept 2026-12-17)*
 
 Six rules hold in every theme. Each is given in full on the rules page.
 
