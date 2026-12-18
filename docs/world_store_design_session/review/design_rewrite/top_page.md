@@ -90,16 +90,20 @@ Six rules hold in every theme. Each is given in full on the rules page.
 
 ## The themes
 
-*(first shown in the review window, 2026-12-16)*
+*(reviewed one theme per message from 2026-12-17; each paragraph carries its own mark)*
 
 Each theme has its own page with the detail.
 
-**During a mission.** While the boat collects data, a live layer holds what the current
-session has gathered. Only the live process writes it, and the other layers stay fixed
-during operations. The reference data the boat needs is on the boat before the deployment.
-The robot decides from these layers. The operator sees coverage and can tell that data is
-flowing, over a link with limited bandwidth. A product that is useful in time is weighed
-against an exact one that arrives later.
+**During a mission.** *(kept 2026-12-17)* While the boat collects data, the live process
+builds a live layer from ROS topics. Only that process writes and reads the current
+session's live tiles; it feeds the operator's display and may feed the costmap. The other
+layers stay fixed during operations, apart from allowed exceptions such as a new chart
+edition. The reference data the boat needs is on the boat before the deployment. The
+operator sees coverage and can tell that data is flowing, over a link with limited
+bandwidth. Live tiles are available right away but can be missing pings, because the live
+builder drops data when its queues fill. Tiles rebuilt from the recordings have every ping
+and come later. The planner and the operator's display work from either kind and can tell
+which one they are reading.
 
 **After a mission.** The data is collected once, in a form a traditional hydrographic
 pipeline can also take in. When a deployment's recordings are available, processing starts

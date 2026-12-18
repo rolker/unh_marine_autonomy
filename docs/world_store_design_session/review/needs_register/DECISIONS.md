@@ -851,3 +851,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
 - **Rules for every theme, the short versions: kept** (2026-12-17, shown in chat with a list of what each
   shortening left for the rules page only). Roland: "keep the six short versions". The full texts of 2026-12-09
   go on the rules page unchanged. Next on the top page: The themes.
+- **The themes, one per message; "During a mission" kept** (2026-12-17). The agent flagged two points in its own
+  summary: the live-layer condition was given in half, and the last line ("A product that is useful in time is
+  weighed against an exact one that arrives later") was vague. Roland: "You are right about the vagueness of that
+  last line, I was just about to ask wtf it meant." The paragraph was rewritten from T1-28 to T1-30 and the
+  live-layer wording of 2026-12-10: the live process writes and reads the current session's live tiles, feeds the
+  operator's display and may feed the costmap; the chart exception is named; live tiles can be missing pings,
+  rebuilt tiles have every ping and come later, and the planner and the display work from either and can tell
+  which. "The robot decides from these layers" was removed as covered. Roland, on the rewritten paragraph: "yes".
+  Next: "After a mission".
