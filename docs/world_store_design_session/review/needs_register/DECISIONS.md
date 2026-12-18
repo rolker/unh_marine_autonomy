@@ -876,3 +876,23 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   first one. Not yet evaluated by him: everything after them. The mark in the draft is corrected. The proposed
   "Sources and builds" paragraph was shown in the same message and waits until "After a mission" is done. For
   later rounds: a yes to the fix for one objection covers that fix only.
+- **"After a mission", the rest: rewritten, and "flag" replaces "mark" for soundings** (2026-12-17). Roland, on
+  the sentences after the first two: "The rest does have an AI-ish style to it. The auto processing part should
+  probably say that it can be started automatically, suggesting that a server might have such a capability, but
+  another machine might not want automatic processing to start without an explcit ok." The agent rewrote them in
+  full sentences from his note 3 of 2026-12-09 (ONE_PAGE_NOTES): processing can be started automatically, a
+  server might be set up for it and another machine might wait for an explicit OK; it runs without manual labour
+  to good representative products; explored shortly after a mission with all the data together; reference data
+  back on the boat or produced on the boat; settings tried on a small area with the full build's code; a product
+  for someone who doesn't work with ROS; flags kept and applied again by a rebuild; cleaning by hand not planned
+  as part of the normal workflow. This replaces two passages kept on 2026-12-10 ("processing starts by itself and
+  runs to finished products, with no one starting scripts by hand"; "Cleaning by hand is not a goal"), and the
+  theme page takes the new versions once he keeps them.
+  Roland then: "I'm not sure about the mark terminology for soundings. Flagged maybe?" Checked: the project's
+  prior-art notes have CARIS keeping rejects as status flags on the records and Qimera storing edits as flags;
+  GSF and MB-System call them beam flags; "mark" was the register's word. Roland: "yes, use flag throughout".
+  Decided: "flag" is the word for what an automatic filter or a person puts on a sounding, in the rewritten
+  design, the theme pages, the depth design (edited with the rewrite) and the terms page. Earlier entries in this
+  log keep "mark" as written at the time. Kept: the sentence "The store keeps the flags that automatic filters or
+  a person have put on soundings, and a rebuild applies them again." Not yet kept: the other rewritten sentences,
+  which he has answered only on the term.

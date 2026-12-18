@@ -105,17 +105,24 @@ builder drops data when its queues fill. Tiles rebuilt from the recordings have 
 and come later. The planner and the operator's display work from either kind and can tell
 which one they are reading.
 
-**After a mission.** *(first two sentences kept 2026-12-17; the rest not yet evaluated)* The data is collected once, as ROS bags. The
-recordings can be exported to raw hydrographic formats such as GSF and XTF, so a
+**After a mission.** *(first two sentences and the sentence on flags kept 2026-12-17; the
+rest rewritten the same day and shown, not yet kept)* The data is collected once, as ROS
+bags. The recordings can be exported to raw hydrographic formats such as GSF and XTF, so a
 traditional pipeline can take the data in without it being recorded a second time by survey
-software. When a deployment's recordings are available, processing starts by itself, with
-no one starting scripts by hand. It runs to representative products, good enough to judge
-the data's quality and to show its gaps. The data can be explored shortly after the
-mission, and reference data built from it is ready to go back on the boat for the next
-deployment. Before a method is applied everywhere, its settings are tried on a small area
-with the same build code. A product can be exported for someone who doesn't know ROS. The
-store keeps marks on soundings, made by automatic filters or by a person, and every rebuild
-honours them. Cleaning by hand is not a goal.
+software. Once a deployment's recordings are on a machine that can process them, the
+processing can be started automatically. A server might be set up to do that, while another
+machine might wait for someone to give an explicit OK before any processing starts. Either
+way, the processing itself runs without manual labour and produces good representative
+products, good enough to judge the quality of the data and to see where the gaps are. That
+lets us explore the data shortly after a mission, with all of it seen together. The same
+processing produces the reference data that goes back on the boat, or is produced on the
+boat, so that for the next deployment the boat can use the processed data to plan the
+remaining coverage and for safety of navigation. Before we apply a processing method to a
+whole survey, we try its settings on a small area, using the same code as the full build.
+Someone who doesn't work with ROS can get a product in a form their own software reads,
+such as a GeoTIFF. The store keeps the flags that automatic filters or a person have put on
+soundings, and a rebuild applies them again. We don't plan for cleaning data by hand to be
+part of the normal workflow.
 
 **Sources and builds.** The store is built from recordings, which are ROS bags, and from
 support data from outside, such as charts and datum grids. Recordings stay as recorded.
