@@ -939,3 +939,14 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   rewritten to say that layers hold vector data and that the features made by one definition form a layer with
   the same kind of record. Shown again in full; Roland: "yes". The theme's four paragraphs are kept. Next:
   "Several machines".
+- **"Several machines" shown; several boats may be next season's work** (2026-12-18). The theme was rewritten in
+  three short paragraphs (stores on several machines and copying; tiles standing in and layers built from layers,
+  comparing two copies; several boats). The third said "We don't operate several boats in one area today, but the
+  design must not rule it out" (T5-04). Roland: "As we are discussing plans for next season, one proposal is to
+  run multiple boats together." New information: several boats in one area is a proposal for the 2027 season, no
+  longer only something the design leaves room for. The third paragraph was rewritten to say so and to describe
+  the exchange of layers and the combined layer as what the boats do. For the roadmap step, not decided: the
+  parts that the first build's "finished" left as lists (2026-12-16: "live delivery, copying between machines,
+  several boats") may need to move up if the proposal goes ahead; the depth design's list already has the rule
+  for combining depth layers without soundings as an experiment for several boats. He has not yet given a verdict
+  on any of the three paragraphs.

@@ -188,12 +188,28 @@ the order between layers itself. All clients read through one shared reader. A c
 ask for a box or for the values at a single point, and the answer lists each layer that
 covers the place with its value there, or with the reason if it has no value there.
 
-**Several machines.** Stores live on the boat, on the operator's machine and ashore, some
-linked by limited bandwidth. The same build runs on any of them. Stores are copied as files
-with an existing tool. Tiles copied from another machine can stand in for data that can't
-feasibly be present on this machine, and a layer can be built from other layers alone. Two
-copies of a tile are compared by their records. The design leaves room for several boats
-working in one area.
+**Several machines.** *(shown 2026-12-18, not yet kept; third paragraph rewritten after
+Roland's note on next season)* There is more than one store. A boat, the operator's machine
+and a machine ashore each hold their own, and some of them are connected only by a link
+with limited bandwidth. The same build code runs on any of them, and which machine does
+which job is written in each platform's setup. Stores are copied between machines as
+ordinary files, using an existing tool. A product's record names its sources by their
+content and holds no file paths, so moving recordings to another disk or machine doesn't
+break it.
+
+A machine doesn't need to hold the recordings behind everything in its store. Tiles copied
+from another machine can stand in for data that can't feasibly be present on this machine,
+and a layer can be built from other layers alone. For example, a boat holds a reference
+layer that was loaded before the deployment, and builds its own layer from that and the
+recordings it collects. When a machine receives a copy of a tile it already holds, it
+compares the two records. If one tile was built from everything the other was, that one is
+used; otherwise the tile is rebuilt from both sets of inputs, on a machine that holds them.
+
+Running several boats together in one area is one of the proposals for next season, so the
+design covers it. The boats exchange their layers with each other and with the operator, to
+report coverage and data quality and to share depths for safe navigation. Each boat can
+then build a combined layer of all the boats' data from those layers, without needing the
+other boats' recordings.
 
 **Room for research.** A trial of a method is a new definition, so it produces a new layer
 beside the one in use and leaves that layer unchanged. Where the design follows established
