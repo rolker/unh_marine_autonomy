@@ -896,3 +896,8 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   log keep "mark" as written at the time. Kept: the sentence "The store keeps the flags that automatic filters or
   a person have put on soundings, and a rebuild applies them again." Not yet kept: the other rewritten sentences,
   which he has answered only on the term.
+- **"After a mission" kept in full** (2026-12-17, late). Roland, on the rewritten sentences shown again without
+  the flag sentence: "Looks good". Every sentence of the paragraph now has his yes: the first two, the flag
+  sentence, and the rest. The theme page takes the new versions of the two passages from 2026-12-10 (automatic
+  processing; cleaning by hand). Next: "Sources and builds", rewritten in the same plain style before it is shown
+  again, and taken in two parts (sources, then builds).

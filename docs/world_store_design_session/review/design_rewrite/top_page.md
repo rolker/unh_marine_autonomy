@@ -105,8 +105,7 @@ builder drops data when its queues fill. Tiles rebuilt from the recordings have 
 and come later. The planner and the operator's display work from either kind and can tell
 which one they are reading.
 
-**After a mission.** *(first two sentences and the sentence on flags kept 2026-12-17; the
-rest rewritten the same day and shown, not yet kept)* The data is collected once, as ROS
+**After a mission.** *(kept 2026-12-17, in three steps)* The data is collected once, as ROS
 bags. The recordings can be exported to raw hydrographic formats such as GSF and XTF, so a
 traditional pipeline can take the data in without it being recorded a second time by survey
 software. Once a deployment's recordings are on a machine that can process them, the
