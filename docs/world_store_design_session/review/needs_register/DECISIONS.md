@@ -925,3 +925,8 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   whatever reads the store). Roland: "Yes, this looks abd reads better." Open for the theme page: whether the RTK
   sentence kept on 2026-12-15 ("RTK is a detail of the current pipeline") stays there, given his question. Next:
   the paragraphs on tiles and on bands, then combining and reading.
+- **"Making the data work together", tiles and bands kept** (2026-12-18). Two paragraphs: gridded data in tiles
+  on one global grid with coarser levels, grid and file format as working choices (the wording kept 2026-12-15;
+  the reason given for coarser levels is the agent's); a tile's bands, values stored with their uncertainty, an
+  empty band where no rule is agreed, and which survey each value came from. Roland: "keep both paragraphs".
+  Next: the paragraph on combining and reading.

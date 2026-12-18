@@ -158,28 +158,28 @@ lets a developer build and check a few tiles without building the rest of the la
 rebuild replaces a layer's tiles one at a time and doesn't delete the old tiles first, so
 if it stops part-way, every tile in the layer is still a complete tile, old or new.
 
-**Making the data work together.** *(first paragraph kept 2026-12-18)* The store keeps
+**Making the data work together.** *(first three paragraphs kept 2026-12-18)* The store keeps
 all the data we have for an area together, so that data of different types and from
 different surveys can be used together. Everything in the store is in one common reference
 frame, with heights given above the ellipsoid, and data from different pipelines is brought
 into that frame when it is built. The uncertainty of positions and heights is recorded so
 clients know how to treat the data.
 
-*(shown 2026-12-18, not yet kept)* Gridded data, which means depths, backscatter and
+Gridded data, which means depths, backscatter and
 sidescan, is stored in tiles on one global grid. The grid is the same for every gridded
 type, so a place has the same tile address in each type, and a read, a rebuild or a copy to
 another machine handles only the tiles it needs. Each gridded type also has coarser levels,
 so that a large area can be read or displayed without reading every fine tile. Which grid
 we use and which file format a tile has are working choices, described with the tile grid.
 
-*(shown 2026-12-18, not yet kept)* A tile has one or more bands, and the tile file states
+A tile has one or more bands, and the tile file states
 what quantity each band holds. Values are stored with their uncertainty. Where we haven't
 agreed on a rule for computing a band, such as the uncertainty of a coarse cell, the band
 is left empty and the tile records that; the build doesn't write a guessed value. Where a
 layer combines surveys of different dates, a client can find out which survey each value
 came from and when it was observed.
 
-*(combining and reading: drafted 2026-12-18, not yet shown)* Features, such as a shoreline
+*(combining and reading: shown 2026-12-18, not yet kept)* Features, such as a shoreline
 or the objects on a chart, are stored as vector data beside the tiles. Layers are kept
 separate in the store. A layer's definition ranks the sources inside that layer, and a
 client that needs several layers combined, such as a planner's depths, decides the order
