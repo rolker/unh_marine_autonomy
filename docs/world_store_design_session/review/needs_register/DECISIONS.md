@@ -956,3 +956,15 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   one area." The season's plans stay in this log and go to the roadmap. For the rest of the rewrite: the design
   pages carry no dates, seasons or plans that will go out of date. Next: his verdict on the theme's first two
   paragraphs.
+- **Abilities are written as "can"; no assumption that boats exchange with each other** (2026-12-18). Roland, on
+  the third paragraph of "Several machines": "You often say that boats do things while I prefer to say they can
+  do things. With boats working together, I haven't decided if they will exchange data with each other, or just
+  have the operator gather data from each boat, so an assumption that the boats will exchange with each other
+  doesn't belong in the design, what belongs is that they have the ability to do so." The agent had turned his
+  2026-12-16 description of a use to experiment with into a statement of what the boats do. The paragraph is
+  reworded: the boats can exchange layers with each other, and the operator can gather the layers from each boat;
+  which one an operation uses is its own choice; a machine that holds the boats' layers can build the combined
+  layer. The example in the second paragraph is changed the same way ("a boat can hold a reference layer ... and
+  build its own layer"). Not decided by him: whether boats will exchange directly or the operator gathers. The
+  third paragraph is back to not yet kept. For the rest of the rewrite: what a boat, a machine or an operator is
+  able to do is written with "can"; "does" is used for what the store's programs always do.

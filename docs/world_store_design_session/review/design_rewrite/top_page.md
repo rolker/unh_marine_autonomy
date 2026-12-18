@@ -188,8 +188,8 @@ the order between layers itself. All clients read through one shared reader. A c
 ask for a box or for the values at a single point, and the answer lists each layer that
 covers the place with its value there, or with the reason if it has no value there.
 
-**Several machines.** *(third paragraph kept 2026-12-18; the first two shown, not yet
-kept)* There is more than one store. A boat, the operator's machine
+**Several machines.** *(shown 2026-12-18, not yet kept; third paragraph reworded to
+state abilities)* There is more than one store. A boat, the operator's machine
 and a machine ashore each hold their own, and some of them are connected only by a link
 with limited bandwidth. The same build code runs on any of them, and which machine does
 which job is written in each platform's setup. Stores are copied between machines as
@@ -199,16 +199,18 @@ break it.
 
 A machine doesn't need to hold the recordings behind everything in its store. Tiles copied
 from another machine can stand in for data that can't feasibly be present on this machine,
-and a layer can be built from other layers alone. For example, a boat holds a reference
-layer that was loaded before the deployment, and builds its own layer from that and the
-recordings it collects. When a machine receives a copy of a tile it already holds, it
+and a layer can be built from other layers alone. For example, a boat can hold a
+reference layer that was loaded before the deployment, and build its own layer from that
+and the recordings it collects. When a machine receives a copy of a tile it already holds, it
 compares the two records. If one tile was built from everything the other was, that one is
 used; otherwise the tile is rebuilt from both sets of inputs, on a machine that holds them.
 
-The design covers several boats working together in one area. The boats exchange their layers with each other and with the operator, to
-report coverage and data quality and to share depths for safe navigation. Each boat can
-then build a combined layer of all the boats' data from those layers, without needing the
-other boats' recordings.
+The design covers several boats working together in one area. The boats can exchange their
+layers with each other, and the operator can gather the layers from each boat. Which of
+these an operation uses is its own choice, and the design supports both. The layers can be
+used to report coverage and data quality and to share depths for safe navigation. A machine
+that holds the boats' layers can build a combined layer of all the boats' data from them,
+without needing the boats' recordings.
 
 **Room for research.** A trial of a method is a new definition, so it produces a new layer
 beside the one in use and leaves that layer unchanged. Where the design follows established
