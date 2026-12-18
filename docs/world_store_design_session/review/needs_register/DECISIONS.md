@@ -913,3 +913,15 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   stored intermediate results with soundings first, a rebuild of a whole layer or a handful of tiles, tiles
   replaced one at a time (2026-12-15). Roland: "Looks good". The theme's paragraph is kept in full. Next: "Making
   the data work together".
+- **"Making the data work together", first paragraph kept** (2026-12-18). Taken in two parts as the register
+  split it (what is stored; combining and reading). On the first version of the first paragraph Roland: "The first
+  sentence sounds like I was frustrated at an agent perhapse suggesting separating areas or something. If RTK is a
+  detail, why is it mentioned here, even if to point out that it is a detail? The last sentence of the first
+  paragraph would probably read better if it was something like: The uncertainty of positions and heights is
+  recorded so clents (or users?) know how to treat the data." Changed: the first sentence is a plain description
+  (the store keeps all the data for an area together so data of different types and surveys can be used
+  together); RTK is not mentioned on the top page, and the point behind it stays (data from different pipelines is
+  brought into the common frame when it is built); the last sentence is his, with "clients" (the page's word for
+  whatever reads the store). Roland: "Yes, this looks abd reads better." Open for the theme page: whether the RTK
+  sentence kept on 2026-12-15 ("RTK is a detail of the current pipeline") stays there, given his question. Next:
+  the paragraphs on tiles and on bands, then combining and reading.
