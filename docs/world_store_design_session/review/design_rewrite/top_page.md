@@ -211,17 +211,12 @@ used to report coverage and data quality and to share depths for safe navigation
 that holds the boats' layers can build a combined layer of all the boats' data from them,
 without needing the boats' recordings.
 
-**Room for research.** *(shown 2026-12-18, not yet kept; the part on outside work
-rewritten after Roland's note)* The store can be used to try a research method on data we
-already hold, before a pipeline uses it. The store is designed so that outside research is
-brought in by reimplementing the method in our own build code, usually from the papers and
-code its authors provide. This reduces or eliminates the need for the store to interface
-with outside code. The reimplemented method runs inside our build and writes tiles and
-their records the same way as any other build, and that simplification justifies the work
-of rewriting a contributor's code. A trial of a method is a new definition, so it produces
-a new layer beside the one in use and leaves that layer unchanged. The two layers are on
-the same grid, so they can be compared. We keep track of where the design follows
-established hydrographic practice and where it deviates from it, in the practice register.
+**Room for research.** *(shortened 2026-12-18 on Roland's note, not yet kept)* The store
+provides a path for research to be evaluated and potentially incorporated. A method can be
+tried on data we already hold, as a new layer beside the layer in use, and the two can be
+compared before a pipeline depends on the method. We keep track of where the design
+follows established hydrographic practice and where it deviates from it, in the practice
+register.
 
 ## Decisions that can be revised
 

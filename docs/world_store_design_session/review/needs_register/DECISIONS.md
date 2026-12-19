@@ -982,3 +982,12 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   in our own build code; this reduces or eliminates the need for the store to interface with outside code; that
   simplification justifies the work of rewriting a contributor's code. This replaces the second passage kept on
   2026-12-16 for the theme page as well, once he keeps it. Not yet kept.
+- **"Room for research" shortened for the top page** (2026-12-18). Roland, on the rewritten part about outside
+  work: "yes, but it doesn't say it the way I want it said. Actually, just saying that there is a path for
+  reasearch to be evaluated and potentially incorporated might be enough at this level of the design." The top
+  page's paragraph now opens with his sentence and leaves out how outside work is brought in. Open for the theme
+  page: the passage on reimplementing outside work has the right content (his "yes") and the wrong wording; his
+  points are that it should describe how the store is designed to accommodate external research, and that
+  reducing or eliminating the need to interface with outside code brings simplifications that justify rewriting
+  contributor code. It is worded with him when the theme page is written, and the 2026-12-16 passage is not
+  carried over as it stands.
