@@ -991,3 +991,11 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   reducing or eliminating the need to interface with outside code brings simplifications that justify rewriting
   contributor code. It is worded with him when the theme page is written, and the 2026-12-16 passage is not
   carried over as it stands.
+- **"Room for research" kept; what he wants said about outside code** (2026-12-18). Roland, on the short
+  paragraph: "yes, and to clarify what I'm looking for, I don't want what we say to suggest that any external code
+  is not good enough for us so we will just rewrite it. It's that I don't want to have to use many adaptors,
+  abstraction layers, etc to support new capabilities. I want to to look and behave as seemless components." For
+  the theme page's passage on outside work: the reason given for reimplementing is the store's own shape (new
+  capabilities fit in as seamless components, without many adaptors or abstraction layers), and the text must not
+  read as a judgement on the quality of anyone's code. All six theme paragraphs on the top page are now kept.
+  Next: the place of "Decisions that can be revised", then "Where the detail is".

@@ -90,7 +90,7 @@ Six rules hold in every theme. Each is given in full on the rules page.
 
 ## The themes
 
-*(reviewed one theme per message from 2026-12-17; each paragraph carries its own mark)*
+*(all six themes kept, 2026-12-17 and 2026-12-18, one theme per message)*
 
 Each theme has its own page with the detail.
 
@@ -211,7 +211,7 @@ used to report coverage and data quality and to share depths for safe navigation
 that holds the boats' layers can build a combined layer of all the boats' data from them,
 without needing the boats' recordings.
 
-**Room for research.** *(shortened 2026-12-18 on Roland's note, not yet kept)* The store
+**Room for research.** *(kept 2026-12-18)* The store
 provides a path for research to be evaluated and potentially incorporated. A method can be
 tried on data we already hold, as a new layer beside the layer in use, and the two can be
 compared before a pipeline depends on the method. We keep track of where the design
