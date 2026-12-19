@@ -1014,3 +1014,9 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   the agent: "what the store actually knows about a place" became "what data the store holds for a place and what
   it doesn't"; the cases are set as a list, and the item that is not a case (when an outside source was last
   checked against its publisher) is its own sentence. Roland: "keep rule 1 as shown". Next: rule 2.
+- **Rules page, rule 2 (Losing data) kept** (2026-12-19). Two changes to the 2026-12-09 wording, proposed by the
+  agent: the flags a person has put on soundings are added to the records that can't be rebuilt (an automatic
+  filter's flags can be, since the filter runs again); data held in memory gets its own sentence ("A builder
+  writes its data to disk before it drops that data from memory", the repository's rule for the store packages),
+  and "must not delete or overwrite" is limited to the records and tiles. The cases are set as a list. Roland:
+  "keep rule 2 as shown". Next: rule 3.

@@ -28,15 +28,20 @@ decision; for example, whether unsurveyed water is an obstacle is up to the cost
 
 ## 2. Losing data
 
-*(wording kept 2026-12-09; not yet reviewed on this page)*
+*(kept 2026-12-19)*
 
 Most of the store is built from recordings, so a lost or damaged tile can usually be
-rebuilt. A few things can't be rebuilt and need protecting: corrections, exclusions, tags
-and footprints, which are written by people or tools and aren't kept anywhere else; tiles
-on a machine that can't reach the recordings they came from, such as live tiles on the boat
-before the bags have been copied off; and data a builder holds in memory that hasn't been
-written to disk yet. The store's tools must not delete or overwrite any of these. Keeping
-the recordings themselves safe is handled by field data management.
+rebuilt. A few things can't be rebuilt and need protecting:
+
+- corrections, exclusions, tags and footprints, and the flags a person has put on
+  soundings, which are written by people or tools and aren't kept anywhere else;
+- tiles on a machine that can't reach the recordings they came from, such as live tiles on
+  the boat before the bags have been copied off;
+- data a builder holds in memory that hasn't been written to disk yet.
+
+The store's tools must not delete or overwrite the records and tiles in the first two
+cases. A builder writes its data to disk before it drops that data from memory. Keeping the
+recordings themselves safe is handled by field data management.
 
 ## 3. Running on the boat
 
