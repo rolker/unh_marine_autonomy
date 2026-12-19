@@ -7,19 +7,24 @@ for abilities, no dates or plans.
 
 ## 1. Misleading data
 
-*(wording kept 2026-12-09; not yet reviewed on this page)*
+*(kept 2026-12-19)*
 
-A client must be able to tell what the store actually knows about a place. When the reader
-answers a request, it keeps these cases separate from real data and from each other: places
-never surveyed; places surveyed where nothing was found; products built from older inputs
-than the store now holds, which need a rebuild; for sources fetched from outside, such as
-charts, when they were last checked against the publisher; tiles that could not be read,
-and layers the reader does not recognise; a store that could not be found at the configured
-location. None of these is passed on as a depth, or as an empty result. A build or download
-that failed must not be recorded as current. Every value also carries the date it was
-observed, so a client can judge its age itself. The store does not decide when data is too
-old. What a client does with each case is its own decision; for example, whether unsurveyed
-water is an obstacle is up to the costmap.
+A client needs to be able to tell what data the store holds for a place and what it
+doesn't. When the reader answers a request, it reports each of these cases separately from
+real data and from each other:
+
+- a place that was never surveyed;
+- a place that was surveyed where nothing was found;
+- a product built from older inputs than the store now holds, which needs a rebuild;
+- a tile that could not be read, or a layer the reader does not recognise;
+- a store that could not be found at the configured location.
+
+The reader doesn't pass any of these on as a depth or as an empty result. A build or
+download that failed must not be recorded as current. For sources fetched from outside,
+such as charts, the store records when they were last checked against the publisher. Every
+value is stored with the date it was observed, so a client can judge its age itself. The
+store doesn't decide when data is too old. What a client does in each case is its own
+decision; for example, whether unsurveyed water is an obstacle is up to the costmap.
 
 ## 2. Losing data
 

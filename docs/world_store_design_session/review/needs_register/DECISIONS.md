@@ -1010,3 +1010,7 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   section of review/design_rewrite/top_page.md now has his yes. docs/world_store_design.md is still untouched.
   Next: the rules page, drafted in review/design_rewrite/rules_page.md from the wording of 2026-12-09, one rule
   per message.
+- **Rules page, rule 1 (Misleading data) kept** (2026-12-19). Two changes to the 2026-12-09 wording, proposed by
+  the agent: "what the store actually knows about a place" became "what data the store holds for a place and what
+  it doesn't"; the cases are set as a list, and the item that is not a case (when an outside source was last
+  checked against its publisher) is its own sentence. Roland: "keep rule 1 as shown". Next: rule 2.
