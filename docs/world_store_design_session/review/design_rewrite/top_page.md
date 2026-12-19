@@ -220,7 +220,7 @@ register.
 
 ## Decisions that can be revised
 
-*(kept 2026-12-16, as wording; first seen in place here)*
+*(wording kept 2026-12-16; its place as a section after the themes kept 2026-12-19)*
 
 How the data should be processed is still being worked out by experiment. The store has to
 be usable now and flexible enough to support that research. So a few things change only by

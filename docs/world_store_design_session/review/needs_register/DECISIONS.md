@@ -999,3 +999,6 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   capabilities fit in as seamless components, without many adaptors or abstraction layers), and the text must not
   read as a judgement on the quality of anyone's code. All six theme paragraphs on the top page are now kept.
   Next: the place of "Decisions that can be revised", then "Where the detail is".
+- **"Decisions that can be revised": its place kept** (2026-12-19). Roland: "keep it as its own section after the
+  themes". The wording is the one kept on 2026-12-16. Next: "Where the detail is", the last section of the top
+  page.
