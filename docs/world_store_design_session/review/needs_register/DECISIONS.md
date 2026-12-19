@@ -972,3 +972,13 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
   theme's first two paragraphs.
 - **"Several machines" kept in full** (2026-12-18). Roland, on the first two paragraphs: "keep both paragraphs".
   Next: "Room for research".
+- **"Room for research" shown; how outside work is brought in, rewritten** (2026-12-18). The first version used
+  the 2026-12-16 wording ("Most of the time a method comes as papers and code to look at, and we reimplement it
+  to fit our needs. It then runs inside our own build ... so the store needs no interface for outside research
+  code"). Roland: "yes, how we incorporate outside work needs to be rewritten. It reads as a list of things we do
+  rather than how the store is designed to accomodate external research. I think that reducing or eliminating the
+  need to interface with outside code brings simplifications that justify rewriting contributor code." Rewritten
+  as a statement about the design, with his reason: outside research is brought in by reimplementing the method
+  in our own build code; this reduces or eliminates the need for the store to interface with outside code; that
+  simplification justifies the work of rewriting a contributor's code. This replaces the second passage kept on
+  2026-12-16 for the theme page as well, once he keeps it. Not yet kept.
