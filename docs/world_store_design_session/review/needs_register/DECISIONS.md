@@ -1002,3 +1002,11 @@ and T4b Combining and reading (topics 7 to 9). Roland: "Yes".
 - **"Decisions that can be revised": its place kept** (2026-12-19). Roland: "keep it as its own section after the
   themes". The wording is the one kept on 2026-12-16. Next: "Where the detail is", the last section of the top
   page.
+- **"Where the detail is" kept; the top page is kept in full** (2026-12-19). Roland: "keep the list, link entries
+  as documents exist". In the finished document each entry is a link, added once its document exists. Existing
+  now: the depth, charts and navigation data designs, field data management, the practice register, the roadmap
+  notes and the session record. Still to write: the rules page, six theme pages and the terms page. Not existing:
+  type designs for backscatter, sidescan and water measurements, and the seven lower-level documents. Every
+  section of review/design_rewrite/top_page.md now has his yes. docs/world_store_design.md is still untouched.
+  Next: the rules page, drafted in review/design_rewrite/rules_page.md from the wording of 2026-12-09, one rule
+  per message.

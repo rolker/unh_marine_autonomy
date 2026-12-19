@@ -188,6 +188,20 @@ their documents; settle the lower-level questions the Massabesic build needs, de
 first build's issues. First build decided: Massabesic end to end to an exported file ("route 3"). The design
 document docs/world_store_design.md is still untouched and is replaced only on his yes.
 
+UPDATE 2026-12-19. The top page (review/design_rewrite/top_page.md) is kept in full, section by section in
+chat on 2026-12-17 to 2026-12-19; every decision is in DECISIONS.md under "The rewrite". What worked: one
+section or one theme per message, each shown with where its wording came from and the agent's own doubts.
+His corrections on the way, which hold for every page still to write: a yes to a fix covers that fix only (he
+stops reading at the first problem); full sentences that say what is meant, in his own words where his notes
+have them, no rows of short rules; "flag" for soundings, never "mark"; abilities written with "can", and no
+operational choice assumed that he hasn't made; no dates, seasons or plans on a design page. Open for the
+theme pages: the RTK sentence of 2026-12-15 ("Making the data work together"); the passage on bringing in
+outside work ("Room for research"), to be worded with him (seamless components, no judgement on outside code).
+New information: several boats working together is a proposal for the 2027 season, a roadmap question.
+Next: the rules page (review/design_rewrite/rules_page.md, assembled from the 2026-12-09 wording, one rule per
+message), then the six theme pages and the terms page; then the lower-level lists, the Massabesic questions,
+the roadmap and the first build's issues, as in the stop point above.
+
 STOP POINT 2026-12-16 (register done). Every group of the needs register is decided: P, R, T1 to T6 and the
 three OUT groups (review/needs_register/DECISIONS.md). OUT groups: four rows outside the store placed; his
 working rules sent to the workspace's design-discussion skill (rolker/agent_workspace#370, comment of 2026-12-16)

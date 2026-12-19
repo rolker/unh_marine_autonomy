@@ -231,7 +231,8 @@ we implement and test it, and when it changes the affected products are rebuilt.
 
 ## Where the detail is
 
-*(first shown in the review window, 2026-12-16)*
+*(kept 2026-12-19; in the finished document each entry is a link, added once its document
+exists)*
 
 - The rules page, and one page per theme: during a mission, after a mission, sources and
   builds, making the data work together, several machines, room for research.
